@@ -30,14 +30,25 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
 .editionlinks button{font:inherit;white-space:nowrap;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--ink);background:var(--paper)}.editionlinks button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:750}:root[data-theme=dark] .editionlinks button[aria-pressed=true]{color:#14191f}.editionlinks button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.editionlinks{flex-wrap:wrap;gap:6px;margin:6px 0 9px}@media(max-width:620px){.editionlinks button{padding:7px 9px;font-size:12px}}
 .scrolltools{position:fixed;z-index:20;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;pointer-events:none}.scrolltools button{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;min-height:48px;gap:1px;background:var(--paper);color:var(--accent);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 9px #0002;font-size:10px;font-weight:700;line-height:1.2;padding:4px;touch-action:manipulation}.scrolltools button svg{width:21px;height:21px}.scrolltools button:hover{border-color:var(--accent)}.scrolltools button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.scrolltools button:disabled{opacity:.55;cursor:default}.footer{padding-right:60px}@media(max-width:620px){.scrolltools{right:max(7px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom,0px))}.scrolltools button{width:46px;min-height:44px;background:var(--paper)}}
 .dealfilter{display:flex;align-items:center;gap:10px;margin:6px 0 12px}.dealfilter label{font-size:12px;color:var(--muted);flex-shrink:0}.dealfilter select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;min-width:0;width:min(100%,360px);min-height:44px;padding:8px 10px;cursor:pointer}.dealfilter select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:620px){.dealfilter{gap:8px}.dealfilter select{font-size:16px;flex:1;max-width:100%}}
+
+:root{--off:#a53a2b;--savings:#237451;--radius:9px}
+:root[data-theme=dark]{--off:#ffad98;--savings:#8ed6ae}
+.editionlinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:11px;margin:9px 0 12px}.editionlinks button{min-width:0;white-space:normal;line-height:1.28;padding:8px 3px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:12px}.editionlinks #jumpDeep{color:var(--off)}.editionlinks button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 3px #0001}:root[data-theme=dark] .editionlinks button[aria-pressed=true]{color:var(--accent)}
+.editionsection:not(.deepdeals){margin:22px 0 24px;padding-top:12px;border-top:1px solid var(--line)}.sectionhead h2,.deephead h2{font-size:23px;letter-spacing:-.4px}.sectionhead .fine{font-size:12px}
+.filterbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 12px}.filterbar label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:650;color:var(--muted);min-width:0}.filterbar select{width:100%;min-width:0;min-height:39px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 9px;font-size:14px;display:block;margin:0}.filteractions{display:flex;align-items:center;justify-content:space-between;gap:6px}.filterbar label.checkfilter{flex-direction:row;align-items:center;color:var(--ink);font-weight:500;gap:4px;min-height:34px}.checkfilter input{accent-color:var(--accent);width:16px;height:16px}.resetfilter{background:transparent;border:0;color:var(--accent);font-weight:650;padding:7px;font-size:12px}.personal{border-top:0;padding:5px 0 9px;margin:9px 0 12px}.personalhead h2{font-size:16px}.globallead .hero{border:0;border-left:3px solid var(--accent);border-radius:var(--radius);padding:16px 18px}.news{gap:10px}.news .item{border-radius:var(--radius)}
+.news .offercard{display:flex;flex-direction:column;gap:5px;border-radius:var(--radius);padding:10px;position:relative;overflow:hidden}.productvisual{aspect-ratio:2/1;position:relative;overflow:hidden;border-radius:6px;background:#edf2f2;display:flex;justify-content:center;align-items:center}.productimage{width:100%;height:100%;object-fit:contain;display:block}.illustrationlabel{position:absolute;bottom:3px;right:4px;color:#51616d;background:#fff9;padding:1px 3px;border-radius:3px;font-size:9px}.offerlead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1px 6px;font-size:11px;line-height:1.35}.retailername{font-weight:750;color:var(--accent)}.offerclassification{color:var(--muted);font-size:10px}.news .offercard h3{margin:0 0 3px;font-size:14px;font-weight:650;line-height:1.38;overflow-wrap:anywhere;flex:1}
+.offercard .dealprices{margin:0;padding:0;border:0;background:transparent;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:4px}.offercard .dealprices .dealprice{font-size:20px;letter-spacing:-.45px;color:var(--ink)}.discountamount{font-size:15px;line-height:1.2;font-weight:800;color:var(--off);overflow-wrap:anywhere;text-align:right}.offercard .dealsaving{text-align:right}.offerreference{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.offerreference .savingamount{font-size:11px;color:var(--savings);font-weight:650}.offerdate{font-size:10px;color:var(--muted);display:flex;gap:3px 6px;flex-wrap:wrap;overflow-wrap:anywhere}.offerdetails,.offercard .pricehistory{font-size:11px;margin:0;padding:4px 0 0;border-top:1px solid var(--line)}.offerdetails summary,.offercard .pricehistory summary{color:var(--muted);font-weight:550;cursor:pointer}.offerdetails .dealmeta{display:grid;gap:4px;font-size:11px;margin:5px 0;overflow-wrap:anywhere}
+.deepdeals{border:1px solid var(--deep-line);border-radius:var(--radius);padding:10px;background:var(--deep-bg)}.deepdeals .deeppercent{position:absolute;z-index:1;top:15px;left:15px;background:var(--paper);color:var(--off);border-radius:5px;padding:4px 7px;font-size:17px}
+@media(min-width:850px){.filterbar{grid-template-columns:repeat(4,minmax(0,1fr))}.newsfilter{grid-template-columns:1fr 1fr}.dealssection .news{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.editionlinks{gap:2px}.editionlinks button{font-size:10px;padding:7px 2px}.sectionhead h2,.deephead h2{font-size:20px}.filterbar{padding:9px;gap:7px 8px}.filterbar select{font-size:16px;min-height:42px}.news{gap:7px}.news .offercard{padding:8px;gap:4px}.productvisual{aspect-ratio:1.65}.news .offercard h3{font-size:13px}.offercard .dealprices .dealprice{font-size:17px}.discountamount{font-size:13px}.offerreference,.offerreference .savingamount{font-size:10px}.offerclassification{font-size:9px}.retailername{font-size:11px}.offerdetails,.offercard .pricehistory{font-size:10px}.deepdeals .deeppercent{top:12px;left:12px;font-size:15px}}
 </style></head>
 <body><header class="mast"><div class="wrap mastrow"><div><h1 class="brand">Daily Brief <small>PERSONAL EDITION</small></h1><div id="date" class="sub"></div></div><div class="tools"><button class="control" id="latest">Latest</button><button class="control" id="archiveToggle" aria-expanded="false">Archive</button><button class="control" id="theme" aria-label="Toggle theme">◐</button></div></div></header>
-<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="editionlinks" id="sectionFilters" role="group" aria-label="Show sections"><button type="button" id="showAll" aria-pressed="true">All</button><button type="button" id="jumpNews" aria-pressed="false">News</button><button type="button" id="jumpDeep" aria-pressed="false">Deep Deals</button><button type="button" id="jumpGroceries" aria-pressed="false">Groceries</button><button type="button" id="jumpDeals" aria-pressed="false">Other Deals</button></div><nav id="groupnav" class="groupnav" aria-label="News sections"></nav><nav id="nav" class="nav" aria-label="News categories"></nav><div id="notice" class="notice"></div><section id="deep-deals" class="deepdeals editionsection hidden" aria-labelledby="deepTitle"><div class="deephead"><div><h2 id="deepTitle">Deep Deals</h2><span id="deepCount" class="fine"></span></div><span class="deepthreshold">OVER 50% OFF</span></div><div id="deepnews" class="news"></div><p class="deepnote">Highlights from this edition’s Groceries and Other Deals lists · reference-price savings · verify price and stock.</p></section><section id="news-section" class="editionsection"><section id="personal" class="personal"><div class="personalhead"><h2>For You</h2><span class="fine">Personal priorities</span></div><div id="personalnews" class="news"></div></section><section id="lead" class="globallead" aria-label="Top Story"></section><div class="sectionhead"><div><h2 id="sectionTitle">More news</h2><span id="count" class="fine"></span></div><div class="right"><input id="search" type="search" placeholder="Search news" aria-label="Search news"></div></div><section id="news" class="news" aria-live="polite"></section></section><section id="groceries-section" class="editionsection dealssection" aria-labelledby="groceryTitle"><div class="sectionhead"><div><h2 id="groceryTitle">Groceries</h2><span id="groceryCount" class="fine"></span></div><div class="right"><input id="grocerySearch" type="search" placeholder="Search groceries" aria-label="Search groceries"></div></div><div class="dealfilter"><label for="grocerynav">Source</label><select id="grocerynav" aria-label="Grocery sources"></select></div><section id="grocerynews" class="news" aria-live="polite"></section></section><section id="deals-section" class="editionsection dealssection"><div class="sectionhead"><div><h2>Other Deals</h2><span id="dealCount" class="fine"></span></div><div class="right"><input id="dealSearch" type="search" placeholder="Search other deals" aria-label="Search other deals"></div></div><div class="dealview"><span class="fine">Group by</span><div id="dealview" role="group" aria-label="Group deals by"><button type="button" id="byProduct" aria-pressed="true">Product</button><button type="button" id="bySource" aria-pressed="false">Source</button></div></div><div class="dealfilter"><label id="dealFilterLabel" for="dealnav">Product category</label><select id="dealnav" aria-label="Deal categories"></select></div><div id="dealnotice" class="dealnotice"></div><details id="dealDiagnostics" class="dealdiagnostics hidden"><summary>Collection diagnostics · all offers</summary><div id="diagnosticBody"></div></details><section id="dealnews" class="news" aria-live="polite"></section></section>
+<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="editionlinks" id="sectionFilters" role="group" aria-label="Show sections"><button type="button" id="showAll" aria-pressed="true">All</button><button type="button" id="jumpNews" aria-pressed="false">News</button><button type="button" id="jumpDeep" aria-pressed="false">Deep Deals</button><button type="button" id="jumpGroceries" aria-pressed="false">Groceries</button><button type="button" id="jumpDeals" aria-pressed="false">Other Deals</button></div><div id="notice" class="notice"></div><section id="deep-deals" class="deepdeals editionsection hidden" aria-labelledby="deepTitle"><div class="deephead"><div><h2 id="deepTitle">Deep Deals</h2><span id="deepCount" class="fine"></span></div><span class="deepthreshold">OVER 50% OFF</span></div><div id="deepnews" class="news"></div><p class="deepnote">Highlights from this edition’s Groceries and Other Deals lists · reference-price savings · verify price and stock.</p></section><section id="news-section" class="editionsection"><div class="filterbar newsfilter"><label>Topic<select id="groupnav" aria-label="News sections"></select></label><label>Category<select id="nav" aria-label="News categories"></select></label></div><section id="personal" class="personal"><div class="personalhead"><h2>For You</h2><span class="fine">Personal priorities</span></div><div id="personalnews" class="news"></div></section><section id="lead" class="globallead" aria-label="Top Story"></section><div class="sectionhead"><div><h2 id="sectionTitle">More news</h2><span id="count" class="fine"></span></div><div class="right"><input id="search" type="search" placeholder="Search news" aria-label="Search news"></div></div><section id="news" class="news" aria-live="polite"></section></section><section id="groceries-section" class="editionsection dealssection" aria-labelledby="groceryTitle"><div class="sectionhead"><div><h2 id="groceryTitle">Groceries</h2><span id="groceryCount" class="fine"></span></div><div class="right"><input id="grocerySearch" type="search" placeholder="Search groceries" aria-label="Search groceries"></div></div><div class="filterbar"><label>Retailer<select id="grocerynav" aria-label="Grocery retailers"></select></label><label>Category<select id="groceryCategory" aria-label="Grocery categories"></select></label><label>Sort by<select id="grocerySort"><option value="discount">Best discount</option><option value="saving">Biggest savings</option><option value="price">Lowest price</option><option value="latest">Latest</option><option value="expiry">Expiring soon</option></select></label><div class="filteractions"><label class="checkfilter"><input type="checkbox" id="groceryDeep">Over 50% off</label><button type="button" class="resetfilter" id="groceryReset">Reset</button></div></div><section id="grocerynews" class="news" aria-live="polite"></section></section><section id="deals-section" class="editionsection dealssection"><div class="sectionhead"><div><h2>Other Deals</h2><span id="dealCount" class="fine"></span></div><div class="right"><input id="dealSearch" type="search" placeholder="Search other deals" aria-label="Search other deals"></div></div><div class="dealview"><span class="fine">Group by</span><div id="dealview" role="group" aria-label="Group deals by"><button type="button" id="byProduct" aria-pressed="true">Product</button><button type="button" id="bySource" aria-pressed="false">Source</button></div></div><div class="filterbar"><label>Retailer<select id="dealRetailer" aria-label="Deal retailers"></select></label><label id="dealFilterLabel">Product category<select id="dealnav" aria-label="Deal categories"></select></label><label>Sort by<select id="dealSort"><option value="discount">Best discount</option><option value="saving">Biggest savings</option><option value="price">Lowest price</option><option value="latest">Latest</option><option value="expiry">Expiring soon</option></select></label><div class="filteractions"><label class="checkfilter"><input type="checkbox" id="dealDeep">Over 50% off</label><button type="button" class="resetfilter" id="dealReset">Reset</button></div></div><div id="dealnotice" class="dealnotice"></div><details id="dealDiagnostics" class="dealdiagnostics hidden"><summary>Collection diagnostics · all offers</summary><div id="diagnosticBody"></div></details><section id="dealnews" class="news" aria-live="polite"></section></section>
 <footer class="footer">Daily Brief · Headlines link to the source. Markets: XAUS spot gold in CNY/g; historical comparisons use historical XAU/USD closes and same-day Bank of Canada cross rates. CAD/CNY and CAD/USD use Bank of Canada daily reference rates. 1D, 1M and 1Y compare the previous day, calendar month and year; non-trading dates use the latest preceding observation within seven days. Missing data is shown as —. Red = rise; green = fall. Deals are daily snapshots, not live quotes. Source-reported prices and savings are not independently verified; savings use the source's reference price, not an all-time low. Verify prices and stock at checkout. Observed price lows and sampled averages refer only to matching listing history collected by this site; community prices remain source-reported. Cross-store comparisons require matching explicit GTIN, new condition, seller, unconditional price and reported stock.<br><a href="https://xaus.com/api/" target="_blank" rel="noopener noreferrer">Gold: XAUS</a> · <a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/" target="_blank" rel="noopener noreferrer">FX: Bank of Canada</a></footer></main><div class="scrolltools" role="group" aria-label="Page navigation"><button id="scrollTop" type="button" aria-label="Scroll to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M12 20V9M7 14l5-5 5 5"/></svg><span>Top</span></button><button id="scrollBottom" type="button" aria-label="Scroll to bottom" title="Go to bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h14M12 4v11M7 10l5 5 5-5"/></svg><span>Bottom</span></button></div>
 <script id="payload" type="application/json">__DATA__</script>
 <script>
 const latest=JSON.parse(document.getElementById('payload').textContent);
-let data=latest,group='全部',cat='全部',query='',dealCat='All',dealQuery='',dealView='product',grocerySource='All',groceryQuery='',sectionView='all',requestId=0;
+let data=latest,group='全部',cat='全部',query='',dealCat='All',dealQuery='',dealView='product',grocerySource='All',groceryQuery='',groceryCat='All',grocerySort='discount',groceryDeep=false,dealRetailer='All',dealSort='discount',dealDeep=false,sectionView='all',requestId=0;
 const groups=latest.groups||{};const groupNames=Object.keys(groups);const names={"全部":"All","个人生活":"Personal Life","加拿大社会":"Canadian Society","科技与工程":"Tech & Engineering","财经与市场":"Markets","国际与社会":"World & Society","消费折扣":"Deals","加拿大生活成本":"Cost of Living","加拿大税务与福利":"Tax & Benefits","加拿大移民":"Immigration","加拿大就业":"Canada Jobs","多伦多房地产":"Toronto Housing","温哥华房地产":"Vancouver Housing","卡尔加里房地产":"Calgary Housing","加拿大教育":"Education","加拿大医疗":"Canadian Healthcare","加拿大法律":"Canadian Law","加拿大政策":"Canadian Policy","加拿大交通与基建":"Transport & Infrastructure","AI 与科技":"AI & Tech","半导体与 EE":"Semiconductors & EE","机器人":"Robotics","科学研究":"Science","美股":"US Stocks","宏观金融":"Macro & Finance","黄金与汇率":"Gold & FX","国际贸易":"International Trade","美国新闻":"United States","欧洲新闻":"Europe","中国新闻":"China","国际动态":"World News","人口与社会":"Demographics","医学与健康":"Medicine & Health"};const label=k=>names[k]||k;const stockLabel=s=>({'价格及库存待核实':'Price and stock unverified','库存未知':'Stock unknown','在线有货':'In stock online','无货':'Out of stock'}[s]||s||'Stock unknown');
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
@@ -68,7 +79,220 @@ function priceHistory(d){
  details.append(panel);return details
 }
 
-function story(a,hero=false,prefix=''){let n=el('article',hero?'hero':'item');n.append(el('div','kicker',(prefix?prefix+' / ':'')+(a.category==='消费折扣'?(a.deal?.product_category||'Deals'):label(a.category))));let h=el(hero?'h2':'h3');let l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);let m=el('div','meta');m.append(el('span','source',a.source),el('span','',fmt(a.published)));if(a.aggregated)m.append(el('span','','via Google News'));n.append(m);
+
+const FOOD_TYPES=[
+ ['milk',/\bmilk\b/],['eggs',/\beggs?\b/],['cheese',/\b(?:cheese|cheddar|mozzarella)\b/],['cookie',/\b(?:cookies?|biscuits?)\b/],
+ ['bread',/\b(?:bread|bagels?|baguette|tortillas?|muffins?|cream puffs)\b/],['berry',/\b(?:rasp|blue|black|straw)berr(?:y|ies)\b/],
+ ['fish',/\b(?:fish|salmon|shrimp|scallops?|tuna|seafood)\b/],['frozen',/\b(?:frozen|ice cream|nuggets?|pizza|dumplings?|perogies)\b/],
+ ['meat',/\b(?:chicken|beef|pork|turkey|steak|bacon|ham|sausage|pepperettes|pepperoni|prosciutto)\b/],
+ ['chocolate',/\b(?:chocolate|caramels?|candy)\b/],['snack',/\b(?:potato chips|cashews|nuts|snacks?|crackers)\b/],
+ ['coffee',/\bcoffee\b/],['drink',/\b(?:juice|beverage|sparkling water|soda)\b/],
+ ['pantry',/\b(?:soup|broth|gravy|canned|crushed tomatoes|diced tomatoes|oil|rice|pasta|noodles|flour|sugar|cereal|stuffing|cannelloni|butter|hummus|salsa)\b/],
+ ['veg',/\b(?:broccoli|carrots?|potatoes|cabbage|onions?|cucumber|lettuce|mushrooms|vegetables|tomatoes|salad)\b/],
+ ['fruit',/\b(?:apples?|oranges?|bananas?|grapes?|clementines|lemons?|avocados?|fruit)\b/]];
+const PRODUCT_TYPES=[
+ ['accessory',/\b(?:screen protector|monitor arm|wall mount|mount|power adapter|charger|charging cable|usb hub|docking station|tablet case|phone case)\b/],
+ ['mouse',/\bmouse\b/],['keyboard',/\bkeyboard\b/],['headphones',/\b(?:headphones?|headset|earbuds?|airpods)\b/],
+ ['airfryer',/\b(?:air fryer|airfryer)\b/],['coffeemaker',/\b(?:coffee maker|espresso machine)\b/],['kettle',/\bkettle\b/],
+ ['vacuum',/\b(?:vacuum|roomba|mop)\b/],['blender',/\bblender\b/],['cooker',/\b(?:rice cooker|pressure cooker|instant pot|toaster)\b/],
+ ['cookware',/\b(?:frying pan|cookware|saucepan|pot set)\b/],['cleaning',/\b(?:paper towels|toilet paper|detergent|dish soap|cleaning)\b/],
+ ['clothing',/\b(?:sweater|sweatshirt|hoodie|pants?|trouser|clothing|jacket|sleeper)\b/],['shoes',/\bshoes?\b/],['bag',/\b(?:luggage|packing cubes|backpack|suitcase)\b/],
+ ['tools',/\b(?:screwdriver|drill|tool kit|snow shovel|snow blower)\b/],
+ ['laptop',/\b(?:laptop|notebook|macbook|chromebook)\b/],['mini',/\b(?:mini pc|mac mini)\b/],['desktop',/\b(?:desktop|gaming pc|tower pc)\b/],
+ ['tablet',/\b(?:ipad|tablet|galaxy tab|lenovo tab)\b/],['phone',/\b(?:iphone|smartphone|mobile phone|galaxy s\d)\b/],
+ ['watch',/\b(?:smartwatch|apple watch|fitness tracker)\b/],['monitor',/\bmonitor\b/],['tv',/\b(?:tv|television|oled tv)\b/],
+ ['drone',/\b(?:drone|dji mini)\b/],['camera',/\b(?:camera|gopro|osmo pocket)\b/],['console',/\b(?:playstation|xbox|nintendo switch|gaming console|controller)\b/],
+ ['router',/\b(?:router|mesh wi-fi|network switch)\b/],['gpu',/\b(?:graphics card|gpu|rtx\s*\d|radeon)\b/],['ssd',/\b(?:ssd|nvme|hard drive)\b/],['ram',/\b(?:ram|ddr[45]|memory kit)\b/],['cpu',/\b(?:cpu|processor)\b/],
+ ['appliance',/\b(?:washer|dryer|refrigerator|freezer|dishwasher|microwave|oven)\b/],['personal',/\b(?:shampoo|toothbrush|shaver|razor|personal care)\b/]];
+const FALLBACK={'Laptops':'laptop','Desktops & Mini PCs':'desktop','Phones & Tablets':'tablet','PC Components':'cpu','Monitors & Accessories':'accessory','Audio & Headphones':'headphones','TV & Home Theatre':'tv','Gaming & Consoles':'console','Cameras & Drones':'camera','Smart Home & Networking':'router','Kitchen & Appliances':'appliance','Home & Everyday Essentials':'home','Wearables & Personal Care':'personal','Groceries':'grocery'};
+function imageType(a){return (isGrocery(a)?FOOD_TYPES:PRODUCT_TYPES).find(([,r])=>r.test(a.title.toLowerCase()))?.[0]||FALLBACK[a.deal?.product_category]||'generic'}
+function retailer(a){const d=a.deal||{};if(d.retailer)return d.retailer;const m=a.title.match(/^\[([^\]]+)\]/);const alias={'amazon.ca':'Amazon Canada','amazon':'Amazon Canada','walmart':'Walmart Canada','best buy':'Best Buy Canada','costco':'Costco Canada'};return m&&alias[m[1].toLowerCase()]||(['DealCanuck','RedFlagDeals','Bidou'].includes(a.source)?'Retailer not identified':a.source||'Unknown retailer')}
+function foodCategory(a){return ({milk:'Dairy & Eggs',eggs:'Dairy & Eggs',cheese:'Dairy & Eggs',meat:'Meat & Seafood',fish:'Meat & Seafood',veg:'Vegetables',fruit:'Fruit',berry:'Fruit',bread:'Bakery',cookie:'Snacks & Sweets',chocolate:'Snacks & Sweets',snack:'Snacks & Sweets',coffee:'Beverages',drink:'Beverages',frozen:'Frozen Foods',pantry:'Pantry'})[imageType(a)]||'Other Groceries'}
+function imageFor(a){const type=imageType(a),key=a.deal?.history_key||a.title+'|'+retailer(a);let hash=2166136261;for(const ch of key)hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;const box=el('div','productvisual'),img=el('img','productimage');img.src='assets/products/'+type+'-'+(hash%3+1)+'.svg';img.alt='Generic '+type+' illustration, not actual product';img.loading='lazy';img.decoding='async';img.width=210;img.height=190;img.onerror=()=>{img.onerror=null;img.src='assets/products/generic-1.svg'};box.append(img,el('span','illustrationlabel','Illustration'));return box}
+function discount(a){const d=a.deal||{};return Number.isFinite(d.saving_cad)&&d.regular_price>0?100*d.saving_cad/d.regular_price:0}
+function sortedOffers(rows,sort){const time=v=>{const n=Date.parse(v);return Number.isFinite(n)?n:Infinity};return [...rows].sort((a,b)=>{const x=a.deal,y=b.deal;const n=sort==='saving'?y.saving_cad-x.saving_cad:sort==='price'?x.price-y.price:sort==='latest'?time(b.published)-time(a.published):sort==='expiry'?time(x.expires_at)-time(y.expires_at):discount(b)-discount(a);return (Number.isFinite(n)?n:sort==='expiry'?(time(x.expires_at)===time(y.expires_at)?0:time(x.expires_at)<time(y.expires_at)?-1:1):0)||discount(b)-discount(a)||a.title.localeCompare(b.title,'en')})}
+function selectOptions(id,rows,fn,current){const n=$(id),values=[...new Set(rows.map(fn))].sort((a,b)=>a.localeCompare(b,'en'));n.replaceChildren();for(const v of ['All',...values]){const o=el('option','',v+' · '+(v==='All'?rows.length:rows.filter(a=>fn(a)===v).length));o.value=v;n.append(o)}n.value=values.includes(current)?current:'All';return n.value}
+function matchesOffer(a,q){return !q||[a.title,a.source,retailer(a),a.deal?.product_category,a.deal?.package_size,isGrocery(a)?foodCategory(a):''].join(' ').toLowerCase().includes(q)}
+function dealCard(a){const d=a.deal||{},n=el('article','item offercard');n.dataset.discount=String(discount(a));n.dataset.price=String(d.price);n.dataset.retailer=retailer(a);n.dataset.category=isGrocery(a)?foodCategory(a):d.product_category;n.append(imageFor(a));
+const lead=el('div','offerlead');lead.append(el('span','retailername',retailer(a)),el('span','offerclassification',n.dataset.category));n.append(lead);
+const h=el('h3'),l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);
+const prices=el('div','dealprices'),cur=el('div','dealcurrent'),disc=el('div','dealsaving');cur.append(el('span','pricelabel','Current price'),el('strong','dealprice','Clet n=el('article',hero?'hero':'item');n.append(el('div','kicker',(prefix?prefix+' / ':'')+(a.category==='消费折扣'?(a.deal?.product_category||'Deals'):label(a.category))));let h=el(hero?'h2':'h3');let l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);let m=el('div','meta');m.append(el('span','source',a.source),el('span','',fmt(a.published)));if(a.aggregated)m.append(el('span','','via Google News'));n.append(m);
+ if(a.category==='消费折扣'){
+ const d=a.deal||{},meta=el('div','dealmeta'),prices=el('div','dealprices');
+ const current=el('div','dealcurrent');current.append(el('span','pricelabel','Current price'),el('strong','dealprice',Number.isFinite(d.price)?'C$'+num(d.price)+(d.price_unit==='kg'?'/kg':d.price_unit==='lb'?'/lb':''):'—'));
+ const saving=Number.isFinite(d.saving_cad)?d.saving_cad:Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price?d.regular_price-d.price:null;
+ const save=el('div','dealsaving');save.append(el('span','pricelabel','You save'),el('strong','savingamount',Number.isFinite(saving)?'C$'+num(saving):'—'));
+ prices.append(current,save);n.append(prices);
+ if(Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price){meta.append(el('span','referenceprice','Reference C$'+num(d.regular_price)));if(d.merchant_discount_pct>0)meta.append(el('span','',num(d.merchant_discount_pct,2)+'% off'))}
+ if(d.new_observed_low)meta.append(el('span','dealstatus','New observed low'));else if(Number.isFinite(d.observed_low))meta.append(el('span','','Observed low C$'+num(d.observed_low)));
+ if(Number.isFinite(d.observations))meta.append(el('span','','Samples '+d.observations+' days'));
+ if(d.kind==='Bidou RSS')meta.append(el('span','','Via Bidou · '+(d.retailer||'Retailer')+' · price date '+String(d.observed_at||a.published).slice(0,10)));if(d.package_size)meta.append(el('span','',d.package_size));if(d.price_unit)meta.append(el('span','','Per '+d.price_unit));if(d.condition)meta.append(el('span','',d.condition));if(d.location)meta.append(el('span','',d.location));if(d.offer_terms)meta.append(el('span','',d.offer_terms));if(d.expires_at)meta.append(el('span','','Expires '+d.expires_at.replace('T',' ').replace(/:00([+-]\d\d:\d\d)$/,' $1')+' (exclusive)'));
+ meta.append(el('span','dealstatus',d.verified?stockLabel(d.stock):'Stock unverified'),el('span','',d.kind==='ChatGPT search'?(d.source_type==='grocery_listing'?'ChatGPT search · indexed grocery price · check local store':d.source_type==='official_promotion'?'ChatGPT search · indexed official promotion · verify at checkout':'ChatGPT search · retailer page · verify at checkout'):d.verified?'Retailer-reported price':Number.isFinite(d.price)?'Source-reported price · verify at checkout':'Price unavailable'));
+ if(['Reddit','Flipp','Flyers Now','Canadian Savers','Bidou'].includes(d.discovery_source)&&d.discovery_url)meta.append(link(d.discovery_url,'Discovered via '+d.discovery_source,'comparelink'));n.append(meta);const history=priceHistory(d);if(history)n.append(history)
+ }
+ return n}
+function renderNav(){
+ const put=(id,vs,v)=>{const n=$(id);n.replaceChildren();for(const x of vs){const o=el('option','',label(x));o.value=x;n.append(o)}n.value=v};
+ put('groupnav',['全部',...groupNames],group);put('nav',['全部',...new Set((group==='全部'?groupNames.flatMap(g=>groups[g]):groups[group]||[]).filter(c=>c!=='消费折扣'))],cat)
+}
+function renderNews(){
+ let all=(data.articles||[]).filter(a=>a.category!=='消费折扣'),list=all.filter(a=>(group==='全部'||(groups[group]||[]).includes(a.category))&&(cat==='全部'||a.category===cat)&&(!query||[a.title,a.source,label(a.category)].join(' ').toLowerCase().includes(query)));
+ let homepage=group==='全部'&&cat==='全部'&&!query,used=new Set(),personal=$('personal'),lead=$('lead'),pn=$('personalnews');
+ pn.replaceChildren();lead.replaceChildren();personal.classList.toggle('hidden',!homepage);lead.classList.toggle('hidden',!homepage);
+ if(homepage){
+  let f=data.featured||{},picks=(f.personal||[]).map(u=>all.find(a=>a.url===u)).filter(Boolean);
+  if(!picks.length)picks=all.slice(0,Math.min(3,all.length));
+  picks.forEach((a,i)=>{if(!used.has(a.url)){pn.append(story(a,i===0,'For You'));used.add(a.url)}});
+  if(!picks.length)pn.append(el('div','empty','No high-priority stories'));
+  let top=all.find(a=>a.url===f.global&&!used.has(a.url))||all.find(a=>!used.has(a.url));
+  if(top){lead.append(story(top,true,'Top Story'));used.add(top.url)}
+ }
+ let rest=list.filter(a=>!used.has(a.url));
+ $('sectionTitle').textContent=cat!=='全部'?label(cat):group!=='全部'?label(group):'News';
+ $('count').textContent=list.length+' stories';$('jumpNews').textContent='News · '+all.length;
+ $('news').replaceChildren();
+ if(homepage){
+  for(const g of groupNames){let entries=rest.filter(a=>(groups[g]||[]).includes(a.category));if(!entries.length)continue;let h=el('h3','groupheading',label(g));h.append(el('small','',entries.length+' stories'));$('news').append(h);entries.forEach(a=>$('news').append(story(a)));entries.forEach(a=>used.add(a.url))}
+  rest.filter(a=>!used.has(a.url)).forEach(a=>$('news').append(story(a)));
+ }else rest.forEach(a=>$('news').append(story(a)));
+ if(!rest.length)$('news').append(el('div','empty','No matching stories'));
+ renderNav()
+}
+function isDeep(a){
+ const d=a.deal||{};
+ return a.category==='消费折扣'&&Number.isFinite(d.price)&&d.price>0&&Number.isFinite(d.regular_price)&&d.regular_price>d.price&&Number.isFinite(d.saving_cad)&&Math.abs(d.regular_price-d.price-d.saving_cad)<=.021&&Math.round(d.saving_cad*100)*2>Math.round(d.regular_price*100);
+}
+function renderDeepDeals(){
+ const selected=(data.articles||[]).filter(isDeep).sort((a,b)=>(b.deal.saving_cad/b.deal.regular_price-a.deal.saving_cad/a.deal.regular_price)||b.deal.saving_cad-a.deal.saving_cad);
+ const area=$('deep-deals'),root=$('deepnews'),jump=$('jumpDeep');
+ root.replaceChildren();
+ area.dataset.empty=String(!selected.length);
+ $('deepCount').textContent=selected.length+' exceptional offer'+(selected.length===1?'':'s')+' · included in Groceries or Other Deals';
+ jump.textContent='Deep Deals · '+selected.length;
+ if(!selected.length)root.append(el('div','empty','No offers over 50% off in this edition'));
+ for(const a of selected){
+  const card=story(a),d=a.deal;
+  card.prepend(el('div','deeppercent',num(d.saving_cad/d.regular_price*100,2)+'% off'));
+  root.append(card);
+ }
+}
+
+function renderDiagnostics(){
+ const panel=$('dealDiagnostics'),root=$('diagnosticBody'),d=data.deal_status?.diagnostics;
+ root.replaceChildren();panel.classList.toggle('hidden',!d);if(!d)return;
+ const reasons=r=>Object.entries(r||{}).map(([k,v])=>k+': '+v).join('; ')||'—';
+ const table=(title,headers,rows)=>{
+  root.append(el('h4','',title));
+  const wrap=el('div','diagscroll'),tb=el('table','diagtable'),h=el('tr');
+  headers.forEach(v=>h.append(el('th','',v)));tb.append(h);
+  rows.forEach(row=>{const tr=el('tr');row.forEach(v=>tr.append(el('td','',String(v??'—'))));tb.append(tr)});
+  wrap.append(tb);root.append(wrap)
+ };
+ table('Retailers (identified)', ['Retailer','GPT examined','GPT submitted','Candidates','Selected','Selection exclusions'],Object.entries(d.retailers||{}).sort((a,b)=>b[1].selected-a[1].selected||a[0].localeCompare(b[0])).map(([k,v])=>[k,d.chatgpt?.research?.[k]?.examined,d.chatgpt?.by_retailer?.[k]?.submitted,v.candidates,v.selected,reasons(v.rejected)]));
+ table('Collection sources',['Source','Price records','Candidates','Selected','Selection exclusions'],Object.entries(d.sources||{}).map(([k,v])=>[k,v.price_records,v.candidates,v.selected,reasons(v.rejected)]));
+ table('Search / feed requests',['Request','Status','Parsed leads','Price candidates','Price-only records','Selected','Collection exclusions','Selection exclusions'],(d.queries||[]).map(v=>[v.name,v.ok?'OK':'Failed',v.items,v.price_candidates,v.price_only_records??0,v.selected,reasons(v.rejected),reasons(v.selection_rejected)]));
+ table('Flyer discovery platforms',['Platform','Status (ChatGPT)','Examined','Published with attribution'],['Flipp','Flyers Now','Canadian Savers','Bidou'].map(name=>[name,d.chatgpt?.research_platforms?.[name]?.status||'Not reported',d.chatgpt?.research_platforms?.[name]?.examined,(data.articles||[]).filter(a=>a.deal?.discovery_source===name||(name==='Bidou'&&a.deal?.kind==='Bidou RSS')).length]));
+ table('ChatGPT import',['Retailer','Submitted','Accepted','Import exclusions','Research exclusions (reported)'],Object.entries(d.chatgpt?.by_retailer||{}).map(([k,v])=>[k,v.submitted,v.accepted,reasons(v.rejected),reasons(d.chatgpt?.research?.[k]?.rejected)]));
+ root.append(el('p','fine',d.notes||''));if(d.chatgpt?.research_status!=='reported')root.append(el('p','fine','Raw ChatGPT research counts not reported for this edition.'));
+}
+function isGrocery(a){return a.category==='消费折扣'&&a.deal?.product_category==='Groceries'}
+function renderGroceries(){
+ const all=(data.articles||[]).filter(isGrocery);
+ grocerySource=selectOptions('grocerynav',all,retailer,grocerySource);groceryCat=selectOptions('groceryCategory',all,foodCategory,groceryCat);$('grocerySort').value=grocerySort;$('groceryDeep').checked=groceryDeep;
+ const list=sortedOffers(all.filter(a=>(grocerySource==='All'||retailer(a)===grocerySource)&&(groceryCat==='All'||foodCategory(a)===groceryCat)&&matchesOffer(a,groceryQuery)&&(!groceryDeep||isDeep(a))),grocerySort);
+ $('groceryCount').textContent=list.length+' of '+all.length+' offers';$('jumpGroceries').textContent='Groceries · '+all.length;const root=$('grocerynews');root.replaceChildren();list.forEach(a=>root.append(story(a)));if(!list.length)root.append(el('div','empty','No matching groceries. Try resetting filters.'))
+}
+function renderDeals(){
+ const all=(data.articles||[]).filter(a=>a.category==='消费折扣'&&!isGrocery(a));
+ const product=a=>a.deal?.product_category||'Other Deals',source=retailer;
+ const category=dealView==='source'?source:product;
+ dealRetailer=selectOptions('dealRetailer',all,retailer,dealRetailer);dealCat=selectOptions('dealnav',all,category,dealCat);
+ $('byProduct').setAttribute('aria-pressed',String(dealView==='product'));$('bySource').setAttribute('aria-pressed',String(dealView==='source'));$('dealFilterLabel').firstChild.textContent=dealView==='source'?'Retailer':'Product category';
+ $('dealSort').value=dealSort;$('dealDeep').checked=dealDeep;
+ const list=sortedOffers(all.filter(a=>(dealRetailer==='All'||retailer(a)===dealRetailer)&&(dealCat==='All'||category(a)===dealCat)&&matchesOffer(a,dealQuery)&&(!dealDeep||isDeep(a))),dealSort);
+ $('dealCount').textContent=list.length+' of '+all.length+' offers';$('jumpDeals').textContent='Other Deals · '+all.length;const root=$('dealnews');root.replaceChildren();
+ // Group by the chosen dimension, with sorting within each group.
+ for(const c of [...new Set(list.map(category))].sort((a,b)=>a.localeCompare(b,'en'))){const entries=list.filter(a=>category(a)===c);const h=el('h3','groupheading',c);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)))}
+ if(!list.length)root.append(el('div','empty','No matching offers. Try resetting filters.'));$('dealnotice').textContent='Source-reported discounts over 15%. Confirm current price and stock before buying.';
+}
+function metric(name,value,cls,detail,changes,showChanges){
+ const n=el('div');n.append(el('div','label',name),el('div',cls,value),el('div','fine',detail||'—'));
+ if(showChanges){const row=el('div','changegrid');for(const [key,period] of [['1d','1D'],['1m','1M'],['1y','1Y']]){let v=changes&&changes[key],cell=el('div');cell.append(el('div','period',period));let pct=v&&Number.isFinite(v.pct)?(v.pct>0?'+':'')+num(v.pct,2)+'%':'—';let amount=el('div','pct '+(v&&v.pct>0?'up':v&&v.pct<0?'down':''),pct);if(v&&v.date)amount.title='Comparison date: '+v.date;cell.append(amount);row.append(cell)}n.append(row)}
+ return n
+}
+const sectionMap=[['news','jumpNews','news-section'],['deep','jumpDeep','deep-deals'],['groceries','jumpGroceries','groceries-section'],['other','jumpDeals','deals-section']];
+function applySectionView(){
+ $('showAll').setAttribute('aria-pressed',String(sectionView==='all'));
+ for(const [key,button,panel] of sectionMap){
+  const show=sectionView===key||(sectionView==='all'&&(key!=='deep'||$(panel).dataset.empty!=='true'));
+  $(panel).classList.toggle('hidden',!show);
+  $(button).setAttribute('aria-pressed',String(sectionView===key));
+ }
+ const newsVisible=sectionView==='all'||sectionView==='news';
+ $('groupnav').classList.toggle('hidden',!newsVisible);$('nav').classList.toggle('hidden',!newsVisible);
+}
+function resetExtraFilters(){groceryCat='All';grocerySort='discount';groceryDeep=false;dealRetailer='All';dealSort='discount';dealDeep=false;dealView='product'}
+function setSectionView(view){
+ sectionView=view;
+ if(view==='all'){
+  resetExtraFilters();
+  group='全部';cat='全部';query='';dealCat='All';dealQuery='';grocerySource='All';groceryQuery='';
+  $('search').value='';$('dealSearch').value='';$('grocerySearch').value='';
+  renderNews();renderGroceries();renderDeals();
+ }
+ applySectionView();
+}
+$('showAll').onclick=()=>setSectionView('all');
+for(const [key,button] of sectionMap)$(button).onclick=()=>setSectionView(key);
+function renderEdition(){
+ let historical=day(data.updated_at)!==day(latest.updated_at);
+ $('date').textContent=(historical?'Archive · ':'Updated ')+fmt(data.updated_at)+' UTC+8';
+ let warns=data.warnings||[];$('notice').textContent=warns.join(' · ')||'Daily selection · headlines link to source';$('notice').classList.toggle('warn',warns.length>0);
+ let g=data.gold,fx=data.fx,market=$('market');market.replaceChildren();
+ market.append(metric('Gold · CNY/g',g?'¥'+num(g.cny_g):'—','gold',g?(g.stale?'Stale · ':'')+fmt(g.as_of):'Unavailable',g&&g.changes,true),
+ metric('CAD/CNY',fx?'¥'+num(fx.cad_cny,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.changes,true),
+ metric('CAD/USD',fx&&Number.isFinite(fx.cad_usd)?'USD '+num(fx.cad_usd,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.usd_changes,true));
+ renderNews();renderGroceries();renderDeals();renderDeepDeals();renderDiagnostics();applySectionView()
+}
+function setDealView(view){if(dealView!==view){dealView=view;dealCat='All';renderDeals()}}
+$('byProduct').onclick=()=>setDealView('product');
+$('bySource').onclick=()=>setDealView('source');
+$('groupnav').onchange=e=>{group=e.target.value;cat='全部';renderNews()};
+$('nav').onchange=e=>{cat=e.target.value;renderNews()};
+$('groceryCategory').onchange=e=>{groceryCat=e.target.value;renderGroceries()};
+$('grocerySort').onchange=e=>{grocerySort=e.target.value;renderGroceries()};
+$('groceryDeep').onchange=e=>{groceryDeep=e.target.checked;renderGroceries()};
+$('groceryReset').onclick=()=>{grocerySource='All';groceryCat='All';grocerySort='discount';groceryDeep=false;groceryQuery='';$('grocerySearch').value='';renderGroceries()};
+$('dealRetailer').onchange=e=>{dealRetailer=e.target.value;renderDeals()};
+$('dealSort').onchange=e=>{dealSort=e.target.value;renderDeals()};
+$('dealDeep').onchange=e=>{dealDeep=e.target.checked;renderDeals()};
+$('dealReset').onclick=()=>{dealCat='All';dealRetailer='All';dealSort='discount';dealDeep=false;dealView='product';dealQuery='';$('dealSearch').value='';renderDeals()};
+$('grocerynav').onchange=e=>{grocerySource=e.target.value;renderGroceries()};
+$('dealnav').onchange=e=>{dealCat=e.target.value;renderDeals()};
+$('grocerySearch').oninput=e=>{groceryQuery=e.target.value.trim().toLowerCase();renderGroceries()};
+$('dealSearch').oninput=e=>{dealQuery=e.target.value.trim().toLowerCase();renderDeals()};
+$('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
+let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' stories');o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archive');o.value='';sel.append(o);sel.disabled=true}
+function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
+function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
+$('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));
+async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
+sel.onchange=()=>loadDate(sel.value);
+$('prev').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i+1<dates.length)loadDate(dates[i+1].date)};
+$('next').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i>0)loadDate(dates[i-1].date)};
+$('latest').onclick=()=>{++requestId;data=latest;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();sel.value=day(latest.updated_at);$('archiveStatus').textContent='';showArchive(false);renderEdition()};
+sel.value=day(latest.updated_at);
+let dark=false;try{dark=localStorage.getItem('daily-brief-theme')==='dark'||(!localStorage.getItem('daily-brief-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)}catch{}
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀ Light':'◐ Dark';try{localStorage.setItem('daily-brief-theme',dark?'dark':'light')}catch{}}$('theme').onclick=()=>{dark=!dark;theme()};theme();renderEdition();archiveButtons();
+function scrollPage(end){
+ const root=document.scrollingElement||document.documentElement;
+ const top=end?Math.max(0,root.scrollHeight-root.clientHeight):0;
+ window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+$('scrollTop').onclick=()=>scrollPage(false);
+$('scrollBottom').onclick=()=>scrollPage(true);
+</script></body></html>+num(d.price)+(d.price_unit==='kg'?'/kg':d.price_unit==='lb'?'/lb':'')));disc.append(el('span','pricelabel','Discount'),el('strong','discountamount',num(discount(a),1)+'% off'));prices.append(cur,disc);n.append(prices);
+const ref=el('div','offerreference');ref.append(el('del','','Clet n=el('article',hero?'hero':'item');n.append(el('div','kicker',(prefix?prefix+' / ':'')+(a.category==='消费折扣'?(a.deal?.product_category||'Deals'):label(a.category))));let h=el(hero?'h2':'h3');let l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);let m=el('div','meta');m.append(el('span','source',a.source),el('span','',fmt(a.published)));if(a.aggregated)m.append(el('span','','via Google News'));n.append(m);
  if(a.category==='消费折扣'){
  const d=a.deal||{},meta=el('div','dealmeta'),prices=el('div','dealprices');
  const current=el('div','dealcurrent');current.append(el('span','pricelabel','Current price'),el('strong','dealprice',Number.isFinite(d.price)?'C$'+num(d.price)+(d.price_unit==='kg'?'/kg':d.price_unit==='lb'?'/lb':''):'—'));
@@ -246,7 +470,385 @@ let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDa
 function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
 function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
 $('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));
-async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
+async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
+sel.onchange=()=>loadDate(sel.value);
+$('prev').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i+1<dates.length)loadDate(dates[i+1].date)};
+$('next').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i>0)loadDate(dates[i-1].date)};
+$('latest').onclick=()=>{++requestId;data=latest;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';sel.value=day(latest.updated_at);$('archiveStatus').textContent='';showArchive(false);renderEdition()};
+sel.value=day(latest.updated_at);
+let dark=false;try{dark=localStorage.getItem('daily-brief-theme')==='dark'||(!localStorage.getItem('daily-brief-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)}catch{}
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀ Light':'◐ Dark';try{localStorage.setItem('daily-brief-theme',dark?'dark':'light')}catch{}}$('theme').onclick=()=>{dark=!dark;theme()};theme();renderEdition();archiveButtons();
+function scrollPage(end){
+ const root=document.scrollingElement||document.documentElement;
+ const top=end?Math.max(0,root.scrollHeight-root.clientHeight):0;
+ window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+$('scrollTop').onclick=()=>scrollPage(false);
+$('scrollBottom').onclick=()=>scrollPage(true);
+</script></body></html>+num(d.regular_price)),el('span','savingamount','Save Clet n=el('article',hero?'hero':'item');n.append(el('div','kicker',(prefix?prefix+' / ':'')+(a.category==='消费折扣'?(a.deal?.product_category||'Deals'):label(a.category))));let h=el(hero?'h2':'h3');let l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);let m=el('div','meta');m.append(el('span','source',a.source),el('span','',fmt(a.published)));if(a.aggregated)m.append(el('span','','via Google News'));n.append(m);
+ if(a.category==='消费折扣'){
+ const d=a.deal||{},meta=el('div','dealmeta'),prices=el('div','dealprices');
+ const current=el('div','dealcurrent');current.append(el('span','pricelabel','Current price'),el('strong','dealprice',Number.isFinite(d.price)?'C$'+num(d.price)+(d.price_unit==='kg'?'/kg':d.price_unit==='lb'?'/lb':''):'—'));
+ const saving=Number.isFinite(d.saving_cad)?d.saving_cad:Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price?d.regular_price-d.price:null;
+ const save=el('div','dealsaving');save.append(el('span','pricelabel','You save'),el('strong','savingamount',Number.isFinite(saving)?'C$'+num(saving):'—'));
+ prices.append(current,save);n.append(prices);
+ if(Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price){meta.append(el('span','referenceprice','Reference C$'+num(d.regular_price)));if(d.merchant_discount_pct>0)meta.append(el('span','',num(d.merchant_discount_pct,2)+'% off'))}
+ if(d.new_observed_low)meta.append(el('span','dealstatus','New observed low'));else if(Number.isFinite(d.observed_low))meta.append(el('span','','Observed low C$'+num(d.observed_low)));
+ if(Number.isFinite(d.observations))meta.append(el('span','','Samples '+d.observations+' days'));
+ if(d.kind==='Bidou RSS')meta.append(el('span','','Via Bidou · '+(d.retailer||'Retailer')+' · price date '+String(d.observed_at||a.published).slice(0,10)));if(d.package_size)meta.append(el('span','',d.package_size));if(d.price_unit)meta.append(el('span','','Per '+d.price_unit));if(d.condition)meta.append(el('span','',d.condition));if(d.location)meta.append(el('span','',d.location));if(d.offer_terms)meta.append(el('span','',d.offer_terms));if(d.expires_at)meta.append(el('span','','Expires '+d.expires_at.replace('T',' ').replace(/:00([+-]\d\d:\d\d)$/,' $1')+' (exclusive)'));
+ meta.append(el('span','dealstatus',d.verified?stockLabel(d.stock):'Stock unverified'),el('span','',d.kind==='ChatGPT search'?(d.source_type==='grocery_listing'?'ChatGPT search · indexed grocery price · check local store':d.source_type==='official_promotion'?'ChatGPT search · indexed official promotion · verify at checkout':'ChatGPT search · retailer page · verify at checkout'):d.verified?'Retailer-reported price':Number.isFinite(d.price)?'Source-reported price · verify at checkout':'Price unavailable'));
+ if(['Reddit','Flipp','Flyers Now','Canadian Savers','Bidou'].includes(d.discovery_source)&&d.discovery_url)meta.append(link(d.discovery_url,'Discovered via '+d.discovery_source,'comparelink'));n.append(meta);const history=priceHistory(d);if(history)n.append(history)
+ }
+ return n}
+function renderNav(){
+ $('groupnav').replaceChildren();
+ for(const g of ['全部',...groupNames]){let b=btn(label(g),()=>{group=g;cat='全部';renderNews()});b.classList.toggle('active',g===group);$('groupnav').append(b)}
+ $('nav').replaceChildren();
+ let cs=(group==='全部'?groupNames.flatMap(g=>groups[g]):(groups[group]||[])).filter(c=>c!=='消费折扣');
+ for(const c of ['全部',...cs]){let b=btn(label(c),()=>{cat=c;renderNews()});b.classList.toggle('active',c===cat);$('nav').append(b)}
+}
+function renderNews(){
+ let all=(data.articles||[]).filter(a=>a.category!=='消费折扣'),list=all.filter(a=>(group==='全部'||(groups[group]||[]).includes(a.category))&&(cat==='全部'||a.category===cat)&&(!query||[a.title,a.source,label(a.category)].join(' ').toLowerCase().includes(query)));
+ let homepage=group==='全部'&&cat==='全部'&&!query,used=new Set(),personal=$('personal'),lead=$('lead'),pn=$('personalnews');
+ pn.replaceChildren();lead.replaceChildren();personal.classList.toggle('hidden',!homepage);lead.classList.toggle('hidden',!homepage);
+ if(homepage){
+  let f=data.featured||{},picks=(f.personal||[]).map(u=>all.find(a=>a.url===u)).filter(Boolean);
+  if(!picks.length)picks=all.slice(0,Math.min(3,all.length));
+  picks.forEach((a,i)=>{if(!used.has(a.url)){pn.append(story(a,i===0,'For You'));used.add(a.url)}});
+  if(!picks.length)pn.append(el('div','empty','No high-priority stories'));
+  let top=all.find(a=>a.url===f.global&&!used.has(a.url))||all.find(a=>!used.has(a.url));
+  if(top){lead.append(story(top,true,'Top Story'));used.add(top.url)}
+ }
+ let rest=list.filter(a=>!used.has(a.url));
+ $('sectionTitle').textContent=cat!=='全部'?label(cat):group!=='全部'?label(group):'News';
+ $('count').textContent=list.length+' stories';$('jumpNews').textContent='News · '+all.length;
+ $('news').replaceChildren();
+ if(homepage){
+  for(const g of groupNames){let entries=rest.filter(a=>(groups[g]||[]).includes(a.category));if(!entries.length)continue;let h=el('h3','groupheading',label(g));h.append(el('small','',entries.length+' stories'));$('news').append(h);entries.forEach(a=>$('news').append(story(a)));entries.forEach(a=>used.add(a.url))}
+  rest.filter(a=>!used.has(a.url)).forEach(a=>$('news').append(story(a)));
+ }else rest.forEach(a=>$('news').append(story(a)));
+ if(!rest.length)$('news').append(el('div','empty','No matching stories'));
+ renderNav()
+}
+function isDeep(a){
+ const d=a.deal||{};
+ return a.category==='消费折扣'&&Number.isFinite(d.price)&&d.price>0&&Number.isFinite(d.regular_price)&&d.regular_price>d.price&&Number.isFinite(d.saving_cad)&&Math.abs(d.regular_price-d.price-d.saving_cad)<=.021&&Math.round(d.saving_cad*100)*2>Math.round(d.regular_price*100);
+}
+function renderDeepDeals(){
+ const selected=(data.articles||[]).filter(isDeep).sort((a,b)=>(b.deal.saving_cad/b.deal.regular_price-a.deal.saving_cad/a.deal.regular_price)||b.deal.saving_cad-a.deal.saving_cad);
+ const area=$('deep-deals'),root=$('deepnews'),jump=$('jumpDeep');
+ root.replaceChildren();
+ area.dataset.empty=String(!selected.length);
+ $('deepCount').textContent=selected.length+' exceptional offer'+(selected.length===1?'':'s')+' · included in Groceries or Other Deals';
+ jump.textContent='Deep Deals · '+selected.length;
+ if(!selected.length)root.append(el('div','empty','No offers over 50% off in this edition'));
+ for(const a of selected){
+  const card=story(a),d=a.deal;
+  card.prepend(el('div','deeppercent',num(d.saving_cad/d.regular_price*100,2)+'% off'));
+  root.append(card);
+ }
+}
+
+function renderDiagnostics(){
+ const panel=$('dealDiagnostics'),root=$('diagnosticBody'),d=data.deal_status?.diagnostics;
+ root.replaceChildren();panel.classList.toggle('hidden',!d);if(!d)return;
+ const reasons=r=>Object.entries(r||{}).map(([k,v])=>k+': '+v).join('; ')||'—';
+ const table=(title,headers,rows)=>{
+  root.append(el('h4','',title));
+  const wrap=el('div','diagscroll'),tb=el('table','diagtable'),h=el('tr');
+  headers.forEach(v=>h.append(el('th','',v)));tb.append(h);
+  rows.forEach(row=>{const tr=el('tr');row.forEach(v=>tr.append(el('td','',String(v??'—'))));tb.append(tr)});
+  wrap.append(tb);root.append(wrap)
+ };
+ table('Retailers (identified)', ['Retailer','GPT examined','GPT submitted','Candidates','Selected','Selection exclusions'],Object.entries(d.retailers||{}).sort((a,b)=>b[1].selected-a[1].selected||a[0].localeCompare(b[0])).map(([k,v])=>[k,d.chatgpt?.research?.[k]?.examined,d.chatgpt?.by_retailer?.[k]?.submitted,v.candidates,v.selected,reasons(v.rejected)]));
+ table('Collection sources',['Source','Price records','Candidates','Selected','Selection exclusions'],Object.entries(d.sources||{}).map(([k,v])=>[k,v.price_records,v.candidates,v.selected,reasons(v.rejected)]));
+ table('Search / feed requests',['Request','Status','Parsed leads','Price candidates','Price-only records','Selected','Collection exclusions','Selection exclusions'],(d.queries||[]).map(v=>[v.name,v.ok?'OK':'Failed',v.items,v.price_candidates,v.price_only_records??0,v.selected,reasons(v.rejected),reasons(v.selection_rejected)]));
+ table('Flyer discovery platforms',['Platform','Status (ChatGPT)','Examined','Published with attribution'],['Flipp','Flyers Now','Canadian Savers','Bidou'].map(name=>[name,d.chatgpt?.research_platforms?.[name]?.status||'Not reported',d.chatgpt?.research_platforms?.[name]?.examined,(data.articles||[]).filter(a=>a.deal?.discovery_source===name||(name==='Bidou'&&a.deal?.kind==='Bidou RSS')).length]));
+ table('ChatGPT import',['Retailer','Submitted','Accepted','Import exclusions','Research exclusions (reported)'],Object.entries(d.chatgpt?.by_retailer||{}).map(([k,v])=>[k,v.submitted,v.accepted,reasons(v.rejected),reasons(d.chatgpt?.research?.[k]?.rejected)]));
+ root.append(el('p','fine',d.notes||''));if(d.chatgpt?.research_status!=='reported')root.append(el('p','fine','Raw ChatGPT research counts not reported for this edition.'));
+}
+function isGrocery(a){return a.category==='消费折扣'&&a.deal?.product_category==='Groceries'}
+function renderGroceries(){
+ const all=(data.articles||[]).filter(isGrocery);
+ const source=a=>a.source||'Unknown source';
+ const sources=[...new Set(all.map(source))].sort((a,b)=>a.localeCompare(b,'en'));
+ if(grocerySource!=='All'&&!sources.includes(grocerySource))grocerySource='All';
+ const nav=$('grocerynav');nav.replaceChildren();
+ for(const name of ['All',...sources]){
+  const count=name==='All'?all.length:all.filter(a=>source(a)===name).length;
+  const o=el('option','',name+' · '+count);o.value=name;nav.append(o);
+ }
+ nav.value=grocerySource;
+ const list=all.filter(a=>(grocerySource==='All'||source(a)===grocerySource)&&(!groceryQuery||[a.title,a.source,a.deal?.retailer||'',a.deal?.package_size||''].join(' ').toLowerCase().includes(groceryQuery)));
+ $('groceryCount').textContent=list.length+' offers · '+all.length+'/200 in this edition · >15% off';
+ $('jumpGroceries').textContent='Groceries · '+all.length;
+ const root=$('grocerynews');root.replaceChildren();
+ for(const name of sources){
+  const entries=list.filter(a=>source(a)===name);if(!entries.length)continue;
+  const h=el('h3','groupheading',name);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)));
+ }
+ if(!list.length)root.append(el('div','empty','No qualifying grocery offers'));
+}
+function renderDeals(){
+ const all=(data.articles||[]).filter(a=>a.category==='消费折扣'&&!isGrocery(a));
+ const product=a=>a.deal?.product_category||'Other Deals',source=a=>a.source||'Unknown source';
+ const category=dealView==='source'?source:product;
+ const categories=dealView==='source'?[...new Set(all.map(source))].sort((a,b)=>a.localeCompare(b,'en')):[...new Set([...(data.deal_categories||latest.deal_categories||[]),...all.map(product)])].filter(c=>c!=='Groceries');
+ if(dealCat!=='All'&&!all.some(a=>category(a)===dealCat))dealCat='All';
+ $('byProduct').setAttribute('aria-pressed',String(dealView==='product'));
+ $('bySource').setAttribute('aria-pressed',String(dealView==='source'));
+ const nav=$('dealnav');nav.replaceChildren();nav.setAttribute('aria-label',dealView==='source'?'Deal sources':'Deal product categories');$('dealFilterLabel').textContent=dealView==='source'?'Source':'Product category';
+ for(const c of ['All',...categories]){
+  const count=c==='All'?all.length:all.filter(a=>category(a)===c).length;
+  if(c!=='All'&&!count)continue;
+  const o=el('option','',c+' · '+count);o.value=c;nav.append(o);
+ }
+ nav.value=dealCat;
+ let list=all.filter(a=>(dealCat==='All'||category(a)===dealCat)&&(!dealQuery||[a.title,a.source,product(a),a.deal?.retailer||''].join(' ').toLowerCase().includes(dealQuery)));
+ $('dealCount').textContent=list.length+' offers · '+all.length+'/100 in this edition · >15% off';$('jumpDeals').textContent='Other Deals · '+all.length;
+ const root=$('dealnews');root.replaceChildren();
+ for(const c of categories){
+  const entries=list.filter(a=>category(a)===c);if(!entries.length)continue;
+  const h=el('h3','groupheading',c);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)));
+ }
+ if(!list.length)root.append(el('div','empty','No qualifying offers'));
+ const status=data.deal_status;$('dealnotice').textContent=status?('Daily price snapshot · '+(status.price_database?.observed_listings??status.observed_skus)+' listings observed · '+(status.price_database?.tracked_listings??status.history_skus)+' tracked · '+status.sources_ok+'/'+status.sources_total+' requests available (all offers). Sources: '+[...new Set((data.articles||[]).filter(a=>a.category==='消费折扣').map(a=>a.source))].join(', ')+'. ChatGPT supplement: '+(status.chatgpt?status.chatgpt.status+' ('+status.chatgpt.accepted+' accepted)':'not available')+'. Independent limits: Groceries 200, Other Deals 100. Best Buy capped at 20% within each section. Verify price and stock before buying.'):'Historical edition · prices may no longer apply.';
+}
+function metric(name,value,cls,detail,changes,showChanges){
+ const n=el('div');n.append(el('div','label',name),el('div',cls,value),el('div','fine',detail||'—'));
+ if(showChanges){const row=el('div','changegrid');for(const [key,period] of [['1d','1D'],['1m','1M'],['1y','1Y']]){let v=changes&&changes[key],cell=el('div');cell.append(el('div','period',period));let pct=v&&Number.isFinite(v.pct)?(v.pct>0?'+':'')+num(v.pct,2)+'%':'—';let amount=el('div','pct '+(v&&v.pct>0?'up':v&&v.pct<0?'down':''),pct);if(v&&v.date)amount.title='Comparison date: '+v.date;cell.append(amount);row.append(cell)}n.append(row)}
+ return n
+}
+const sectionMap=[['news','jumpNews','news-section'],['deep','jumpDeep','deep-deals'],['groceries','jumpGroceries','groceries-section'],['other','jumpDeals','deals-section']];
+function applySectionView(){
+ $('showAll').setAttribute('aria-pressed',String(sectionView==='all'));
+ for(const [key,button,panel] of sectionMap){
+  const show=sectionView===key||(sectionView==='all'&&(key!=='deep'||$(panel).dataset.empty!=='true'));
+  $(panel).classList.toggle('hidden',!show);
+  $(button).setAttribute('aria-pressed',String(sectionView===key));
+ }
+ const newsVisible=sectionView==='all'||sectionView==='news';
+ $('groupnav').classList.toggle('hidden',!newsVisible);$('nav').classList.toggle('hidden',!newsVisible);
+}
+function setSectionView(view){
+ sectionView=view;
+ if(view==='all'){
+  group='全部';cat='全部';query='';dealCat='All';dealQuery='';grocerySource='All';groceryQuery='';
+  $('search').value='';$('dealSearch').value='';$('grocerySearch').value='';
+  renderNews();renderGroceries();renderDeals();
+ }
+ applySectionView();
+}
+$('showAll').onclick=()=>setSectionView('all');
+for(const [key,button] of sectionMap)$(button).onclick=()=>setSectionView(key);
+function renderEdition(){
+ let historical=day(data.updated_at)!==day(latest.updated_at);
+ $('date').textContent=(historical?'Archive · ':'Updated ')+fmt(data.updated_at)+' UTC+8';
+ let warns=data.warnings||[];$('notice').textContent=warns.join(' · ')||'Daily selection · headlines link to source';$('notice').classList.toggle('warn',warns.length>0);
+ let g=data.gold,fx=data.fx,market=$('market');market.replaceChildren();
+ market.append(metric('Gold · CNY/g',g?'¥'+num(g.cny_g):'—','gold',g?(g.stale?'Stale · ':'')+fmt(g.as_of):'Unavailable',g&&g.changes,true),
+ metric('CAD/CNY',fx?'¥'+num(fx.cad_cny,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.changes,true),
+ metric('CAD/USD',fx&&Number.isFinite(fx.cad_usd)?'USD '+num(fx.cad_usd,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.usd_changes,true));
+ renderNews();renderGroceries();renderDeals();renderDeepDeals();renderDiagnostics();applySectionView()
+}
+function setDealView(view){if(dealView!==view){dealView=view;dealCat='All';renderDeals()}}
+$('byProduct').onclick=()=>setDealView('product');
+$('bySource').onclick=()=>setDealView('source');
+$('grocerynav').onchange=e=>{grocerySource=e.target.value;renderGroceries()};
+$('dealnav').onchange=e=>{dealCat=e.target.value;renderDeals()};
+$('grocerySearch').oninput=e=>{groceryQuery=e.target.value.trim().toLowerCase();renderGroceries()};
+$('dealSearch').oninput=e=>{dealQuery=e.target.value.trim().toLowerCase();renderDeals()};
+$('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
+let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' stories');o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archive');o.value='';sel.append(o);sel.disabled=true}
+function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
+function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
+$('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));
+async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
+sel.onchange=()=>loadDate(sel.value);
+$('prev').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i+1<dates.length)loadDate(dates[i+1].date)};
+$('next').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i>0)loadDate(dates[i-1].date)};
+$('latest').onclick=()=>{++requestId;data=latest;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';sel.value=day(latest.updated_at);$('archiveStatus').textContent='';showArchive(false);renderEdition()};
+sel.value=day(latest.updated_at);
+let dark=false;try{dark=localStorage.getItem('daily-brief-theme')==='dark'||(!localStorage.getItem('daily-brief-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)}catch{}
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀ Light':'◐ Dark';try{localStorage.setItem('daily-brief-theme',dark?'dark':'light')}catch{}}$('theme').onclick=()=>{dark=!dark;theme()};theme();renderEdition();archiveButtons();
+function scrollPage(end){
+ const root=document.scrollingElement||document.documentElement;
+ const top=end?Math.max(0,root.scrollHeight-root.clientHeight):0;
+ window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+$('scrollTop').onclick=()=>scrollPage(false);
+$('scrollBottom').onclick=()=>scrollPage(true);
+</script></body></html>+num(d.saving_cad)));n.append(ref);
+const timing=el('div','offerdate');if(d.expires_at){const end=new Date(d.expires_at);if(!isNaN(end)){end.setMilliseconds(end.getMilliseconds()-1);timing.append(el('span','','Until '+new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric'}).format(end)))}}else timing.append(el('span','','Quoted '+day(d.observed_at||a.published)));if(d.package_size)timing.append(el('span','',d.package_size));n.append(timing);
+const details=el('details','offerdetails');details.append(el('summary','','Offer details'));const meta=el('div','dealmeta');meta.append(el('span','source','Source: '+a.source),el('span','','Observed '+fmt(d.observed_at||a.published)),el('span','','Reference price: source-reported'),el('span','dealstatus',d.verified?stockLabel(d.stock):'Stock unverified'));for(const v of [d.condition,d.price_unit?'Unit: '+d.price_unit:null,d.location,d.offer_terms,d.price_basis,d.expires_at?'Expiry (exclusive): '+d.expires_at:null,d.verification])if(v)meta.append(el('span','',v));if(['Reddit','Flipp','Flyers Now','Canadian Savers','Bidou'].includes(d.discovery_source)&&d.discovery_url)meta.append(link(d.discovery_url,'Discovered via '+d.discovery_source,'comparelink'));details.append(meta);n.append(details);const history=priceHistory(d);if(history)n.append(history);return n}
+
+function story(a,hero=false,prefix=''){if(a.category==='消费折扣')return dealCard(a);let n=el('article',hero?'hero':'item');n.append(el('div','kicker',(prefix?prefix+' / ':'')+(a.category==='消费折扣'?(a.deal?.product_category||'Deals'):label(a.category))));let h=el(hero?'h2':'h3');let l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);let m=el('div','meta');m.append(el('span','source',a.source),el('span','',fmt(a.published)));if(a.aggregated)m.append(el('span','','via Google News'));n.append(m);
+
+ return n}
+function renderNav(){
+ $('groupnav').replaceChildren();
+ for(const g of ['全部',...groupNames]){let b=btn(label(g),()=>{group=g;cat='全部';renderNews()});b.classList.toggle('active',g===group);$('groupnav').append(b)}
+ $('nav').replaceChildren();
+ let cs=(group==='全部'?groupNames.flatMap(g=>groups[g]):(groups[group]||[])).filter(c=>c!=='消费折扣');
+ for(const c of ['全部',...cs]){let b=btn(label(c),()=>{cat=c;renderNews()});b.classList.toggle('active',c===cat);$('nav').append(b)}
+}
+function renderNews(){
+ let all=(data.articles||[]).filter(a=>a.category!=='消费折扣'),list=all.filter(a=>(group==='全部'||(groups[group]||[]).includes(a.category))&&(cat==='全部'||a.category===cat)&&(!query||[a.title,a.source,label(a.category)].join(' ').toLowerCase().includes(query)));
+ let homepage=group==='全部'&&cat==='全部'&&!query,used=new Set(),personal=$('personal'),lead=$('lead'),pn=$('personalnews');
+ pn.replaceChildren();lead.replaceChildren();personal.classList.toggle('hidden',!homepage);lead.classList.toggle('hidden',!homepage);
+ if(homepage){
+  let f=data.featured||{},picks=(f.personal||[]).map(u=>all.find(a=>a.url===u)).filter(Boolean);
+  if(!picks.length)picks=all.slice(0,Math.min(3,all.length));
+  picks.forEach((a,i)=>{if(!used.has(a.url)){pn.append(story(a,i===0,'For You'));used.add(a.url)}});
+  if(!picks.length)pn.append(el('div','empty','No high-priority stories'));
+  let top=all.find(a=>a.url===f.global&&!used.has(a.url))||all.find(a=>!used.has(a.url));
+  if(top){lead.append(story(top,true,'Top Story'));used.add(top.url)}
+ }
+ let rest=list.filter(a=>!used.has(a.url));
+ $('sectionTitle').textContent=cat!=='全部'?label(cat):group!=='全部'?label(group):'News';
+ $('count').textContent=list.length+' stories';$('jumpNews').textContent='News · '+all.length;
+ $('news').replaceChildren();
+ if(homepage){
+  for(const g of groupNames){let entries=rest.filter(a=>(groups[g]||[]).includes(a.category));if(!entries.length)continue;let h=el('h3','groupheading',label(g));h.append(el('small','',entries.length+' stories'));$('news').append(h);entries.forEach(a=>$('news').append(story(a)));entries.forEach(a=>used.add(a.url))}
+  rest.filter(a=>!used.has(a.url)).forEach(a=>$('news').append(story(a)));
+ }else rest.forEach(a=>$('news').append(story(a)));
+ if(!rest.length)$('news').append(el('div','empty','No matching stories'));
+ renderNav()
+}
+function isDeep(a){
+ const d=a.deal||{};
+ return a.category==='消费折扣'&&Number.isFinite(d.price)&&d.price>0&&Number.isFinite(d.regular_price)&&d.regular_price>d.price&&Number.isFinite(d.saving_cad)&&Math.abs(d.regular_price-d.price-d.saving_cad)<=.021&&Math.round(d.saving_cad*100)*2>Math.round(d.regular_price*100);
+}
+function renderDeepDeals(){
+ const selected=(data.articles||[]).filter(isDeep).sort((a,b)=>(b.deal.saving_cad/b.deal.regular_price-a.deal.saving_cad/a.deal.regular_price)||b.deal.saving_cad-a.deal.saving_cad);
+ const area=$('deep-deals'),root=$('deepnews'),jump=$('jumpDeep');
+ root.replaceChildren();
+ area.dataset.empty=String(!selected.length);
+ $('deepCount').textContent=selected.length+' exceptional offer'+(selected.length===1?'':'s')+' · included in Groceries or Other Deals';
+ jump.textContent='Deep Deals · '+selected.length;
+ if(!selected.length)root.append(el('div','empty','No offers over 50% off in this edition'));
+ for(const a of selected){
+  const card=story(a),d=a.deal;
+  card.prepend(el('div','deeppercent',num(d.saving_cad/d.regular_price*100,2)+'% off'));
+  root.append(card);
+ }
+}
+
+function renderDiagnostics(){
+ const panel=$('dealDiagnostics'),root=$('diagnosticBody'),d=data.deal_status?.diagnostics;
+ root.replaceChildren();panel.classList.toggle('hidden',!d);if(!d)return;
+ const reasons=r=>Object.entries(r||{}).map(([k,v])=>k+': '+v).join('; ')||'—';
+ const table=(title,headers,rows)=>{
+  root.append(el('h4','',title));
+  const wrap=el('div','diagscroll'),tb=el('table','diagtable'),h=el('tr');
+  headers.forEach(v=>h.append(el('th','',v)));tb.append(h);
+  rows.forEach(row=>{const tr=el('tr');row.forEach(v=>tr.append(el('td','',String(v??'—'))));tb.append(tr)});
+  wrap.append(tb);root.append(wrap)
+ };
+ table('Retailers (identified)', ['Retailer','GPT examined','GPT submitted','Candidates','Selected','Selection exclusions'],Object.entries(d.retailers||{}).sort((a,b)=>b[1].selected-a[1].selected||a[0].localeCompare(b[0])).map(([k,v])=>[k,d.chatgpt?.research?.[k]?.examined,d.chatgpt?.by_retailer?.[k]?.submitted,v.candidates,v.selected,reasons(v.rejected)]));
+ table('Collection sources',['Source','Price records','Candidates','Selected','Selection exclusions'],Object.entries(d.sources||{}).map(([k,v])=>[k,v.price_records,v.candidates,v.selected,reasons(v.rejected)]));
+ table('Search / feed requests',['Request','Status','Parsed leads','Price candidates','Price-only records','Selected','Collection exclusions','Selection exclusions'],(d.queries||[]).map(v=>[v.name,v.ok?'OK':'Failed',v.items,v.price_candidates,v.price_only_records??0,v.selected,reasons(v.rejected),reasons(v.selection_rejected)]));
+ table('Flyer discovery platforms',['Platform','Status (ChatGPT)','Examined','Published with attribution'],['Flipp','Flyers Now','Canadian Savers','Bidou'].map(name=>[name,d.chatgpt?.research_platforms?.[name]?.status||'Not reported',d.chatgpt?.research_platforms?.[name]?.examined,(data.articles||[]).filter(a=>a.deal?.discovery_source===name||(name==='Bidou'&&a.deal?.kind==='Bidou RSS')).length]));
+ table('ChatGPT import',['Retailer','Submitted','Accepted','Import exclusions','Research exclusions (reported)'],Object.entries(d.chatgpt?.by_retailer||{}).map(([k,v])=>[k,v.submitted,v.accepted,reasons(v.rejected),reasons(d.chatgpt?.research?.[k]?.rejected)]));
+ root.append(el('p','fine',d.notes||''));if(d.chatgpt?.research_status!=='reported')root.append(el('p','fine','Raw ChatGPT research counts not reported for this edition.'));
+}
+function isGrocery(a){return a.category==='消费折扣'&&a.deal?.product_category==='Groceries'}
+function renderGroceries(){
+ const all=(data.articles||[]).filter(isGrocery);
+ const source=a=>a.source||'Unknown source';
+ const sources=[...new Set(all.map(source))].sort((a,b)=>a.localeCompare(b,'en'));
+ if(grocerySource!=='All'&&!sources.includes(grocerySource))grocerySource='All';
+ const nav=$('grocerynav');nav.replaceChildren();
+ for(const name of ['All',...sources]){
+  const count=name==='All'?all.length:all.filter(a=>source(a)===name).length;
+  const o=el('option','',name+' · '+count);o.value=name;nav.append(o);
+ }
+ nav.value=grocerySource;
+ const list=all.filter(a=>(grocerySource==='All'||source(a)===grocerySource)&&(!groceryQuery||[a.title,a.source,a.deal?.retailer||'',a.deal?.package_size||''].join(' ').toLowerCase().includes(groceryQuery)));
+ $('groceryCount').textContent=list.length+' offers · '+all.length+'/200 in this edition · >15% off';
+ $('jumpGroceries').textContent='Groceries · '+all.length;
+ const root=$('grocerynews');root.replaceChildren();
+ for(const name of sources){
+  const entries=list.filter(a=>source(a)===name);if(!entries.length)continue;
+  const h=el('h3','groupheading',name);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)));
+ }
+ if(!list.length)root.append(el('div','empty','No qualifying grocery offers'));
+}
+function renderDeals(){
+ const all=(data.articles||[]).filter(a=>a.category==='消费折扣'&&!isGrocery(a));
+ const product=a=>a.deal?.product_category||'Other Deals',source=a=>a.source||'Unknown source';
+ const category=dealView==='source'?source:product;
+ const categories=dealView==='source'?[...new Set(all.map(source))].sort((a,b)=>a.localeCompare(b,'en')):[...new Set([...(data.deal_categories||latest.deal_categories||[]),...all.map(product)])].filter(c=>c!=='Groceries');
+ if(dealCat!=='All'&&!all.some(a=>category(a)===dealCat))dealCat='All';
+ $('byProduct').setAttribute('aria-pressed',String(dealView==='product'));
+ $('bySource').setAttribute('aria-pressed',String(dealView==='source'));
+ const nav=$('dealnav');nav.replaceChildren();nav.setAttribute('aria-label',dealView==='source'?'Deal sources':'Deal product categories');$('dealFilterLabel').textContent=dealView==='source'?'Source':'Product category';
+ for(const c of ['All',...categories]){
+  const count=c==='All'?all.length:all.filter(a=>category(a)===c).length;
+  if(c!=='All'&&!count)continue;
+  const o=el('option','',c+' · '+count);o.value=c;nav.append(o);
+ }
+ nav.value=dealCat;
+ let list=all.filter(a=>(dealCat==='All'||category(a)===dealCat)&&(!dealQuery||[a.title,a.source,product(a),a.deal?.retailer||''].join(' ').toLowerCase().includes(dealQuery)));
+ $('dealCount').textContent=list.length+' offers · '+all.length+'/100 in this edition · >15% off';$('jumpDeals').textContent='Other Deals · '+all.length;
+ const root=$('dealnews');root.replaceChildren();
+ for(const c of categories){
+  const entries=list.filter(a=>category(a)===c);if(!entries.length)continue;
+  const h=el('h3','groupheading',c);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)));
+ }
+ if(!list.length)root.append(el('div','empty','No qualifying offers'));
+ const status=data.deal_status;$('dealnotice').textContent=status?('Daily price snapshot · '+(status.price_database?.observed_listings??status.observed_skus)+' listings observed · '+(status.price_database?.tracked_listings??status.history_skus)+' tracked · '+status.sources_ok+'/'+status.sources_total+' requests available (all offers). Sources: '+[...new Set((data.articles||[]).filter(a=>a.category==='消费折扣').map(a=>a.source))].join(', ')+'. ChatGPT supplement: '+(status.chatgpt?status.chatgpt.status+' ('+status.chatgpt.accepted+' accepted)':'not available')+'. Independent limits: Groceries 200, Other Deals 100. Best Buy capped at 20% within each section. Verify price and stock before buying.'):'Historical edition · prices may no longer apply.';
+}
+function metric(name,value,cls,detail,changes,showChanges){
+ const n=el('div');n.append(el('div','label',name),el('div',cls,value),el('div','fine',detail||'—'));
+ if(showChanges){const row=el('div','changegrid');for(const [key,period] of [['1d','1D'],['1m','1M'],['1y','1Y']]){let v=changes&&changes[key],cell=el('div');cell.append(el('div','period',period));let pct=v&&Number.isFinite(v.pct)?(v.pct>0?'+':'')+num(v.pct,2)+'%':'—';let amount=el('div','pct '+(v&&v.pct>0?'up':v&&v.pct<0?'down':''),pct);if(v&&v.date)amount.title='Comparison date: '+v.date;cell.append(amount);row.append(cell)}n.append(row)}
+ return n
+}
+const sectionMap=[['news','jumpNews','news-section'],['deep','jumpDeep','deep-deals'],['groceries','jumpGroceries','groceries-section'],['other','jumpDeals','deals-section']];
+function applySectionView(){
+ $('showAll').setAttribute('aria-pressed',String(sectionView==='all'));
+ for(const [key,button,panel] of sectionMap){
+  const show=sectionView===key||(sectionView==='all'&&(key!=='deep'||$(panel).dataset.empty!=='true'));
+  $(panel).classList.toggle('hidden',!show);
+  $(button).setAttribute('aria-pressed',String(sectionView===key));
+ }
+ const newsVisible=sectionView==='all'||sectionView==='news';
+ $('groupnav').classList.toggle('hidden',!newsVisible);$('nav').classList.toggle('hidden',!newsVisible);
+}
+function setSectionView(view){
+ sectionView=view;
+ if(view==='all'){
+  group='全部';cat='全部';query='';dealCat='All';dealQuery='';grocerySource='All';groceryQuery='';
+  $('search').value='';$('dealSearch').value='';$('grocerySearch').value='';
+  renderNews();renderGroceries();renderDeals();
+ }
+ applySectionView();
+}
+$('showAll').onclick=()=>setSectionView('all');
+for(const [key,button] of sectionMap)$(button).onclick=()=>setSectionView(key);
+function renderEdition(){
+ let historical=day(data.updated_at)!==day(latest.updated_at);
+ $('date').textContent=(historical?'Archive · ':'Updated ')+fmt(data.updated_at)+' UTC+8';
+ let warns=data.warnings||[];$('notice').textContent=warns.join(' · ')||'Daily selection · headlines link to source';$('notice').classList.toggle('warn',warns.length>0);
+ let g=data.gold,fx=data.fx,market=$('market');market.replaceChildren();
+ market.append(metric('Gold · CNY/g',g?'¥'+num(g.cny_g):'—','gold',g?(g.stale?'Stale · ':'')+fmt(g.as_of):'Unavailable',g&&g.changes,true),
+ metric('CAD/CNY',fx?'¥'+num(fx.cad_cny,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.changes,true),
+ metric('CAD/USD',fx&&Number.isFinite(fx.cad_usd)?'USD '+num(fx.cad_usd,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.usd_changes,true));
+ renderNews();renderGroceries();renderDeals();renderDeepDeals();renderDiagnostics();applySectionView()
+}
+function setDealView(view){if(dealView!==view){dealView=view;dealCat='All';renderDeals()}}
+$('byProduct').onclick=()=>setDealView('product');
+$('bySource').onclick=()=>setDealView('source');
+$('grocerynav').onchange=e=>{grocerySource=e.target.value;renderGroceries()};
+$('dealnav').onchange=e=>{dealCat=e.target.value;renderDeals()};
+$('grocerySearch').oninput=e=>{groceryQuery=e.target.value.trim().toLowerCase();renderGroceries()};
+$('dealSearch').oninput=e=>{dealQuery=e.target.value.trim().toLowerCase();renderDeals()};
+$('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
+let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' stories');o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archive');o.value='';sel.append(o);sel.disabled=true}
+function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
+function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
+$('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));
+async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
 sel.onchange=()=>loadDate(sel.value);
 $('prev').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i+1<dates.length)loadDate(dates[i+1].date)};
 $('next').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i>0)loadDate(dates[i-1].date)};

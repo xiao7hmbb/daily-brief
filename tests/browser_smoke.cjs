@@ -17,7 +17,7 @@ const path=require('path');
    const other=p.articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries');
    const sectionMatches=(id,rows)=>{const actual=[...document.querySelectorAll(id+' .headline')].map(a=>JSON.stringify([a.textContent,a.href])).sort();const expected=rows.map(a=>JSON.stringify([a.title,new URL(a.url).href])).sort();return JSON.stringify(actual)===JSON.stringify(expected)};
    const splitOK=sectionMatches('#groceries-section',groceries)&&sectionMatches('#deals-section',other)&&!Array.from(document.querySelectorAll('#dealnav option')).some(b=>b.textContent.startsWith('Groceries ·'))&&document.querySelector('#deals-section h2').textContent==='Other Deals'&&document.querySelector('#groceries-section h2').textContent==='Groceries';
-   return {splitOK,groceryCount:groceries.length,otherCount:other.length,deepOK,deepCount:deep.length,stories:p.articles.length,originalTitles:links.every(a=>p.articles.some(x=>x.title===a.textContent)),headlines:links.length,links:links.every(a=>a.tagName==='A'&&/^https?:/.test(a.href)),cols:getComputedStyle(document.getElementById('news')).gridTemplateColumns.trim().split(/\s+/).length,market:document.getElementById('market').innerText,panels:document.querySelectorAll('#market > div').length,changes:document.querySelectorAll('#market .changegrid').length,groupCount:document.querySelectorAll('#groupnav button').length,summaryCount:document.querySelectorAll('.summary,dialog').length,marketFirst:!!(document.getElementById('market').compareDocumentPosition(document.getElementById('groupnav'))&Node.DOCUMENT_POSITION_FOLLOWING),dealPrices:document.querySelectorAll('#deals-section .dealprices,#groceries-section .dealprices').length,historyCards:document.querySelectorAll('#deals-section details.pricehistory,#groceries-section details.pricehistory').length,dealCount:p.articles.filter(a=>a.category==='消费折扣').length,newsCount:p.articles.filter(a=>a.category!=='消费折扣').length,newsDealCards:document.querySelectorAll('#news-section .dealprices').length,dealHeadlines:document.querySelectorAll('#deals-section .headline,#groceries-section .headline').length,dealCols:getComputedStyle(document.getElementById('dealnews')).gridTemplateColumns.trim().split(/\s+/).length,dealCategories:p.articles.filter(a=>a.category==='消费折扣').every(a=>Boolean(a.deal?.product_category)),validPrices:p.articles.filter(a=>a.category==='消费折扣').every(a=>Number.isFinite(a.deal?.price)&&Number.isFinite(a.deal?.regular_price)&&Number.isFinite(a.deal?.saving_cad)&&Math.round(a.deal.saving_cad*100)*100>Math.round(a.deal.regular_price*100)*15),bestBuyCount:p.articles.filter(a=>a.category==='消费折扣'&&([a.source,a.deal?.retailer,a.deal?.seller].some(v=>/\bbest\s*buy\b/i.test(v||''))||/^\[\s*best\s*buy\b/i.test(a.title))).length,overflow:document.documentElement.scrollWidth>window.innerWidth+1};
+   return {splitOK,groceryCount:groceries.length,otherCount:other.length,deepOK,deepCount:deep.length,stories:p.articles.length,originalTitles:links.every(a=>p.articles.some(x=>x.title===a.textContent)),headlines:links.length,links:links.every(a=>a.tagName==='A'&&/^https?:/.test(a.href)),cols:getComputedStyle(document.getElementById('news')).gridTemplateColumns.trim().split(/\s+/).length,market:document.getElementById('market').innerText,panels:document.querySelectorAll('#market > div').length,changes:document.querySelectorAll('#market .changegrid').length,groupCount:document.querySelectorAll('#groupnav option').length,summaryCount:document.querySelectorAll('.summary,dialog').length,marketFirst:!!(document.getElementById('market').compareDocumentPosition(document.getElementById('groupnav'))&Node.DOCUMENT_POSITION_FOLLOWING),dealPrices:document.querySelectorAll('#deals-section .dealprices,#groceries-section .dealprices').length,historyCards:document.querySelectorAll('#deals-section details.pricehistory,#groceries-section details.pricehistory').length,dealCount:p.articles.filter(a=>a.category==='消费折扣').length,newsCount:p.articles.filter(a=>a.category!=='消费折扣').length,newsDealCards:document.querySelectorAll('#news-section .dealprices').length,dealHeadlines:document.querySelectorAll('#deals-section .headline,#groceries-section .headline').length,dealCols:getComputedStyle(document.getElementById('dealnews')).gridTemplateColumns.trim().split(/\s+/).length,dealCategories:p.articles.filter(a=>a.category==='消费折扣').every(a=>Boolean(a.deal?.product_category)),validPrices:p.articles.filter(a=>a.category==='消费折扣').every(a=>Number.isFinite(a.deal?.price)&&Number.isFinite(a.deal?.regular_price)&&Number.isFinite(a.deal?.saving_cad)&&Math.round(a.deal.saving_cad*100)*100>Math.round(a.deal.regular_price*100)*15),bestBuyCount:p.articles.filter(a=>a.category==='消费折扣'&&([a.source,a.deal?.retailer,a.deal?.seller].some(v=>/\bbest\s*buy\b/i.test(v||''))||/^\[\s*best\s*buy\b/i.test(a.title))).length,overflow:document.documentElement.scrollWidth>window.innerWidth+1};
   });
   if(!info.splitOK||!info.deepOK||info.bestBuyCount*5>info.dealCount||info.historyCards!==info.dealCount||!info.marketFirst||!info.validPrices||info.dealPrices!==info.dealCount||info.newsCount>35||info.groceryCount>200||info.otherCount>100||info.dealCount>300||info.newsDealCards!==0||info.dealHeadlines!==info.dealCount||info.dealCols!==2||!info.dealCategories||info.stories>335||!info.originalTitles||info.cols!==2||info.overflow||info.panels!==3||info.changes!==3||info.groupCount!==6||!info.market.includes('CAD/CNY')||!info.market.includes('CAD/USD')||info.market.includes('USD/CNY')||info.market.includes('USD/oz')||info.headlines!==info.stories||!info.links||info.summaryCount)throw Error(JSON.stringify(info));
   // Primary navigation is an exclusive view filter, not an anchor jump.
@@ -34,7 +34,7 @@ const path=require('path');
   await page.locator('#bySource').click();
   const sourceTest=await page.evaluate(()=>{
    const offers=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries');
-   const expected=[...new Set(offers.map(a=>a.source||'Unknown source'))].sort((a,b)=>a.localeCompare(b,'en'));
+   const expected=[...new Set(offers.map(retailer))].sort((a,b)=>a.localeCompare(b,'en'));
    const groups=[...document.querySelectorAll('#dealnews .groupheading')].map(h=>h.firstChild.textContent);
    return {expected,groups,count:document.querySelectorAll('#dealnews .headline').length,active:document.getElementById('bySource').getAttribute('aria-pressed'),deepCount:document.querySelectorAll('#deepnews .headline').length};
   });
@@ -43,7 +43,7 @@ const path=require('path');
    const sourceName=sourceTest.expected[0];
    await page.locator('#dealnav').selectOption(sourceName);
    const filter=await page.evaluate(name=>{
-    const offers=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries'&&(a.source||'Unknown source')===name);
+    const offers=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries'&&retailer(a)===name);
     const links=[...document.querySelectorAll('#dealnews .headline')];
     return links.length===offers.length&&links.every(a=>offers.some(o=>o.title===a.textContent));
    },sourceName);
@@ -64,7 +64,7 @@ const path=require('path');
   }
   if(info.groceryCount){
    await page.locator('#grocerynav').selectOption({index:1});
-   const groceryOK=await page.evaluate(()=>{const active=document.getElementById('grocerynav').value;const rows=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category==='Groceries'&&(a.source||'Unknown source')===active);const links=[...document.querySelectorAll('#grocerynews .headline')];return links.length===rows.length&&links.every(a=>rows.some(r=>r.title===a.textContent))});
+   const groceryOK=await page.evaluate(()=>{const active=document.getElementById('grocerynav').value;const rows=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category==='Groceries'&&retailer(a)===active);const links=[...document.querySelectorAll('#grocerynews .headline')];return links.length===rows.length&&links.every(a=>rows.some(r=>r.title===a.textContent))});
    if(!groceryOK)throw Error('Grocery source filter mismatch');
    await page.locator('#grocerySearch').fill('zzzz_no_matching_grocery_123');
    if(await page.locator('#grocerynews .headline').count()||await page.locator('#dealnews .headline').count()!==info.otherCount)throw Error('Grocery search or independent panel mismatch');
@@ -72,6 +72,23 @@ const path=require('path');
    if(await page.locator('#grocerynews .headline').count()!==info.groceryCount)throw Error('Grocery list restore failed');
   }
   if(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1))throw Error('Grouping controls overflow mobile viewport');
+  const images=await page.evaluate(async()=>{const imgs=[...document.querySelectorAll('.productimage')];const urls=[...new Set(imgs.map(i=>i.src))];const ok=await Promise.all(urls.map(url=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=url})));return {count:imgs.length,ok:ok.every(Boolean)&&imgs.every(i=>i.loading==='lazy'&&i.getAttribute('src').startsWith('assets/products/'))}});
+  if(!images.ok||images.count!==info.dealCount+info.deepCount)throw Error('Local images '+JSON.stringify(images));
+  for(const [root,cat,sort,deep,reset,count] of [['grocerynews','groceryCategory','grocerySort','groceryDeep','groceryReset',info.groceryCount],['dealnews','dealnav','dealSort','dealDeep','dealReset',info.otherCount]]){
+   if(!count)continue;
+   await page.locator('#'+cat).selectOption({index:1});
+   const val=await page.locator('#'+cat).inputValue();
+   if(!await page.locator('#'+root+' .offercard').evaluateAll((cards,v)=>cards.length>0&&cards.every(c=>c.dataset.category===v),val))throw Error('Category filter mismatch');
+   await page.locator('#'+sort).selectOption('price');
+   if(!await page.locator('#'+root+' .offercard').evaluateAll(cards=>cards.every((c,i)=>!i||Number(cards[i-1].dataset.price)<=Number(c.dataset.price))))throw Error('Price order mismatch');
+   await page.locator('#'+deep).check();
+   if(!await page.locator('#'+root+' .offercard').evaluateAll(cards=>cards.every(c=>Number(c.dataset.discount)>50)))throw Error('Deep filter mismatch');
+   await page.locator('#'+reset).click();
+   if(await page.locator('#'+root+' .headline').count()!==count)throw Error('Reset mismatch');
+  }
+  await page.locator('#theme').click();
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Dark mode overflow');
+  await page.locator('#theme').click();
   await page.locator('#archiveToggle').click();if(!await page.locator('#archivebar').isVisible())throw Error('Archive not visible');
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('#scrollBottom').click();

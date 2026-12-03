@@ -61,6 +61,16 @@ class TestPage(unittest.TestCase):
   self.assertIn('<select id="dealnav"',s)
   self.assertIn("$('grocerynav').onchange",s)
   self.assertIn("$('dealnav').onchange",s)
+ def test_local_product_library(self):
+  root=u.TEMPLATE.parent/'assets'/'products'
+  imgs=list(root.glob('*.svg'))
+  self.assertEqual(len(imgs),159)
+  from xml.etree import ElementTree
+  for f in imgs:
+   self.assertEqual(ElementTree.parse(f).getroot().tag,'{http://www.w3.org/2000/svg}svg')
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertIn("img.loading='lazy'",s)
+  self.assertIn("img.src='assets/products/'",s)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
