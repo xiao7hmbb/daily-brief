@@ -33,7 +33,8 @@ def listing_key(a):
   return 'bestbuy-ca:'+str(d['sku'])+':'+d.get('condition','as listed')
  # Community threads aren't persistent merchant listings: never combine
  # across threads, stores, configurations, conditions or price terms.
- identity=[source,('sku:'+str(d['sku'])) if d.get('source_type')=='official_promotion' and d.get('sku') else canonical(a['url']),normalize_title(a['title']),d.get('condition','unknown'),d.get('seller','unknown'),d.get('location',''),d.get('price_scope','unknown'),d.get('offer_terms','')]
+ identity=[source,('sku:'+str(d['sku'])) if d.get('source_type')=='official_promotion' and d.get('sku') else canonical(a['url']),normalize_title(a['title']),d.get('condition','unknown'),d.get('seller','unknown'),d.get('location',''),d.get('price_scope','unknown')]
+ if d.get('source_type')=='official_promotion':identity.append(d.get('offer_terms',''))
  if source=='RedFlagDeals':
   m=re.search(r'(?:[?&]t=)(\d+)',a['url'])
   if m:identity[1]='redflagdeals-thread:'+m.group(1)
@@ -62,6 +63,24 @@ def collect(history,observations,now):
  day=now.astimezone(TZ).date().isoformat()
  meta=read(META,{})
  ledger=read(DAILY/(day+'.json'),{})
+ # Repair the previous version's accidental extra empty term in legacy
+ # listing hashes, without touching unrelated listings or losing dated prices.
+ # Only merge when recomputed identity exactly matches an existing legacy key.
+ for old,row in list(meta.items()):
+  if not old.startswith('listing:') or row.get('source_type')=='official_promotion' or old not in history:continue
+  if not row.get('source') or not row.get('url') or not row.get('title'):continue
+  a=dict(source=row['source'],url=row['url'],title=row['title'],deal=row)
+  new=listing_key(a)
+  if old==new or new not in history:continue
+  old_time=row.get('observed_at','');new_time=meta.get(new,{}).get('observed_at','')
+  for date,price in history[old].items():
+   if date not in history[new] or old_time>=new_time:history[new][date]=price
+  history.pop(old)
+  if old_time>=new_time:meta[new]=dict(row,key=new)
+  meta.pop(old)
+  if old in ledger:
+   item=ledger.pop(old)
+   if item.get('observed_at','')>=ledger.get(new,{}).get('observed_at',''):ledger[new]=dict(item,key=new)
  today={}
  # Pick latest same-day observation; do not count multiple runs as days.
  for a in observations:

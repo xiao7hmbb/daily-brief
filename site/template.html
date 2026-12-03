@@ -71,7 +71,7 @@ function story(a,hero=false,prefix=''){let n=el('article',hero?'hero':'item');n.
  if(Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price){meta.append(el('span','referenceprice','Reference C$'+num(d.regular_price)));if(d.merchant_discount_pct>0)meta.append(el('span','',num(d.merchant_discount_pct,1)+'% off'))}
  if(d.new_observed_low)meta.append(el('span','dealstatus','New observed low'));else if(Number.isFinite(d.observed_low))meta.append(el('span','','Observed low C$'+num(d.observed_low)));
  if(Number.isFinite(d.observations))meta.append(el('span','','Samples '+d.observations+' days'));
- if(d.condition)meta.append(el('span','',d.condition));if(d.location)meta.append(el('span','',d.location));if(d.offer_terms)meta.append(el('span','',d.offer_terms));if(d.expires_at)meta.append(el('span','','Offer ends '+d.expires_at.slice(0,10)));
+ if(d.condition)meta.append(el('span','',d.condition));if(d.location)meta.append(el('span','',d.location));if(d.offer_terms)meta.append(el('span','',d.offer_terms));if(d.expires_at)meta.append(el('span','','Expires '+d.expires_at.replace('T',' ').replace(/:00([+-]\d\d:\d\d)$/,' $1')+' (exclusive)'));
  meta.append(el('span','dealstatus',d.verified?stockLabel(d.stock):'Stock unverified'),el('span','',d.kind==='ChatGPT search'?(d.source_type==='official_promotion'?'ChatGPT search · indexed official promotion · verify at checkout':'ChatGPT search · retailer page · verify at checkout'):d.verified?'Retailer-reported price':Number.isFinite(d.price)?'Source-reported price · verify at checkout':'Price unavailable'));
  n.append(meta);const history=priceHistory(d);if(history)n.append(history)
  }

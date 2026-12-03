@@ -272,4 +272,10 @@ class TestNews(unittest.TestCase):
    offers,status=load(now,score,path=path)
    self.assertEqual(status['accepted'],2)
    self.assertEqual(len(u.rank(offers)),2)
+ def test_legacy_listing_key_stable(self):
+  import hashlib
+  from price_history import listing_key,canonical,normalize_title
+  a=dict(source='DealCanuck',title='Example Air Fryer',url='https://dealcanuck.ca/deals/123',deal=dict(condition='unknown'))
+  identity=['DealCanuck',canonical(a['url']),normalize_title(a['title']),'unknown','unknown','','unknown']
+  self.assertEqual(listing_key(a),'listing:'+hashlib.sha256(json.dumps(identity,ensure_ascii=False).encode()).hexdigest()[:32])
 if __name__=='__main__':unittest.main()
