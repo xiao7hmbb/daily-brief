@@ -1,11 +1,11 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-03T15:08:03.350455+00:00",
+  "updated_at": "2026-12-03T15:10:01.965887+00:00",
   "gold": {
-    "cny_g": 807.55,
-    "usd_oz": 3762.939941,
+    "cny_g": 807.78,
+    "usd_oz": 3764.040039,
     "fx": 6.674984,
-    "as_of": "2026-12-03T15:07:08.874Z",
+    "as_of": "2026-12-03T15:09:10.805Z",
     "stale": false,
     "history_points": [
       [
@@ -1027,15 +1027,15 @@
     ],
     "changes": {
       "1d": {
-        "pct": 2.479,
+        "pct": 2.509,
         "date": "2026-12-02"
       },
       "1m": {
-        "pct": -4.434,
+        "pct": -4.407,
         "date": "2026-11-03"
       },
       "1y": {
-        "pct": -15.976,
+        "pct": -15.952,
         "date": "2025-12-03"
       }
     },
@@ -3177,7 +3177,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
       "published": "2026-12-03T01:44:59+00:00",
-      "score": 74.43,
+      "score": 74.42,
       "aggregated": false
     },
     {
@@ -3186,7 +3186,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
       "published": "2026-12-03T00:04:00+00:00",
-      "score": 73.52,
+      "score": 73.51,
       "aggregated": true
     },
     {
@@ -3204,7 +3204,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/are-you-using-the-right-form-for-your-canadian-citizenship-by-descent-application-1283062.html",
       "published": "2026-12-03T11:00:57+00:00",
-      "score": 72.54,
+      "score": 72.53,
       "aggregated": false
     },
     {
@@ -3213,7 +3213,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPY3ltVF9iZlNJc0lmVk1uZ0xCa0VVR2JNd0xBUFNpRDFoRmdvaVBoU1pvbnB4ZDhXRnFVZUp3Wl83RHdEY1VmQ2R0QmxzSmNxZDZJMVR3SUZzQU1LbVlkNkltNjdiQUdVUG9WMFk1STBuLTJGMWJhQ095TGNKQk9mOFlQaXBxV2tydlJZYmMxYkZ1TGFMS1R5dHRScVdnYW9uNllFZHpNclFnUVNCaGlZ?oc=5",
       "published": "2026-12-01T19:02:05+00:00",
-      "score": 71.49,
+      "score": 71.48,
       "aggregated": true
     },
     {
@@ -3222,7 +3222,7 @@
       "source": "CBC",
       "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
       "published": "2026-12-02T17:55:16+00:00",
-      "score": 71.45,
+      "score": 71.44,
       "aggregated": false
     },
     {
@@ -3231,7 +3231,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONEhidDlxd0czWDVBVmxKSG9fZ2NDN1c0ellEMW1hREYyRnR0Vm5vN0N6ZUdwTm10ZndNWXBPblp6RExtY1R1cVJ2V3g2VTRESFp4dTJ0UU9BLU83ZGxBMk82dGF3S3ZpZ3N1ZWw0ck5PSDdoYXBtcEx5YllUMVQtdll2WFI3dVJkZkNQV1JROGEtdHJnQVE2azNTRmM4dGtYRnBTdlE5Yk80aU9F?oc=5",
       "published": "2026-12-03T14:33:15+00:00",
-      "score": 71.33,
+      "score": 71.32,
       "aggregated": true
     },
     {
@@ -3240,7 +3240,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcWR4ck5mUkVkbHY1cG1RZ1dzTG5JRV9xX3RseE9BQThTNi1ucTJpazJXVHJCTFhGczdScGJXZFh5YVlENU00RldVODhzVGROcVQwbzR5dzMya2txZTRPblNjOHZ6aU11U2hyUldIZjVUdXd1aHgtbDkwZkFQQ3ZpQmpUUHo5UXBSdjAyd0FQaC10ZVhYd01rNnJRT2tOQnZvSm54TWtIZGFIRDJPU1pKY0h5S2owQQ?oc=5",
       "published": "2026-12-03T13:54:58+00:00",
-      "score": 71.25,
+      "score": 71.24,
       "aggregated": true
     },
     {
@@ -3249,7 +3249,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
       "published": "2026-12-03T00:24:00+00:00",
-      "score": 71.16,
+      "score": 71.15,
       "aggregated": true
     },
     {
@@ -3276,7 +3276,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEpjYm5mODhDZ1hjcnRRWmxISmpKMkRjQTY0emhJeXRTaXJNUW1vTjN1eUlvQ1U3T1RmYzBjem9jWU9LZjl3T0N2dWJ0M0ZfODlYUW4waUQ2dnR6S1pKM29waFExUEV2MmFtRWs4eEdaV25CYm5MVWl5V3BOcTJrbFVwZlZ1eUVCRnNBVHZwb3JwMld2d3MtZ005V2Ztb0lvMFNPcDkyYnFBUUFVc3hrZ3h0d3JzN29HcVVF?oc=5",
       "published": "2026-12-02T17:49:03+00:00",
-      "score": 70.34,
+      "score": 70.33,
       "aggregated": true
     },
     {
@@ -3294,7 +3294,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaG1hQnNCYnJ5d3Z2LVNnMS1XaFRIVG9PMlJOa3ZCRFF1bjJjbWUwcllpM2pPY0tBTzB5RTE5LWNWZ1c0VzlQSUgyX1FKVjVIR2VDWlFfalAtVW9wV25CazN0NjVGQWlmbnE2SjBKMTAyVGtPem92VUdJVlppNTBvMlpTY2lxSm9QdWRVamV2Tl9xblE0VGptMXdUOTVNRzQ4clBUdmphMVJCOTRzb3MtSFpTZUZfeHdURjJvUW9n?oc=5",
       "published": "2026-12-03T12:00:00+00:00",
-      "score": 69.56,
+      "score": 69.55,
       "aggregated": true
     },
     {
@@ -3312,7 +3312,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:18:30+00:00",
-      "score": 69.25,
+      "score": 69.24,
       "aggregated": false
     },
     {
@@ -3321,7 +3321,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPS3VWZFBjbWtjZzl2SnUtVzlLVi1JMmpCb1BUWnFOb21wSUtrcV94c242bHc2UkJWdHU3QTBicGtZeHRXLTVOZzN3dDJkVVIwdXhKRVduWjNlVUh6cHhUSkttR1lkc0dGU2N5dkl6NGlxajFzTXBMOFM2NzJCQk9tR3l5Ykp5NFdfZnlvVUdfWmVyWXBFSkpobTNJX2d5dw?oc=5",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 69.16,
+      "score": 69.15,
       "aggregated": true
     },
     {
@@ -3357,7 +3357,7 @@
       "source": "TRREB",
       "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 68.31,
+      "score": 68.3,
       "aggregated": false
     },
     {
@@ -3375,7 +3375,7 @@
       "source": "CBC Toronto",
       "url": "https://www.cbc.ca/news/canada/london/higher-cost-of-everything-forcing-exes-to-live-together-post-breakup-and-divorce-9.7445260?cmp=rss",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 67.61,
+      "score": 67.6,
       "aggregated": false
     },
     {
@@ -3420,7 +3420,7 @@
       "source": "Phys.org",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZOFNXVDUxMGtlRWxIZllpYU84OGhkUnhqTFA3U0M2T1U4MnhpaWNBemdzd1ZxOF9VNHd5cVZYNDZ2Vmp0UXRrNHoydmpXX3Q0anhnaWZHbWdsR25HNk1tNTJnSE5uM0xodTNNejBn?oc=5",
       "published": "2026-12-01T21:50:01+00:00",
-      "score": 63.84,
+      "score": 63.83,
       "aggregated": true
     },
     {
@@ -3429,7 +3429,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DX1hIUDJDal9IN1JQdmJzU2w2VXZaaHJMRXYwRV93ZTN2V0hPXzlnVHQxY2FiLXdOQ3RUSjBLbmFPNkJPb09PTmsyUDNaSmhONU5v?oc=5",
       "published": "2026-12-02T03:40:02+00:00",
-      "score": 63.57,
+      "score": 63.56,
       "aggregated": true
     },
     {
@@ -3447,7 +3447,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9CS2lJNlA4OWRvTUJ4VXJRTkRSTzJYWVd3V0YtYWRCaVRaMjMzQ3hzQlZtYnN0NkNVT3JZUzh1cUVSN01oSzg2VUM5LUlMOEQ3RTVTRkJ5V3B3dUdwVkE?oc=5",
       "published": "2026-12-03T13:39:43+00:00",
-      "score": 61.57,
+      "score": 61.56,
       "aggregated": true
     },
     {
@@ -3456,16 +3456,16 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T09:49:12+00:00",
-      "score": 60.24,
+      "score": 60.23,
       "aggregated": false
     },
     {
       "category": "中国新闻",
-      "title": "Only on AP: Wife of jailed Interpol president urges police body to demand proof of life from China",
+      "title": "Analyst breaks down North Korean leader Kim’s summit with Chinese President Xi",
       "source": "AP News",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWjc4d3pQTjBMWm9obnFjNlc4TUZkNnJJN0dCSWc3bVlXSnZCWDl3b1dSNWdYODVhbS1wOEg1LWNjR2FXZGd6dGFZaG45TkNWWE9peXRGTFVfR3Z4OVI5bFdFcTZXMTJsMVI0ZlJrRjNHamc5MGxhaUV4TUJxbk02Vmx1V3I5TjA0V3VHamg1TXYwOFU4R3c?oc=5",
-      "published": "2026-12-03T10:15:00+00:00",
-      "score": 57.74,
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSWY5OE0zclBHOURhM29wZWJkUFZpZEY2RFRqeE1TVnEwMlJJOGlRcjJTRFVKazJzRFpFQUJQYUVZZ2pQMG1XdWJZSFljRk1NMnZuTzB4VkxEZVZzTERIUFZOa2pPZGFxVkkwZUQyUHFmWExmUGpIVXB6YnpJcU5xY1E5TE5iODgwRFdlRXJoQUVhLXBKa05SMDgyR3pzV0dzZDlReE9WNDR3cC1nUTN6Wnhad3FqMXRnaHl4akk5TlR2OXBOMEppN2JaWm4tc0lq?oc=5",
+      "published": "2026-12-03T14:56:00+00:00",
+      "score": 58.32,
       "aggregated": true
     },
     {
@@ -6512,7 +6512,7 @@
       "title": "ASUS TUF Gaming F16 16\" Gaming Laptop - Mecha Grey (Intel Core 5 205H/16GB RAM/512GB SSD/GeForce RTX 3050/Win11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-tuf-gaming-f16-16-gaming-laptop-mecha-grey-intel-core-5-205h-16gb-ram-512gb-ssd-geforce-rtx-3050-win11/19872487",
-      "published": "2026-12-03T15:08:03.350455+00:00",
+      "published": "2026-12-03T15:10:01.965887+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -6534,7 +6534,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:08:03.350455+00:00",
+        "observed_at": "2026-12-03T15:10:01.965887+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19872487:as listed",
@@ -6554,7 +6554,7 @@
       "title": "ASUS V500 Mini Tower Desktop PC (AMD Ryzen 5 220/16GB RAM/512GB SSD/Windows 11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-v500-mini-tower-desktop-pc-amd-ryzen-5-220-16gb-ram-512gb-ssd-windows-11/19901749",
-      "published": "2026-12-03T15:08:03.350455+00:00",
+      "published": "2026-12-03T15:10:01.965887+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -6576,7 +6576,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:08:03.350455+00:00",
+        "observed_at": "2026-12-03T15:10:01.965887+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19901749:as listed",
@@ -6596,7 +6596,7 @@
       "title": "Samsung Galaxy Tab A11+ (Plus) 11-inch 128GB, Wi-Fi, 6GB RAM, MediaTek MT8775 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-galaxy-tab-a11-plus-11-inch-128gb-wi-fi-6gb-ram-mediatek-mt8775-grey/19489188",
-      "published": "2026-12-03T15:08:03.350455+00:00",
+      "published": "2026-12-03T15:10:01.965887+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -6618,7 +6618,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:08:03.350455+00:00",
+        "observed_at": "2026-12-03T15:10:01.965887+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19489188:as listed",
@@ -6638,7 +6638,7 @@
       "title": "Lenovo Tab One 8.7-inch 64GB, Wi-Fi, 4GB RAM, MediaTek Helio G85 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/lenovo-tab-one-8-7-inch-64gb-wi-fi-4gb-ram-mediatek-helio-g85-grey/19196736",
-      "published": "2026-12-03T15:08:03.350455+00:00",
+      "published": "2026-12-03T15:10:01.965887+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -6660,7 +6660,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:08:03.350455+00:00",
+        "observed_at": "2026-12-03T15:10:01.965887+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19196736:as listed",
@@ -6680,7 +6680,7 @@
       "title": "Insignia 15.6\" FHD IPS LED Portable Monitor (NS-156PM-C) - USB-C - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/insignia-15-6-fhd-ips-led-portable-monitor-ns-156pm-c-usb-c-only-at-best-buy/19823975",
-      "published": "2026-12-03T15:08:03.350455+00:00",
+      "published": "2026-12-03T15:10:01.965887+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -6702,7 +6702,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:08:03.350455+00:00",
+        "observed_at": "2026-12-03T15:10:01.965887+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19823975:as listed",
@@ -6719,7 +6719,7 @@
     }
   ],
   "warnings": [
-    "3 of 48 news feeds unavailable; coverage may be incomplete."
+    "1 of 48 news feeds unavailable; coverage may be incomplete."
   ],
   "groups": {
     "个人生活": [
@@ -6770,7 +6770,7 @@
     "global": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
   },
   "deal_status": {
-    "observed_skus": 550,
+    "observed_skus": 551,
     "history_skus": 858,
     "sources_ok": 68,
     "sources_total": 68,
@@ -6862,10 +6862,10 @@
         "name": "Canadian retailer deals",
         "kind": "search",
         "ok": true,
-        "items": 8,
+        "items": 10,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 7,
+          "ineligible title or category": 9,
           "missing or ambiguous price pair": 1
         }
       },
@@ -6934,21 +6934,21 @@
         "name": "Loblaws grocery deals",
         "kind": "search",
         "ok": true,
-        "items": 8,
+        "items": 7,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 8
+          "ineligible title or category": 7
         }
       },
       {
         "name": "Superstore grocery deals",
         "kind": "search",
         "ok": true,
-        "items": 4,
+        "items": 5,
         "price_candidates": 0,
         "rejected": {
           "missing or ambiguous price pair": 1,
-          "ineligible title or category": 3
+          "ineligible title or category": 4
         }
       },
       {
@@ -7260,8 +7260,8 @@
         "items": 24,
         "price_candidates": 1,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 15,
-          "invalid product data": 8
+          "no qualifying reference price or below preliminary threshold": 16,
+          "invalid product data": 7
         }
       },
       {
@@ -7590,14 +7590,14 @@
       ]
     },
     "price_database": {
-      "observed_listings": 648,
+      "observed_listings": 649,
       "tracked_listings": 858,
       "price_points": 858,
       "days": 1,
       "by_source": {
-        "Best Buy Canada": 550,
-        "DealCanuck": 35,
+        "Best Buy Canada": 551,
         "Bidou": 26,
+        "DealCanuck": 35,
         "Costco Canada": 22,
         "Canadian Tire": 4,
         "Walmart Canada": 3,
@@ -7612,6 +7612,12 @@
     "diagnostics": {
       "version": 1,
       "sources": {
+        "Bidou": {
+          "candidates": 26,
+          "selected": 26,
+          "rejected": {},
+          "price_records": 26
+        },
         "DealCanuck": {
           "candidates": 35,
           "selected": 0,
@@ -7620,12 +7626,6 @@
           },
           "price_records": 35
         },
-        "Bidou": {
-          "candidates": 26,
-          "selected": 26,
-          "rejected": {},
-          "price_records": 26
-        },
         "Best Buy Canada": {
           "candidates": 334,
           "selected": 5,
@@ -7633,7 +7633,7 @@
             "Best Buy 20% cap": 311,
             "discount <=15%": 18
           },
-          "price_records": 550
+          "price_records": 551
         },
         "Costco Canada": {
           "candidates": 22,
@@ -7958,10 +7958,10 @@
           "name": "Canadian retailer deals",
           "kind": "search",
           "ok": true,
-          "items": 8,
+          "items": 10,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 7,
+            "ineligible title or category": 9,
             "missing or ambiguous price pair": 1
           },
           "selected": 0,
@@ -8044,10 +8044,10 @@
           "name": "Loblaws grocery deals",
           "kind": "search",
           "ok": true,
-          "items": 8,
+          "items": 7,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 8
+            "ineligible title or category": 7
           },
           "selected": 0,
           "selection_rejected": {}
@@ -8056,11 +8056,11 @@
           "name": "Superstore grocery deals",
           "kind": "search",
           "ok": true,
-          "items": 4,
+          "items": 5,
           "price_candidates": 0,
           "rejected": {
             "missing or ambiguous price pair": 1,
-            "ineligible title or category": 3
+            "ineligible title or category": 4
           },
           "selected": 0,
           "selection_rejected": {}
