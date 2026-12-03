@@ -92,6 +92,11 @@ const path=require('path');
   await page.locator('#scrollTop').click();
   await page.waitForFunction(()=>window.scrollY<=2,{},{timeout:5000});
   if(!await page.locator('#groceries-section').isVisible()||await page.locator('#news-section').isVisible())throw Error('Scroll changed active filter');
+  await page.evaluate(()=>{const original=window.fetch;window.fetch=(url,opts)=>String(url).includes('_refresh=')?Promise.reject(new Error('simulated offline')):original(url,opts)});
+  await page.locator('#refreshBriefButton').click();
+  await page.waitForFunction(()=>document.getElementById('refreshStatus').textContent.includes('Keeping this edition'));
+  if(await page.locator('#refreshBriefButton').isDisabled())throw Error('Refresh control stuck');
+  if(!await page.locator('#groceries-section').isVisible())throw Error('Refresh failure changed active view');
   if(errors.length)throw Error(errors.join('\n'));
   console.log('Mobile title-only browser test passed:',JSON.stringify(info));
  }finally{await browser.close()}

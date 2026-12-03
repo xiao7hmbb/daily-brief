@@ -112,6 +112,14 @@ assert.equal(priceGrade({samples_90d:1,vs_90d_avg_pct:-30}),'Insufficient histor
 assert.equal(priceGrade({samples_90d:5,vs_90d_avg_pct:-25}),'Excellent observed price');
 """
   subprocess.run([shutil.which('node'),'-e',js],check=True,capture_output=True,text=True)
+ def test_manual_refresh(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertIn('id="refreshBriefButton"',s)
+  self.assertIn('function refreshPublished()',s)
+  self.assertIn("url.searchParams.set('_refresh'",s)
+  self.assertIn("location.replace(home.href)",s)
+  self.assertIn("Refresh unavailable. Keeping this edition",s)
+  self.assertIn("if(u.searchParams.has('_refresh'))return;",(u.TEMPLATE.parent/'sw.js').read_text(encoding='utf-8'))
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
