@@ -1,23 +1,23 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-03T11:37:17.746327+00:00",
+  "updated_at": "2026-12-03T11:39:23.049812+00:00",
   "gold": {
-    "cny_g": 800.43,
-    "usd_oz": 3729.76001,
+    "cny_g": 799.48,
+    "usd_oz": 3725.350098,
     "fx": 6.674984,
-    "as_of": "2026-12-03T11:36:47.755Z",
+    "as_of": "2026-12-03T11:38:33.226Z",
     "stale": false,
     "changes": {
       "1d": {
-        "pct": 1.576,
+        "pct": 1.455,
         "date": "2026-12-02"
       },
       "1m": {
-        "pct": -5.277,
+        "pct": -5.389,
         "date": "2026-11-03"
       },
       "1y": {
-        "pct": -16.716,
+        "pct": -16.815,
         "date": "2025-12-03"
       }
     },
@@ -75,7 +75,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
       "published": "2026-12-03T01:44:59+00:00",
-      "score": 74.87,
+      "score": 74.86,
       "aggregated": false
     },
     {
@@ -84,7 +84,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
       "published": "2026-12-03T00:04:00+00:00",
-      "score": 73.96,
+      "score": 73.95,
       "aggregated": true
     },
     {
@@ -111,7 +111,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPY3ltVF9iZlNJc0lmVk1uZ0xCa0VVR2JNd0xBUFNpRDFoRmdvaVBoU1pvbnB4ZDhXRnFVZUp3Wl83RHdEY1VmQ2R0QmxzSmNxZDZJMVR3SUZzQU1LbVlkNkltNjdiQUdVUG9WMFk1STBuLTJGMWJhQ095TGNKQk9mOFlQaXBxV2tydlJZYmMxYkZ1TGFMS1R5dHRScVdnYW9uNllFZHpNclFnUVNCaGlZ?oc=5",
       "published": "2026-12-01T19:02:05+00:00",
-      "score": 71.93,
+      "score": 71.92,
       "aggregated": true
     },
     {
@@ -120,7 +120,7 @@
       "source": "CBC",
       "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
       "published": "2026-12-02T17:55:16+00:00",
-      "score": 71.89,
+      "score": 71.88,
       "aggregated": false
     },
     {
@@ -129,7 +129,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
       "published": "2026-12-03T00:24:00+00:00",
-      "score": 71.6,
+      "score": 71.59,
       "aggregated": true
     },
     {
@@ -156,7 +156,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
       "published": "2026-12-03T02:33:00+00:00",
-      "score": 70.27,
+      "score": 70.26,
       "aggregated": true
     },
     {
@@ -183,7 +183,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:18:30+00:00",
-      "score": 69.69,
+      "score": 69.68,
       "aggregated": false
     },
     {
@@ -192,7 +192,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/new-brunswick-immigration-doubles-residency-requirement-for-francophone-workers-pathway-1283109.html",
       "published": "2026-12-02T21:07:38+00:00",
-      "score": 69.64,
+      "score": 69.63,
       "aggregated": false
     },
     {
@@ -237,7 +237,7 @@
       "source": "TRREB",
       "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 68.75,
+      "score": 68.74,
       "aggregated": false
     },
     {
@@ -291,7 +291,7 @@
       "source": "BBC US & Canada",
       "url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T03:46:06+00:00",
-      "score": 67.12,
+      "score": 67.11,
       "aggregated": false
     },
     {
@@ -309,7 +309,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYXgxTFRjbU9YRlVFek1NWS1nbjZlVTNScmhETEJZWnE3Y2dlYnFLaHpoYk1FWUpWVnplLU9uMUJQVWhvYjJ2aGxnWlpGTUh3RWp3QW5UaDVOZ3o0UGVWb1R5WEpoS3hEVFF4V0txekNadEp1dGlDMm5ib2NmaDF1czRBbUs2QlZfY0VkQWJLdTRBWlM1RUpSTXdJOFJuaGxncmQxRlVIV2plTE94MG5CZnMxYnFqTTIyaXowN3ZCM1NXSGtwTnlWTkhaaw?oc=5",
       "published": "2026-12-01T01:51:00+00:00",
-      "score": 65.78,
+      "score": 65.77,
       "aggregated": true
     },
     {
@@ -318,7 +318,7 @@
       "source": "Phys.org",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZOFNXVDUxMGtlRWxIZllpYU84OGhkUnhqTFA3U0M2T1U4MnhpaWNBemdzd1ZxOF9VNHd5cVZYNDZ2Vmp0UXRrNHoydmpXX3Q0anhnaWZHbWdsR25HNk1tNTJnSE5uM0xodTNNejBn?oc=5",
       "published": "2026-12-01T21:50:01+00:00",
-      "score": 64.28,
+      "score": 64.27,
       "aggregated": true
     },
     {
@@ -327,7 +327,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DX1hIUDJDal9IN1JQdmJzU2w2VXZaaHJMRXYwRV93ZTN2V0hPXzlnVHQxY2FiLXdOQ3RUSjBLbmFPNkJPb09PTmsyUDNaSmhONU5v?oc=5",
       "published": "2026-12-02T03:40:02+00:00",
-      "score": 64.01,
+      "score": 64.0,
       "aggregated": true
     },
     {
@@ -345,7 +345,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNM1dfRkNvQ05wQVNfTm9FNGNzUFZIV1c1SWFaemhGWC1EZjlTeU1ENm5DcmlNMXVlUks4OWR0M3VlTGQzS2JEbnoyeDdrSVFPcmVlU3Y1LWRYc0pVUTlSTDV0TjVuVFBDZlNHNVh5VjgzWUZEcVJncFQxZEdURjlyZDJBSDhyOE5MOEhOWnVIWElMRXloNVRVaGZqdEtmWHhyU0JaMXpGU2Q0b2lnTlA5dUUyOEJUUkpLVXdfcTlCTUQtWkdUWGVrVHVJZjQ0eDVXRmlGVVBFNjc0TFNvT21nVW52Snl5alBvdkdBeDFCNG1JQ3NqOEJDaUVpNnZ3MWRIaDhyUEhrMWVjcnFXZHNabmNwdE5xREdvRXhXcjlKOFF5NV9wVGdGa2JLVzZFZ2lPRER3?oc=5",
       "published": "2026-12-03T07:49:30+00:00",
-      "score": 61.28,
+      "score": 61.27,
       "aggregated": true
     },
     {
@@ -379,7 +379,7 @@
         "stock": "Price and stock unverified",
         "relevance": 100,
         "value_score": 62.65,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 20.58,
         "regular_price": 24.99,
@@ -611,7 +611,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 82.86,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 55.92,
         "regular_price": 89.99,
@@ -746,7 +746,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 95,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 39.98,
         "regular_price": 129.97,
@@ -783,7 +783,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 75.66,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 27.57,
         "regular_price": 39.76,
@@ -820,7 +820,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 78.67,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 33.16,
         "regular_price": 49.99,
@@ -955,7 +955,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 82.27000000000001,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 206.99,
         "regular_price": 329.99,
@@ -992,7 +992,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 74.01,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 48.24,
         "regular_price": 67.95,
@@ -1126,7 +1126,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 69.96000000000001,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 17.08,
         "regular_price": 22.76,
@@ -1261,7 +1261,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 66.01,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 19.74,
         "regular_price": 24.99,
@@ -1298,7 +1298,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 88.93,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 14.0,
         "regular_price": 24.97,
@@ -1384,7 +1384,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 61.269999999999996,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 22.6,
         "regular_price": 26.99,
@@ -1567,7 +1567,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 70.82,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 19.51,
         "regular_price": 26.3,
@@ -1604,7 +1604,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 85.71000000000001,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 17.77,
         "regular_price": 29.97,
@@ -1739,7 +1739,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 69.69,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 33.88,
         "regular_price": 44.99,
@@ -1776,7 +1776,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 79.18,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 23.03,
         "regular_price": 34.99,
@@ -1862,7 +1862,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 77.95,
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "kind": "Deal lead",
         "price": 46.93,
         "regular_price": 69.99,
@@ -1940,7 +1940,7 @@
       "title": "ASUS TUF Gaming F16 16\" Gaming Laptop - Mecha Grey (Intel Core 5 205H/16GB RAM/512GB SSD/GeForce RTX 3050/Win11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-tuf-gaming-f16-16-gaming-laptop-mecha-grey-intel-core-5-205h-16gb-ram-512gb-ssd-geforce-rtx-3050-win11/19872487",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1962,7 +1962,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19872487:as listed",
@@ -1982,7 +1982,7 @@
       "title": "ASUS V500 Mini Tower Desktop PC (AMD Ryzen 5 220/16GB RAM/512GB SSD/Windows 11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-v500-mini-tower-desktop-pc-amd-ryzen-5-220-16gb-ram-512gb-ssd-windows-11/19901749",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2004,7 +2004,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19901749:as listed",
@@ -2024,7 +2024,7 @@
       "title": "Samsung Galaxy Tab A11+ (Plus) 11-inch 128GB, Wi-Fi, 6GB RAM, MediaTek MT8775 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-galaxy-tab-a11-plus-11-inch-128gb-wi-fi-6gb-ram-mediatek-mt8775-grey/19489188",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2046,7 +2046,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19489188:as listed",
@@ -2066,7 +2066,7 @@
       "title": "Lenovo Tab One 8.7-inch 64GB, Wi-Fi, 4GB RAM, MediaTek Helio G85 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/lenovo-tab-one-8-7-inch-64gb-wi-fi-4gb-ram-mediatek-helio-g85-grey/19196736",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2088,7 +2088,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19196736:as listed",
@@ -2108,7 +2108,7 @@
       "title": "Insignia 15.6\" FHD IPS LED Portable Monitor (NS-156PM-C) - USB-C - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/insignia-15-6-fhd-ips-led-portable-monitor-ns-156pm-c-usb-c-only-at-best-buy/19823975",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2130,7 +2130,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19823975:as listed",
@@ -2150,7 +2150,7 @@
       "title": "Beats By Dr. Dre Studio Pro Over-Ear Noise Cancelling Bluetooth Headphones - Khaki - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2172,7 +2172,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19979327:as listed",
@@ -2192,7 +2192,7 @@
       "title": "Roku 32\" R2 Select Series 720p HD Dolby Atmos LED Roku OS Smart TV (32R2E5CA) - 2026 - Great for Streaming",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/roku-32-r2-select-series-720p-hd-dolby-atmos-led-roku-os-smart-tv-32r2e5ca-2026-great-for-streaming/19948702",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2214,7 +2214,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19948702:as listed",
@@ -2234,7 +2234,7 @@
       "title": "Turtle Beach Stealth Pro Multiplatform Wireless Noise-Cancelling Gaming Headset - Dual Batteries for Xbox Series X|S / Xbox One / PC / PS4 / PS5 / Nintendo Switch - Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/turtle-beach-stealth-pro-multiplatform-wireless-noise-cancelling-gaming-headset-dual-batteries-for-xbox-series-xs-xbox-one-pc-ps4-ps5-nintendo-switch-black/16923816",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2256,7 +2256,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:16923816:as listed",
@@ -2276,7 +2276,7 @@
       "title": "Vivitar VES124 44MP 3x Zoom Digital Camera - White - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/vivitar-ves124-44mp-3x-zoom-digital-camera-white-only-at-best-buy/18390576",
-      "published": "2026-12-03T11:37:17.746327+00:00",
+      "published": "2026-12-03T11:39:23.049812+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2298,7 +2298,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T11:37:17.746327+00:00",
+        "observed_at": "2026-12-03T11:39:23.049812+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:18390576:as listed",
@@ -2315,8 +2315,8 @@
     }
   ],
   "warnings": [
-    "6 of 48 news feeds unavailable; coverage may be incomplete.",
-    "2 deal sources unavailable; unverified offers are leads only."
+    "1 of 48 news feeds unavailable; coverage may be incomplete.",
+    "1 deal sources unavailable; unverified offers are leads only."
   ],
   "groups": {
     "个人生活": [
@@ -2367,13 +2367,12 @@
     "global": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
   },
   "deal_status": {
-    "observed_skus": 549,
-    "history_skus": 652,
-    "sources_ok": 55,
+    "observed_skus": 550,
+    "history_skus": 653,
+    "sources_ok": 56,
     "sources_total": 57,
     "errors": [
-      "r/bapcsalescanada: HTTPError 404",
-      "Canadian PC deals: HTTPError 429"
+      "r/bapcsalescanada: HTTPError 404"
     ],
     "source_results": [
       {
@@ -2415,14 +2414,14 @@
       {
         "name": "Canadian PC deals",
         "kind": "search",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 11
       },
       {
         "name": "Canadian retailer deals",
         "kind": "search",
         "ok": true,
-        "items": 38
+        "items": 32
       },
       {
         "name": "gaming laptop",
@@ -2739,12 +2738,12 @@
       ]
     },
     "price_database": {
-      "observed_listings": 607,
-      "tracked_listings": 652,
-      "price_points": 652,
+      "observed_listings": 608,
+      "tracked_listings": 653,
+      "price_points": 653,
       "days": 1,
       "by_source": {
-        "Best Buy Canada": 549,
+        "Best Buy Canada": 550,
         "RedFlagDeals": 3,
         "DealCanuck": 26,
         "Costco Canada": 22,
