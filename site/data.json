@@ -1,11 +1,11 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-03T15:23:24.677070+00:00",
+  "updated_at": "2026-12-03T15:28:41.763844+00:00",
   "gold": {
-    "cny_g": 808.12,
-    "usd_oz": 3765.580078,
+    "cny_g": 806.28,
+    "usd_oz": 3757.01001,
     "fx": 6.674984,
-    "as_of": "2026-12-03T15:22:19.683Z",
+    "as_of": "2026-12-03T15:28:19.091Z",
     "stale": false,
     "history_points": [
       [
@@ -1027,15 +1027,15 @@
     ],
     "changes": {
       "1d": {
-        "pct": 2.552,
+        "pct": 2.318,
         "date": "2026-12-02"
       },
       "1m": {
-        "pct": -4.367,
+        "pct": -4.585,
         "date": "2026-11-03"
       },
       "1y": {
-        "pct": -15.916,
+        "pct": -16.108,
         "date": "2025-12-03"
       }
     },
@@ -3168,7 +3168,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
       "published": "2026-12-03T02:10:36+00:00",
-      "score": 74.45,
+      "score": 74.44,
       "aggregated": false
     },
     {
@@ -3177,7 +3177,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
       "published": "2026-12-03T01:44:59+00:00",
-      "score": 74.39,
+      "score": 74.38,
       "aggregated": false
     },
     {
@@ -3186,7 +3186,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZUpoYXpqYVBJZnNHbmRqbzVDNFRPOXJWWElIZlh0UVFkbGg1V2hTbUY4WFBNUEhZLTk5bnQ2amhhSDR1dl9VZnlhQXVOZl8tV0FldlR5amRWTEtIU0lVZVBDdlZWU2F1eF9WOTAtWU1MWThwWmN3VlB2aWZxTlh4WTdJam95bkR4eWY5Zy1wUmhVM25CUUxZbmdldGhadXJ4cnJuYTRFNlR2N05GRzNmUWotdUZZazU5c1gyc1FDb3hwMFA0ZVI4?oc=5",
       "published": "2026-12-03T06:08:00+00:00",
-      "score": 74.24,
+      "score": 74.23,
       "aggregated": true
     },
     {
@@ -3195,7 +3195,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
       "published": "2026-12-03T00:04:00+00:00",
-      "score": 73.48,
+      "score": 73.47,
       "aggregated": true
     },
     {
@@ -3204,7 +3204,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aMm5PbzdGV3AwcHByckRsTllYS3Z1aU5YX090MWdfNk1MM2FJYXdCb0xoM3puSFQwX2d0d0I3azFIblQ4RTd5cklUVHVkWG9lYmJiTDBVTTZxUQ?oc=5",
       "published": "2026-12-02T13:03:25+00:00",
-      "score": 72.91,
+      "score": 72.9,
       "aggregated": true
     },
     {
@@ -3213,7 +3213,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/are-you-using-the-right-form-for-your-canadian-citizenship-by-descent-application-1283062.html",
       "published": "2026-12-03T11:00:57+00:00",
-      "score": 72.5,
+      "score": 72.49,
       "aggregated": false
     },
     {
@@ -3222,7 +3222,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPY3ltVF9iZlNJc0lmVk1uZ0xCa0VVR2JNd0xBUFNpRDFoRmdvaVBoU1pvbnB4ZDhXRnFVZUp3Wl83RHdEY1VmQ2R0QmxzSmNxZDZJMVR3SUZzQU1LbVlkNkltNjdiQUdVUG9WMFk1STBuLTJGMWJhQ095TGNKQk9mOFlQaXBxV2tydlJZYmMxYkZ1TGFMS1R5dHRScVdnYW9uNllFZHpNclFnUVNCaGlZ?oc=5",
       "published": "2026-12-01T19:02:05+00:00",
-      "score": 71.46,
+      "score": 71.44,
       "aggregated": true
     },
     {
@@ -3231,7 +3231,7 @@
       "source": "CBC",
       "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
       "published": "2026-12-02T17:55:16+00:00",
-      "score": 71.42,
+      "score": 71.41,
       "aggregated": false
     },
     {
@@ -3240,7 +3240,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONEhidDlxd0czWDVBVmxKSG9fZ2NDN1c0ellEMW1hREYyRnR0Vm5vN0N6ZUdwTm10ZndNWXBPblp6RExtY1R1cVJ2V3g2VTRESFp4dTJ0UU9BLU83ZGxBMk82dGF3S3ZpZ3N1ZWw0ck5PSDdoYXBtcEx5YllUMVQtdll2WFI3dVJkZkNQV1JROGEtdHJnQVE2azNTRmM4dGtYRnBTdlE5Yk80aU9F?oc=5",
       "published": "2026-12-03T14:33:15+00:00",
-      "score": 71.3,
+      "score": 71.28,
       "aggregated": true
     },
     {
@@ -3249,7 +3249,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcWR4ck5mUkVkbHY1cG1RZ1dzTG5JRV9xX3RseE9BQThTNi1ucTJpazJXVHJCTFhGczdScGJXZFh5YVlENU00RldVODhzVGROcVQwbzR5dzMya2txZTRPblNjOHZ6aU11U2hyUldIZjVUdXd1aHgtbDkwZkFQQ3ZpQmpUUHo5UXBSdjAyd0FQaC10ZVhYd01rNnJRT2tOQnZvSm54TWtIZGFIRDJPU1pKY0h5S2owQQ?oc=5",
       "published": "2026-12-03T13:54:58+00:00",
-      "score": 71.22,
+      "score": 71.2,
       "aggregated": true
     },
     {
@@ -3258,7 +3258,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
       "published": "2026-12-03T00:24:00+00:00",
-      "score": 71.13,
+      "score": 71.12,
       "aggregated": true
     },
     {
@@ -3267,7 +3267,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWFKNjJjd255a0FIT09PUTdRV3pMMDMtT2lSLWprLVBYQXlfaGRXUE5WUUx5cU5renBvWHJ1Q0ZRMWpaUjRMSl9YMXRCLTNoWWI3emZ4TmlxU1kyMVYwUThQMzBkYzg2MkNpam1Nem4tcDJaTFN4ajRtdi1telpXdmo1RkswQkItdXZnLUFGT002azNEQlhaaUNpN0tNbGlFYlNabl9qRDBjbUNfUDBuaw?oc=5",
       "published": "2026-12-03T10:02:53+00:00",
-      "score": 70.73,
+      "score": 70.72,
       "aggregated": true
     },
     {
@@ -3276,7 +3276,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNM3ZWN2x0cnhJZ19uTkhqMVE2cjNkdnJZbVFzVHhhRnhXemoxRzE0dFZBT0pld1RNS3J6dS1RSTEwVGluTldycnk4SndSQzhDTUNoUGY2MHFrcWx4MWtuRFdkZmIwSXA1UzExTzhwVmNIY0ZJbmNMMExWQ0hNVk1mVnpPUWNZckdJWE1NaU1vU2J1WGpXdEtrUm9lM0NsanZjZk5sTlRR?oc=5",
       "published": "2026-12-03T14:20:36+00:00",
-      "score": 70.62,
+      "score": 70.61,
       "aggregated": true
     },
     {
@@ -3285,7 +3285,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEpjYm5mODhDZ1hjcnRRWmxISmpKMkRjQTY0emhJeXRTaXJNUW1vTjN1eUlvQ1U3T1RmYzBjem9jWU9LZjl3T0N2dWJ0M0ZfODlYUW4waUQ2dnR6S1pKM29waFExUEV2MmFtRWs4eEdaV25CYm5MVWl5V3BOcTJrbFVwZlZ1eUVCRnNBVHZwb3JwMld2d3MtZ005V2Ztb0lvMFNPcDkyYnFBUUFVc3hrZ3h0d3JzN29HcVVF?oc=5",
       "published": "2026-12-02T17:49:03+00:00",
-      "score": 70.3,
+      "score": 70.29,
       "aggregated": true
     },
     {
@@ -3294,7 +3294,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMU5qOHk2SkFPSEYtcGdET1RkNmlIVXVMLVI5Z29NRU9iT0NiVC05ejBGU2NydzRhVkxENDQ1VFdJVk1lY0pGd19VZmRqUjNDamVxckpsbTA0MDJzNHo2YWM0a19NS2xxc2lzMjVqbC0xVTlyeFdfakh5aVV3eVJla1VWY1hoRXdGS3k4aFl5UnRBa1p5MjRsWGUyNG5semFjNVM1aHczdmVpV2ozczMxeW85QV9VUQ?oc=5",
       "published": "2026-12-03T02:25:00+00:00",
-      "score": 69.78,
+      "score": 69.77,
       "aggregated": true
     },
     {
@@ -3303,7 +3303,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaG1hQnNCYnJ5d3Z2LVNnMS1XaFRIVG9PMlJOa3ZCRFF1bjJjbWUwcllpM2pPY0tBTzB5RTE5LWNWZ1c0VzlQSUgyX1FKVjVIR2VDWlFfalAtVW9wV25CazN0NjVGQWlmbnE2SjBKMTAyVGtPem92VUdJVlppNTBvMlpTY2lxSm9QdWRVamV2Tl9xblE0VGptMXdUOTVNRzQ4clBUdmphMVJCOTRzb3MtSFpTZUZfeHdURjJvUW9n?oc=5",
       "published": "2026-12-03T12:00:00+00:00",
-      "score": 69.53,
+      "score": 69.52,
       "aggregated": true
     },
     {
@@ -3312,7 +3312,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
       "published": "2026-12-02T22:54:05+00:00",
-      "score": 69.34,
+      "score": 69.33,
       "aggregated": true
     },
     {
@@ -3321,7 +3321,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:18:30+00:00",
-      "score": 69.21,
+      "score": 69.2,
       "aggregated": false
     },
     {
@@ -3330,7 +3330,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPS3VWZFBjbWtjZzl2SnUtVzlLVi1JMmpCb1BUWnFOb21wSUtrcV94c242bHc2UkJWdHU3QTBicGtZeHRXLTVOZzN3dDJkVVIwdXhKRVduWjNlVUh6cHhUSkttR1lkc0dGU2N5dkl6NGlxajFzTXBMOFM2NzJCQk9tR3l5Ykp5NFdfZnlvVUdfWmVyWXBFSkpobTNJX2d5dw?oc=5",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 69.13,
+      "score": 69.12,
       "aggregated": true
     },
     {
@@ -3339,7 +3339,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QjRVUEc2RHNKWkY2cGROZmlUUlduLWdYUTlIM1FhU0RJTjZKZ2F6OFVDS05NRTJOSktlektuRjRIaVY5Sk9iX3prbmQ1QXo3bzliYU9LUlNNUQ?oc=5",
       "published": "2026-12-03T08:06:27+00:00",
-      "score": 69.04,
+      "score": 69.03,
       "aggregated": true
     },
     {
@@ -3348,7 +3348,7 @@
       "source": "AP News",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU3RWTHk0aGZNcmY2UlVnWDN5anYtY0VyZW4wVU15SW0zY2hwRGNFWS1qOHJwcnZoNnJUV2RPOTBSLW50b0xjdkdoTTRaaE1fNXR2b2RVSzVYbWN0dGZUQ3llWFlWQ085OXU0dUNIVnBSRUxBVE13RnlRa1lCS2hKdmt1dDFTSEtQRWtLT25SdnpSLVJPNHJGUXRvSUNtdw?oc=5",
       "published": "2026-12-03T02:51:00+00:00",
-      "score": 69.03,
+      "score": 69.02,
       "aggregated": true
     },
     {
@@ -3357,7 +3357,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T05:14:35+00:00",
-      "score": 68.58,
+      "score": 68.57,
       "aggregated": false
     },
     {
@@ -3366,7 +3366,7 @@
       "source": "TRREB",
       "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 68.28,
+      "score": 68.27,
       "aggregated": false
     },
     {
@@ -3375,7 +3375,7 @@
       "source": "CBC Toronto",
       "url": "https://www.cbc.ca/news/canada/london/higher-cost-of-everything-forcing-exes-to-live-together-post-breakup-and-divorce-9.7445260?cmp=rss",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 67.58,
+      "score": 67.57,
       "aggregated": false
     },
     {
@@ -3384,7 +3384,7 @@
       "source": "CBC Toronto",
       "url": "https://www.cbc.ca/news/canada/toronto/landlord-tenant-rental-housing-bad-tenant-9.7445342?cmp=rss",
       "published": "2026-12-03T09:00:00+00:00",
-      "score": 67.45,
+      "score": 67.44,
       "aggregated": false
     },
     {
@@ -3393,7 +3393,7 @@
       "source": "BBC Health",
       "url": "https://www.bbc.co.uk/news/articles/cqj3kv0ym4jgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:39:32+00:00",
-      "score": 66.71,
+      "score": 66.7,
       "aggregated": false
     },
     {
@@ -3402,7 +3402,7 @@
       "source": "BBC US & Canada",
       "url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T03:46:06+00:00",
-      "score": 66.65,
+      "score": 66.64,
       "aggregated": false
     },
     {
@@ -3411,7 +3411,7 @@
       "source": "Canada.ca",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQUtvc09pOWlaMDNsWi1Mdl9STldMQi1wZUtHSFVvSHlnV2ZDVlVBc04wbktSM3A0UHUtSXZkZXJrU2I0SlAxUmRJUS1aYzhsZXdJU0lsMTdxYk5SUEc3YnJ6VFFWclpLRndUWXo1UlN6c2owNE1PNkU2Q3R5VUhDenVCdmlndTJxRDNxQU5JeGF1eDN5aG1SMDhqdkV5RHRjN19zZFNWa0hFZnpKQU4yOU01UlZ5WVRKOTBGWlFKaE8?oc=5",
       "published": "2026-12-02T11:33:40+00:00",
-      "score": 66.32,
+      "score": 66.31,
       "aggregated": true
     },
     {
@@ -3420,7 +3420,7 @@
       "source": "Phys.org",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZOFNXVDUxMGtlRWxIZllpYU84OGhkUnhqTFA3U0M2T1U4MnhpaWNBemdzd1ZxOF9VNHd5cVZYNDZ2Vmp0UXRrNHoydmpXX3Q0anhnaWZHbWdsR25HNk1tNTJnSE5uM0xodTNNejBn?oc=5",
       "published": "2026-12-01T21:50:01+00:00",
-      "score": 63.81,
+      "score": 63.79,
       "aggregated": true
     },
     {
@@ -3429,7 +3429,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DX1hIUDJDal9IN1JQdmJzU2w2VXZaaHJMRXYwRV93ZTN2V0hPXzlnVHQxY2FiLXdOQ3RUSjBLbmFPNkJPb09PTmsyUDNaSmhONU5v?oc=5",
       "published": "2026-12-02T03:40:02+00:00",
-      "score": 63.53,
+      "score": 63.52,
       "aggregated": true
     },
     {
@@ -3438,7 +3438,7 @@
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fVkFIVWRpTjFKYmhibXFTTnJIZjllVEtGRGdQZW5CTFJVNkVKLVBzbDB2TXRTNTUybVU5d3hqMHJWbXYwTlY2eFhKdlJ1VG1lMnctYzNWUVRmM2M?oc=5",
       "published": "2026-12-02T15:18:20+00:00",
-      "score": 62.94,
+      "score": 62.93,
       "aggregated": true
     },
     {
@@ -3447,7 +3447,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9CS2lJNlA4OWRvTUJ4VXJRTkRSTzJYWVd3V0YtYWRCaVRaMjMzQ3hzQlZtYnN0NkNVT3JZUzh1cUVSN01oSzg2VUM5LUlMOEQ3RTVTRkJ5V3B3dUdwVkE?oc=5",
       "published": "2026-12-03T13:39:43+00:00",
-      "score": 61.53,
+      "score": 61.52,
       "aggregated": true
     },
     {
@@ -3456,7 +3456,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T09:49:12+00:00",
-      "score": 60.2,
+      "score": 60.19,
       "aggregated": false
     },
     {
@@ -3465,7 +3465,7 @@
       "source": "AP News",
       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSWY5OE0zclBHOURhM29wZWJkUFZpZEY2RFRqeE1TVnEwMlJJOGlRcjJTRFVKazJzRFpFQUJQYUVZZ2pQMG1XdWJZSFljRk1NMnZuTzB4VkxEZVZzTERIUFZOa2pPZGFxVkkwZUQyUHFmWExmUGpIVXB6YnpJcU5xY1E5TE5iODgwRFdlRXJoQUVhLXBKa05SMDgyR3pzV0dzZDlReE9WNDR3cC1nUTN6Wnhad3FqMXRnaHl4akk5TlR2OXBOMEppN2JaWm4tc0lq?oc=5",
       "published": "2026-12-03T14:56:00+00:00",
-      "score": 58.29,
+      "score": 58.28,
       "aggregated": true
     },
     {
@@ -5494,7 +5494,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 70.01,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "kind": "Deal lead",
         "price": 2024.0,
         "regular_price": 2699.0,
@@ -5569,45 +5569,70 @@
     },
     {
       "category": "消费折扣",
-      "title": "DJI Mini 5 Pro Fly More drone bundle",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:27:16+00:00",
-      "score": 74.57,
+      "title": "WYZE Cam v4 (Latest Model), 2.5K AI Security Camera, Indoor/Outdoor Cameras for Home Security, Vibrant Color Night Vision, No Subscription Required, Free Expert Help, White",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/37565",
+      "published": "2026-12-03T15:16:46+00:00",
+      "score": 78.9,
       "aggregated": false,
       "deal": {
-        "price": 999.99,
-        "regular_price": 1199.99,
-        "saving_cad": 200.0,
-        "merchant_discount_pct": 16.67,
-        "currency": "CAD",
-        "product_category": "Cameras & Drones",
-        "retailer": "Costco Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
         "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:27:16+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 1432121; reference C$1199.99, sale C$999.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only; limit 5 per member. Price from dated indexed source; live checkout and stock not verified.",
-        "location": "Ontario warehouse",
-        "sku": "1432121",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only; limit 5 per member",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 61.66680555671297,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:b02bf452ced39baa7742997aa6acf383",
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 95,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
+        "kind": "Deal lead",
+        "price": 24.09,
+        "regular_price": 89.99,
+        "saving_cad": 65.9,
+        "currency": "CAD",
+        "merchant_discount_pct": 73.23,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Cameras & Drones",
+        "history_key": "listing:c17f6f087fe41362b4ca2684969ae9ee",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            999.99
+            24.09
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "DREO Space Heater, Portable Electric Heaters for Indoor Use with Thermostat",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/36436",
+      "published": "2026-12-03T15:16:46+00:00",
+      "score": 72.13,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 67.91,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
+        "kind": "Deal lead",
+        "price": 50.1,
+        "regular_price": 64.99,
+        "saving_cad": 14.89,
+        "currency": "CAD",
+        "merchant_discount_pct": 22.91,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Smart Home & Networking",
+        "history_key": "listing:95ceea78bcf4f62b1f5333b6db262c72",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            50.1
           ]
         ],
         "history_status": "First observation",
@@ -5715,33 +5740,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Adjustable Laptop Stand for Desk, Metal Foldable Laptop Riser",
+      "title": "Anker Power Strip with 2100J Surge Protector, Outlet Extender, 20W, 12 AC",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/40754",
-      "published": "2026-12-03T15:17:20+00:00",
-      "score": 76.81,
+      "url": "https://dealcanuck.ca/deals/42743",
+      "published": "2026-12-03T15:17:08+00:00",
+      "score": 74.82,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
-        "relevance": 100,
-        "value_score": 62.65,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "relevance": 85,
+        "value_score": 78.67,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "kind": "Deal lead",
-        "price": 20.58,
-        "regular_price": 24.99,
-        "saving_cad": 4.41,
+        "price": 33.16,
+        "regular_price": 49.99,
+        "saving_cad": 16.83,
         "currency": "CAD",
-        "merchant_discount_pct": 17.65,
+        "merchant_discount_pct": 33.67,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Monitors & Accessories",
-        "history_key": "listing:dcb7b638a89b01d9bb94c8e67ebcd6cd",
+        "history_key": "listing:39ba1870034bf655dffe08085ed6a698",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            20.58
+            33.16
           ]
         ],
         "history_status": "First observation",
@@ -5801,17 +5826,17 @@
     },
     {
       "category": "消费折扣",
-      "title": "DJI Osmo Pocket 3 action camera bundle with 256GB SD card",
+      "title": "DJI Mini 5 Pro Fly More drone bundle",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
       "published": "2026-12-03T11:27:16+00:00",
-      "score": 74.21,
+      "score": 74.57,
       "aggregated": false,
       "deal": {
-        "price": 499.99,
-        "regular_price": 589.99,
-        "saving_cad": 90.0,
-        "merchant_discount_pct": 15.25,
+        "price": 999.99,
+        "regular_price": 1199.99,
+        "saving_cad": 200.0,
+        "merchant_discount_pct": 16.67,
         "currency": "CAD",
         "product_category": "Cameras & Drones",
         "retailer": "Costco Canada",
@@ -5821,9 +5846,9 @@
         "kind": "ChatGPT search",
         "observed_at": "2026-12-03T11:27:16+00:00",
         "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 1431001; reference C$589.99, sale C$499.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only; limit 5 per member. Price from dated indexed source; live checkout and stock not verified.",
+        "evidence": "Official indexed Canadian promotion: item 1432121; reference C$1199.99, sale C$999.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only; limit 5 per member. Price from dated indexed source; live checkout and stock not verified.",
         "location": "Ontario warehouse",
-        "sku": "1431001",
+        "sku": "1432121",
         "gtin": null,
         "source_type": "official_promotion",
         "offer_terms": "Members only; limit 5 per member",
@@ -5831,15 +5856,15 @@
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 60.254495838912526,
+        "value_score": 61.66680555671297,
         "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:1359d3eaead7a01c94a260ccdf2565ac",
+        "history_key": "listing:b02bf452ced39baa7742997aa6acf383",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            499.99
+            999.99
           ]
         ],
         "history_status": "First observation",
@@ -5899,33 +5924,45 @@
     },
     {
       "category": "消费折扣",
-      "title": "BAGAIL 8 Set Packing Cubes Luggage Packing Organizers for Travel Accessories",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28626",
-      "published": "2026-12-03T15:17:09+00:00",
-      "score": 72.85,
+      "title": "Buffalo men's full-zip sweater",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.88,
       "aggregated": false,
       "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 70.82,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 19.51,
-        "regular_price": 26.3,
-        "saving_cad": 6.79,
+        "price": 19.99,
+        "regular_price": 26.99,
+        "saving_cad": 7.0,
+        "merchant_discount_pct": 25.94,
         "currency": "CAD",
-        "merchant_discount_pct": 25.82,
-        "price_basis": "Source-reported deal-page amounts",
         "product_category": "Home & Everyday Essentials",
-        "history_key": "listing:50ed87f7a16a0a06744e1b6d8fced029",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 1903425-9, C$26.99 reference and C$19.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "1903425-9",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 70.93553167839941,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:d2fb817a8a6f495af0623baef211f84f",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            19.51
+            19.99
           ]
         ],
         "history_status": "First observation",
@@ -5936,33 +5973,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "HUANUO FlowLift™ Pro Dual Monitor Arm for 13-32 Inch Screens, MechaSpring Dual Monitor Mount, Tilt/Swivel/Rotation, C-Clamp/Grommet Base",
+      "title": "VOLTASK Cordless Snow Shovel, 24V | 13-Inch | 4-Ah Cordless Snow Blower, Battery Snow Blower with Directional Plate & Adjustable Front Handle (4-Ah Battery & Quick Charger Included)",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/32387",
-      "published": "2026-12-03T15:17:18+00:00",
-      "score": 75.87,
+      "url": "https://dealcanuck.ca/deals/39631",
+      "published": "2026-12-03T15:16:58+00:00",
+      "score": 72.71,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 82.86,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "value_score": 70.24,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "kind": "Deal lead",
-        "price": 55.92,
-        "regular_price": 89.99,
-        "saving_cad": 34.07,
+        "price": 132.6,
+        "regular_price": 177.36,
+        "saving_cad": 44.76,
         "currency": "CAD",
-        "merchant_discount_pct": 37.86,
+        "merchant_discount_pct": 25.24,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Monitors & Accessories",
-        "history_key": "listing:e7a2a624e553e476ab81a03fd9f9f6aa",
+        "history_key": "listing:ded38df411fe809748cf89736f965835",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            55.92
+            132.6
           ]
         ],
         "history_status": "First observation",
@@ -6022,6 +6059,55 @@
     },
     {
       "category": "消费折扣",
+      "title": "DJI Osmo Pocket 3 action camera bundle with 256GB SD card",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 74.21,
+      "aggregated": false,
+      "deal": {
+        "price": 499.99,
+        "regular_price": 589.99,
+        "saving_cad": 90.0,
+        "merchant_discount_pct": 15.25,
+        "currency": "CAD",
+        "product_category": "Cameras & Drones",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 1431001; reference C$589.99, sale C$499.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only; limit 5 per member. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse",
+        "sku": "1431001",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only; limit 5 per member",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 60.254495838912526,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:1359d3eaead7a01c94a260ccdf2565ac",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            499.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "Tineco Litevak Wash Pro hard floor mop and vacuum cleaner",
       "source": "Walmart Canada",
       "url": "https://www.walmart.ca/en/ip/Tineco-Litevak-Wash-Pro/4EG6E9NZPNDV",
@@ -6070,33 +6156,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Casio F91W Series | Digital Watch | Water Resistant | LED Light | 1/100 SEC Stopwatch | Regular Time Keeping (HR, Min, SEC, PM, Date, Day) | Daily Alarm | Lightweight | 7 Year Battery",
+      "title": "BLACK+DECKER Steam Iron for Clothing with Smart Steam Technology",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28694",
-      "published": "2026-12-03T15:17:18+00:00",
-      "score": 72.03,
+      "url": "https://dealcanuck.ca/deals/28660",
+      "published": "2026-12-03T15:17:04+00:00",
+      "score": 73.02,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 67.5,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "value_score": 71.49,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "kind": "Deal lead",
-        "price": 26.31,
-        "regular_price": 33.95,
-        "saving_cad": 7.64,
+        "price": 19.84,
+        "regular_price": 26.99,
+        "saving_cad": 7.15,
         "currency": "CAD",
-        "merchant_discount_pct": 22.5,
+        "merchant_discount_pct": 26.49,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Home & Everyday Essentials",
-        "history_key": "listing:27bf4cb2844957be8b80ed93ea295e21",
+        "history_key": "listing:0811c79abdae1d0961a82a7335f29fe0",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            26.31
+            19.84
           ]
         ],
         "history_status": "First observation",
@@ -6107,33 +6193,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Anker Power Strip with 2100J Surge Protector, Outlet Extender, 20W, 12 AC",
+      "title": "Pipishell Full Motion TV Wall Mount for 26-74 inch TVs, up to 99lbs Max VESA 400x400mm, Wall Mount TV Bracket with Articulating Swivel Extension Tilting Leveling for LED LCD OLED 4K Flat Curved Screen",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/42743",
-      "published": "2026-12-03T15:17:08+00:00",
-      "score": 74.82,
+      "url": "https://dealcanuck.ca/deals/28518",
+      "published": "2026-12-03T15:16:42+00:00",
+      "score": 71.82,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 78.67,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "value_score": 66.7,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "kind": "Deal lead",
-        "price": 33.16,
+        "price": 39.14,
         "regular_price": 49.99,
-        "saving_cad": 16.83,
+        "saving_cad": 10.85,
         "currency": "CAD",
-        "merchant_discount_pct": 33.67,
+        "merchant_discount_pct": 21.7,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Monitors & Accessories",
-        "history_key": "listing:39ba1870034bf655dffe08085ed6a698",
+        "history_key": "listing:ebf854184d28bc2271c6a6aa477e9f08",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            33.16
+            39.14
           ]
         ],
         "history_status": "First observation",
@@ -6242,140 +6328,6 @@
     },
     {
       "category": "消费折扣",
-      "title": "Buffalo men's full-zip sweater",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.88,
-      "aggregated": false,
-      "deal": {
-        "price": 19.99,
-        "regular_price": 26.99,
-        "saving_cad": 7.0,
-        "merchant_discount_pct": 25.94,
-        "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Costco official indexed Ontario warehouse offer, item 1903425-9, C$26.99 reference and C$19.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
-        "location": "Ontario warehouse",
-        "sku": "1903425-9",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 70.93553167839941,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:d2fb817a8a6f495af0623baef211f84f",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            19.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "NOCO GENIUS2 2A 6/12V Smart Battery Charger, Trickle Charger & Maintainer",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/34954",
-      "published": "2026-12-03T15:17:12+00:00",
-      "score": 73.65,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 74.01,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 48.24,
-        "regular_price": 67.95,
-        "saving_cad": 19.71,
-        "currency": "CAD",
-        "merchant_discount_pct": 29.01,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Monitors & Accessories",
-        "history_key": "listing:7c3184a43a2be1cd911e3c50c9a9223f",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            48.24
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Hamilton Beach 50190C 10-speed smoothie blender",
-      "source": "Walmart Canada",
-      "url": "https://www.walmart.ca/en/ip/Hamilton-Beach-Smoothie-Blender-10-speed-stainless-steel-blades-50190C/6000207649967",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.68,
-      "aggregated": false,
-      "deal": {
-        "price": 29.94,
-        "regular_price": 39.98,
-        "saving_cad": 10.04,
-        "merchant_discount_pct": 25.11,
-        "currency": "CAD",
-        "product_category": "Kitchen & Appliances",
-        "retailer": "Walmart Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Public retailer page; ChatGPT search; source-reported reference price",
-        "evidence": "Today's Walmart rollback list and official product index match model 50190C and sale price. Reference C$39.98; current C$29.94. Indexed price; not live checkout.",
-        "location": "Online; confirm store",
-        "sku": "6000207649967",
-        "gtin": null,
-        "source_type": "product_page",
-        "offer_terms": "Verify price and stock",
-        "verification": "Source-reported retailer price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 70.11255627813907,
-        "history_key": "listing:5776e8435a84c8d99633fb3303be00f2",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            29.94
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
       "title": "Reflex women's trouser pants",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -6425,33 +6377,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Pipishell Full Motion TV Wall Mount for 13–43 inch TVs and Echo Show 21/15",
+      "title": "Magcubic Projector with WiFi 6 and Bluetooth 5.4, Mini Portable Projecteur with Auto Vertical Keystone, 4K Support, 200 ANSI, 180°Rotatable, Built-in Apps, Smart Projector for Outdoor Movie Bedroom",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28834",
-      "published": "2026-12-03T15:17:08+00:00",
-      "score": 72.42,
+      "url": "https://dealcanuck.ca/deals/30602",
+      "published": "2026-12-03T15:16:46+00:00",
+      "score": 71.65,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 69.08,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "value_score": 66.0,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "kind": "Deal lead",
-        "price": 17.28,
-        "regular_price": 22.76,
-        "saving_cad": 5.48,
+        "price": 55.29,
+        "regular_price": 69.99,
+        "saving_cad": 14.7,
         "currency": "CAD",
-        "merchant_discount_pct": 24.08,
+        "merchant_discount_pct": 21.0,
         "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Monitors & Accessories",
-        "history_key": "listing:d389923aed8dcd89fd5ec6db027c815f",
+        "product_category": "TV & Home Theatre",
+        "history_key": "listing:b05a4177c1d15e2b242fbf75f6c9d3fe",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            17.28
+            55.29
           ]
         ],
         "history_status": "First observation",
@@ -6462,45 +6414,44 @@
     },
     {
       "category": "消费折扣",
-      "title": "iRobot Roomba Plus 415 Robot Vacuum & Mop Combo",
-      "source": "Canadian Tire",
-      "url": "https://www.canadiantire.ca/en/cat/home/appliances/vacuum-cleaners/robot-vacuums-DC0000678.html",
-      "published": "2026-12-03T11:27:16+00:00",
-      "score": 77.54,
+      "title": "Hamilton Beach 50190C 10-speed smoothie blender",
+      "source": "Walmart Canada",
+      "url": "https://www.walmart.ca/en/ip/Hamilton-Beach-Smoothie-Blender-10-speed-stainless-steel-blades-50190C/6000207649967",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.68,
       "aggregated": false,
       "deal": {
-        "price": 499.99,
-        "regular_price": 699.99,
-        "saving_cad": 200.0,
-        "merchant_discount_pct": 28.57,
+        "price": 29.94,
+        "regular_price": 39.98,
+        "saving_cad": 10.04,
+        "merchant_discount_pct": 25.11,
         "currency": "CAD",
         "product_category": "Kitchen & Appliances",
-        "retailer": "Canadian Tire",
+        "retailer": "Walmart Canada",
         "stock": "Stock unverified",
         "condition": "new",
         "verified": false,
         "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:27:16+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 0437649; reference C$699.99, sale C$499.99, expires 2026-12-17T00:00:00-05:00 (exclusive). Check local store price and stock. Price from dated indexed source; live checkout and stock not verified.",
-        "location": "Store/location dependent",
-        "sku": "0437649",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Public retailer page; ChatGPT search; source-reported reference price",
+        "evidence": "Today's Walmart rollback list and official product index match model 50190C and sale price. Reference C$39.98; current C$29.94. Indexed price; not live checkout.",
+        "location": "Online; confirm store",
+        "sku": "6000207649967",
         "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Check local store price and stock",
-        "verification": "Indexed official promotion; check current price",
+        "source_type": "product_page",
+        "offer_terms": "Verify price and stock",
+        "verification": "Source-reported retailer price",
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 73.57183674052487,
-        "expires_at": "2026-12-17T00:00:00-05:00",
-        "history_key": "listing:ffbf0fd840ec590982cbfd835c3f9360",
+        "value_score": 70.11255627813907,
+        "history_key": "listing:5776e8435a84c8d99633fb3303be00f2",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            499.99
+            29.94
           ]
         ],
         "history_status": "First observation",
@@ -6560,119 +6511,45 @@
     },
     {
       "category": "消费折扣",
-      "title": "Apple 20W USB-C Power Adapter",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28548",
-      "published": "2026-12-03T15:17:12+00:00",
-      "score": 71.65,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 66.01,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 19.74,
-        "regular_price": 24.99,
-        "saving_cad": 5.25,
-        "currency": "CAD",
-        "merchant_discount_pct": 21.01,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Monitors & Accessories",
-        "history_key": "listing:d4706a97c92ad9f361d8efc6171cf1e2",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            19.74
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Starfrit 10-Cup Ceramic Rice Cooker, PFAS-Free Non-Stick, Grey",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/40697",
-      "published": "2026-12-03T15:17:16+00:00",
-      "score": 76.58,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 85.71000000000001,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 17.77,
-        "regular_price": 29.97,
-        "saving_cad": 12.2,
-        "currency": "CAD",
-        "merchant_discount_pct": 40.71,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Kitchen & Appliances",
-        "history_key": "listing:b8b2ff459b8e0cf4c5bcfd210771018d",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            17.77
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Sponge Towels Premium paper towels 12 x 106 sheets",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons?SOCID=post-2027-1123-P4W1-P4MVM",
+      "title": "iRobot Roomba Plus 415 Robot Vacuum & Mop Combo",
+      "source": "Canadian Tire",
+      "url": "https://www.canadiantire.ca/en/cat/home/appliances/vacuum-cleaners/robot-vacuums-DC0000678.html",
       "published": "2026-12-03T11:27:16+00:00",
-      "score": 75.76,
+      "score": 77.54,
       "aggregated": false,
       "deal": {
-        "price": 21.99,
-        "regular_price": 27.99,
-        "saving_cad": 6.0,
-        "merchant_discount_pct": 21.44,
+        "price": 499.99,
+        "regular_price": 699.99,
+        "saving_cad": 200.0,
+        "merchant_discount_pct": 28.57,
         "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
+        "product_category": "Kitchen & Appliances",
+        "retailer": "Canadian Tire",
         "stock": "Stock unverified",
         "condition": "new",
         "verified": false,
         "kind": "ChatGPT search",
         "observed_at": "2026-12-03T11:27:16+00:00",
         "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 1654338; reference C$27.99, sale C$21.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
-        "location": "Ontario warehouse offer; confirm region",
-        "sku": "1654338",
+        "evidence": "Official indexed Canadian promotion: item 0437649; reference C$699.99, sale C$499.99, expires 2026-12-17T00:00:00-05:00 (exclusive). Check local store price and stock. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Store/location dependent",
+        "sku": "0437649",
         "gtin": null,
         "source_type": "official_promotion",
-        "offer_terms": "Members only",
+        "offer_terms": "Check local store price and stock",
         "verification": "Indexed official promotion; check current price",
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 66.43622722400858,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:09c4e2880c43a1474663e3807d53e256",
+        "value_score": 73.57183674052487,
+        "expires_at": "2026-12-17T00:00:00-05:00",
+        "history_key": "listing:ffbf0fd840ec590982cbfd835c3f9360",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            21.99
+            499.99
           ]
         ],
         "history_status": "First observation",
@@ -6683,33 +6560,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Surge Protector Power Bar, Flat Plug Extension Cord with Multiple Outlets",
+      "title": "Rubbermaid Brilliance Glass Food Storage Containers with Lids, 9 Pack",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/30396",
-      "published": "2026-12-03T15:17:09+00:00",
-      "score": 70.47,
+      "url": "https://dealcanuck.ca/deals/37571",
+      "published": "2026-12-03T15:17:18+00:00",
+      "score": 71.92,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 61.269999999999996,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "value_score": 67.1,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "kind": "Deal lead",
-        "price": 22.6,
-        "regular_price": 26.99,
-        "saving_cad": 4.39,
+        "price": 85.68,
+        "regular_price": 109.99,
+        "saving_cad": 24.31,
         "currency": "CAD",
-        "merchant_discount_pct": 16.27,
+        "merchant_discount_pct": 22.1,
         "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Monitors & Accessories",
-        "history_key": "listing:457ff83fca869c949c2fd6bd6823d014",
+        "product_category": "Home & Everyday Essentials",
+        "history_key": "listing:4db22d0cdcf1c32c26dc032e9fd46972",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            22.6
+            85.68
           ]
         ],
         "history_status": "First observation",
@@ -6769,6 +6646,92 @@
     },
     {
       "category": "消费折扣",
+      "title": "Sponge Towels Premium paper towels 12 x 106 sheets",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons?SOCID=post-2027-1123-P4W1-P4MVM",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 75.76,
+      "aggregated": false,
+      "deal": {
+        "price": 21.99,
+        "regular_price": 27.99,
+        "saving_cad": 6.0,
+        "merchant_discount_pct": 21.44,
+        "currency": "CAD",
+        "product_category": "Home & Everyday Essentials",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 1654338; reference C$27.99, sale C$21.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse offer; confirm region",
+        "sku": "1654338",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 66.43622722400858,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:09c4e2880c43a1474663e3807d53e256",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            21.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "100% Pure Titanium Cutting Boards for Kitchen (S+M+L), Dishwasher Safe | Non-Toxic Titanium Cutting Board, Double-Sided Food Grade Cutting Board for Meat, Veggies & Charcuterie, Hygiene Durable",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/23079",
+      "published": "2026-12-03T15:20:15+00:00",
+      "score": 70.94,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 63.18,
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
+        "kind": "Deal lead",
+        "price": 89.99,
+        "regular_price": 109.99,
+        "saving_cad": 20.0,
+        "currency": "CAD",
+        "merchant_discount_pct": 18.18,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Kitchen & Appliances",
+        "history_key": "listing:9fb2cc16adfa6ffa62574f58a7549888",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            89.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "Tahari women's quarter zip sweatshirt",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -6808,43 +6771,6 @@
           [
             "2026-12-03",
             19.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Chefman 1L Electric Tea Kettle with LED Lights, Automatic Shut Off, Removable Lid, Boil-Dry Protection, Hot Water Electric Kettle Water Boiler, Electric Kettles for Boiling Water",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/40568",
-      "published": "2026-12-03T15:17:16+00:00",
-      "score": 74.94,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 79.18,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 23.03,
-        "regular_price": 34.99,
-        "saving_cad": 11.96,
-        "currency": "CAD",
-        "merchant_discount_pct": 34.18,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Kitchen & Appliances",
-        "history_key": "listing:a39b4a6f2a43c61d1996099b47457809",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            23.03
           ]
         ],
         "history_status": "First observation",
@@ -6904,43 +6830,6 @@
     },
     {
       "category": "消费折扣",
-      "title": "Cuisinart Toaster, Extra-Wide Slots, Stainless Steel, 4-Slice",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/40707",
-      "published": "2026-12-03T15:17:16+00:00",
-      "score": 74.64,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 77.95,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 46.93,
-        "regular_price": 69.99,
-        "saving_cad": 23.06,
-        "currency": "CAD",
-        "merchant_discount_pct": 32.95,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Kitchen & Appliances",
-        "history_key": "listing:699f5b2979ef62d566367af5e5149922",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            46.93
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
       "title": "Lazypants women's fleece pants",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -6990,158 +6879,10 @@
     },
     {
       "category": "消费折扣",
-      "title": "TRAVELISIMO Electric Lunch Box Food Heater, 100W 1.5L Portable Microwave 12V/24V/110V Heated Lunch Box for Men & Women, Stainless Steel Portable Food Warmer Lunch Box for Car/Truck/Office",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/41188",
-      "published": "2026-12-03T15:17:12+00:00",
-      "score": 72.78,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 70.53,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 37.23,
-        "regular_price": 49.99,
-        "saving_cad": 12.76,
-        "currency": "CAD",
-        "merchant_discount_pct": 25.53,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Kitchen & Appliances",
-        "history_key": "listing:0f79a44312ef2d332a3dbfff338be12b",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            37.23
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Rubbermaid Brilliance Glass Food Storage Containers with Lids, 9 Pack",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/37571",
-      "published": "2026-12-03T15:17:18+00:00",
-      "score": 71.92,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 67.1,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 85.68,
-        "regular_price": 109.99,
-        "saving_cad": 24.31,
-        "currency": "CAD",
-        "merchant_discount_pct": 22.1,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Home & Everyday Essentials",
-        "history_key": "listing:4db22d0cdcf1c32c26dc032e9fd46972",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            85.68
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Hamilton Beach Glass Electric Kettle, 1 L, 1500W Fast Boiling Water Boiler, Cordless, Soft Blue LED Light, Auto Shutoff & Boil-Dry Protection, BPA-Free, Compact Size (40930JC)",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28555",
-      "published": "2026-12-03T15:17:09+00:00",
-      "score": 71.66,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 66.05,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 19.73,
-        "regular_price": 24.99,
-        "saving_cad": 5.26,
-        "currency": "CAD",
-        "merchant_discount_pct": 21.05,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Kitchen & Appliances",
-        "history_key": "listing:0f29688db44032f95d65896e6cf66556",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            19.73
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Vileda EasyWring Spin Mop & Bucket Floor Cleaning System with Power Mop Head | Hands-Free Wringing Mop Bucket | Extendable Handle | Safe on All Floor Types| Mop Refill Removes Tough Dirt and Grime",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28515",
-      "published": "2026-12-03T15:17:09+00:00",
-      "score": 71.65,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 66.0,
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "kind": "Deal lead",
-        "price": 39.49,
-        "regular_price": 49.99,
-        "saving_cad": 10.5,
-        "currency": "CAD",
-        "merchant_discount_pct": 21.0,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Home & Everyday Essentials",
-        "history_key": "listing:82487ea3f8993cdd2a23137e9310167d",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            39.49
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
       "title": "ASUS TUF Gaming F16 16\" Gaming Laptop - Mecha Grey (Intel Core 5 205H/16GB RAM/512GB SSD/GeForce RTX 3050/Win11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-tuf-gaming-f16-16-gaming-laptop-mecha-grey-intel-core-5-205h-16gb-ram-512gb-ssd-geforce-rtx-3050-win11/19872487",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7163,7 +6904,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19872487:as listed",
@@ -7183,7 +6924,7 @@
       "title": "ASUS V500 Mini Tower Desktop PC (AMD Ryzen 5 220/16GB RAM/512GB SSD/Windows 11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-v500-mini-tower-desktop-pc-amd-ryzen-5-220-16gb-ram-512gb-ssd-windows-11/19901749",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7205,7 +6946,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19901749:as listed",
@@ -7225,7 +6966,7 @@
       "title": "Samsung Galaxy Tab A11+ (Plus) 11-inch 128GB, Wi-Fi, 6GB RAM, MediaTek MT8775 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-galaxy-tab-a11-plus-11-inch-128gb-wi-fi-6gb-ram-mediatek-mt8775-grey/19489188",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7247,7 +6988,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19489188:as listed",
@@ -7267,7 +7008,7 @@
       "title": "Lenovo Tab One 8.7-inch 64GB, Wi-Fi, 4GB RAM, MediaTek Helio G85 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/lenovo-tab-one-8-7-inch-64gb-wi-fi-4gb-ram-mediatek-helio-g85-grey/19196736",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7289,7 +7030,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19196736:as listed",
@@ -7309,7 +7050,7 @@
       "title": "Insignia 15.6\" FHD IPS LED Portable Monitor (NS-156PM-C) - USB-C - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/insignia-15-6-fhd-ips-led-portable-monitor-ns-156pm-c-usb-c-only-at-best-buy/19823975",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7331,7 +7072,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19823975:as listed",
@@ -7351,7 +7092,7 @@
       "title": "Beats By Dr. Dre Studio Pro Over-Ear Noise Cancelling Bluetooth Headphones - Khaki - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7373,7 +7114,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19979327:as listed",
@@ -7393,7 +7134,7 @@
       "title": "Roku 32\" R2 Select Series 720p HD Dolby Atmos LED Roku OS Smart TV (32R2E5CA) - 2026 - Great for Streaming",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/roku-32-r2-select-series-720p-hd-dolby-atmos-led-roku-os-smart-tv-32r2e5ca-2026-great-for-streaming/19948702",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7415,7 +7156,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19948702:as listed",
@@ -7435,7 +7176,7 @@
       "title": "Turtle Beach Stealth Pro Multiplatform Wireless Noise-Cancelling Gaming Headset - Dual Batteries for Xbox Series X|S / Xbox One / PC / PS4 / PS5 / Nintendo Switch - Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/turtle-beach-stealth-pro-multiplatform-wireless-noise-cancelling-gaming-headset-dual-batteries-for-xbox-series-xs-xbox-one-pc-ps4-ps5-nintendo-switch-black/16923816",
-      "published": "2026-12-03T15:23:24.677070+00:00",
+      "published": "2026-12-03T15:28:41.763844+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -7457,7 +7198,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
+        "observed_at": "2026-12-03T15:28:41.763844+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:16923816:as listed",
@@ -7465,48 +7206,6 @@
           [
             "2026-12-03",
             149.99
-          ]
-        ],
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Vivitar VES124 44MP 3x Zoom Digital Camera - White - Only at Best Buy",
-      "source": "Best Buy Canada",
-      "url": "https://www.bestbuy.ca/en-ca/product/vivitar-ves124-44mp-3x-zoom-digital-camera-white-only-at-best-buy/18390576",
-      "published": "2026-12-03T15:23:24.677070+00:00",
-      "score": 85.3,
-      "aggregated": false,
-      "deal": {
-        "observations": 1,
-        "prior_observations": 0,
-        "history_status": "First observation",
-        "verified": true,
-        "price": 44.99,
-        "regular_price": 69.99,
-        "saving_cad": 25.0,
-        "price_basis": "Retailer-reported reference price",
-        "product_category": "Cameras & Drones",
-        "merchant_discount_pct": 35.72,
-        "stock": "库存未知",
-        "condition": "as listed",
-        "sku": "18390576",
-        "gtin": null,
-        "seller": "Best Buy Canada",
-        "price_scope": "unknown",
-        "currency": "CAD",
-        "kind": "商家报价",
-        "observed_at": "2026-12-03T15:23:24.677070+00:00",
-        "relevance": 100,
-        "value_score": 64,
-        "history_key": "bestbuy-ca:18390576:as listed",
-        "history_points": [
-          [
-            "2026-12-03",
-            44.99
           ]
         ],
         "samples_30d": 0,
@@ -7567,8 +7266,8 @@
     "global": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
   },
   "deal_status": {
-    "observed_skus": 553,
-    "history_skus": 860,
+    "observed_skus": 554,
+    "history_skus": 865,
     "sources_ok": 68,
     "sources_total": 68,
     "errors": [],
@@ -7601,8 +7300,8 @@
         "items": 9,
         "price_candidates": 0,
         "rejected": {
-          "missing or ambiguous price pair": 4,
-          "ineligible title or category": 5
+          "ineligible title or category": 5,
+          "missing or ambiguous price pair": 4
         }
       },
       {
@@ -7630,9 +7329,9 @@
         "kind": "discover",
         "ok": true,
         "items": 50,
-        "price_candidates": 24,
+        "price_candidates": 25,
         "rejected": {
-          "ineligible title or category": 26
+          "ineligible title or category": 25
         }
       },
       {
@@ -7659,10 +7358,10 @@
         "name": "Canadian retailer deals",
         "kind": "search",
         "ok": true,
-        "items": 8,
+        "items": 9,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 7,
+          "ineligible title or category": 8,
           "missing or ambiguous price pair": 1
         }
       },
@@ -7741,11 +7440,11 @@
         "name": "Superstore grocery deals",
         "kind": "search",
         "ok": true,
-        "items": 5,
+        "items": 4,
         "price_candidates": 0,
         "rejected": {
           "missing or ambiguous price pair": 1,
-          "ineligible title or category": 4
+          "ineligible title or category": 3
         }
       },
       {
@@ -8057,8 +7756,8 @@
         "items": 24,
         "price_candidates": 1,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 15,
-          "invalid product data": 8
+          "no qualifying reference price or below preliminary threshold": 16,
+          "invalid product data": 7
         }
       },
       {
@@ -8387,14 +8086,14 @@
       ]
     },
     "price_database": {
-      "observed_listings": 640,
-      "tracked_listings": 860,
-      "price_points": 860,
+      "observed_listings": 642,
+      "tracked_listings": 865,
+      "price_points": 865,
       "days": 1,
       "by_source": {
-        "Best Buy Canada": 553,
+        "Best Buy Canada": 554,
+        "DealCanuck": 25,
         "Bidou": 26,
-        "DealCanuck": 24,
         "Costco Canada": 22,
         "Canadian Tire": 4,
         "Walmart Canada": 3,
@@ -8409,30 +8108,28 @@
     "diagnostics": {
       "version": 1,
       "sources": {
+        "DealCanuck": {
+          "candidates": 25,
+          "selected": 10,
+          "rejected": {
+            "discount <=15%": 15
+          },
+          "price_records": 25
+        },
         "Bidou": {
           "candidates": 26,
           "selected": 26,
           "rejected": {},
           "price_records": 26
         },
-        "DealCanuck": {
-          "candidates": 24,
-          "selected": 17,
-          "rejected": {
-            "discount <=15%": 4,
-            "product category cap": 3
-          },
-          "price_records": 24
-        },
         "Best Buy Canada": {
           "candidates": 336,
-          "selected": 9,
+          "selected": 8,
           "rejected": {
-            "Best Buy 20% cap": 230,
-            "discount <=15%": 18,
-            "product category cap": 79
+            "Best Buy 20% cap": 310,
+            "discount <=15%": 18
           },
-          "price_records": 553
+          "price_records": 554
         },
         "Costco Canada": {
           "candidates": 22,
@@ -8480,11 +8177,10 @@
       "retailers": {
         "Best Buy Canada": {
           "candidates": 336,
-          "selected": 9,
+          "selected": 8,
           "rejected": {
-            "Best Buy 20% cap": 230,
-            "discount <=15%": 18,
-            "product category cap": 79
+            "Best Buy 20% cap": 310,
+            "discount <=15%": 18
           }
         },
         "Amazon Canada": {
@@ -8648,11 +8344,10 @@
           "rejected": {}
         },
         "Unknown retailer": {
-          "candidates": 24,
-          "selected": 17,
+          "candidates": 25,
+          "selected": 10,
           "rejected": {
-            "discount <=15%": 4,
-            "product category cap": 3
+            "discount <=15%": 15
           }
         }
       },
@@ -8687,8 +8382,8 @@
           "items": 9,
           "price_candidates": 0,
           "rejected": {
-            "missing or ambiguous price pair": 4,
-            "ineligible title or category": 5
+            "ineligible title or category": 5,
+            "missing or ambiguous price pair": 4
           },
           "selected": 0,
           "selection_rejected": {}
@@ -8722,14 +8417,13 @@
           "kind": "discover",
           "ok": true,
           "items": 50,
-          "price_candidates": 24,
+          "price_candidates": 25,
           "rejected": {
-            "ineligible title or category": 26
+            "ineligible title or category": 25
           },
-          "selected": 17,
+          "selected": 10,
           "selection_rejected": {
-            "discount <=15%": 4,
-            "product category cap": 3
+            "discount <=15%": 15
           }
         },
         {
@@ -8760,10 +8454,10 @@
           "name": "Canadian retailer deals",
           "kind": "search",
           "ok": true,
-          "items": 8,
+          "items": 9,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 7,
+            "ineligible title or category": 8,
             "missing or ambiguous price pair": 1
           },
           "selected": 0,
@@ -8858,11 +8552,11 @@
           "name": "Superstore grocery deals",
           "kind": "search",
           "ok": true,
-          "items": 5,
+          "items": 4,
           "price_candidates": 0,
           "rejected": {
             "missing or ambiguous price pair": 1,
-            "ineligible title or category": 4
+            "ineligible title or category": 3
           },
           "selected": 0,
           "selection_rejected": {}
@@ -8965,7 +8659,7 @@
           "Walmart Canada"
         ]
       },
-      "selected": 89,
+      "selected": 81,
       "notes": "Query items are parsed, recent results, not raw search hits; overlapping searches are not unique products. Unknown retailer is not inferred. Price records include non-sale quotes. ChatGPT research counts are self-reported when supplied."
     }
   },
