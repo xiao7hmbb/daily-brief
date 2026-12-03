@@ -230,7 +230,7 @@ const PERSONAL_KEY='daily-brief-personal-v1';
 function localRead(){try{const v=JSON.parse(localStorage.getItem(PERSONAL_KEY)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}}
 function safeURL(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}}
 function validPersonal(raw){
- const obj={version:1,watch:{},basket:{},saved:{},read:{},settings:{compact:false,remember:false,keywords:'',filters:{}}};
+ const obj={version:1,watch:{},basket:{},saved:{},read:{},settings:{compact:false,remember:true,keywords:'',filters:{}}};
  if(!raw||typeof raw!=='object')return obj;
  for(const kind of ['watch','basket','saved']){
   for(const [key,row] of Object.entries(raw[kind]||{}).slice(0,1000)){
@@ -241,7 +241,7 @@ function validPersonal(raw){
  }
  for(const [k,v] of Object.entries(raw.read||{}).slice(-3000))if(k.length<1800&&!['__proto__','constructor','prototype'].includes(k)&&v===true)obj.read[k]=true;
  if(raw.settings&&typeof raw.settings==='object'){
-  obj.settings.compact=raw.settings.compact===true;obj.settings.remember=raw.settings.remember===true;
+  obj.settings.compact=raw.settings.compact===true;obj.settings.remember=raw.settings.remember!==false;
   obj.settings.keywords=typeof raw.settings.keywords==='string'?raw.settings.keywords.slice(0,500):'';
   if(raw.settings.filters&&typeof raw.settings.filters==='object')obj.settings.filters=raw.settings.filters;
  }
@@ -306,7 +306,7 @@ function chart(root,points,unit){root.replaceChildren();if(points.length<2){root
 function addMarketCursor(svg,points,unit,start,range,low,span){
  const ns=svg.namespaceURI,guide=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');
  const readout=el('p','fine');
- readout.hidden=true;
+ readout.textContent='Touch or hover to inspect a date';
  svg.after(readout);
  svg.style.touchAction='pan-y';
  for(const [node,attrs] of [[guide,{y1:10,y2:102,stroke:'currentColor','stroke-width':1}],[dot,{r:4,fill:'currentColor',stroke:'var(--paper)','stroke-width':1.5}]]){
@@ -331,25 +331,33 @@ function addMarketCursor(svg,points,unit,start,range,low,span){
   guide.setAttribute('visibility','visible');
   dot.setAttribute('visibility','visible');
   readout.textContent=sample.date+' · '+num(sample.price,4)+' '+unit;
-  readout.hidden=false;
+  
  }
  function hide(){
   guide.setAttribute('visibility','hidden');
   dot.setAttribute('visibility','hidden');
-  readout.hidden=true;
+  readout.textContent='Touch or hover to inspect a date';
  }
- svg.addEventListener('pointerdown',show);
- svg.addEventListener('pointermove',show);
- svg.addEventListener('pointerleave',hide);
- svg.addEventListener('pointercancel',hide);
- svg.addEventListener('pointerup',event=>{if(event.pointerType!=='mouse')hide()});
+ let pinned=false;
+ svg.addEventListener('pointerdown',event=>{pinned=true;show(event)});
+ svg.addEventListener('pointermove',event=>{if(!pinned||event.buttons)show(event)});
+ svg.addEventListener('pointerleave',()=>{if(!pinned)hide()});
+ svg.addEventListener('pointercancel',()=>{pinned=false;hide()});
 }
 function renderMarketTools(){
  const g=data.gold||{},fx=data.fx||{},kind=$('marketSeries').value,period=Number($('marketPeriod').value),series=kind==='gold'?g.history_points:kind==='usd'?fx.usd_history_points:fx.cny_history_points;
  let pts=Array.isArray(series)?series.filter(x=>Array.isArray(x)&&Number.isFinite(x[1])&&Number.isFinite(Date.parse(x[0]))):[];
  if(kind==='gold'&&!g.stale&&Number.isFinite(g.cny_g)&&g.as_of)pts=[...pts.filter(x=>x[0]!==g.as_of.slice(0,10)),[g.as_of.slice(0,10),g.cny_g]];
  pts.sort((a,b)=>a[0].localeCompare(b[0]));const last=pts.length?Date.parse(pts.at(-1)[0]):0;pts=pts.filter(x=>Date.parse(x[0])>=last-period*86400000);
- chart($('marketChart'),pts,kind==='gold'?'CNY/g':kind==='usd'?'USD/CAD':'CNY/CAD');convertCurrency()
+ const root=$('marketChart'),unit=kind==='gold'?'CNY/g':kind==='usd'?'USD/CAD':'CNY/CAD';
+ chart(root,pts,unit);
+ if(pts.length>1){
+  const first=pts[0][1],change=pts.at(-1)[1]-first;
+  const signed=(n,digits)=>(n>0?'+':'')+num(n,digits);
+  const percent=first===0?'':' ('+signed(change/first*100,2)+'%)';
+  root.append(el('p','brief-total','Period change '+signed(change,kind==='gold'?2:4)+' '+unit+percent));
+ }
+ convertCurrency()
 }
 function convertCurrency(){const fx=data.fx||{},amount=Number($('convertAmount').value),from=$('convertFrom').value,to=$('convertTo').value,rates={CAD:1,CNY:fx.cad_cny,USD:fx.cad_usd};$('convertResult').textContent=Number.isFinite(amount)&&amount>=0&&rates[from]>0&&rates[to]>0?num(amount/rates[from]*rates[to],2)+' '+to+' · '+(fx.stale?'stale reference ':'reference ')+(fx.as_of||''):'Rate unavailable'}
 function openBrief(tab){briefTab=tab||briefTab;$('myBrief').classList.remove('hidden');$('myBriefToggle').setAttribute('aria-expanded','true');renderPersonal();$('myBrief').scrollIntoView({block:'start',behavior:'instant'})}
@@ -431,11 +439,11 @@ async function runSearch(root){const token=++searchToken,q=searchText.trim().toL
  for(const {a,date} of found.slice(0,100)){const n=el('div','brief-entry');n.append(link(a.url,a.title),el('span','fine',date+' · '+(a.retailer||a.source||'')+(Number.isFinite(a.price)?' · C$'+num(a.price):'')));root.append(n)}
  if(!found.length)root.append(el('p','empty','No matches.'))
 }
-function saveFilters(){if(!personal.settings.remember)return;personal.settings.filters={group,cat,grocerySource,groceryCat,grocerySort,groceryDeep,dealRetailer,dealCat,dealSort,dealDeep,dealView};savePersonal()}
+function saveFilters(){if(!personal.settings.remember)return;personal.settings.filters={group,cat,grocerySource,groceryCat,grocerySort,groceryDeep,dealRetailer,dealCat,dealSort,dealDeep,dealView,sectionView};savePersonal()}
 function restoreFilters(){if(!personal.settings.remember)return;const f=personal.settings.filters||{},str=(k,fallback)=>typeof f[k]==='string'?f[k].slice(0,180):fallback;
  group=groups[str('group','全部')]?str('group','全部'):'全部';cat=str('cat','全部');if(cat!=='全部'&&!Object.values(groups).flat().includes(cat))cat='全部';
  grocerySource=str('grocerySource','All');groceryCat=str('groceryCat','All');dealRetailer=str('dealRetailer','All');dealCat=str('dealCat','All');
- const allowed=['discount','saving','price','latest','expiry'];grocerySort=allowed.includes(f.grocerySort)?f.grocerySort:'discount';dealSort=allowed.includes(f.dealSort)?f.dealSort:'discount';groceryDeep=f.groceryDeep===true;dealDeep=f.dealDeep===true;dealView=['none','product','source'].includes(f.dealView)?f.dealView:'none'
+ const allowed=['discount','saving','price','latest','expiry'];grocerySort=allowed.includes(f.grocerySort)?f.grocerySort:'discount';dealSort=allowed.includes(f.dealSort)?f.dealSort:'discount';groceryDeep=f.groceryDeep===true;dealDeep=f.dealDeep===true;dealView=['none','product','source'].includes(f.dealView)?f.dealView:'none';sectionView=['news','deep','groceries','other'].includes(f.sectionView)?f.sectionView:'all'
 }
 function renderSettings(root){
  root.append(el('p','fine','Settings, favorites and lists are stored in this browser. Use export/import to move them to another device.'));
@@ -452,24 +460,66 @@ function renderPersonal(){
  const root=$('briefContent');root.replaceChildren();$('briefStatus').textContent='';
  if(briefTab==='watch')renderWatch(root);else if(briefTab==='basket')renderBasket(root);else if(briefTab==='saved')renderSaved(root);else if(briefTab==='search')renderSearch(root);else renderSettings(root)
 }
+function showRefreshStatus(message){
+ const status=$('refreshStatus');
+ status.textContent=message;
+ status.classList.remove('hidden');
+}
+function reportLoadedEdition(){
+ const url=new URL(location.href),target=url.searchParams.get('edition');
+ if(!target||!Number.isFinite(Date.parse(target)))return;
+ showRefreshStatus(Date.parse(latest.updated_at)>=Date.parse(target)
+  ?'Updated to '+fmt(latest.updated_at)+' UTC+8'
+  :'The new edition is still publishing. Showing '+fmt(latest.updated_at)+' UTC+8.');
+ url.searchParams.delete('edition');
+ url.searchParams.delete('refresh');
+ history.replaceState(history.state,'',url.href);
+}
 async function refreshPublished(){
- const button=$('refreshBriefButton'),status=$('refreshStatus');
+ const button=$('refreshBriefButton');
  if(button.disabled)return;
- button.disabled=true;button.textContent='↻ Refreshing…';button.setAttribute('aria-busy','true');status.classList.remove('hidden');status.textContent='Checking for the latest published edition…';
+ button.disabled=true;button.textContent='↻ Refreshing…';button.setAttribute('aria-busy','true');showRefreshStatus('Checking for the latest published edition…');
  try{
   const url=new URL('data.json',location.href);url.searchParams.set('_refresh',String(Date.now()));
   const response=await fetch(url,{cache:'no-store'});
   if(!response.ok)throw Error('unavailable');
   const next=await response.json();
   if(!Array.isArray(next.articles)||!Number.isFinite(Date.parse(next.updated_at)))throw Error('invalid');
-  const home=new URL('./',location.href);home.searchParams.set('refresh',String(Date.now()));
-  saveFilters();status.textContent='Loading the published edition…';location.replace(home.href);
+  if(data===latest&&Date.parse(next.updated_at)<=Date.parse(latest.updated_at)){
+   showRefreshStatus('Already up to date · '+fmt(latest.updated_at)+' UTC+8');
+   return;
+  }
+  const home=new URL('./',location.href);
+  home.searchParams.set('refresh',String(Date.now()));
+  home.searchParams.set('edition',next.updated_at);
+  saveFilters();showRefreshStatus('Loading the published edition…');location.replace(home.href);
  }catch{
-  status.textContent='Refresh unavailable. Keeping this edition; reconnect and try again.';
+  showRefreshStatus(navigator.onLine?'Refresh unavailable. Showing the loaded edition.':'Offline · showing the last loaded edition.');
+ }finally{
   button.disabled=false;button.textContent='↻ Refresh';button.removeAttribute('aria-busy');
  }
 }
+function restoreOfferPosition(){
+ const anchor=history.state?.offerPosition;
+ if(!personal.settings.remember||!anchor)return;
+ const cards=document.querySelectorAll('#groceries-section .offercard, #deals-section .offercard');
+ const card=Array.from(cards).find(node=>node.dataset.itemKey===anchor.key&&node.closest('#groceries-section, #deals-section')?.id===anchor.section&&node.getClientRects().length);
+ if(card)window.scrollBy(0,card.getBoundingClientRect().top-anchor.top);
+ const state={...history.state};
+ delete state.offerPosition;
+ history.replaceState(state,'');
+}
+function rememberOfferPosition(event){
+ if(!personal.settings.remember||!event.target.closest('a'))return;
+ const card=event.target.closest('.offercard'),section=card?.closest('#groceries-section, #deals-section')?.id;
+ if(!card?.dataset.itemKey||!['groceries-section','deals-section'].includes(section))return;
+ saveFilters();
+ history.replaceState({...history.state,offerPosition:{key:card.dataset.itemKey,section,top:card.getBoundingClientRect().top}},'');
+}
 function initPersonal(){
+ reportLoadedEdition();
+ for(const id of ['groceries-section','deals-section'])$(id).addEventListener('click',rememberOfferPosition);
+ window.addEventListener('pageshow',()=>requestAnimationFrame(restoreOfferPosition));
  $('refreshBriefButton').onclick=refreshPublished;
  $('myBriefToggle').onclick=()=>$('myBrief').classList.contains('hidden')?openBrief():closeBrief();$('briefClose').onclick=closeBrief;for(const b of document.querySelectorAll('[data-brief]'))b.onclick=()=>{briefTab=b.dataset.brief;renderPersonal()};
  for(const id of ['marketSeries','marketPeriod'])$(id).onchange=renderMarketTools;
