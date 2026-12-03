@@ -10,7 +10,7 @@ const path=require('path');
   const info=await page.evaluate(()=>{
    const p=JSON.parse(document.getElementById('payload').textContent);
    const links=[...document.querySelectorAll('#news-section .headline,#groceries-section .headline,#deals-section .headline')];
-   const deep=p.articles.filter(a=>a.category==='消费折扣'&&Number.isFinite(a.deal?.regular_price)&&Math.round(a.deal.saving_cad*100)*2>Math.round(a.deal.regular_price*100)).sort((a,b)=>(b.deal.saving_cad/b.deal.regular_price-a.deal.saving_cad/a.deal.regular_price)||b.deal.saving_cad-a.deal.saving_cad);
+   const deep=p.articles.filter(a=>a.category==='消费折扣'&&Number.isFinite(a.deal?.price)&&Math.round(a.deal.price*100)>=2000&&Number.isFinite(a.deal?.regular_price)&&Math.round(a.deal.saving_cad*100)*2>Math.round(a.deal.regular_price*100)).sort((a,b)=>(b.deal.saving_cad/b.deal.regular_price-a.deal.saving_cad/a.deal.regular_price)||b.deal.saving_cad-a.deal.saving_cad);
    const deepLinks=[...document.querySelectorAll('#deepnews .headline')];
    const deepOK=deepLinks.length===deep.length&&deepLinks.every((a,i)=>a.textContent===deep[i].title&&a.tagName==='A'&&/^https?:/.test(a.href))&&document.getElementById('deep-deals').classList.contains('hidden')===!deep.length&&!!(document.getElementById('deep-deals').compareDocumentPosition(document.getElementById('news-section'))&Node.DOCUMENT_POSITION_FOLLOWING)&&document.querySelectorAll('#deepnews .deeppercent').length===deep.length;
    const groceries=p.articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category==='Groceries');

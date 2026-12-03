@@ -33,6 +33,22 @@ class TestPage(unittest.TestCase):
   self.assertLess(s.index('id="market"'),s.index('id="deep-deals"'))
   self.assertLess(s.index('id="deep-deals"'),s.index('id="news-section"'))
   self.assertIn('Math.round(d.saving_cad*100)*2>Math.round(d.regular_price*100)',s)
+ def test_deep_deals_minimum_price(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertIn("Math.round(a.deal.price*100)>=2000",s)
+  self.assertIn("||isOver50(a)",s)
+  start=s.index('function isOver50(a)')
+  end=s.index('function renderDeepDeals()',start)
+  js=s[start:end]+"""
+const assert=require('node:assert/strict');
+const offer=(price,regular)=>({category:'消费折扣',deal:{price,regular_price:regular,saving_cad:Math.round((regular-price)*100)/100}});
+assert.equal(isDeep(offer(19.99,50)),false);
+assert.equal(isDeep(offer(20,50)),true);
+assert.equal(isDeep(offer(20,40)),false);
+assert.equal(isDeep(offer(20.01,50)),true);
+assert.equal(isOver50(offer(19.99,50)),true);
+"""
+  subprocess.run([shutil.which('node'),' -e'.strip(),js],check=True,capture_output=True,text=True)
  def test_deal_view_controls(self):
   s=u.TEMPLATE.read_text(encoding='utf-8')
   self.assertIn('id="dealGroup"',s)
