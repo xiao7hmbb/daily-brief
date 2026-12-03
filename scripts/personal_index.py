@@ -22,8 +22,15 @@ def build(data,root=ROOT):
   if not valid:continue
   row=meta.get(k,{})
   if not isinstance(row,dict):row={}
-  items[k]={**{x:row.get(x) for x in ('title','retailer','source','url','condition','price_unit','package_size','location','offer_terms','observed_at','stock','gtin')},'date':valid[-1][0],'price':valid[-1][1],'points':valid[-365:]}
- write(site/'price-index.json',{'updated_at':data.get('updated_at'),'observation_date':data.get('deal_status',{}).get('price_database',{}).get('ledger_date'),'items':items})
+  items[k]={**{x:row.get(x) for x in ('title','retailer','source','url','condition','price_unit','package_size','location','offer_terms','observed_at','stock','gtin','seller','price_scope')},'date':valid[-1][0],'price':valid[-1][1],'points':valid[-365:]}
+ observed=data.get('deal_status',{}).get('price_database',{}).get('ledger_date')
+ # Published cross-store eligibility matches price_history.collect. The ledger
+ # index excludes ambiguous variants, conditional prices, and unknown stock.
+ groups={}
+ for k,row in items.items():
+  if row['date']==observed and row.get('gtin') and row.get('condition')=='new' and row.get('seller')==row.get('retailer') and row.get('price_scope')=='unconditional' and row.get('stock') in ('在线有货','In stock online','Source reports in stock'):
+   groups.setdefault(row['gtin'],[]).append(k)
+ write(site/'price-index.json',{'updated_at':data.get('updated_at'),'observation_date':observed,'items':items,'comparable':groups})
  editions=[]
  for f in sorted(archives.glob('????-??-??.json'),reverse=True):
   row=read(f,{})

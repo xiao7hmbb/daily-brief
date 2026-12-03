@@ -99,6 +99,19 @@ assert.equal(isOver50(offer(19.99,50)),true);
   manifest=json.loads((u.TEMPLATE.parent/'manifest.webmanifest').read_text())
   self.assertEqual(manifest['start_url'],'./')
   subprocess.run([shutil.which('node'),'--check',str(u.TEMPLATE.parent/'sw.js')],check=True,capture_output=True)
+ def test_unit_price_and_grade(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  start=s.index('function unitPrice(d)')
+  end=s.index('function decorateDeal(n,a)',start)
+  js=s[start:end]+"""
+const assert=require('node:assert/strict');
+assert.equal(unitPrice({price:4,price_unit:'pack',package_size:'2 L'}).price,2);
+assert.equal(unitPrice({price:5,price_unit:'pack',package_size:'2 x 500 g'}).price,5);
+assert.equal(unitPrice({price:5,price_unit:'pack',package_size:'450-650 g'}),null);
+assert.equal(priceGrade({samples_90d:1,vs_90d_avg_pct:-30}),'Insufficient history');
+assert.equal(priceGrade({samples_90d:5,vs_90d_avg_pct:-25}),'Excellent observed price');
+"""
+  subprocess.run([shutil.which('node'),'-e',js],check=True,capture_output=True,text=True)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)

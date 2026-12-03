@@ -119,6 +119,10 @@ def collect(history,observations,now):
   if other:
    best=min(other,key=lambda x:x['price'])
    d['same_item_comparison']={'retailer':best['retailer'],'price':best['price'],'url':best['url'],'gtin':row['gtin'],'difference':round(d['price']-best['price'],2)}
+   cheapest={}
+   for x in other:
+    if x['retailer'] not in cheapest or x['price']<cheapest[x['retailer']]['price']:cheapest[x['retailer']]=x
+   d['same_item_quotes']=[{k:x[k] for k in ('retailer','price','url','gtin','date','stock')} for x in sorted(cheapest.values(),key=lambda x:x['price'])]
  write(META,meta);write(DAILY/(day+'.json'),ledger)
  counts={}
  for row in today.values():counts[row['source']]=counts.get(row['source'],0)+1
