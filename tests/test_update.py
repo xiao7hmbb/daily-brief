@@ -88,4 +88,36 @@ class TestNews(unittest.TestCase):
   from translate_titles import protected_parts
   text='OpenAI brings Cursor and AI to AWS'
   self.assertEqual([s for keep,s in protected_parts(text) if keep],['OpenAI','Cursor','AI','AWS'])
+ def test_usd_history(self):
+  from market import cad_quote
+  d=dt.date(2026,12,3)
+  r=cad_quote({d:{'cny':.2,'usd':1.25},d-dt.timedelta(days=1):{'cny':.2,'usd':1.5}},d)
+  self.assertEqual(r['usd_changes']['1d']['pct'],20)
+ def test_topic_restrictions(self):
+  import policy
+  self.assertFalse(policy.eligible('美股','Wall Street bond funds rise','Reuters'))
+  self.assertTrue(policy.eligible('美股','Nasdaq stocks rise','Reuters'))
+  self.assertFalse(policy.eligible('温哥华房地产','Toronto housing sales','CBC'))
+  self.assertTrue(policy.eligible('卡尔加里房地产','Calgary home sales','CREB'))
+ def test_price_history(self):
+  from deals import record
+  history={}
+  a=record(history,'sku1',100,'2026-12-01')
+  self.assertNotIn('observed_low',a)
+  b=record(history,'sku1',80,'2026-12-02')
+  self.assertTrue(b['new_observed_low'])
+  self.assertEqual(b['observed_low'],80)
+  self.assertEqual(b['prior_observations'],1)
+ def test_deal_normalization(self):
+  from deals import normalize_product
+  p=normalize_product({'sku':'12345678','name':'Apple iPad 128GB','salePrice':399,'regularPrice':499,'onlineAvailability':'InStock'})
+  self.assertEqual(p['price'],399)
+  self.assertEqual(p['stock'],'在线有货')
+  self.assertIsNone(normalize_product({'sku':'12345678','name':'Apple iPad','salePrice':399,'isMarketplace':True}))
+ def test_personal_and_world_separate(self):
+  import policy
+  a=[{'category':'消费折扣','title':'iPad deal','url':'https://example.com/deal','score':88,'deal':{'verified':True,'value_score':75}},{'category':'国际动态','title':'Global summit','url':'https://example.com/world','score':70}]
+  result=policy.featured(a)
+  self.assertEqual(result['personal'],[a[0]['url']])
+  self.assertEqual(result['global'],a[1]['url'])
 if __name__=='__main__':unittest.main()

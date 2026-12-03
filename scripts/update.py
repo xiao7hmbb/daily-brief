@@ -4,6 +4,8 @@ import argparse, concurrent.futures, datetime as dt, email.utils, html, json, ma
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from market import load_fx,cad_quote,gold_changes
+import policy
+import deals
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
 CATEGORIES={
@@ -31,7 +33,9 @@ DIRECT += [
  ('半导体与 EE','NVIDIA','https://blogs.nvidia.com/feed/'),
  ('加拿大移民','CIC News','https://www.cicnews.com/feed')
 ]
-MAX_NEWS=45; HOURS=48; PER_CATEGORY=10
+CATEGORIES.update(policy.QUERIES)
+DIRECT += [('多伦多房地产','TRREB','https://trreb.ca/category/market-news/feed/'),('科学研究','MIT News','https://news.mit.edu/rss/feed'),('机器人','The Robot Report','https://www.therobotreport.com/feed/'),('美国新闻','BBC US & Canada','https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml'),('欧洲新闻','BBC Europe','https://feeds.bbci.co.uk/news/world/europe/rss.xml'),('医学与健康','BBC Health','https://feeds.bbci.co.uk/news/health/rss.xml')]
+MAX_NEWS=160; HOURS=48; PER_CATEGORY=12
 ARCHIVE=ROOT/'site/archive'
 TZ=ZoneInfo('Asia/Taipei')
 TOPICS={
@@ -43,10 +47,13 @@ TOPICS={
  '加拿大政策':r'\b(canad|ontario|toronto|carney|ottawa|quebec|alberta|british columbia|tariff|trade)|加拿大|安省|多伦多|关税|贸易',
  '国际动态':r'\b(us\b|u\.s\.|united states|china|canad|trump|europe|global|japan|ukraine|russia|trade|iran|united nations|tariff)|美国|中国|加拿大|国际|欧洲|全球|关税'
 }
+TOPICS.update(policy.NEW_TOPICS)
 def relevant(category,title,source,summary=''):
  text=(title+' '+summary).lower()
  if re.search(r'help center|developer community|ieee xplore|forum|support article',source,re.I):return False
  if re.search(r'\b(faq|billing & payment|prepare to apply|getting started|invitation to media|hall of famer)\b|^nc-\d+|\bhead coach\b',title,re.I):return False
+ special=policy.eligible(category,title,source,summary)
+ if special is not None:return special
  # IRCC's own news releases can be trusted as immigration-domain material.
  if category=='加拿大移民' and source=='IRCC':return True
  return bool(re.search(TOPICS[category],text,re.I))
@@ -107,7 +114,8 @@ def parse_feed(raw,category,source,aggregated,now):
   if ln is not None and not url:url=ln.attrib.get('href','')
   if not title or not date or not url.startswith(('https://','http://')):continue
   age=(now-date).total_seconds()/3600
-  if not -2<=age<=HOURS:continue
+  horizon=168 if feed_category in ('多伦多房地产','温哥华房地产','卡尔加里房地产','科学研究','医学与健康','加拿大法律','加拿大税务与福利') else HOURS
+  if not -2<=age<=horizon:continue
   publisher=clean(val(node,'source')) if aggregated else source
   publisher=publisher or '新闻源'
   if aggregated and title.endswith(' - '+publisher):title=title[:-len(publisher)-3]
@@ -116,11 +124,9 @@ def parse_feed(raw,category,source,aggregated,now):
   if not relevant(category,title,publisher,summary):continue
   if category!='加拿大移民' and re.search(TOPICS['加拿大移民'],title,re.I):category='加拿大移民'
   elif category in ('宏观金融','国际动态','AI 与科技') and re.search(TOPICS['半导体与 EE'],title,re.I) and not re.search(r'\b(stocks|market|shares|dollar)\b',title,re.I):category='半导体与 EE'
+  category=policy.classify(category,title,publisher,summary)
   if summary==title:summary=''
-  text=title.lower();hot=sum(2 for x in ('openai','nvidia','英伟达','芯片','ircc','spousal','团聚','interest rate','tariff','关税','失业','半导体','电力') if x in text)
-  priority={'加拿大移民':5,'AI 与科技':4,'半导体与 EE':4,'宏观金融':3,'加拿大就业':3,'加拿大政策':2,'国际动态':1}[category]
-  score=priority+min(hot,6)+max(0,8-age/6)+(6 if summary else 0)+(3 if not aggregated else 0)
-  if re.search(r'\b(announc|launch|approv|rate decision|tariff|investment|earnings|ban|export|policy|cut|raises|report)\b|宣布|发布|批准|加息|降息|关税|政策',title,re.I):score+=2
+  score=policy.score(category,title,publisher,age,aggregated)
   result.append(dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated))
  return result
 def fingerprint(s):return ''.join(c for c in unicodedata.normalize('NFKC',s).casefold() if c.isalnum())
@@ -132,16 +138,7 @@ def similar(a,b):
  x={a[i:i+3] for i in range(len(a)-2)};y={b[i:i+3] for i in range(len(b)-2)}
  return len(x&y)/max(1,len(x|y))>.62
 def rank(items):
- selected=[];counts={}
- for a in sorted(items,key=lambda x:(x['score'],x['published']),reverse=True):
-  c=a['category']
-  if not relevant(c,a['title'],a['source'],a.get('summary','')):continue
-  if counts.get(c,0)>=PER_CATEGORY:continue
-  if sum(b['source']==a['source'] for b in selected)>=8:continue
-  if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in selected):continue
-  selected.append(a);counts[c]=counts.get(c,0)+1
-  if len(selected)>=MAX_NEWS:break
- return selected
+ return policy.select([a for a in items if relevant(a['category'],a['title'],a['source'],a.get('summary',''))],similar,MAX_NEWS)
 def cad_fx(old,rows=None):
  today=dt.datetime.now(TZ).date()
  return cad_quote(rows if rows is not None else load_fx(get,today),today)
@@ -166,6 +163,8 @@ def base_reader_fields(articles,old_articles):
    a.update(reader_kind='summary',reader_text='',reader_note='')
  return articles
 def build(data):
+ data.setdefault('groups',policy.GROUPS)
+ data.setdefault('featured',policy.featured(data['articles']))
  payload=json.dumps(dict(data,archive=archive_index()),ensure_ascii=False,separators=(',',':'))
  # Explicit escaping for embedded JSON.
  payload=payload.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
@@ -182,16 +181,16 @@ def main():
  warnings=[];items=[];failed=0;ok=0
  def run(task):
   c,s,u,a=task;return parse_feed(get(u),c,s,a,now)
- with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+ with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
   futures={pool.submit(run,t):t for t in tasks}
   for f in concurrent.futures.as_completed(futures):
    try:items+=f.result();ok+=1
    except Exception as ex:failed+=1;print(f'Feed failed: {futures[f][0]} ({type(ex).__name__})',file=sys.stderr)
- if failed:warnings.append(f'{failed} of {len(tasks)} news feeds unavailable; coverage may be incomplete.')
+ if failed:warnings.append(f'{len(tasks)} 个新闻源中 {failed} 个暂不可用；覆盖可能不完整。')
  if not ok:
   articles=rank(old['articles']);warnings.append('All news feeds failed; showing the previous edition. Check publication dates.')
  else:
-  recent=[a for a in old['articles'] if old.get('mode')!='preview' and timestamp(a.get('published','')) and 0<=(now-timestamp(a['published'])).total_seconds()/3600<=HOURS]
+  recent=[dict(a,score=policy.score(a['category'],a['title'],a['source'],(now-timestamp(a['published'])).total_seconds()/3600,a.get('aggregated',False))) for a in old['articles'] if a.get('category')!='消费折扣' and old.get('mode')!='preview' and timestamp(a.get('published','')) and 0<=(now-timestamp(a['published'])).total_seconds()/3600<=HOURS]
   articles=rank(items+recent)
   if not articles:warnings.append('No relevant stories found in the last 48 hours.')
  try:g=gold(old.get('gold'))
@@ -214,13 +213,21 @@ def main():
    if len(g['changes'])<3:warnings.append('Some historical gold comparisons are unavailable.')
   except Exception as ex:
    g['changes']={};warnings.append('Historical gold comparisons unavailable.');print('Gold history failed:',type(ex).__name__,file=sys.stderr)
+ try:
+  offers,deal_status=deals.collect(get,now,parse_feed,policy.score)
+  articles=rank([a for a in articles if a['category']!='消费折扣']+offers)
+  if deal_status['errors']:warnings.append(f"折扣数据源 {len(deal_status['errors'])} 项不可用；未核实的优惠仅作为线索。")
+ except Exception as ex:
+  deal_status={'observed_skus':0,'history_skus':0,'sources_ok':0,'sources_total':0,'errors':[type(ex).__name__]}
+  articles=[a for a in articles if a['category']!='消费折扣']
+  warnings.append('折扣采集失败；不展示过期价格。')
  # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
  from translate_titles import apply_cached
  apply_cached(articles)
  for article in articles:
   for key in ('summary','reader_kind','reader_text','reader_note','_feed_text'):article.pop(key,None)
- data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings)
+ data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status)
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')
 if __name__=='__main__':main()

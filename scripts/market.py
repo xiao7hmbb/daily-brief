@@ -40,6 +40,8 @@ def cad_quote(rows,today):
  val=rows[day]
  rate=1/val['cny']
  result={'cad_cny':round(rate,4),'cad_usd':round(1/val['usd'],4) if val.get('usd') else None,'as_of':day.isoformat(),'source':'Bank of Canada daily average','stale':(today-day).days>4,'changes':changes(rate,day,{d:1/x['cny'] for d,x in rows.items()})}
+ if val.get('usd'):
+  result['usd_changes']=changes(1/val['usd'],day,{d:1/x['usd'] for d,x in rows.items() if x.get('usd')})
  if '1d' in result['changes']:result['change_pct']=result['changes']['1d']['pct']
  return result
 

@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'site/title_translations.json'
 DATA=ROOT/'site/data.json'
 # Keep protected terms as original text, including capitalization.
-KNOWN=['OpenAI','ChatGPT','Cursor','Codex','SpaceX','Anthropic','Claude','Gemini','Waymo','Perplexity','Manifest','Instagram','Nvidia','NVIDIA','Vera Rubin','Amazon EC2','Amazon','Microsoft','Google','Apple','Tesla','Meta','DeepSeek','Qwen','Hugging Face','GitHub','Copilot','Dots','Sonar','Genesis Mission','GeoNeMo','Own The Podium','TechCrunch','Rosebank','John Wayne','Tariq Shaukat','Rev Lebaredian','Kari Briski','Justin Boitano','Ian Buck','Darío Gil','Brantford','Poilievre']
+KNOWN=['Best Buy','Costco','Apple Pencil','iPad','MacBook','Mac mini','Amazon.ca','Canada Computers','Memory Express','Newegg','Intel','Ryzen','GeForce','Radeon','Lenovo','ThinkPad','ASUS','Acer','Dell','Alienware','Microsoft Surface','OpenAI','ChatGPT','Cursor','Codex','SpaceX','Anthropic','Claude','Gemini','Waymo','Perplexity','Manifest','Instagram','Nvidia','NVIDIA','Vera Rubin','Amazon EC2','Amazon','Microsoft','Google','Apple','Tesla','Meta','DeepSeek','Qwen','Hugging Face','GitHub','Copilot','Dots','Sonar','Genesis Mission','GeoNeMo','Own The Podium','TechCrunch','Rosebank','John Wayne','Tariq Shaukat','Rev Lebaredian','Kari Briski','Justin Boitano','Ian Buck','Darío Gil','Brantford','Poilievre']
 PROTECT=re.compile(r'(?<![A-Za-z0-9])(?:'+'|'.join(re.escape(x) for x in sorted(KNOWN,key=len,reverse=True))+r'|[A-Z][A-Z0-9]{1,}(?:[-/][A-Z0-9]+)*|[A-Za-z]+[0-9]+(?:[.-][0-9]+)*|[A-Z][a-z]+[A-Z][A-Za-z0-9]+)(?![A-Za-z0-9])')
 def cache():
  try:

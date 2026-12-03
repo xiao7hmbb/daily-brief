@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     outputs:
       edition_sha: ${{ steps.snapshot.outputs.sha }}
     steps:
@@ -40,14 +40,14 @@ jobs:
           key: daily-brief-opus-en-zh-v1
       - name: Translate new titles (bounded, no article AI)
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 8
         run: |
           if python -c "import json; d=json.load(open('site/data.json')); assert all(a.get('title_zh') for a in d['articles'])"; then
             echo 'All titles already translated'
           else
             python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
             python -m pip install transformers==4.51.3 sentencepiece sacremoses opencc-python-reimplemented
-            timeout --kill-after=5s 120s python -u scripts/translate_titles.py || echo 'Title translation incomplete; use cached translations and original titles'
+            timeout --kill-after=5s 300s python -u scripts/translate_titles.py || echo 'Title translation incomplete; use cached translations and original titles'
           fi
       - name: Rebuild translated edition
         run: python scripts/update.py --build-only
@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json site/index.html site/archive site/title_translations.json
+          git add site/data.json site/index.html site/archive site/title_translations.json data/deal_prices.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update daily news snapshot'
             git push origin HEAD:main
