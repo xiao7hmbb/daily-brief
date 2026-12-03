@@ -6,7 +6,7 @@ GROUPS={
  '科技与工程': ['AI 与科技','半导体与 EE','机器人','科学研究'],
  '财经与市场': ['美股','宏观金融','黄金与汇率','国际贸易'],
  '国际与社会': ['美国新闻','欧洲新闻','中国新闻','国际动态','人口与社会','医学与健康']}
-CAPS={'个人生活':30,'加拿大社会':35,'科技与工程':35,'财经与市场':25,'国际与社会':35}
+CAPS={'个人生活':8,'加拿大社会':7,'科技与工程':8,'财经与市场':5,'国际与社会':6}
 CATEGORY_GROUP={c:g for g,cs in GROUPS.items() for c in cs}
 # Search feeds are constrained to named authoritative publishers, with longer
 # lookback only for infrequently published official releases.
@@ -98,18 +98,30 @@ def global_score(a):
  if matches(r'\b(war|ceasefire|earthquake|major earthquake|election|president|central bank|interest rate|trade deal|tariff|invasion|summit|outbreak|global|economic crisis|gdp)\b',t):importance+=35
  if c in ('国际动态','美国新闻','欧洲新闻','中国新闻','国际贸易','宏观金融'):importance+=20
  return importance+.15*a.get('score',0)
-def select(items,similar,max_news=160):
+def select(items,similar,max_news=49):
  ranked=sorted(items,key=lambda a:(a['score'],a['published']),reverse=True)
  selected=[];counts={};categories={};sources={}
- # Upper bounds, never quota-fill with stale/unrelated items.
- for a in ranked:
+ # Reserve up to 15 useful offers; news independently capped at 34.
+ def add(a):
   c=a['category'];g=CATEGORY_GROUP.get(c,'国际与社会')
-  if counts.get(g,0)>=CAPS[g] or categories.get(c,0)>= (15 if c=='消费折扣' else 12):continue
-  if sources.get(a['source'],0)>=18:continue
-  if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in selected):continue
-  selected.append(a);counts[g]=counts.get(g,0)+1;categories[c]=categories.get(c,0)+1;sources[a['source']]=sources.get(a['source'],0)+1
-  if len(selected)>=max_news:break
- return selected
+  if c=='消费折扣':
+   if categories.get(c,0)>=15:return False
+   if sources.get(a['source'],0)>=8:return False
+  else:
+   if counts.get(g,0)>=CAPS[g] or categories.get(c,0)>=3:return False
+   if sources.get(a['source'],0)>=6:return False
+  if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in selected):return False
+  selected.append(a);categories[c]=categories.get(c,0)+1;sources[a['source']]=sources.get(a['source'],0)+1
+  if c!='消费折扣':counts[g]=counts.get(g,0)+1
+  return True
+ for a in ranked:
+  if len(selected)>=min(15,max_news):break
+  if a['category']=='消费折扣':add(a)
+ news=0
+ for a in ranked:
+  if len(selected)>=max_news or news>=34:break
+  if a['category']!='消费折扣' and add(a):news+=1
+ return sorted(selected,key=lambda a:(a['score'],a['published']),reverse=True)
 def featured(articles):
  personal=[a for a in articles if a['category']=='消费折扣' and a.get('deal',{}).get('verified') and a.get('deal',{}).get('value_score',0)>=65]
  personal+= [a for a in articles if a['category']!='消费折扣' and CATEGORY_GROUP.get(a['category']) in ('个人生活','加拿大社会','科技与工程') and a.get('score',0)>=65]

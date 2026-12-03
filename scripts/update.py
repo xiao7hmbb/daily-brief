@@ -35,7 +35,7 @@ DIRECT += [
 ]
 CATEGORIES.update(policy.QUERIES)
 DIRECT += [('多伦多房地产','TRREB','https://trreb.ca/category/market-news/feed/'),('科学研究','MIT News','https://news.mit.edu/rss/feed'),('机器人','The Robot Report','https://www.therobotreport.com/feed/'),('美国新闻','BBC US & Canada','https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml'),('欧洲新闻','BBC Europe','https://feeds.bbci.co.uk/news/world/europe/rss.xml'),('医学与健康','BBC Health','https://feeds.bbci.co.uk/news/health/rss.xml')]
-MAX_NEWS=160; HOURS=48; PER_CATEGORY=12
+MAX_NEWS=49; HOURS=48; PER_CATEGORY=3
 ARCHIVE=ROOT/'site/archive'
 TZ=ZoneInfo('Asia/Taipei')
 TOPICS={
@@ -173,8 +173,8 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--build-only',action='store_true');args=parser.parse_args()
  old=json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() else {'articles':[],'gold':None}
  if args.build_only:
-  from translate_titles import apply_cached
-  apply_cached(old['articles']);DATA.write_text(json.dumps(old,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(old);build(old);return
+  for a in old['articles']:a.pop('title_zh',None)
+  DATA.write_text(json.dumps(old,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(old);build(old);return
  # Preserve the previous edition before overwriting; one file per UTC+8 calendar date.
  archive_snapshot(old)
  now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
@@ -186,7 +186,7 @@ def main():
   for f in concurrent.futures.as_completed(futures):
    try:items+=f.result();ok+=1
    except Exception as ex:failed+=1;print(f'Feed failed: {futures[f][0]} ({type(ex).__name__})',file=sys.stderr)
- if failed:warnings.append(f'{len(tasks)} 个新闻源中 {failed} 个暂不可用；覆盖可能不完整。')
+ if failed:warnings.append(f'{failed} of {len(tasks)} news feeds unavailable; coverage may be incomplete.')
  if not ok:
   articles=rank(old['articles']);warnings.append('All news feeds failed; showing the previous edition. Check publication dates.')
  else:
@@ -216,17 +216,15 @@ def main():
  try:
   offers,deal_status=deals.collect(get,now,parse_feed,policy.score)
   articles=rank([a for a in articles if a['category']!='消费折扣']+offers)
-  if deal_status['errors']:warnings.append(f"折扣数据源 {len(deal_status['errors'])} 项不可用；未核实的优惠仅作为线索。")
+  if deal_status['errors']:warnings.append(f"{len(deal_status['errors'])} deal sources unavailable; unverified offers are leads only.")
  except Exception as ex:
   deal_status={'observed_skus':0,'history_skus':0,'sources_ok':0,'sources_total':0,'errors':[type(ex).__name__]}
   articles=[a for a in articles if a['category']!='消费折扣']
-  warnings.append('折扣采集失败；不展示过期价格。')
+  warnings.append('Deal collection failed; outdated prices are not displayed.')
  # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
- from translate_titles import apply_cached
- apply_cached(articles)
  for article in articles:
-  for key in ('summary','reader_kind','reader_text','reader_note','_feed_text'):article.pop(key,None)
+  for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh'):article.pop(key,None)
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status)
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')

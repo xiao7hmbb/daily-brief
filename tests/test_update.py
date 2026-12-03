@@ -120,4 +120,19 @@ class TestNews(unittest.TestCase):
   result=policy.featured(a)
   self.assertEqual(result['personal'],[a[0]['url']])
   self.assertEqual(result['global'],a[1]['url'])
+ def test_compact_news_budget(self):
+  import policy
+  items=[]
+  for n in range(60):
+   c='消费折扣' if n<20 else 'AI 与科技'
+   items.append({'category':c,'title':f'Story {n}','source':f'Source {n%4}','published':'2026-12-03','url':f'https://example.com/{n}','score':90-n})
+  out=policy.select(items,lambda a,b:a==b)
+  self.assertEqual(sum(a['category']=='消费折扣' for a in out),15)
+  self.assertLessEqual(len(out),49)
+  self.assertLessEqual(sum(a['category']=='AI 与科技' for a in out),3)
+ def test_deal_filter(self):
+  from deals import lead_eligible
+  self.assertTrue(lead_eligible('iPad sale $399','MobileSyrup'))
+  self.assertFalse(lead_eligible('iPad launches next year','MobileSyrup'))
+  self.assertFalse(lead_eligible('Laptop deal sold out','RedFlagDeals'))
 if __name__=='__main__':unittest.main()
