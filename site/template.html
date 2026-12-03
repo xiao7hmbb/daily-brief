@@ -46,6 +46,9 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
 @media(max-width:620px){.brief-tabs .control{font-size:11px;padding:6px}.brief-panel{padding:9px}.card-action{font-size:10px;padding:3px 5px}.brief-form .control{min-height:38px}.brief-tools summary{font-size:12px}.brief-form{gap:6px}}
 .target-banner{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:9px 0;font-size:12px}.target-banner.hidden{display:none}.basket-comparison{border:1px solid var(--line);padding:9px;margin:9px 0;border-radius:7px}.basket-comparison summary{cursor:pointer;color:var(--accent)}
 .refresh-status{font-size:11px;color:var(--muted);max-width:36ch;overflow-wrap:anywhere;line-height:1.35;margin-top:3px}.refresh-status.hidden{display:none}#refreshBriefButton{color:var(--accent);font-weight:650}#refreshBriefButton:disabled{opacity:.7;cursor:wait}
+.market-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;width:100%;max-width:550px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.market-readout > div{display:grid;gap:2px;min-width:0}
+.market-readout strong{font-size:clamp(11px,3.2vw,14px);white-space:nowrap;color:var(--ink)}
 </style></head>
 <body><header class="mast"><div class="wrap mastrow"><div><h1 class="brand">Daily Brief <small>PERSONAL EDITION</small></h1><div id="date" class="sub"></div><div id="refreshStatus" class="refresh-status hidden" role="status" aria-live="polite"></div></div><div class="tools"><button class="control" id="refreshBriefButton" type="button" aria-label="Refresh latest published edition" title="Refresh latest edition">↻ Refresh</button><button class="control" id="latest">Latest</button><button class="control" id="archiveToggle" aria-expanded="false">Archive</button><button class="control" id="myBriefToggle" type="button" aria-expanded="false">My Brief</button><button class="control" id="theme" aria-label="Toggle theme">◐</button></div></div></header>
 <main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="brief-tools"><details id="morningBrief"><summary>Morning Brief <span id="morningCount" class="fine"></span></summary><div id="morningBody"></div></details><details id="marketTools"><summary>Market history &amp; currency converter</summary><div class="brief-form"><label>Series<select id="marketSeries"><option value="gold">Gold · CNY/g</option><option value="cny">CAD/CNY</option><option value="usd">CAD/USD</option></select></label><label>Period<select id="marketPeriod"><option value="7">1W</option><option value="30">1M</option><option value="90">3M</option><option value="365" selected>1Y</option></select></label></div><div id="marketChart"></div><div class="brief-form"><label>Amount<input id="convertAmount" type="number" min="0" step="any" value="100"></label><label>From<select id="convertFrom"><option>CAD</option><option>CNY</option><option>USD</option></select></label><label>To<select id="convertTo"><option>CNY</option><option>USD</option><option>CAD</option></select></label></div><div id="convertResult" class="brief-total" aria-live="polite"></div></details></div>
@@ -305,8 +308,14 @@ function chart(root,points,unit){root.replaceChildren();if(points.length<2){root
 }
 function addMarketCursor(svg,points,unit,start,range,low,span){
  const ns=svg.namespaceURI,guide=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');
- const readout=el('p','fine');
- readout.textContent='Touch or hover to inspect a date';
+ const readout=el('div','market-readout');
+ const dateValue=el('strong','','—'),priceValue=el('strong','','—'),changeValue=el('strong','','—');
+ for(const [label,value] of [['Date',dateValue],[unit,priceValue],['Change vs start',changeValue]]){
+  const cell=el('div');
+  cell.append(el('span','fine',label),value);
+  readout.append(cell);
+ }
+ changeValue.title='Compared with '+points[0][0];
  svg.after(readout);
  svg.style.touchAction='pan-y';
  for(const [node,attrs] of [[guide,{y1:10,y2:102,stroke:'currentColor','stroke-width':1}],[dot,{r:4,fill:'currentColor',stroke:'var(--paper)','stroke-width':1.5}]]){
@@ -333,13 +342,14 @@ function addMarketCursor(svg,points,unit,start,range,low,span){
   const baseline=samples[0].price;
   const change=baseline===0?null:(sample.price-baseline)/baseline*100;
   const signed=change===null?'—':(change>0?'+':'')+num(change,2)+'%';
-  readout.textContent=sample.date+' · '+num(sample.price,4)+' '+unit+' · '+signed+' vs '+samples[0].date;
-  
+  dateValue.textContent=sample.date;
+  priceValue.textContent=num(sample.price,4);
+  changeValue.textContent=signed;
  }
  function hide(){
   guide.setAttribute('visibility','hidden');
   dot.setAttribute('visibility','hidden');
-  readout.textContent='Touch or hover to inspect a date';
+  dateValue.textContent=priceValue.textContent=changeValue.textContent='—';
  }
  let pinned=false;
  svg.addEventListener('pointerdown',event=>{pinned=true;show(event)});
