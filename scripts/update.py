@@ -48,7 +48,9 @@ TOPICS={
  '国际动态':r'\b(us\b|u\.s\.|united states|china|canad|trump|europe|global|japan|ukraine|russia|trade|iran|united nations|tariff)|美国|中国|加拿大|国际|欧洲|全球|关税'
 }
 TOPICS.update(policy.NEW_TOPICS)
+SPORTS=re.compile(r'\b(sports?|athlet(?:e|es|ics)|olympic\w*|paralympic\w*|baseball|basketball|football|soccer|hockey|cricket|tennis|rugby|golf|volleyball|badminton|boxing|wrestling|formula (?:one|1)|motorsport|NHL|NBA|WNBA|NFL|MLB|FIFA|UEFA|NCAA|MLS soccer|world cup|premier league|champions league|stanley cup|super bowl|salary cap|playoffs|playoff|head coach|grand slam|team canada|toronto maple leafs|blue jays|raptors|canucks|flames|oilers)\b',re.I)
 def relevant(category,title,source,summary=''):
+ if category!='消费折扣' and (SPORTS.search(title) or re.search(r'\bsports?\b',source,re.I)):return False
  text=(title+' '+summary).lower()
  if re.search(r'help center|developer community|ieee xplore|forum|support article',source,re.I):return False
  if re.search(r'\b(faq|billing & payment|prepare to apply|getting started|invitation to media|hall of famer)\b|^nc-\d+|\bhead coach\b',title,re.I):return False
@@ -113,6 +115,7 @@ def parse_feed(raw,category,source,aggregated,now):
   title=clean(val(node,'title')); date=timestamp(val(node,'pubDate','published','updated','date')); url=val(node,'link');ln=child(node,'link')
   if ln is not None and not url:url=ln.attrib.get('href','')
   if not title or not date or not url.startswith(('https://','http://')):continue
+  if feed_category!='消费折扣' and (SPORTS.search(title) or re.search(r'/sports?(?:/|\?|$)',url,re.I)):continue
   age=(now-date).total_seconds()/3600
   horizon=168 if feed_category in ('多伦多房地产','温哥华房地产','卡尔加里房地产','科学研究','医学与健康','加拿大法律','加拿大税务与福利') else HOURS
   if not -2<=age<=horizon:continue

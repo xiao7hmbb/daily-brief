@@ -8,6 +8,8 @@ from pathlib import Path
 from statistics import mean
 from html.parser import HTMLParser
 import html
+import urllib.robotparser
+import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
 FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('r/bapcsalescanada','https://www.reddit.com/r/bapcsalescanada/new/.rss'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
@@ -112,7 +114,7 @@ def parse_products(raw):
  if not isinstance(items,list):raise ValueError('Unexpected product list')
  return items
 def products(get,query):
- url='https://www.bestbuy.ca/api/v3/products/search?'+urllib.parse.urlencode({'query':query,'lang':'en-CA','page':1,'pageSize':20})
+ url='https://www.bestbuy.ca/api/v2/json/search?'+urllib.parse.urlencode({'query':query,'lang':'en-CA','page':1,'pageSize':24,'currentRegion':'ON'})
  return parse_products(get(url))
 def normalize_product(p):
  sku=str(p.get('sku') or p.get('productId') or '')
@@ -131,8 +133,59 @@ def normalize_product(p):
  if status in ('outofstock','out_of_stock','soldout','unavailable','out of stock','sold out'):stock='无货'
  elif status in ('instock','in_stock','available','in stock'):stock='在线有货'
  else:stock='库存未知'
- url='https://www.bestbuy.ca/en-ca/product/'+sku
+ relative=p.get('productUrl') or ''
+ url=urllib.parse.urljoin('https://www.bestbuy.ca',relative) if isinstance(relative,str) and relative.startswith('/en-ca/product/') else 'https://www.bestbuy.ca/en-ca/product/'+sku
  return {'sku':sku,'title':title,'price':price,'regular':regular,'condition':condition,'stock':stock,'url':url}
+
+class DealPage(HTMLParser):
+ """Extract only explicit price information, without scripts or page navigation."""
+ def __init__(self):
+  super().__init__(convert_charrefs=True);self.skip=0;self.parts=[];self.in_title=False;self.titles=[]
+ def handle_starttag(self,tag,attrs):
+  if tag in ('script','style','noscript','svg','nav','footer'):self.skip+=1
+  if tag=='h1':self.in_title=True
+  if tag in ('del','s','strike') and not self.skip:self.parts.append(' was ')
+ def handle_endtag(self,tag):
+  if tag in ('script','style','noscript','svg','nav','footer') and self.skip:self.skip-=1
+  if tag=='h1':self.in_title=False
+ def handle_data(self,data):
+  if self.skip:return
+  if self.in_title:self.titles.append(data)
+  self.parts.append(data)
+def page_amounts(raw,title):
+ p=DealPage();p.feed(raw.decode('utf-8',errors='replace'))
+ h=' '.join(p.titles)
+ # A page must identify the specific product, not a generic search result.
+ tokens=set(re.findall(r'[a-z0-9]{3,}',title.lower()))
+ matched=tokens & set(re.findall(r'[a-z0-9]{3,}',h.lower()))
+ if len(matched)<min(4,len(tokens)) or not h:return None
+ text=' '.join(' '.join(p.parts).split())
+ # A deal page's own "You save" label, not unrelated recommended offers.
+ # Require a unique, arithmetic-consistent sequence immediately before it.
+ m=re.search(MONEY+r'\s*(?:was\s*)?'+MONEY+r'\s*(?:You save|Save)\s*'+MONEY,text,re.I)
+ if not m:
+  m=re.search(MONEY+r'\s*[^$]{0,24}'+MONEY+r'\s*[^$]{0,24}(?:You save|Save)\s*'+MONEY,text,re.I)
+ if not m:return None
+ price,regular,saving=[num(v.replace(',','')) for v in m.groups()]
+ if not all((price,regular,saving)) or abs(regular-price-saving)>.02 or regular<=price:return None
+ # An expired label that indicates actual state rather than a button.
+ if re.search(r'\b(?:this deal (?:has )?expired|deal is expired|no longer available)\b',text,re.I):return None
+ return {'price':price,'regular_price':regular,'saving_cad':saving,'currency':'CAD','merchant_discount_pct':round(saving/regular*100,2),'price_basis':'Source-reported deal-page amounts'}
+def dealcanuck_page_prices(get,candidates):
+ # Respect robots rules and do not bypass restrictions. Only the existing
+ # feed's individual DealCanuck links are eligible, never arbitrary URLs.
+ try:
+  robots=urllib.robotparser.RobotFileParser()
+  robots.parse(get('https://dealcanuck.ca/robots.txt').decode('utf-8',errors='replace').splitlines())
+ except Exception:return {}
+ def fetch(a):
+  url=a['url'];p=urllib.parse.urlparse(url)
+  if p.scheme!='https' or p.hostname!='dealcanuck.ca' or not re.fullmatch(r'/deals/\d+/?',p.path) or not robots.can_fetch('DailyBrief',url):return (url,None)
+  try:return (url,page_amounts(get(url),a['title']))
+  except Exception:return (url,None)
+ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+  return dict(pool.map(fetch,candidates[:24]))
+
 def collect(get,now,parse_feed,score):
  history=load_history();day=now.date().isoformat();articles=[];warnings=[];results={}
  def job(task):
@@ -149,6 +202,8 @@ def collect(get,now,parse_feed,score):
    try:results[(kind,name)]=f.result()
    except Exception as ex:
     warnings.append(name+': '+type(ex).__name__+((' '+str(ex.code)) if hasattr(ex,'code') else ''))
+ candidates=[a for (kind,name),entries in results.items() if name=='DealCanuck' and kind!='product' for a in entries if lead_eligible(a['title'],a['source']) and not reported_prices(a['title'],a.get('_deal_description',a.get('summary','')),a['source'])]
+ page_prices=dealcanuck_page_prices(get,candidates) if candidates else {}
  for (kind,name),entries in results.items():
   if kind=='product':continue
   for a in entries:
@@ -160,6 +215,7 @@ def collect(get,now,parse_feed,score):
    personal=100 if re.search(r'\b(ipad|apple pencil|desktop|laptop|mini pc|gaming pc|graphics card|rtx|ssd|macbook|computer)\b',title,re.I) else 85
    deal={'verified':False,'stock':'Price and stock unverified','relevance':personal,'value_score':60 if re.search(r'\b[3-9]\d\s*%\s*off\b',title,re.I) else 45,'observed_at':now.isoformat(),'kind':'Deal lead'}
    amounts=reported_prices(title,a.get('_deal_description',a.get('summary','')),source)
+   if not amounts:amounts=page_prices.get(a['url'])
    if not amounts:continue
    deal.update(amounts)
    deal['value_score']=min(95,45+amounts['merchant_discount_pct'])

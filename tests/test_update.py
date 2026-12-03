@@ -150,4 +150,14 @@ class TestNews(unittest.TestCase):
   self.assertIsNone(reported_prices('Laptop $500 (was $600) Save $50',source='RedFlagDeals'))
   self.assertIsNone(reported_prices('Laptop $500 (was $600)',source='Newegg'))
   self.assertIsNone(reported_prices('Laptop starting at $500 (was $600)',source='DealCanuck'))
+ def test_sports_excluded(self):
+  self.assertFalse(u.relevant('国际动态','Major League Baseball locks out players amid battle over salary cap proposal','Reuters'))
+  self.assertFalse(u.relevant('国际动态','NBA finals draw millions','BBC World'))
+  self.assertTrue(u.relevant('国际动态','US Congress debates trade deal with China','Reuters'))
+ def test_deal_page_amounts(self):
+  from deals import page_amounts
+  raw=b'<html><h1>Apple iPad Pro 512GB tablet</h1><div>$599.99 <del>$799.99</del> You save $200.00</div></html>'
+  result=page_amounts(raw,'Apple iPad Pro 512GB tablet')
+  self.assertEqual(result['price'],599.99);self.assertEqual(result['saving_cad'],200)
+  self.assertIsNone(page_amounts(raw,'Totally different laptop Lenovo Yoga'))
 if __name__=='__main__':unittest.main()
