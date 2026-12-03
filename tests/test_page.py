@@ -44,6 +44,12 @@ class TestPage(unittest.TestCase):
   self.assertIn('id="jumpGroceries"',s)
   self.assertIn('<h2>Other Deals</h2>',s)
   self.assertIn("a.category==='消费折扣'&&!isGrocery(a)",s)
+ def test_exclusive_section_filters(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertIn('id="showAll"',s)
+  self.assertIn('function applySectionView()',s)
+  self.assertIn("sectionView===key",s)
+  self.assertIn('aria-pressed="true">All</button>',s)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
