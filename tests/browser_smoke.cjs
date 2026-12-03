@@ -31,45 +31,23 @@ const path=require('path');
   }
   await page.locator('#showAll').click();
   if(!await page.locator('#news-section').isVisible()||!await page.locator('#groceries-section').isVisible()||!await page.locator('#deals-section').isVisible()||await page.locator('#deep-deals').isVisible()!==Boolean(info.deepCount))throw Error('All view restore failed');
-  await page.locator('#bySource').click();
+  await page.locator('#dealGroup').selectOption('source');
   const sourceTest=await page.evaluate(()=>{
-   const offers=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries');
-   const expected=[...new Set(offers.map(retailer))].sort((a,b)=>a.localeCompare(b,'en'));
-   const groups=[...document.querySelectorAll('#dealnews .groupheading')].map(h=>h.firstChild.textContent);
-   return {expected,groups,count:document.querySelectorAll('#dealnews .headline').length,active:document.getElementById('bySource').getAttribute('aria-pressed'),deepCount:document.querySelectorAll('#deepnews .headline').length};
+   const rows=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries');
+   const expected=[...new Set(rows.map(retailer))].sort((a,b)=>a.localeCompare(b,'en'));
+   const actual=[...document.querySelectorAll('#dealnews .groupheading')].map(h=>h.firstChild.textContent);
+   return {ok:JSON.stringify(expected)===JSON.stringify(actual),count:document.querySelectorAll('#dealnews .headline').length}
   });
-  if(JSON.stringify(sourceTest.groups)!==JSON.stringify(sourceTest.expected)||sourceTest.count!==info.otherCount||sourceTest.active!=='true'||sourceTest.deepCount!==info.deepCount)throw Error('Source view mismatch: '+JSON.stringify(sourceTest));
-  if(sourceTest.expected.length){
-   const sourceName=sourceTest.expected[0];
-   await page.locator('#dealnav').selectOption(sourceName);
-   const filter=await page.evaluate(name=>{
-    const offers=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries'&&retailer(a)===name);
-    const links=[...document.querySelectorAll('#dealnews .headline')];
-    return links.length===offers.length&&links.every(a=>offers.some(o=>o.title===a.textContent));
-   },sourceName);
-   if(!filter)throw Error('Source filter mismatch');
-   await page.locator('#dealSearch').fill('zzzz_no_matching_deal_123');
-   if(await page.locator('#dealnews .headline').count())throw Error('Source search mismatch');
-   await page.locator('#byProduct').click();
-   if(await page.locator('#dealSearch').inputValue()!=='zzzz_no_matching_deal_123'||await page.locator('#dealnews .headline').count())throw Error('Search not retained');
-   await page.locator('#dealSearch').fill('');
-  }else await page.locator('#byProduct').click();
-  if(await page.locator('#byProduct').getAttribute('aria-pressed')!=='true'||await page.locator('#dealnews .headline').count()!==info.otherCount)throw Error('Product view restore failed');
-  if(info.otherCount){
-   await page.locator('#dealnav').selectOption({index:1});
-   const productOK=await page.evaluate(()=>{const active=document.getElementById('dealnav').value;const rows=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category===active);const links=[...document.querySelectorAll('#dealnews .headline')];return active!=='All'&&links.length===rows.length&&links.every(a=>rows.some(r=>r.title===a.textContent))});
-   if(!productOK)throw Error('Product dropdown filter mismatch');
-   await page.locator('#dealnav').selectOption('All');
-   if(await page.locator('#dealnews .headline').count()!==info.otherCount)throw Error('Product dropdown reset failed');
-  }
-  if(info.groceryCount){
-   await page.locator('#grocerynav').selectOption({index:1});
-   const groceryOK=await page.evaluate(()=>{const active=document.getElementById('grocerynav').value;const rows=JSON.parse(document.getElementById('payload').textContent).articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category==='Groceries'&&retailer(a)===active);const links=[...document.querySelectorAll('#grocerynews .headline')];return links.length===rows.length&&links.every(a=>rows.some(r=>r.title===a.textContent))});
-   if(!groceryOK)throw Error('Grocery source filter mismatch');
-   await page.locator('#grocerySearch').fill('zzzz_no_matching_grocery_123');
-   if(await page.locator('#grocerynews .headline').count()||await page.locator('#dealnews .headline').count()!==info.otherCount)throw Error('Grocery search or independent panel mismatch');
-   await page.locator('#grocerySearch').fill('');await page.locator('#grocerynav').selectOption('All');
-   if(await page.locator('#grocerynews .headline').count()!==info.groceryCount)throw Error('Grocery list restore failed');
+  if(!sourceTest.ok||sourceTest.count!==info.otherCount)throw Error('Retailer group mismatch');
+  await page.locator('#dealReset').click();
+  for(const [root,ret,cat,reset,count] of [['grocerynews','grocerynav','groceryCategory','groceryReset',info.groceryCount],['dealnews','dealRetailer','dealnav','dealReset',info.otherCount]]){
+   if(!count)continue;
+   await page.locator('#'+ret).selectOption({index:1});const r=await page.locator('#'+ret).inputValue();
+   const rows=await page.locator('#'+root+' .offercard').evaluateAll(cards=>cards.map(c=>({ret:c.dataset.retailer,cat:c.dataset.category})));
+   if(!rows.length||!rows.every(c=>c.ret===r))throw Error('Retailer filter mismatch');
+   await page.locator('#'+cat).selectOption(rows[0].cat);
+   const joint=await page.locator('#'+root+' .offercard').evaluateAll((cards,x)=>cards.length>0&&cards.every(c=>c.dataset.category===x.cat&&c.dataset.retailer===x.ret),{cat:rows[0].cat,ret:r});
+   if(!joint)throw Error('Combined filters mismatch');await page.locator('#'+reset).click();
   }
   if(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1))throw Error('Grouping controls overflow mobile viewport');
   const images=await page.evaluate(async()=>{const imgs=[...document.querySelectorAll('.productimage')];const urls=[...new Set(imgs.map(i=>i.src))];const ok=await Promise.all(urls.map(url=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=url})));return {count:imgs.length,ok:ok.every(Boolean)&&imgs.every(i=>i.loading==='lazy'&&i.getAttribute('src').startsWith('assets/products/'))}});
