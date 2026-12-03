@@ -38,38 +38,41 @@ def domain_matches(url,retailer):
   if retailer in ('Apple Canada','IKEA Canada') and not re.match(r'^/ca(?:/|$)|^/ca-en(?:/|$)',p.path,re.I):return False
   return any(host==d or host.endswith('.'+d) for d in DOMAINS.get(retailer,[]))
  except ValueError:return False
-def normalize(row,now,score):
- if not isinstance(row,dict):return None
+def normalize(row,now,score,reason=None):
+ def fail(code):
+  if reason is not None:reason.append(code)
+  return None
+ if not isinstance(row,dict):return fail('invalid row')
  title=row.get('title');retailer=row.get('retailer');url=row.get('url')
- if not isinstance(title,str) or not 5<=len(title)<=350 or retailer not in DOMAINS or not domain_matches(url,retailer):return None
- if row.get('currency')!='CAD' or row.get('availability') not in ('in_stock','unknown'):return None
+ if not isinstance(title,str) or not 5<=len(title)<=350 or retailer not in DOMAINS or not domain_matches(url,retailer):return fail('unsupported retailer, URL or title')
+ if row.get('currency')!='CAD' or row.get('availability') not in ('in_stock','unknown'):return fail('currency or availability')
  observed=stamp(row.get('observed_at'))
- if not observed or not -300<=(now-observed).total_seconds()<=26*3600:return None
+ if not observed or not -300<=(now-observed).total_seconds()<=26*3600:return fail('invalid or stale observation')
  # Prevent prior-day research from leaking into today's edition.
- if observed.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return None
+ if observed.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return fail('wrong local date')
  source_type=row.get('source_type','product_page')
- if source_type not in ('product_page','official_promotion','grocery_listing'):return None
+ if source_type not in ('product_page','official_promotion','grocery_listing'):return fail('unsupported source type')
  if source_type=='grocery_listing':
-  if retailer not in GROCERS or not isinstance(row.get('price_unit'),str) or row['price_unit'] not in ('pack','each','kg','lb') or not row.get('location') or not row.get('offer_terms'):return None
-  if not isinstance(row.get('package_size'),str) or not 1<=len(row['package_size'])<=80:return None
+  if retailer not in GROCERS or not isinstance(row.get('price_unit'),str) or row['price_unit'] not in ('pack','each','kg','lb') or not row.get('location') or not row.get('offer_terms'):return fail('missing grocery unit or terms')
+  if not isinstance(row.get('package_size'),str) or not 1<=len(row['package_size'])<=80:return fail('missing grocery package')
   # Only current official indexed listings with exact package/unit and
   # matching prices. No inferred SKU or expiry.
-  if not row.get('evidence'):return None
- if source_type=='official_promotion' and (not isinstance(row.get('sku'),str) or not re.fullmatch(r'[A-Za-z0-9-]{3,40}',row['sku']) or not row.get('expires_at')):return None
+  if not row.get('evidence'):return fail('missing evidence')
+ if source_type=='official_promotion' and (not isinstance(row.get('sku'),str) or not re.fullmatch(r'[A-Za-z0-9-]{3,40}',row['sku']) or not row.get('expires_at')):return fail('missing promotion SKU or expiry')
  if row.get('expires_at'):
   expiry=stamp(row['expires_at'])
-  if not expiry or expiry<=now:return None
+  if not expiry or expiry<=now:return fail('expired or invalid expiry')
  price=number(row.get('price'));regular=number(row.get('regular_price'));saving=number(row.get('saving_cad'))
- if not all((price,regular,saving)) or regular<=price or abs(regular-price-saving)>.021:return None
+ if not all((price,regular,saving)) or regular<=price or abs(regular-price-saving)>.021:return fail('invalid price arithmetic')
  evidence=row.get('evidence')
- if not isinstance(evidence,str) or not 10<=len(evidence)<=450:return None
+ if not isinstance(evidence,str) or not 10<=len(evidence)<=450:return fail('missing evidence')
  condition=row.get('condition')
- if condition not in ('new','refurbished','open_box','clearance','unknown'):return None
+ if condition not in ('new','refurbished','open_box','clearance','unknown'):return fail('invalid condition')
  # Forbid generic aggregate pages without product-level price evidence; the
  # task is responsible for verifying that the URL refers to the exact item.
  c=classify(title)
- if not c:return None
- if re.search(r'\b(sold out|expired|out of stock|gift card resale)\b',title,re.I):return None
+ if not c:return fail('unsupported product category')
+ if re.search(r'\b(sold out|expired|out of stock|gift card resale)\b',title,re.I):return fail('expired or unavailable title')
  stock='Source reports in stock' if row['availability']=='in_stock' else 'Stock unverified'
  d=dict(price=price,regular_price=regular,saving_cad=round(regular-price,2),
         merchant_discount_pct=round((regular-price)/regular*100,2),
@@ -99,11 +102,23 @@ def load(now,score,path=INBOX):
  if not isinstance(raw,dict) or raw.get('version')!=1 or not isinstance(raw.get('offers'),list):return [],{'status':'invalid','accepted':0,'rejected':0}
  generated=stamp(raw.get('generated_at'))
  if not generated or not -300<=(now-generated).total_seconds()<=26*3600 or generated.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return [],{'status':'stale','accepted':0,'rejected':len(raw['offers'])}
- offers=[];seen=set()
+ offers=[];seen=set();by_retailer={}
  for row in raw['offers'][:200]:
-  a=normalize(row,now,score)
-  if not a:continue
+  name=row.get('retailer') if isinstance(row,dict) and row.get('retailer') in DOMAINS else 'Unknown retailer'
+  r=by_retailer.setdefault(name,{'submitted':0,'accepted':0,'rejected':{}});r['submitted']+=1
+  why=[];a=normalize(row,now,score,why)
+  if not a:
+   key=why[0] if why else 'invalid row';r['rejected'][key]=r['rejected'].get(key,0)+1;continue
   d=a['deal'];key=(a['source'],d.get('sku'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='official_promotion' else (a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='grocery_listing' else (a['url'],)
-  if key in seen:continue
-  seen.add(key);offers.append(a)
- return offers,{'status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}
+  if key in seen:r['rejected']['duplicate listing']=r['rejected'].get('duplicate listing',0)+1;continue
+  seen.add(key);offers.append(a);r['accepted']+=1
+ research={}
+ for name,row in (raw.get('research') or {}).items() if isinstance(raw.get('research'),dict) else []:
+  if name not in DOMAINS and name!='Reddit':continue
+  if not isinstance(row,dict):continue
+  seen_count=row.get('examined');reasons=row.get('rejected')
+  if isinstance(seen_count,int) and not isinstance(seen_count,bool) and 0<=seen_count<=10000 and isinstance(reasons,dict):
+   allowed={'missing price pair','stale or expired','access restricted','stock or seller unclear','discount <=15%','duplicate','other'}
+   clean={k:v for k,v in reasons.items() if k in allowed and isinstance(v,int) and not isinstance(v,bool) and 0<=v<=10000}
+   research[name]={'examined':seen_count,'rejected':clean}
+ return offers,{'by_retailer':by_retailer,'research':research,'research_status':'reported' if research else 'not reported','status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}

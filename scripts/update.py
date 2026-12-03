@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from market import load_fx,cad_quote,gold_changes
 import policy
 import deals
+import deal_diagnostics
 from deal_categories import CATEGORIES as DEAL_CATEGORIES
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
@@ -145,7 +146,11 @@ def similar(a,b):
  x={a[i:i+3] for i in range(len(a)-2)};y={b[i:i+3] for i in range(len(b)-2)}
  return len(x&y)/max(1,len(x|y))>.62
 def rank(items):
- return policy.select([a for a in items if relevant(a['category'],a['title'],a['source'],a.get('summary',''))],similar,MAX_NEWS)
+ eligible=[]
+ for a in items:
+  if relevant(a['category'],a['title'],a['source'],a.get('summary','')):eligible.append(a)
+  elif a['category']=='消费折扣':a['_selection_reason']='relevance filter'
+ return policy.select(eligible,similar,MAX_NEWS)
 def cad_fx(old,rows=None):
  today=dt.datetime.now(TZ).date()
  return cad_quote(rows if rows is not None else load_fx(get,today),today)
@@ -224,6 +229,7 @@ def main():
  try:
   offers,deal_status=deals.collect(get,now,parse_feed,policy.score)
   articles=rank([a for a in articles if a['category']!='消费折扣']+offers)
+  deal_status['diagnostics']=deal_diagnostics.audit(offers,articles,deal_status)
   if deal_status['errors']:warnings.append(f"{len(deal_status['errors'])} deal sources unavailable; unverified offers are leads only.")
  except Exception as ex:
   deal_status={'observed_skus':0,'history_skus':0,'sources_ok':0,'sources_total':0,'errors':[type(ex).__name__]}
@@ -234,11 +240,12 @@ def main():
    h=deals.load_history();deal_status['price_database']=deals.price_history.collect(h,extra,now);deals.save_history(h)
   except Exception as db_error:warnings.append('Price database update failed: '+type(db_error).__name__)
   articles=rank([a for a in articles if a['category']!='消费折扣']+extra)
+  deal_status['diagnostics']=deal_diagnostics.audit(extra,articles,deal_status)
   warnings.append('Direct deal collection failed; only fresh supplemental offers may be shown.')
  # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
  for article in articles:
-  for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh','_deal_description'):article.pop(key,None)
+  for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh','_deal_description','_selection_reason','_deal_channel'):article.pop(key,None)
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status,deal_categories=list(DEAL_CATEGORIES))
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')

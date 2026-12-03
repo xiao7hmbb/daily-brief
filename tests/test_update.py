@@ -322,4 +322,25 @@ class TestNews(unittest.TestCase):
   self.assertNotEqual(listing_key(a),listing_key(b))
   self.assertEqual(classify('Breyers Vanilla Ice Cream 1410 ml'),'Groceries')
   self.assertEqual(classify('Raspberries 170 g'),'Groceries')
+ def test_collection_diagnostics(self):
+  from deal_diagnostics import audit,merchant
+  from policy import select
+  def row(source,title,price,idx):
+   return dict(category='消费折扣',title=title,source=source,url='https://example.com/'+str(idx),published='2026-12-03',score=80,deal=dict(price=price,regular_price=100,saving_cad=100-price))
+  a=row('RedFlagDeals','[Amazon.ca] Laptop model A',70,1)
+  b=row('DealCanuck','Laptop model B',90,2)
+  c=row('Walmart Canada','Laptop model A',65,3)
+  selected=select([a,b,c],lambda x,y:x==y)
+  result=audit([a,b,c],selected,{})
+  self.assertEqual(merchant(a),'Amazon Canada')
+  self.assertEqual(result['retailers']['Amazon Canada']['selected'],1)
+  self.assertEqual(result['sources']['DealCanuck']['rejected']['discount <=15%'],1)
+  self.assertEqual(result['selected'],2)
+  self.assertEqual(result['retailers']['Unknown retailer']['candidates'],1)
+ def test_supplement_import_reason(self):
+  from supplemental_deals import normalize
+  from policy import score
+  why=[]
+  self.assertIsNone(normalize({},dt.datetime(2026,12,3,tzinfo=dt.timezone.utc),score,why))
+  self.assertEqual(why,['unsupported retailer, URL or title'])
 if __name__=='__main__':unittest.main()
