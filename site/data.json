@@ -1,23 +1,23 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-03T10:59:46.591256+00:00",
+  "updated_at": "2026-12-03T11:02:06.701451+00:00",
   "gold": {
-    "cny_g": 801.67,
-    "usd_oz": 3735.530029,
+    "cny_g": 802.09,
+    "usd_oz": 3737.48999,
     "fx": 6.674984,
-    "as_of": "2026-12-03T10:58:42.875Z",
+    "as_of": "2026-12-03T11:01:40.237Z",
     "stale": false,
     "changes": {
       "1d": {
-        "pct": 1.733,
+        "pct": 1.787,
         "date": "2026-12-02"
       },
       "1m": {
-        "pct": -5.13,
+        "pct": -5.081,
         "date": "2026-11-03"
       },
       "1y": {
-        "pct": -16.587,
+        "pct": -16.544,
         "date": "2025-12-03"
       }
     },
@@ -62,6 +62,230 @@
   "articles": [
     {
       "category": "消费折扣",
+      "title": "ASUS ROG Strix G16 16\" 165Hz Gaming Laptop (Intel Core i7-13650HX/16GB RAM/1TB SSD/RTX 4060/Win 11)",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/asus-rog-strix-g16-16-165hz-gaming-laptop-intel-core-i7-13650hx-16gb-ram-1tb-ssd-rtx-4060-win-11/18928809",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 999.97,
+        "regular_price": 1399.97,
+        "saving_cad": 400.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 28.57,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "18928809",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "ASUS TUF Gaming F16 16\" Gaming Laptop - Mecha Grey (Intel Core 5 205H/16GB RAM/512GB SSD/GeForce RTX 3050/Win11)",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/asus-tuf-gaming-f16-16-gaming-laptop-mecha-grey-intel-core-5-205h-16gb-ram-512gb-ssd-geforce-rtx-3050-win11/19872487",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 1199.99,
+        "regular_price": 1699.99,
+        "saving_cad": 500.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 29.41,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "19872487",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Acer Nitro V 15 15.6\" 165Hz Gaming Laptop - Intel Core i7-13620H - 16GB RAM - 1TB SSD - GeForce RTX 5060 - Win11 - Black",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/acer-nitro-v-15-15-6-165hz-gaming-laptop-intel-core-i7-13620h-16gb-ram-1tb-ssd-geforce-rtx-5060-win11-black/20129788",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 1599.99,
+        "regular_price": 2199.99,
+        "saving_cad": 600.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 27.27,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "20129788",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "HyperX OMEN 16 16\" 165Hz Gaming Laptop - AMD Ryzen 9 8940HX - 16GB DDR5 RAM - 512GB SSD - GeForce RTX 5070",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/hyperx-omen-16-16-165hz-gaming-laptop-amd-ryzen-9-8940hx-16gb-ddr5-ram-512gb-ssd-geforce-rtx-5070/20132584",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 1999.99,
+        "regular_price": 2699.99,
+        "saving_cad": 700.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 25.93,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "20132584",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Lenovo LOQ Essential 15.3\" Gaming Laptop - Intel Core 5 205H - 8GB DDR5 RAM - 512GB SSD - NVIDIA GeForce RTX 3050 - Windows 11 Home - Luna Grey",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/lenovo-loq-essential-15-3-gaming-laptop-intel-core-5-205h-8gb-ddr5-ram-512gb-ssd-nvidia-geforce-rtx-3050-windows-11-home-luna-grey/20001669",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 999.99,
+        "regular_price": 1399.99,
+        "saving_cad": 400.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 28.57,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "20001669",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "ASUS TUF Gaming 16 16\" 144Hz Gaming Laptop - Ryzen 7 260 - 16GB RAM - 512GB SSD - GeForce RTX 5050 - Windows 11 Home - Off Black",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/asus-tuf-gaming-16-16-144hz-gaming-laptop-ryzen-7-260-16gb-ram-512gb-ssd-geforce-rtx-5050-windows-11-home-off-black/20099720",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 1499.99,
+        "regular_price": 2199.99,
+        "saving_cad": 700.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 31.82,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "20099720",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Alienware 15\" Gaming Laptop - Black (Intel Core 5 210H/16GB RAM/512GB SSD/NVIDIA GeForce RTX 3050/Windows 11 Home)",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/alienware-15-gaming-laptop-black-intel-core-5-210h-16gb-ram-512gb-ssd-nvidia-geforce-rtx-3050-windows-11-home/19924619",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 1349.99,
+        "regular_price": 2199.99,
+        "saving_cad": 850.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 38.64,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "19924619",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Alienware 15.3\" Gaming Laptop - Black (AMD Ryzen 7 260/16GB RAM/1TB SSD/GeForce RTX 5050/Windows 11 Home)",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/alienware-15-3-gaming-laptop-black-amd-ryzen-7-260-16gb-ram-1tb-ssd-geforce-rtx-5050-windows-11-home/19922209",
+      "published": "2026-12-03T11:02:06.701451+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "首次记录",
+        "verified": true,
+        "price": 1899.99,
+        "regular_price": 2599.99,
+        "saving_cad": 700.0,
+        "price_basis": "Retailer-reported reference price",
+        "merchant_discount_pct": 26.92,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "19922209",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "relevance": 100,
+        "value_score": 64
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "[Walmart] Chefman TurboFry 8-Qt Air Fryer, Windowed Basket, Stainless Steel - $39.98 (was $129.97)",
       "source": "RedFlagDeals",
       "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835259&p=41412358#p41412358",
@@ -73,7 +297,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 95,
-        "observed_at": "2026-12-03T10:59:46.591256+00:00",
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
         "kind": "Deal lead",
         "price": 39.98,
         "regular_price": 129.97,
@@ -84,12 +308,81 @@
       }
     },
     {
+      "category": "消费折扣",
+      "title": "Adjustable Laptop Stand for Desk, Metal Foldable Laptop Riser",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/40754",
+      "published": "2026-12-03T10:59:27+00:00",
+      "score": 76.81,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 100,
+        "value_score": 62.65,
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "kind": "Deal lead",
+        "price": 20.58,
+        "regular_price": 24.99,
+        "saving_cad": 4.41,
+        "currency": "CAD",
+        "merchant_discount_pct": 17.65,
+        "price_basis": "Source-reported deal-page amounts"
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Ninja® Foodi® Air Fryer, 8 qt (7.6 L) DualZone, 6-in-1, Grey, DZ201C",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/28624",
+      "published": "2026-12-03T10:59:25+00:00",
+      "score": 76.59,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 85.75,
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "kind": "Deal lead",
+        "price": 118.48,
+        "regular_price": 199.98,
+        "saving_cad": 81.5,
+        "currency": "CAD",
+        "merchant_discount_pct": 40.75,
+        "price_basis": "Source-reported deal-page amounts"
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "HUANUO FlowLift™ Pro Dual Monitor Arm for 13-32 Inch Screens, MechaSpring Dual Monitor Mount, Tilt/Swivel/Rotation, C-Clamp/Grommet Base",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/32387",
+      "published": "2026-12-03T10:59:27+00:00",
+      "score": 75.87,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 82.86,
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "kind": "Deal lead",
+        "price": 55.92,
+        "regular_price": 89.99,
+        "saving_cad": 34.07,
+        "currency": "CAD",
+        "merchant_discount_pct": 37.86,
+        "price_basis": "Source-reported deal-page amounts"
+      }
+    },
+    {
       "category": "AI 与科技",
       "title": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
       "published": "2026-12-03T02:10:36+00:00",
-      "score": 75.0,
+      "score": 74.99,
       "aggregated": false
     },
     {
@@ -116,17 +409,40 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aMm5PbzdGV3AwcHByckRsTllYS3Z1aU5YX090MWdfNk1MM2FJYXdCb0xoM3puSFQwX2d0d0I3azFIblQ4RTd5cklUVHVkWG9lYmJiTDBVTTZxUQ?oc=5",
       "published": "2026-12-02T13:03:25+00:00",
-      "score": 73.46,
+      "score": 73.45,
       "aggregated": true
     },
     {
-      "category": "加拿大就业",
-      "title": "Major League Baseball locks out players amid battle over salary cap proposal",
-      "source": "CBC Toronto",
-      "url": "https://www.cbc.ca/sports/baseball/mlb/mlb-players-lockout-9.7443819?cmp=rss",
-      "published": "2026-12-02T00:21:27+00:00",
-      "score": 72.57,
+      "category": "加拿大移民",
+      "title": "Are you using the right form for your Canadian citizenship by descent application?",
+      "source": "CIC News",
+      "url": "https://www.cicnews.com/2026/12/are-you-using-the-right-form-for-your-canadian-citizenship-by-descent-application-1283062.html",
+      "published": "2026-12-03T11:00:57+00:00",
+      "score": 73.05,
       "aggregated": false
+    },
+    {
+      "category": "消费折扣",
+      "title": "Pipishell Full Motion TV Wall Mount for 13–43 inch TVs and Echo Show 21/15",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/28834",
+      "published": "2026-12-03T10:59:27+00:00",
+      "score": 72.64,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 69.96000000000001,
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "kind": "Deal lead",
+        "price": 17.08,
+        "regular_price": 22.76,
+        "saving_cad": 5.68,
+        "currency": "CAD",
+        "merchant_discount_pct": 24.96,
+        "price_basis": "Source-reported deal-page amounts"
+      }
     },
     {
       "category": "加拿大移民",
@@ -143,7 +459,7 @@
       "source": "CBC",
       "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
       "published": "2026-12-02T17:55:16+00:00",
-      "score": 71.97,
+      "score": 71.96,
       "aggregated": false
     },
     {
@@ -152,8 +468,54 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
       "published": "2026-12-03T00:24:00+00:00",
-      "score": 71.68,
+      "score": 71.67,
       "aggregated": true
+    },
+    {
+      "category": "消费折扣",
+      "title": "Ninja Professional Plus Food Processor 850-Watts With Auto-iQ Preset Programs Chop Puree Dough Slice Shred With a 9-Cup Capacity and a Silver Stainless Finish (BN600C) - Canadian Version",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/39521",
+      "published": "2026-12-03T10:59:23+00:00",
+      "score": 71.65,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 66.0,
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "kind": "Deal lead",
+        "price": 78.98,
+        "regular_price": 99.98,
+        "saving_cad": 21.0,
+        "currency": "CAD",
+        "merchant_discount_pct": 21.0,
+        "price_basis": "Source-reported deal-page amounts"
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Bounce Dryer Sheets, Pet Hair and Lint Guard Mega, Fresh Scent, 3X Pet Hair Fighters, 180 Count",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/37951",
+      "published": "2026-12-03T10:59:25+00:00",
+      "score": 71.64,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 65.97,
+        "observed_at": "2026-12-03T11:02:06.701451+00:00",
+        "kind": "Deal lead",
+        "price": 9.46,
+        "regular_price": 11.97,
+        "saving_cad": 2.51,
+        "currency": "CAD",
+        "merchant_discount_pct": 20.97,
+        "price_basis": "Source-reported deal-page amounts"
+      }
     },
     {
       "category": "美股",
@@ -188,7 +550,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMU5qOHk2SkFPSEYtcGdET1RkNmlIVXVMLVI5Z29NRU9iT0NiVC05ejBGU2NydzRhVkxENDQ1VFdJVk1lY0pGd19VZmRqUjNDamVxckpsbTA0MDJzNHo2YWM0a19NS2xxc2lzMjVqbC0xVTlyeFdfakh5aVV3eVJla1VWY1hoRXdGS3k4aFl5UnRBa1p5MjRsWGUyNG5semFjNVM1aHczdmVpV2ozczMxeW85QV9VUQ?oc=5",
       "published": "2026-12-03T02:25:00+00:00",
-      "score": 70.33,
+      "score": 70.32,
       "aggregated": true
     },
     {
@@ -197,7 +559,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
       "published": "2026-12-02T22:54:05+00:00",
-      "score": 69.89,
+      "score": 69.88,
       "aggregated": true
     },
     {
@@ -215,7 +577,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/new-brunswick-immigration-doubles-residency-requirement-for-francophone-workers-pathway-1283109.html",
       "published": "2026-12-02T21:07:38+00:00",
-      "score": 69.72,
+      "score": 69.71,
       "aggregated": false
     },
     {
@@ -233,7 +595,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QjRVUEc2RHNKWkY2cGROZmlUUlduLWdYUTlIM1FhU0RJTjZKZ2F6OFVDS05NRTJOSktlektuRjRIaVY5Sk9iX3prbmQ1QXo3bzliYU9LUlNNUQ?oc=5",
       "published": "2026-12-03T08:06:27+00:00",
-      "score": 69.59,
+      "score": 69.58,
       "aggregated": true
     },
     {
@@ -244,15 +606,6 @@
       "published": "2026-12-03T02:51:00+00:00",
       "score": 69.58,
       "aggregated": true
-    },
-    {
-      "category": "加拿大移民",
-      "title": "BREAKING: Canada shuffles official classifications impacting 24 sets of occupations",
-      "source": "CIC News",
-      "url": "https://www.cicnews.com/2026/12/canada-shuffles-official-classifications-impacting-24-sets-of-occupations-1283095.html",
-      "published": "2026-12-02T19:41:39+00:00",
-      "score": 69.54,
-      "aggregated": false
     },
     {
       "category": "半导体与 EE",
@@ -269,7 +622,7 @@
       "source": "TRREB",
       "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 68.83,
+      "score": 68.82,
       "aggregated": false
     },
     {
@@ -300,12 +653,21 @@
       "aggregated": false
     },
     {
+      "category": "加拿大就业",
+      "title": "175 workers return to U.S.-owned Stelco plant in Hamilton after fall layoffs",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nT3dncGd3U2Rvb0hoSlI4aFE1UmJFb1IySlhCWjRJbHR6VkpVWEdHdjl4UWZkdlBHeGotLXRVaExscms4ckZ5bmVXbV9pN0VhdUJkcFJDUmF4Zw?oc=5",
+      "published": "2026-12-02T16:01:11+00:00",
+      "score": 67.57,
+      "aggregated": true
+    },
+    {
       "category": "医学与健康",
       "title": "Early flu surge sees record number of NHS patients in hospital",
       "source": "BBC Health",
       "url": "https://www.bbc.co.uk/news/articles/cqj3kv0ym4jgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:39:32+00:00",
-      "score": 67.26,
+      "score": 67.25,
       "aggregated": false
     },
     {
@@ -314,7 +676,7 @@
       "source": "BBC US & Canada",
       "url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T03:46:06+00:00",
-      "score": 67.2,
+      "score": 67.19,
       "aggregated": false
     },
     {
@@ -327,12 +689,12 @@
       "aggregated": true
     },
     {
-      "category": "卡尔加里房地产",
-      "title": "Calgary rents decline as homeowners face interest rate hikes, drastic property tax increases",
-      "source": "CTV News",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYXgxTFRjbU9YRlVFek1NWS1nbjZlVTNScmhETEJZWnE3Y2dlYnFLaHpoYk1FWUpWVnplLU9uMUJQVWhvYjJ2aGxnWlpGTUh3RWp3QW5UaDVOZ3o0UGVWb1R5WEpoS3hEVFF4V0txekNadEp1dGlDMm5ib2NmaDF1czRBbUs2QlZfY0VkQWJLdTRBWlM1RUpSTXdJOFJuaGxncmQxRlVIV2plTE94MG5CZnMxYnFqTTIyaXowN3ZCM1NXSGtwTnlWTkhaaw?oc=5",
-      "published": "2026-12-01T01:51:00+00:00",
-      "score": 65.86,
+      "category": "加拿大法律",
+      "title": "Court tosses Manitoba's appeal of judge's decision on Churchill lodge permits",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMEJyLW9POWxIOG9hWkhzZ0REOUFyMGk4N1QyWTczaVdadVA0b0hTc3N2TTE5Z2NfNDVaanN6bHRWcDh6ZFNJYVdza3huOGU0YnZPR3RkWXc3TVJlUlozZXExOFB4cWNEczgwQ21GYVBkQm42ZW9NM3JiYmY4WExfT0p4U184M1dyODRjaG53?oc=5",
+      "published": "2026-12-01T20:11:00+00:00",
+      "score": 65.74,
       "aggregated": true
     },
     {
@@ -359,7 +721,7 @@
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fVkFIVWRpTjFKYmhibXFTTnJIZjllVEtGRGdQZW5CTFJVNkVKLVBzbDB2TXRTNTUybVU5d3hqMHJWbXYwTlY2eFhKdlJ1VG1lMnctYzNWUVRmM2M?oc=5",
       "published": "2026-12-02T15:18:20+00:00",
-      "score": 63.49,
+      "score": 63.48,
       "aggregated": true
     },
     {
@@ -382,8 +744,8 @@
     }
   ],
   "warnings": [
-    "1 of 48 news feeds unavailable; coverage may be incomplete.",
-    "9 deal sources unavailable; unverified offers are leads only."
+    "8 of 48 news feeds unavailable; coverage may be incomplete.",
+    "2 deal sources unavailable; unverified offers are leads only."
   ],
   "groups": {
     "个人生活": [
@@ -426,7 +788,7 @@
   },
   "featured": {
     "personal": [
-      "https://forums.redflagdeals.com/viewtopic.php?t=2835259&p=41412358#p41412358",
+      "https://www.bestbuy.ca/en-ca/product/asus-rog-strix-g16-16-165hz-gaming-laptop-intel-core-i7-13650hx-16gb-ram-1tb-ssd-rtx-4060-win-11/18928809",
       "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
       "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
       "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5"
@@ -434,20 +796,13 @@
     "global": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
   },
   "deal_status": {
-    "observed_skus": 0,
-    "history_skus": 0,
-    "sources_ok": 7,
+    "observed_skus": 81,
+    "history_skus": 81,
+    "sources_ok": 14,
     "sources_total": 16,
     "errors": [
       "r/bapcsalescanada: HTTPError 404",
-      "iPad: HTTPError 404",
-      "desktop gaming computer: HTTPError 404",
-      "mini PC: HTTPError 404",
-      "Apple Pencil: HTTPError 404",
-      "gaming laptop: HTTPError 404",
-      "laptop: HTTPError 404",
-      "SSD: HTTPError 404",
-      "graphics card: HTTPError 404"
+      "Canadian retailer deals: HTTPError 429"
     ],
     "source_results": [
       {
@@ -495,59 +850,61 @@
       {
         "name": "Canadian retailer deals",
         "kind": "search",
-        "ok": true,
-        "items": 42
+        "ok": false,
+        "items": 0
       },
       {
         "name": "iPad",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       },
       {
         "name": "Apple Pencil",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       },
       {
         "name": "desktop gaming computer",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       },
       {
         "name": "gaming laptop",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       },
       {
         "name": "mini PC",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       },
       {
         "name": "laptop",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       },
       {
         "name": "graphics card",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       },
       {
         "name": "SSD",
         "kind": "product",
-        "ok": false,
-        "items": 0
+        "ok": true,
+        "items": 24
       }
     ],
     "candidate_sources": [
+      "Best Buy Canada",
+      "DealCanuck",
       "RedFlagDeals"
     ]
   }
