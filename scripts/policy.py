@@ -104,6 +104,9 @@ def offer_identity(a):
  if d.get('source_type')=='official_promotion' and d.get('sku'):
   return (a['source'],d['sku'],d.get('location',''),d.get('offer_terms',''))
  return (a['url'],)
+def bestbuy_offer(a):
+ d=a.get('deal',{})
+ return any(re.search(r'\bbest\s*buy\b',str(v),re.I) for v in (a.get('source',''),d.get('retailer',''),d.get('seller',''))) or bool(re.search(r'^\[\s*best\s*buy\b',a.get('title',''),re.I))
 def select(items,similar,max_news=135):
  ranked=sorted(items,key=lambda a:(a['score'],a['published']),reverse=True)
  # Separate independent budgets: categories compete only with their own kind.
@@ -122,41 +125,54 @@ def select(items,similar,max_news=135):
   d=a.get('deal',{})
   price=d.get('price');saving=d.get('saving_cad')
   if not isinstance(price,(int,float)) or not isinstance(saving,(int,float)) or not math.isfinite(price) or not math.isfinite(saving) or price<=0 or saving<=0:continue
+  regular=d.get('regular_price')
+  if not isinstance(regular,(int,float)) or not math.isfinite(regular) or regular<=price or abs(regular-price-saving)>.021:continue
+  # Strict threshold, integer cents to avoid floating point at exactly 15%.
+  if round(saving*100)*100<=round(regular*100)*15:continue
+  d['merchant_discount_pct']=round(saving/regular*100,2)
   c=d.get('product_category') or deal_classify(a['title'])
   if c not in buckets or offer_identity(a) in seen:continue
   d['product_category']=c
   buckets[c].append(a);seen.add(offer_identity(a))
  offers=[];used={c:0 for c in DEAL_CAPS};retailers={}
- # Aspirational allocation: Best Buy 25, Amazon 20, Costco 15, others
- # collectively 40. Other merchants have a 15-per-merchant target ceiling.
- # First prioritize all eligible non-Best-Buy offers. Only then use spare
- # slots for high quality Best Buy deals so an unavailable source never
- # creates invented offers or leaves unnecessary gaps.
  def merchant(a):
-  return a.get('deal',{}).get('retailer') or a['source']
+  return 'Best Buy Canada' if bestbuy_offer(a) else a.get('deal',{}).get('retailer') or a['source']
  def cap(name):
-  return {'Best Buy Canada':25,'Amazon Canada':20,'Costco Canada':15}.get(name,15)
- limit_total=min(100,max(0,max_news-len(news)))
- def round_robin(fallback=False):
-  while len(offers)<limit_total:
+  return {'Amazon Canada':20,'Costco Canada':15}.get(name,15)
+ total=min(100,max(0,max_news-len(news)))
+ def count_bb():return retailers.get('Best Buy Canada',0)
+ def add_until(target,want_bb=False,relax=False):
+  while len(offers)<target:
    changed=False
    for c,limit in DEAL_CAPS.items():
-    if len(offers)>=limit_total:break
+    if len(offers)>=target:break
     if used[c]>=limit:continue
     choice=None
     for idx,a in enumerate(buckets[c]):
      name=merchant(a)
-     if not fallback and retailers.get(name,0)>=cap(name):continue
+     if bestbuy_offer(a)!=want_bb:continue
+     if want_bb:
+      # 1 Best Buy per 4 other offers; hard cap on actual edition.
+      if count_bb()+1>(len(offers)-count_bb())//4:continue
+     elif not relax and retailers.get(name,0)>=cap(name):continue
      if any(offer_identity(a)==offer_identity(b) or similar(a['title'],b['title']) for b in offers):continue
-     # Underrepresented sources win within a product group; score breaks ties.
-     key=(name=='Best Buy Canada',retailers.get(name,0),-a['score']) if not fallback else (retailers.get(name,0),-a['score'])
+     key=(retailers.get(name,0),-a['score'])
      if choice is None or key<choice[0]:choice=(key,idx)
     if choice is None:continue
     a=buckets[c].pop(choice[1]);name=merchant(a)
     offers.append(a);used[c]+=1;retailers[name]=retailers.get(name,0)+1;changed=True
    if not changed:break
- round_robin()
- round_robin(True)
+ # Prefer independent merchants; reserve space for up to 20% Best Buy.
+ nonbb_target=total-total//5
+ add_until(nonbb_target)
+ add_until(nonbb_target,relax=True)
+ add_until(total,want_bb=True)
+ # Only non-Best-Buy can fill any remaining gaps, then allow Best Buy
+ # if the increased non-Best-Buy count supports another slot.
+ add_until(total,relax=True)
+ add_until(total,want_bb=True)
+ assert count_bb()*5<=len(offers)
+
  return news+offers
 def featured(articles):
  personal=[a for a in articles if a['category']!='消费折扣' and CATEGORY_GROUP.get(a['category']) in ('个人生活','加拿大社会','科技与工程') and a.get('score',0)>=65]

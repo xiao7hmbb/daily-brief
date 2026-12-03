@@ -68,7 +68,7 @@ function story(a,hero=false,prefix=''){let n=el('article',hero?'hero':'item');n.
  const saving=Number.isFinite(d.saving_cad)?d.saving_cad:Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price?d.regular_price-d.price:null;
  const save=el('div','dealsaving');save.append(el('span','pricelabel','You save'),el('strong','savingamount',Number.isFinite(saving)?'C$'+num(saving):'—'));
  prices.append(current,save);n.append(prices);
- if(Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price){meta.append(el('span','referenceprice','Reference C$'+num(d.regular_price)));if(d.merchant_discount_pct>0)meta.append(el('span','',num(d.merchant_discount_pct,1)+'% off'))}
+ if(Number.isFinite(d.regular_price)&&Number.isFinite(d.price)&&d.regular_price>d.price){meta.append(el('span','referenceprice','Reference C$'+num(d.regular_price)));if(d.merchant_discount_pct>0)meta.append(el('span','',num(d.merchant_discount_pct,2)+'% off'))}
  if(d.new_observed_low)meta.append(el('span','dealstatus','New observed low'));else if(Number.isFinite(d.observed_low))meta.append(el('span','','Observed low C$'+num(d.observed_low)));
  if(Number.isFinite(d.observations))meta.append(el('span','','Samples '+d.observations+' days'));
  if(d.condition)meta.append(el('span','',d.condition));if(d.location)meta.append(el('span','',d.location));if(d.offer_terms)meta.append(el('span','',d.offer_terms));if(d.expires_at)meta.append(el('span','','Expires '+d.expires_at.replace('T',' ').replace(/:00([+-]\d\d:\d\d)$/,' $1')+' (exclusive)'));
@@ -116,14 +116,14 @@ function renderDeals(){
   const b=btn(c+' · '+count,()=>{dealCat=c;renderDeals()});b.classList.toggle('active',dealCat===c);nav.append(b);
  }
  let list=all.filter(a=>(dealCat==='All'||category(a)===dealCat)&&(!dealQuery||[a.title,a.source,category(a)].join(' ').toLowerCase().includes(dealQuery)));
- $('dealCount').textContent=list.length+' offers · '+all.length+' in this edition';$('jumpDeals').textContent='Deals · '+all.length;
+ $('dealCount').textContent=list.length+' offers · '+all.length+' in this edition · >15% off';$('jumpDeals').textContent='Deals · '+all.length;
  const root=$('dealnews');root.replaceChildren();
  for(const c of categories){
   const entries=list.filter(a=>category(a)===c);if(!entries.length)continue;
   const h=el('h3','groupheading',c);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)));
  }
  if(!list.length)root.append(el('div','empty','No qualifying offers'));
- const status=data.deal_status;$('dealnotice').textContent=status?('Daily price snapshot · '+(status.price_database?.observed_listings??status.observed_skus)+' listings observed · '+(status.price_database?.tracked_listings??status.history_skus)+' tracked · '+status.sources_ok+'/'+status.sources_total+' requests available. Sources: '+[...new Set(all.map(a=>a.source))].join(', ')+'. ChatGPT supplement: '+(status.chatgpt?status.chatgpt.status+' ('+status.chatgpt.accepted+' accepted)':'not available')+'. Verify price and stock before buying.'):'Historical edition · prices may no longer apply.';
+ const status=data.deal_status;$('dealnotice').textContent=status?('Daily price snapshot · '+(status.price_database?.observed_listings??status.observed_skus)+' listings observed · '+(status.price_database?.tracked_listings??status.history_skus)+' tracked · '+status.sources_ok+'/'+status.sources_total+' requests available. Sources: '+[...new Set(all.map(a=>a.source))].join(', ')+'. ChatGPT supplement: '+(status.chatgpt?status.chatgpt.status+' ('+status.chatgpt.accepted+' accepted)':'not available')+'. Best Buy capped at 20% of displayed offers. Verify price and stock before buying.'):'Historical edition · prices may no longer apply.';
 }
 function metric(name,value,cls,detail,changes,showChanges){
  const n=el('div');n.append(el('div','label',name),el('div',cls,value),el('div','fine',detail||'—'));

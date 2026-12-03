@@ -127,7 +127,7 @@ class TestNews(unittest.TestCase):
   for n in range(60):
    c='消费折扣' if n<30 else 'AI 与科技'
    a={'category':c,'title':f'Laptop model {n}' if n<30 else f'Story {n}','source':f'Source {n%4}','published':'2026-12-03','url':f'https://example.com/{n}','score':90-n}
-   if n<30:a['deal']={'price':500,'saving_cad':100}
+   if n<30:a['deal']={'price':500,'regular_price':600,'saving_cad':100}
    items.append(a)
   out=policy.select(items,lambda a,b:a==b)
   self.assertEqual(sum(a['category']=='消费折扣' for a in out),10)
@@ -182,10 +182,10 @@ class TestNews(unittest.TestCase):
   rows=[]
   for n in range(20):
    name='Best Buy Canada' if n<19 else 'Costco Canada'
-   rows.append({'category':'消费折扣','title':f'Laptop model {n}','source':name,'published':'2026-12-03','url':f'https://example.com/{n}','score':99-n,'deal':{'price':500,'saving_cad':100}})
+   rows.append({'category':'消费折扣','title':f'Laptop model {n}','source':name,'published':'2026-12-03','url':f'https://example.com/{n}','score':99-n,'deal':{'price':500,'regular_price':600,'saving_cad':100}})
   out=policy.select(rows,lambda a,b:a==b)
   self.assertTrue(any(a['source']=='Costco Canada' for a in out))
-  self.assertEqual(len(out),10)
+  self.assertEqual(len(out),1)
  def test_all_source_history(self):
   import tempfile
   from unittest.mock import patch
@@ -278,4 +278,17 @@ class TestNews(unittest.TestCase):
   a=dict(source='DealCanuck',title='Example Air Fryer',url='https://dealcanuck.ca/deals/123',deal=dict(condition='unknown'))
   identity=['DealCanuck',canonical(a['url']),normalize_title(a['title']),'unknown','unknown','','unknown']
   self.assertEqual(listing_key(a),'listing:'+hashlib.sha256(json.dumps(identity,ensure_ascii=False).encode()).hexdigest()[:32])
+ def test_strict_discount_and_actual_share(self):
+  import policy
+  rows=[]
+  for n in range(18):
+   name='Best Buy Canada' if n<10 else 'Costco Canada'
+   price=80 if n!=17 else 85
+   rows.append({'category':'消费折扣','title':f'Laptop distinct model {n}','source':name,'published':'2026-12-03','url':f'https://example.com/strict/{n}','score':99-n,'deal':{'price':price,'regular_price':100,'saving_cad':100-price}})
+  out=policy.select(rows,lambda a,b:a==b)
+  self.assertEqual(len(out),8)
+  self.assertEqual(sum(policy.bestbuy_offer(a) for a in out),1)
+  self.assertTrue(all(a['deal']['merchant_discount_pct']>15 for a in out))
+  self.assertFalse(policy.select(rows[:10],lambda a,b:a==b))
+  self.assertTrue(policy.bestbuy_offer(dict(source='RedFlagDeals',title='[Best Buy] iPad offer',deal={})))
 if __name__=='__main__':unittest.main()
