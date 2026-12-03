@@ -16,11 +16,13 @@ permissions:
   id-token: write
 concurrency:
   group: daily-news-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 6
+    outputs:
+      edition_sha: ${{ steps.snapshot.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,14 +31,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - name: Install optional local reader dependencies
-        continue-on-error: true
-        run: |
-          python -m pip install trafilatura==2.0.0
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
-          python -m pip install transformers==4.51.3
-      - run: python scripts/update.py
-      - name: Persist last known snapshot
+      - name: Collect feeds and exchange rates (no AI)
+        run: python -u scripts/update.py
+      - name: Persist base edition
+        id: snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -45,17 +43,82 @@ jobs:
             git commit -m 'Update daily news snapshot'
             git push origin HEAD:main
           fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: site
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy
+      - name: Publish base site first
         id: deployment
         uses: actions/deploy-pages@v4
+  reader:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      changed: ${{ steps.snapshot.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.edition_sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache optional model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: daily-brief-qwen-0.5b-v1
+      - name: Install optional local reader dependencies
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python -m pip install trafilatura==2.0.0
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install transformers==4.51.3
+      - name: Generate expanded briefs (bounded; base site already live)
+        continue-on-error: true
+        run: |
+          timeout --kill-after=10s 300s python -u scripts/enrich_edition.py || echo 'Reader unavailable or time budget exhausted; preserving completed briefs.'
+          python scripts/update.py --build-only
+      - name: Persist completed reader results
+        id: snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data.json site/index.html site/archive
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git commit -m 'Add completed expanded reader briefs'
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.snapshot.outputs.changed == 'true'
+        with:
+          name: github-pages-expanded
+          path: site
+  deploy-reader:
+    needs: reader
+    if: needs.reader.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish completed expanded briefs
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-expanded

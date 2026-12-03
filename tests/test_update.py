@@ -51,4 +51,16 @@ class TestNews(unittest.TestCase):
   from reader import acceptable_brief
   paragraph='The company announced a new product for enterprise customers this week. It is available to businesses in selected countries and has a focus on security. The company said more information will be released later this year. It has not given a final release date.'
   self.assertFalse(acceptable_brief(paragraph,paragraph))
+ def test_base_stage_never_persists_raw_body(self):
+  a={'url':'https://example.com/story','published':'2026-12-03','_feed_text':'third-party body'}
+  old=dict(a,reader_kind='brief',reader_text='Cached original brief',reader_note='Test')
+  result=u.base_reader_fields([a],[old])[0]
+  self.assertNotIn('_feed_text',result)
+  self.assertEqual(result['reader_text'],'Cached original brief')
+ def test_base_stage_fallback(self):
+  a={'url':'https://example.com/new','published':'2026-12-03','_feed_text':'temporary raw'}
+  result=u.base_reader_fields([a],[])[0]
+  self.assertEqual(result['reader_kind'],'summary')
+  self.assertEqual(result['reader_text'],'')
+  self.assertNotIn('_feed_text',result)
 if __name__=='__main__':unittest.main()

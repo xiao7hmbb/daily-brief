@@ -3,7 +3,6 @@
 import argparse, concurrent.futures, datetime as dt, email.utils, html, json, math, re, sys, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from reader import enrich
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
 CATEGORIES={
@@ -170,6 +169,16 @@ def gold(old):
   elapsed=(timestamp(as_of)-timestamp(old['as_of'])).total_seconds()/3600
   if 18<=elapsed<=30:result['change_pct']=round((p/old['cny_g']-1)*100,2)
  return result
+def base_reader_fields(articles,old_articles):
+ old={(a.get('url'),a.get('published')):a for a in old_articles}
+ for a in articles:
+  a.pop('_feed_text',None)
+  previous=old.get((a.get('url'),a.get('published')),{})
+  if previous.get('reader_kind') in ('official','brief') and previous.get('reader_text'):
+   for k in ('reader_kind','reader_text','reader_note'):a[k]=previous.get(k,'')
+  else:
+   a.update(reader_kind='summary',reader_text='',reader_note='')
+ return articles
 def build(data):
  payload=json.dumps(dict(data,archive=archive_index()),ensure_ascii=False,separators=(',',':'))
  # Explicit escaping for embedded JSON.
@@ -178,7 +187,7 @@ def build(data):
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--build-only',action='store_true');args=parser.parse_args()
  old=json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() else {'articles':[],'gold':None}
- if args.build_only:archive_snapshot(old);archive_index();build(old);return
+ if args.build_only:archive_snapshot(old);build(old);return
  # Preserve the previous edition before overwriting; one file per UTC+8 calendar date.
  archive_snapshot(old)
  now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
@@ -208,10 +217,10 @@ def main():
   fx=dict(old['fx'],stale=True) if old.get('fx') else None
   warnings.append('CAD/CNY unavailable; any retained rate is marked stale.')
   print('CAD/CNY failed:',type(ex).__name__,file=sys.stderr)
- articles=enrich(articles,old.get('articles',[]))
- detailed=sum(a.get('reader_kind') in ('official','brief') for a in articles)
- print(f'{detailed}/{len(articles)} stories with expanded on-site reading')
+ # Base publication never downloads or runs a model. Reuse already published
+ # reading text for unchanged stories, and never persist raw third-party text.
+ articles=base_reader_fields(articles,old.get('articles',[]))
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings)
- DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);archive_index();build(data)
+ DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')
 if __name__=='__main__':main()
