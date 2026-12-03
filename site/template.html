@@ -21,14 +21,15 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
 .groupnav{display:flex;overflow:auto;gap:5px;margin:0 0 6px;padding:4px 0;scrollbar-width:thin}.groupnav button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;white-space:nowrap;padding:7px 10px;border-radius:5px}.groupnav button.active{background:var(--accent);border-color:var(--accent);color:white}.nav{padding:2px 0 9px}.personal{border-top:3px solid var(--accent);padding:10px 0 12px;margin:8px 0 14px}.personalhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}.personalhead h2{font-size:20px;margin:0}.personal .news{grid-template-columns:repeat(4,minmax(0,1fr))}.personal .item{border-color:var(--line)}.personal .hero{grid-column:span 2;border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:12px}.personal .hero h2{font-size:24px}.dealmeta{margin-top:7px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:11px;color:var(--muted)}.dealprice{font-size:18px;color:var(--accent);font-weight:800}.dealprice del{font-size:11px;color:var(--muted);font-weight:400}.dealstatus{font-weight:600}.globallead{margin-bottom:10px}.globallead .hero{border:1px solid var(--line);background:var(--paper);padding:16px}.globallead h2{font-size:25px}.groupheading{grid-column:1/-1;margin:13px 0 0;font-size:17px;border-bottom:1px solid var(--line);padding-bottom:5px}.news .groupheading:first-child{margin-top:0}.groupheading small{font-size:11px;color:var(--muted);font-weight:400;margin-left:8px}.market .fine{min-height:27px}.market .fx{white-space:nowrap}.dealnotice{font-size:11px;color:var(--muted);margin:7px 0 0}.headline{overflow-wrap:anywhere}
 @media(max-width:620px){.personal .news{grid-template-columns:repeat(2,minmax(0,1fr))}.personal .hero{padding:10px}.personal .hero h2{font-size:25px}.personalhead h2{font-size:17px}.globallead .hero{padding:11px}.globallead h2{font-size:21px}.groupnav button{font-size:12px;padding:6px 9px}.groupheading{font-size:15px}.dealprice{font-size:15px}.dealmeta{font-size:10px}.market .fine{min-height:26px}.market .fx{font-size:19px}}
 .dealprices{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--soft);font-variant-numeric:tabular-nums}.dealcurrent,.dealsaving{min-width:0;display:flex;flex-direction:column;gap:2px}.pricelabel{font-size:10px;color:var(--muted)}.dealprices .dealprice,.savingamount{font-size:17px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}.savingamount{color:#188354}:root[data-theme=dark] .savingamount{color:#76d5a5}.referenceprice{text-decoration:line-through}.market{margin-bottom:7px}@media(max-width:620px){.dealprices{padding:5px;gap:4px}.dealprices .dealprice,.savingamount{font-size:14px}.pricelabel{font-size:9px}}
+.editionlinks{display:flex;gap:8px;margin:2px 0 10px}.editionlinks a{border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--accent)}.editionlinks a:last-child{border-color:var(--accent)}.editionsection{scroll-margin-top:10px}.dealssection{margin-top:25px;padding-top:15px;border-top:3px solid var(--accent)}.dealssection>.sectionhead{margin-bottom:7px}.dealnav{margin:3px 0}.dealssection .dealnotice{margin-bottom:10px}.dealssection .item{min-width:0}.dealssection .groupheading{margin-top:15px}.editionsection .sectionhead h2{margin:0}.dealprices strong{overflow-wrap:anywhere}@media(max-width:620px){.editionlinks{margin-bottom:7px}.editionlinks a{font-size:12px;padding:6px 10px}.dealssection{margin-top:18px}.dealssection .news{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><header class="mast"><div class="wrap mastrow"><div><h1 class="brand">Daily Brief <small>PERSONAL EDITION</small></h1><div id="date" class="sub"></div></div><div class="tools"><button class="control" id="latest">Latest</button><button class="control" id="archiveToggle" aria-expanded="false">Archive</button><button class="control" id="theme" aria-label="Toggle theme">◐</button></div></div></header>
-<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><nav id="groupnav" class="groupnav" aria-label="Sections"></nav><nav id="nav" class="nav" aria-label="News categories"></nav><div id="notice" class="notice"></div><section id="personal" class="personal"><div class="personalhead"><h2>For You</h2><span class="fine">Personal priorities</span></div><div id="personalnews" class="news"></div><div id="dealnotice" class="dealnotice"></div></section><section id="lead" class="globallead" aria-label="Top Story"></section><div class="sectionhead"><div><h2 id="sectionTitle">More news</h2><span id="count" class="fine"></span></div><div class="right"><input id="search" type="search" placeholder="Search news" aria-label="Search news"></div></div><section id="news" class="news" aria-live="polite"></section>
+<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><nav id="groupnav" class="groupnav" aria-label="Sections"></nav><nav id="nav" class="nav" aria-label="News categories"></nav><div class="editionlinks"><a href="#news-section" id="jumpNews">News</a><a href="#deals-section" id="jumpDeals">Deals</a></div><div id="notice" class="notice"></div><section id="news-section" class="editionsection"><section id="personal" class="personal"><div class="personalhead"><h2>For You</h2><span class="fine">Personal priorities</span></div><div id="personalnews" class="news"></div></section><section id="lead" class="globallead" aria-label="Top Story"></section><div class="sectionhead"><div><h2 id="sectionTitle">More news</h2><span id="count" class="fine"></span></div><div class="right"><input id="search" type="search" placeholder="Search news" aria-label="Search news"></div></div><section id="news" class="news" aria-live="polite"></section></section><section id="deals-section" class="editionsection dealssection"><div class="sectionhead"><div><h2>Deals</h2><span id="dealCount" class="fine"></span></div><div class="right"><input id="dealSearch" type="search" placeholder="Search deals" aria-label="Search deals"></div></div><div id="dealnav" class="nav dealnav" aria-label="Deal categories"></div><div id="dealnotice" class="dealnotice"></div><section id="dealnews" class="news" aria-live="polite"></section></section>
 <footer class="footer">Daily Brief · Headlines link to the source. Markets: XAUS spot gold in CNY/g; historical comparisons use historical XAU/USD closes and same-day Bank of Canada cross rates. CAD/CNY and CAD/USD use Bank of Canada daily reference rates. 1D, 1M and 1Y compare the previous day, calendar month and year; non-trading dates use the latest preceding observation within seven days. Missing data is shown as —. Red = rise; green = fall. Deals are daily snapshots, not live quotes. Source-reported prices and savings are not independently verified; savings use the source's reference price, not an all-time low. Verify prices and stock at checkout. Observed price lows refer only to matching retailer SKU history collected by this site.<br><a href="https://xaus.com/api/" target="_blank" rel="noopener noreferrer">Gold: XAUS</a> · <a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/" target="_blank" rel="noopener noreferrer">FX: Bank of Canada</a></footer></main>
 <script id="payload" type="application/json">__DATA__</script>
 <script>
 const latest=JSON.parse(document.getElementById('payload').textContent);
-let data=latest,group='全部',cat='全部',query='',requestId=0;
+let data=latest,group='全部',cat='全部',query='',dealCat='All',dealQuery='',requestId=0;
 const groups=latest.groups||{};const groupNames=Object.keys(groups);const names={"全部":"All","个人生活":"Personal Life","加拿大社会":"Canadian Society","科技与工程":"Tech & Engineering","财经与市场":"Markets","国际与社会":"World & Society","消费折扣":"Deals","加拿大生活成本":"Cost of Living","加拿大税务与福利":"Tax & Benefits","加拿大移民":"Immigration","加拿大就业":"Canada Jobs","多伦多房地产":"Toronto Housing","温哥华房地产":"Vancouver Housing","卡尔加里房地产":"Calgary Housing","加拿大教育":"Education","加拿大医疗":"Canadian Healthcare","加拿大法律":"Canadian Law","加拿大政策":"Canadian Policy","加拿大交通与基建":"Transport & Infrastructure","AI 与科技":"AI & Tech","半导体与 EE":"Semiconductors & EE","机器人":"Robotics","科学研究":"Science","美股":"US Stocks","宏观金融":"Macro & Finance","黄金与汇率":"Gold & FX","国际贸易":"International Trade","美国新闻":"United States","欧洲新闻":"Europe","中国新闻":"China","国际动态":"World News","人口与社会":"Demographics","医学与健康":"Medicine & Health"};const label=k=>names[k]||k;const stockLabel=s=>({'价格及库存待核实':'Price and stock unverified','库存未知':'Stock unknown','在线有货':'In stock online','无货':'Out of stock'}[s]||s||'Stock unknown');
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
@@ -37,7 +38,7 @@ const day=d=>{if(!d)return '';let t=new Date(d);if(isNaN(t))return '';let p=new 
 const link=(url,txt,cls)=>{let a=el('a',cls,txt);try{let u=new URL(url);if(['https:','http:'].includes(u.protocol)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch{}return a};
 const btn=(txt,fn,cls)=>{let b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
 const num=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'—';
-function story(a,hero=false,prefix=''){let n=el('article',hero?'hero':'item');n.append(el('div','kicker',(prefix?prefix+' / ':'')+label(a.category)));let h=el(hero?'h2':'h3');let l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);let m=el('div','meta');m.append(el('span','source',a.source),el('span','',fmt(a.published)));if(a.aggregated)m.append(el('span','','via Google News'));n.append(m);
+function story(a,hero=false,prefix=''){let n=el('article',hero?'hero':'item');n.append(el('div','kicker',(prefix?prefix+' / ':'')+(a.category==='消费折扣'?(a.deal?.product_category||'Deals'):label(a.category))));let h=el(hero?'h2':'h3');let l=link(a.url,a.title,'headline');l.title=a.title;h.append(l);n.append(h);let m=el('div','meta');m.append(el('span','source',a.source),el('span','',fmt(a.published)));if(a.aggregated)m.append(el('span','','via Google News'));n.append(m);
  if(a.category==='消费折扣'){
  const d=a.deal||{},meta=el('div','dealmeta'),prices=el('div','dealprices');
  const current=el('div','dealcurrent');current.append(el('span','pricelabel','Current price'),el('strong','dealprice',Number.isFinite(d.price)?'C$'+num(d.price):'—'));
@@ -56,11 +57,11 @@ function renderNav(){
  $('groupnav').replaceChildren();
  for(const g of ['全部',...groupNames]){let b=btn(label(g),()=>{group=g;cat='全部';renderNews()});b.classList.toggle('active',g===group);$('groupnav').append(b)}
  $('nav').replaceChildren();
- let cs=group==='全部'?groupNames.flatMap(g=>groups[g]):(groups[group]||[]);
+ let cs=(group==='全部'?groupNames.flatMap(g=>groups[g]):(groups[group]||[])).filter(c=>c!=='消费折扣');
  for(const c of ['全部',...cs]){let b=btn(label(c),()=>{cat=c;renderNews()});b.classList.toggle('active',c===cat);$('nav').append(b)}
 }
 function renderNews(){
- let all=data.articles||[],list=all.filter(a=>(group==='全部'||(groups[group]||[]).includes(a.category))&&(cat==='全部'||a.category===cat)&&(!query||[a.title,a.source,label(a.category)].join(' ').toLowerCase().includes(query)));
+ let all=(data.articles||[]).filter(a=>a.category!=='消费折扣'),list=all.filter(a=>(group==='全部'||(groups[group]||[]).includes(a.category))&&(cat==='全部'||a.category===cat)&&(!query||[a.title,a.source,label(a.category)].join(' ').toLowerCase().includes(query)));
  let homepage=group==='全部'&&cat==='全部'&&!query,used=new Set(),personal=$('personal'),lead=$('lead'),pn=$('personalnews');
  pn.replaceChildren();lead.replaceChildren();personal.classList.toggle('hidden',!homepage);lead.classList.toggle('hidden',!homepage);
  if(homepage){
@@ -68,14 +69,12 @@ function renderNews(){
   if(!picks.length)picks=all.slice(0,Math.min(3,all.length));
   picks.forEach((a,i)=>{if(!used.has(a.url)){pn.append(story(a,i===0,'For You'));used.add(a.url)}});
   if(!picks.length)pn.append(el('div','empty','No high-priority stories'));
-  let status=data.deal_status;$('dealnotice').textContent=status?('Daily deals · '+status.observed_skus+' retailer SKUs observed · '+status.sources_ok+'/'+status.sources_total+' requests available. Sources: '+[...new Set(all.filter(a=>a.category==='消费折扣').map(a=>a.source))].join(', ')+'. Verify price and stock before buying.'):'';
-
-  let top=all.find(a=>a.url===f.global&&!used.has(a.url))||all.find(a=>!used.has(a.url)&&a.category!=='消费折扣');
+  let top=all.find(a=>a.url===f.global&&!used.has(a.url))||all.find(a=>!used.has(a.url));
   if(top){lead.append(story(top,true,'Top Story'));used.add(top.url)}
  }
  let rest=list.filter(a=>!used.has(a.url));
- $('sectionTitle').textContent=cat!=='全部'?label(cat):group!=='全部'?label(group):'All News';
- $('count').textContent=list.length+' stories';
+ $('sectionTitle').textContent=cat!=='全部'?label(cat):group!=='全部'?label(group):'News';
+ $('count').textContent=list.length+' stories';$('jumpNews').textContent='News · '+all.length;
  $('news').replaceChildren();
  if(homepage){
   for(const g of groupNames){let entries=rest.filter(a=>(groups[g]||[]).includes(a.category));if(!entries.length)continue;let h=el('h3','groupheading',label(g));h.append(el('small','',entries.length+' stories'));$('news').append(h);entries.forEach(a=>$('news').append(story(a)));entries.forEach(a=>used.add(a.url))}
@@ -83,6 +82,25 @@ function renderNews(){
  }else rest.forEach(a=>$('news').append(story(a)));
  if(!rest.length)$('news').append(el('div','empty','No matching stories'));
  renderNav()
+}
+function renderDeals(){
+ const all=(data.articles||[]).filter(a=>a.category==='消费折扣'),categories=[...new Set([...(data.deal_categories||latest.deal_categories||[]),...all.map(a=>a.deal?.product_category||'Other Deals')])];
+ const category=a=>a.deal?.product_category||'Other Deals';
+ const nav=$('dealnav');nav.replaceChildren();
+ for(const c of ['All',...categories]){
+  const count=c==='All'?all.length:all.filter(a=>category(a)===c).length;
+  if(c!=='All'&&!count)continue;
+  const b=btn(c+' · '+count,()=>{dealCat=c;renderDeals()});b.classList.toggle('active',dealCat===c);nav.append(b);
+ }
+ let list=all.filter(a=>(dealCat==='All'||category(a)===dealCat)&&(!dealQuery||[a.title,a.source,category(a)].join(' ').toLowerCase().includes(dealQuery)));
+ $('dealCount').textContent=list.length+' offers · '+all.length+' in this edition';$('jumpDeals').textContent='Deals · '+all.length;
+ const root=$('dealnews');root.replaceChildren();
+ for(const c of categories){
+  const entries=list.filter(a=>category(a)===c);if(!entries.length)continue;
+  const h=el('h3','groupheading',c);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)));
+ }
+ if(!list.length)root.append(el('div','empty','No qualifying offers'));
+ const status=data.deal_status;$('dealnotice').textContent=status?('Daily price snapshot · '+status.observed_skus+' retailer SKUs observed · '+status.sources_ok+'/'+status.sources_total+' requests available. Sources: '+[...new Set(all.map(a=>a.source))].join(', ')+'. Verify price and stock before buying.'):'Historical edition · prices may no longer apply.';
 }
 function metric(name,value,cls,detail,changes,showChanges){
  const n=el('div');n.append(el('div','label',name),el('div',cls,value),el('div','fine',detail||'—'));
@@ -97,18 +115,19 @@ function renderEdition(){
  market.append(metric('Gold · CNY/g',g?'¥'+num(g.cny_g):'—','gold',g?(g.stale?'Stale · ':'')+fmt(g.as_of):'Unavailable',g&&g.changes,true),
  metric('CAD/CNY',fx?'¥'+num(fx.cad_cny,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.changes,true),
  metric('CAD/USD',fx&&Number.isFinite(fx.cad_usd)?'USD '+num(fx.cad_usd,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of:'Unavailable',fx&&fx.usd_changes,true));
- renderNews()
+ renderNews();renderDeals()
 }
+$('dealSearch').oninput=e=>{dealQuery=e.target.value.trim().toLowerCase();renderDeals()};
 $('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
 let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' stories');o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archive');o.value='';sel.append(o);sel.disabled=true}
 function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
 function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
 $('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));
-async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';$('search').value='';renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
+async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
 sel.onchange=()=>loadDate(sel.value);
 $('prev').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i+1<dates.length)loadDate(dates[i+1].date)};
 $('next').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i>0)loadDate(dates[i-1].date)};
-$('latest').onclick=()=>{++requestId;data=latest;group='全部';cat='全部';query='';$('search').value='';sel.value=day(latest.updated_at);$('archiveStatus').textContent='';showArchive(false);renderEdition()};
+$('latest').onclick=()=>{++requestId;data=latest;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';sel.value=day(latest.updated_at);$('archiveStatus').textContent='';showArchive(false);renderEdition()};
 sel.value=day(latest.updated_at);
 let dark=false;try{dark=localStorage.getItem('daily-brief-theme')==='dark'||(!localStorage.getItem('daily-brief-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)}catch{}
 function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀ Light':'◐ Dark';try{localStorage.setItem('daily-brief-theme',dark?'dark':'light')}catch{}}$('theme').onclick=()=>{dark=!dark;theme()};theme();renderEdition();archiveButtons();

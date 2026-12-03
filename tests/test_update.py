@@ -118,18 +118,25 @@ class TestNews(unittest.TestCase):
   import policy
   a=[{'category':'消费折扣','title':'iPad deal','url':'https://example.com/deal','score':88,'deal':{'verified':True,'value_score':75}},{'category':'国际动态','title':'Global summit','url':'https://example.com/world','score':70}]
   result=policy.featured(a)
-  self.assertEqual(result['personal'],[a[0]['url']])
+  self.assertEqual(result['personal'],[])
   self.assertEqual(result['global'],a[1]['url'])
- def test_compact_news_budget(self):
+ def test_separate_news_and_deals_budget(self):
   import policy
+  from deal_categories import classify
   items=[]
   for n in range(60):
-   c='消费折扣' if n<20 else 'AI 与科技'
-   items.append({'category':c,'title':f'Story {n}','source':f'Source {n%4}','published':'2026-12-03','url':f'https://example.com/{n}','score':90-n})
+   c='消费折扣' if n<30 else 'AI 与科技'
+   a={'category':c,'title':f'Laptop model {n}' if n<30 else f'Story {n}','source':f'Source {n%4}','published':'2026-12-03','url':f'https://example.com/{n}','score':90-n}
+   if n<30:a['deal']={'price':500,'saving_cad':100}
+   items.append(a)
   out=policy.select(items,lambda a,b:a==b)
-  self.assertEqual(sum(a['category']=='消费折扣' for a in out),15)
-  self.assertLessEqual(len(out),49)
+  self.assertEqual(sum(a['category']=='消费折扣' for a in out),10)
   self.assertLessEqual(sum(a['category']=='AI 与科技' for a in out),3)
+  self.assertEqual(classify('Gaming Laptop RTX 5060 16GB RAM'),'Laptops')
+  self.assertEqual(classify('Adjustable laptop stand'),'Monitors & Accessories')
+  self.assertEqual(classify('Ninja Air Fryer'),'Kitchen & Appliances')
+  self.assertEqual(classify('Apple iPad Pro'),'Phones & Tablets')
+  self.assertEqual(classify('Apple Pencil'),'Monitors & Accessories')
  def test_deal_filter(self):
   from deals import lead_eligible
   self.assertTrue(lead_eligible('iPad sale $399','MobileSyrup'))

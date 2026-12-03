@@ -1,12 +1,13 @@
 """Public, neutral topic preferences and deterministic editorial ranking."""
 import re, math
+from deal_categories import CATEGORIES as DEAL_CAPS, classify as deal_classify
 GROUPS={
  '个人生活': ['消费折扣','加拿大生活成本','加拿大税务与福利','加拿大移民','加拿大就业'],
  '加拿大社会': ['多伦多房地产','温哥华房地产','卡尔加里房地产','加拿大教育','加拿大医疗','加拿大法律','加拿大政策','加拿大交通与基建'],
  '科技与工程': ['AI 与科技','半导体与 EE','机器人','科学研究'],
  '财经与市场': ['美股','宏观金融','黄金与汇率','国际贸易'],
  '国际与社会': ['美国新闻','欧洲新闻','中国新闻','国际动态','人口与社会','医学与健康']}
-CAPS={'个人生活':8,'加拿大社会':7,'科技与工程':8,'财经与市场':5,'国际与社会':6}
+CAPS={'个人生活':8,'加拿大社会':8,'科技与工程':8,'财经与市场':5,'国际与社会':6}
 CATEGORY_GROUP={c:g for g,cs in GROUPS.items() for c in cs}
 # Search feeds are constrained to named authoritative publishers, with longer
 # lookback only for infrequently published official releases.
@@ -98,42 +99,46 @@ def global_score(a):
  if matches(r'\b(war|ceasefire|earthquake|major earthquake|election|president|central bank|interest rate|trade deal|tariff|invasion|summit|outbreak|global|economic crisis|gdp)\b',t):importance+=35
  if c in ('国际动态','美国新闻','欧洲新闻','中国新闻','国际贸易','宏观金融'):importance+=20
  return importance+.15*a.get('score',0)
-def select(items,similar,max_news=49):
+def select(items,similar,max_news=135):
  ranked=sorted(items,key=lambda a:(a['score'],a['published']),reverse=True)
- selected=[];counts={};categories={};sources={}
- # Reserve up to 15 useful offers; news independently capped at 34.
- def add(a):
+ # Separate independent budgets: categories compete only with their own kind.
+ news=[];counts={};categories={};sources={}
+ for a in ranked:
   c=a['category'];g=CATEGORY_GROUP.get(c,'国际与社会')
-  if c=='消费折扣':
-   if categories.get(c,0)>=15:return False
-   if sources.get(a['source'],0)>=8:return False
-  else:
-   if counts.get(g,0)>=CAPS[g] or categories.get(c,0)>=3:return False
-   if sources.get(a['source'],0)>=6:return False
-  if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in selected):return False
-  selected.append(a);categories[c]=categories.get(c,0)+1;sources[a['source']]=sources.get(a['source'],0)+1
-  if c!='消费折扣':counts[g]=counts.get(g,0)+1
-  return True
+  if c=='消费折扣':continue
+  if len(news)>=min(35,max_news):break
+  if counts.get(g,0)>=CAPS[g] or categories.get(c,0)>=3 or sources.get(a['source'],0)>=6:continue
+  if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in news):continue
+  news.append(a);counts[g]=counts.get(g,0)+1;categories[c]=categories.get(c,0)+1;sources[a['source']]=sources.get(a['source'],0)+1
+ buckets={c:[] for c in DEAL_CAPS}
+ seen=set()
  for a in ranked:
-  if len(selected)>=min(15,max_news):break
-  if a['category']=='消费折扣':add(a)
- news=0
- for a in ranked:
-  if len(selected)>=max_news or news>=34:break
-  if a['category']!='消费折扣' and add(a):news+=1
- return sorted(selected,key=lambda a:(a['score'],a['published']),reverse=True)
+  if a['category']!='消费折扣':continue
+  d=a.get('deal',{})
+  price=d.get('price');saving=d.get('saving_cad')
+  if not isinstance(price,(int,float)) or not isinstance(saving,(int,float)) or not math.isfinite(price) or not math.isfinite(saving) or price<=0 or saving<=0:continue
+  c=d.get('product_category') or deal_classify(a['title'])
+  if c not in buckets or a['url'] in seen:continue
+  d['product_category']=c
+  buckets[c].append(a);seen.add(a['url'])
+ offers=[];used={c:0 for c in DEAL_CAPS}
+ # Round-robin across product families. Prefer a new merchant within each
+ # category, but do not impose an eight-item limit on a working retailer.
+ while len(offers)<min(100,max(0,max_news-len(news))):
+  changed=False
+  for c,limit in DEAL_CAPS.items():
+   if len(offers)>=min(100,max(0,max_news-len(news))):break
+   if used[c]>=limit:continue
+   while buckets[c]:
+    a=buckets[c].pop(0)
+    if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in offers):continue
+    offers.append(a);used[c]+=1;changed=True;break
+  if not changed:break
+ return news+offers
 def featured(articles):
- personal=[a for a in articles if a['category']=='消费折扣' and a.get('deal',{}).get('verified') and a.get('deal',{}).get('value_score',0)>=65]
- personal+= [a for a in articles if a['category']!='消费折扣' and CATEGORY_GROUP.get(a['category']) in ('个人生活','加拿大社会','科技与工程') and a.get('score',0)>=65]
+ personal=[a for a in articles if a['category']!='消费折扣' and CATEGORY_GROUP.get(a['category']) in ('个人生活','加拿大社会','科技与工程') and a.get('score',0)>=65]
  personal.sort(key=lambda a:a.get('score',0),reverse=True)
- picks=[]
- for a in personal:
-  if a['url'] not in picks:picks.append(a['url'])
-  if len(picks)>=4:break
- # Include one relevant discount discovery without pretending it is verified.
- if not any(a['category']=='消费折扣' and a['url'] in picks for a in articles):
-  deal=next((a for a in articles if a['category']=='消费折扣'),None)
-  if deal:picks=[deal['url']]+picks[:3]
+ picks=[a['url'] for a in personal[:4]]
  global_candidates=[a for a in articles if a['url'] not in picks and a['category']!='消费折扣']
  lead=max(global_candidates,key=global_score,default=None)
  return {'personal':picks,'global':lead['url'] if lead else None}

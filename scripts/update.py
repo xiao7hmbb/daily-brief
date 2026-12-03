@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from market import load_fx,cad_quote,gold_changes
 import policy
 import deals
+from deal_categories import CATEGORIES as DEAL_CATEGORIES
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
 CATEGORIES={
@@ -35,7 +36,7 @@ DIRECT += [
 ]
 CATEGORIES.update(policy.QUERIES)
 DIRECT += [('多伦多房地产','TRREB','https://trreb.ca/category/market-news/feed/'),('科学研究','MIT News','https://news.mit.edu/rss/feed'),('机器人','The Robot Report','https://www.therobotreport.com/feed/'),('美国新闻','BBC US & Canada','https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml'),('欧洲新闻','BBC Europe','https://feeds.bbci.co.uk/news/world/europe/rss.xml'),('医学与健康','BBC Health','https://feeds.bbci.co.uk/news/health/rss.xml')]
-MAX_NEWS=49; HOURS=48; PER_CATEGORY=3
+MAX_NEWS=135; HOURS=48; PER_CATEGORY=3
 ARCHIVE=ROOT/'site/archive'
 TZ=ZoneInfo('Asia/Taipei')
 TOPICS={
@@ -170,6 +171,7 @@ def base_reader_fields(articles,old_articles):
  return articles
 def build(data):
  data.setdefault('groups',policy.GROUPS)
+ data.setdefault('deal_categories',list(DEAL_CATEGORIES))
  data.setdefault('featured',policy.featured(data['articles']))
  payload=json.dumps(dict(data,archive=archive_index()),ensure_ascii=False,separators=(',',':'))
  # Explicit escaping for embedded JSON.
@@ -231,7 +233,7 @@ def main():
  articles=base_reader_fields(articles,old.get('articles',[]))
  for article in articles:
   for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh','_deal_description'):article.pop(key,None)
- data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status)
+ data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status,deal_categories=list(DEAL_CATEGORIES))
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')
 if __name__=='__main__':main()

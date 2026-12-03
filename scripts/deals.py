@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 import html
 import urllib.robotparser
 import urllib.request
+from deal_categories import classify as deal_classify
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
 FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('r/bapcsalescanada','https://www.reddit.com/r/bapcsalescanada/new/.rss'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
@@ -35,9 +36,22 @@ def search_url(q):
  return 'https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:2d','hl':'en-CA','gl':'CA','ceid':'CA:en'})
 def lead_eligible(title,source):
  if re.search(BLOCK,title,re.I):return False
- return bool(re.search(TECH,title,re.I) and (source in ('RedFlagDeals','r/bapcsalescanada','DealCanuck') or re.search(PROMO,title,re.I)))
+ return bool(deal_classify(title) and (source in ('RedFlagDeals','r/bapcsalescanada','DealCanuck') or re.search(PROMO,title,re.I)))
 
-WATCH=['iPad','Apple Pencil','desktop gaming computer','gaming laptop','mini PC','laptop','graphics card','SSD']
+WATCH=[
+ 'gaming laptop','laptop','desktop gaming computer','mini PC',
+ 'iPad','tablet','unlocked smartphone','Apple Pencil',
+ 'graphics card','SSD','motherboard','computer memory','CPU',
+ 'monitor','keyboard mouse','printer','laptop accessories',
+ 'headphones','wireless earbuds','bluetooth speaker','soundbar',
+ 'smart TV','projector','gaming console','game controller','Nintendo Switch',
+ 'digital camera','action camera','drone','dash cam',
+ 'mesh wifi router','smart home security','smart doorbell',
+ 'air fryer','espresso machine','food processor','vacuum','air purifier',
+ 'refrigerator','washer dryer','small kitchen appliances',
+ 'smartwatch','electric toothbrush','electric shaver','hair dryer',
+ 'office chair','standing desk','home tools','cookware'
+]
 TECH=r'\b(ipad|apple pencil|macbook|laptop|notebook|desktop|gaming pc|mini pc|computer|graphics card|gpu|rtx|radeon|ssd|nvme|ddr[45]|ram|monitor|processor|cpu|costco|air fryer|vacuum|appliance|apple tv|airpods|iphone|tablet|smartphone|phone plan|internet plan|headphones|earbuds|television|tv|router|keyboard|mouse|printer|power bank|grocer\w*|household|washer|dryer)\b'
 BLOCK=r'\b(expired|oos|out of stock|sold out|megathread|discussion|wanted|coupon request|gift card resale)\b'
 def num(value):
@@ -119,7 +133,7 @@ def products(get,query):
 def normalize_product(p):
  sku=str(p.get('sku') or p.get('productId') or '')
  title=p.get('name') or p.get('title')
- if not re.fullmatch(r'\d{8}',sku) or not isinstance(title,str) or not re.search(TECH,title,re.I):return None
+ if not re.fullmatch(r'\d{8}',sku) or not isinstance(title,str) or not deal_classify(title):return None
  if re.search(BLOCK,title,re.I):return None
  price=num(p.get('salePrice'));regular=num(p.get('regularPrice'))
  if not price:return None
@@ -184,7 +198,7 @@ def dealcanuck_page_prices(get,candidates):
   try:return (url,page_amounts(get(url),a['title']))
   except Exception:return (url,None)
  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-  return dict(pool.map(fetch,candidates[:24]))
+  return dict(pool.map(fetch,candidates[:50]))
 
 def collect(get,now,parse_feed,score):
  history=load_history();day=now.date().isoformat();articles=[];warnings=[];results={}
@@ -195,7 +209,7 @@ def collect(get,now,parse_feed,score):
   if kind in ('feed','discover'):return parse_feed(get(url),'消费折扣',name,False,now)
   return products(get,name)
  tasks=[('feed',name,url) for name,url in FEEDS]+[('discover',name,url) for name,url in DISCOVERY]+[('search',name,search_url(q)) for name,q in SEARCHES.items()]+[('product',q,'') for q in WATCH]
- with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+ with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
   futures={pool.submit(job,t):t for t in tasks}
   for f in concurrent.futures.as_completed(futures):
    kind,name,_=futures[f]
@@ -218,6 +232,7 @@ def collect(get,now,parse_feed,score):
    if not amounts:amounts=page_prices.get(a['url'])
    if not amounts:continue
    deal.update(amounts)
+   deal['product_category']=deal_classify(title)
    deal['value_score']=min(95,45+amounts['merchant_discount_pct'])
    a['deal']=deal;a['score']=score('消费折扣',title,source,0,deal=deal);articles.append(a)
  seen=set();observed=0
@@ -232,7 +247,7 @@ def collect(get,now,parse_feed,score):
    if not p['regular'] or p['regular']<=p['price'] or (discount<10 and not stats.get('new_observed_low')):continue
    value=max(45,min(92,40+discount)) if stats.get('prior_observations',0)<5 else min(100,max(45,50-stats.get('vs_30d_avg_pct',0)*1.5))
    if stats.get('new_observed_low'):value=max(value,75)
-   deal=dict(stats,verified=True,price=p['price'],regular_price=p['regular'],saving_cad=round(p['regular']-p['price'],2),price_basis='Retailer-reported reference price',merchant_discount_pct=discount,stock=p['stock'],condition=p['condition'],sku=p['sku'],currency='CAD',kind='商家报价',observed_at=now.isoformat(),relevance=100,value_score=value)
+   deal=dict(stats,verified=True,price=p['price'],regular_price=p['regular'],saving_cad=round(p['regular']-p['price'],2),price_basis='Retailer-reported reference price',product_category=deal_classify(p['title']),merchant_discount_pct=discount,stock=p['stock'],condition=p['condition'],sku=p['sku'],currency='CAD',kind='商家报价',observed_at=now.isoformat(),relevance=100,value_score=value)
    # The listing price is confirmed from the retailer feed, availability may be unknown.
    if p['stock']!='在线有货':deal['value_score']=min(deal['value_score'],64)
    articles.append(dict(category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),score=score('消费折扣',p['title'],'Best Buy Canada',0,deal=deal),aggregated=False,deal=deal))
