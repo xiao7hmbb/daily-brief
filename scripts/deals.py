@@ -7,6 +7,7 @@ import re, json, datetime as dt, math, urllib.parse, xml.etree.ElementTree as ET
 from pathlib import Path
 from statistics import mean
 from html.parser import HTMLParser
+import html
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
 FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('r/bapcsalescanada','https://www.reddit.com/r/bapcsalescanada/new/.rss'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
@@ -42,6 +43,49 @@ def num(value):
   x=float(value)
   return round(x,2) if math.isfinite(x) and x>0 else None
  except (ValueError,TypeError):return None
+
+# Only accept amounts with a clear relationship; never guess a reference price.
+MONEY=r'(?:(?:CAD|CA|C)\s*\$|\$)\s*(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)(?![\d.,])'
+def reported_prices(title,description='',source=''):
+ # Reject unclear ranges, monthly plans, US currency and conditional offers.
+ text=html.unescape(title+' | '+description)
+ if re.search(r'\b(?:up to|as low as|starting (?:at|from)|per month|monthly|after trade.in|with trade.in|USD|US\$|USD\$)\b|US\$',text,re.I):return None
+ # A crossed-out price in RSS is an explicit reference, not another current price.
+ text=re.sub(r'<(?:del|s|strike)\b[^>]*>(.*?)</(?:del|s|strike)>',r' was \1 ',text,flags=re.I|re.S)
+ text=re.sub(r'<[^>]+>',' ',text)
+ text=re.sub(r'\s+',' ',text).strip()
+ if source not in ('DealCanuck','RedFlagDeals','r/bapcsalescanada','MobileSyrup','iPhone in Canada','Best Buy Canada') and not re.search(r'\bCAD\b|C\$',text,re.I):return None
+ def money(x):return num(x.replace(',',''))
+ explicit_current=re.search(r'\b(?:sale price|deal price|current price|now|price)\s*[:=-]?\s*'+MONEY,text,re.I)
+ old_match=re.search(r'\b(?:was|original price|list price|regular price|reference price|reg\.?)\s*[:=-]?\s*'+MONEY,text,re.I)
+ save_match=re.search(r'\b(?:save|saving|savings|you save)\s*[:=-]?\s*'+MONEY,text,re.I)
+ amount_off=re.search(MONEY+r'\s*off\b',text,re.I)
+ # Look for an adjacent price pair, not two unrelated numbers in an article.
+ pair=re.search(MONEY+r'\s*(?:[|,;–—(-]\s*)*(?:was|original(?:ly| price)?|regular(?: price)?|reg\.?|list price)\s*[:=-]?\s*'+MONEY,text,re.I)
+ if not pair:
+  pair=re.search(MONEY+r'\s*~{2}\s*'+MONEY+r'\s*~{2}',text,re.I)
+ saving=money(save_match.group(1)) if save_match else money(amount_off.group(1)) if amount_off else None
+ price=money(explicit_current.group(1)) if explicit_current else money(pair.group(1)) if pair else None
+ regular=money(old_match.group(1)) if old_match else money(pair.group(2)) if pair else None
+ if price is None and saving is not None:
+  match=re.search(MONEY+r'\s*(?:[|,;–—(-]\s*)*(?:save|saving|savings|you save)\s*[:=-]?\s*'+MONEY,text,re.I)
+  if match:price=money(match.group(1))
+ # DealCanuck RSS can report three amounts with labels or no punctuation.
+ if price is None and source=='DealCanuck' and saving is not None:
+  amounts=re.findall(MONEY,text,re.I)
+  if len(amounts)==3:
+   p,r,s=[money(a) for a in amounts]
+   if p and r and s and abs(r-p-s)<0.02 and abs(s-saving)<0.02:price,regular=p,r
+ if price is None:return None
+ if regular is not None:
+  delta=round(regular-price,2)
+  if delta<=0 or (saving is not None and abs(delta-saving)>0.02):return None
+  saving=delta
+ elif saving is not None:regular=round(price+saving,2)
+ else:return None
+ if saving<=0 or regular<=price:return None
+ return {'price':price,'regular_price':regular,'saving_cad':saving,'currency':'CAD','merchant_discount_pct':round(saving/regular*100,2),'price_basis':'Source-reported price and reference price'}
+
 def load_history():
  try:return json.loads(HISTORY.read_text(encoding='utf-8'))
  except (OSError,ValueError):return {}
@@ -115,6 +159,10 @@ def collect(get,now,parse_feed,score):
    if re.search(r'\b(ended|ends? november 30|ends? nov\.? 30)\b',title,re.I) and now.month==12:continue
    personal=100 if re.search(r'\b(ipad|apple pencil|desktop|laptop|mini pc|gaming pc|graphics card|rtx|ssd|macbook|computer)\b',title,re.I) else 85
    deal={'verified':False,'stock':'Price and stock unverified','relevance':personal,'value_score':60 if re.search(r'\b[3-9]\d\s*%\s*off\b',title,re.I) else 45,'observed_at':now.isoformat(),'kind':'Deal lead'}
+   amounts=reported_prices(title,a.get('_deal_description',a.get('summary','')),source)
+   if not amounts:continue
+   deal.update(amounts)
+   deal['value_score']=min(95,45+amounts['merchant_discount_pct'])
    a['deal']=deal;a['score']=score('消费折扣',title,source,0,deal=deal);articles.append(a)
  seen=set();observed=0
  for q in WATCH:
@@ -125,13 +173,13 @@ def collect(get,now,parse_feed,score):
    stats=record(history,'bestbuy-ca:'+p['sku']+':'+p['condition'],p['price'],day)
    if p['stock']=='无货':continue
    discount=round((1-p['price']/p['regular'])*100,2) if p['regular'] and p['regular']>p['price'] else 0
-   if discount<10 and not stats.get('new_observed_low'):continue
+   if not p['regular'] or p['regular']<=p['price'] or (discount<10 and not stats.get('new_observed_low')):continue
    value=max(45,min(92,40+discount)) if stats.get('prior_observations',0)<5 else min(100,max(45,50-stats.get('vs_30d_avg_pct',0)*1.5))
    if stats.get('new_observed_low'):value=max(value,75)
-   deal=dict(stats,verified=True,price=p['price'],regular_price=p['regular'],merchant_discount_pct=discount,stock=p['stock'],condition=p['condition'],sku=p['sku'],currency='CAD',kind='商家报价',observed_at=now.isoformat(),relevance=100,value_score=value)
+   deal=dict(stats,verified=True,price=p['price'],regular_price=p['regular'],saving_cad=round(p['regular']-p['price'],2),price_basis='Retailer-reported reference price',merchant_discount_pct=discount,stock=p['stock'],condition=p['condition'],sku=p['sku'],currency='CAD',kind='商家报价',observed_at=now.isoformat(),relevance=100,value_score=value)
    # The listing price is confirmed from the retailer feed, availability may be unknown.
    if p['stock']!='在线有货':deal['value_score']=min(deal['value_score'],64)
    articles.append(dict(category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),score=score('消费折扣',p['title'],'Best Buy Canada',0,deal=deal),aggregated=False,deal=deal))
  save_history(history)
- print(f'Deals: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
+ print(f'Deals with price and savings: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
  return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':len(results.get((kind,name),[]))} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles))}

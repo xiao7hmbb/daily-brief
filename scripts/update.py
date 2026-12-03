@@ -127,7 +127,10 @@ def parse_feed(raw,category,source,aggregated,now):
   category=policy.classify(category,title,publisher,summary)
   if summary==title:summary=''
   score=policy.score(category,title,publisher,age,aggregated)
-  result.append(dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated))
+  entry=dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated)
+  if category=='消费折扣' and not aggregated:
+   entry['_deal_description']=val(node,'description','summary','content')[:4000]
+  result.append(entry)
  return result
 def fingerprint(s):return ''.join(c for c in unicodedata.normalize('NFKC',s).casefold() if c.isalnum())
 def similar(a,b):
@@ -224,7 +227,7 @@ def main():
  # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
  for article in articles:
-  for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh'):article.pop(key,None)
+  for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh','_deal_description'):article.pop(key,None)
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status)
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')
