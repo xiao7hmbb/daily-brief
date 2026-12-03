@@ -229,4 +229,34 @@ class TestNews(unittest.TestCase):
     first['deal']['condition']='refurbished';second['deal'].pop('same_item_comparison',None)
     collect({},[first,second],now)
     self.assertNotIn('same_item_comparison',second['deal'])
+ def test_supplement_end_to_end_isolated(self):
+  import tempfile
+  from unittest.mock import patch
+  from supplemental_deals import load
+  from price_history import collect
+  from policy import score
+  now=dt.datetime(2026,12,3,0,10,tzinfo=dt.timezone.utc)
+  row=dict(title='TEST FIXTURE iPad 128GB',retailer='Costco Canada',url='https://www.costco.ca/test-fixture.html',currency='CAD',price=399,regular_price=499,saving_cad=100,availability='unknown',condition='new',observed_at=now.isoformat(),evidence='Synthetic isolated test fixture, never publish.')
+  with tempfile.TemporaryDirectory() as tmp:
+   folder=Path(tmp);inbox=folder/'inbox.json'
+   inbox.write_text(json.dumps(dict(version=1,generated_at=now.isoformat(),offers=[row,dict(row,saving_cad=999)])))
+   offers,status=load(now,score,path=inbox)
+   self.assertEqual(status['accepted'],1);self.assertEqual(status['rejected'],1)
+   self.assertEqual(offers[0]['deal']['kind'],'ChatGPT search')
+   h={}
+   with patch('price_history.META',folder/'meta.json'),patch('price_history.DAILY',folder/'daily'):
+    db=collect(h,offers,now)
+   self.assertEqual(db['by_source'],{'Costco Canada':1})
+   self.assertEqual(db['price_points'],1)
+   ranked=u.rank(offers)
+   self.assertEqual(len(ranked),1)
+   self.assertEqual(ranked[0]['deal']['saving_cad'],100)
+   self.assertEqual(ranked[0]['deal']['history_points'],[['2026-12-03',399]])
+   data=dict(articles=ranked,updated_at=now.isoformat(),gold=None,fx=None,deal_status={'chatgpt':status,'price_database':db})
+   with patch.object(u,'OUTPUT',folder/'index.html'),patch.object(u,'archive_index',return_value=[]):
+    u.build(data)
+   html=(folder/'index.html').read_text(encoding='utf-8')
+   self.assertIn('TEST FIXTURE iPad 128GB',html)
+   self.assertIn('ChatGPT search',html)
+   self.assertIn('history_points',html)
 if __name__=='__main__':unittest.main()
