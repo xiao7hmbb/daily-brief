@@ -11,6 +11,7 @@ import html
 import urllib.robotparser
 import urllib.request
 from deal_categories import classify as deal_classify
+import supplemental_deals
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
 FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('r/bapcsalescanada','https://www.reddit.com/r/bapcsalescanada/new/.rss'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
@@ -251,6 +252,8 @@ def collect(get,now,parse_feed,score):
    # The listing price is confirmed from the retailer feed, availability may be unknown.
    if p['stock']!='在线有货':deal['value_score']=min(deal['value_score'],64)
    articles.append(dict(category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),score=score('消费折扣',p['title'],'Best Buy Canada',0,deal=deal),aggregated=False,deal=deal))
+ extra,external_status=supplemental_deals.load(now,score)
+ articles.extend(extra)
  save_history(history)
  print(f'Deals with price and savings: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
- return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':len(results.get((kind,name),[]))} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles))}
+ return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':len(results.get((kind,name),[]))} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status}

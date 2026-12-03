@@ -121,19 +121,37 @@ def select(items,similar,max_news=135):
   if c not in buckets or a['url'] in seen:continue
   d['product_category']=c
   buckets[c].append(a);seen.add(a['url'])
- offers=[];used={c:0 for c in DEAL_CAPS}
- # Round-robin across product families. Prefer a new merchant within each
- # category, but do not impose an eight-item limit on a working retailer.
- while len(offers)<min(100,max(0,max_news-len(news))):
-  changed=False
-  for c,limit in DEAL_CAPS.items():
-   if len(offers)>=min(100,max(0,max_news-len(news))):break
-   if used[c]>=limit:continue
-   while buckets[c]:
-    a=buckets[c].pop(0)
-    if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in offers):continue
-    offers.append(a);used[c]+=1;changed=True;break
-  if not changed:break
+ offers=[];used={c:0 for c in DEAL_CAPS};retailers={}
+ # Aspirational allocation: Best Buy 25, Amazon 20, Costco 15, others
+ # collectively 40. Other merchants have a 15-per-merchant target ceiling.
+ # First prioritize all eligible non-Best-Buy offers. Only then use spare
+ # slots for high quality Best Buy deals so an unavailable source never
+ # creates invented offers or leaves unnecessary gaps.
+ def merchant(a):
+  return a.get('deal',{}).get('retailer') or a['source']
+ def cap(name):
+  return {'Best Buy Canada':25,'Amazon Canada':20,'Costco Canada':15}.get(name,15)
+ limit_total=min(100,max(0,max_news-len(news)))
+ def round_robin(fallback=False):
+  while len(offers)<limit_total:
+   changed=False
+   for c,limit in DEAL_CAPS.items():
+    if len(offers)>=limit_total:break
+    if used[c]>=limit:continue
+    choice=None
+    for idx,a in enumerate(buckets[c]):
+     name=merchant(a)
+     if not fallback and retailers.get(name,0)>=cap(name):continue
+     if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in offers):continue
+     # Underrepresented sources win within a product group; score breaks ties.
+     key=(name=='Best Buy Canada',retailers.get(name,0),-a['score']) if not fallback else (retailers.get(name,0),-a['score'])
+     if choice is None or key<choice[0]:choice=(key,idx)
+    if choice is None:continue
+    a=buckets[c].pop(choice[1]);name=merchant(a)
+    offers.append(a);used[c]+=1;retailers[name]=retailers.get(name,0)+1;changed=True
+   if not changed:break
+ round_robin()
+ round_robin(True)
  return news+offers
 def featured(articles):
  personal=[a for a in articles if a['category']!='消费折扣' and CATEGORY_GROUP.get(a['category']) in ('个人生活','加拿大社会','科技与工程') and a.get('score',0)>=65]

@@ -1,0 +1,81 @@
+"""Import ChatGPT's daily public-price research, never treat it as a live API."""
+import json, math, datetime as dt, re
+from pathlib import Path
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+from deal_categories import classify, CATEGORIES
+ROOT=Path(__file__).resolve().parents[1]
+INBOX=ROOT/'data/chatgpt_deals.json'
+DOMAINS={
+ 'Amazon Canada':['amazon.ca'],'Costco Canada':['costco.ca'],
+ 'Canada Computers':['canadacomputers.com'],'Memory Express':['memoryexpress.com'],
+ 'Newegg Canada':['newegg.ca'],'Apple Canada':['apple.com'],
+ 'Walmart Canada':['walmart.ca'],'Staples Canada':['staples.ca'],
+ 'Canadian Tire':['canadiantire.ca'],'IKEA Canada':['ikea.com'],
+ 'The Home Depot Canada':['homedepot.ca'],'RONA':['rona.ca'],
+ 'London Drugs':['londondrugs.com'],'Visions Electronics':['visions.ca'],
+ 'Sport Chek':['sportchek.ca'],'Shoppers Drug Mart':['shoppersdrugmart.ca'],
+ 'Real Canadian Superstore':['realcanadiansuperstore.ca'],'No Frills':['nofrills.ca'],
+ 'Giant Tiger':['gianttiger.com'],'The Brick':['thebrick.com']}
+def number(v):
+ if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<=0:return None
+ return round(v,2)
+def stamp(v):
+ try:
+  t=dt.datetime.fromisoformat(v.replace('Z','+00:00'))
+  return t.astimezone(dt.timezone.utc) if t.tzinfo else None
+ except (ValueError,TypeError,AttributeError):return None
+def domain_matches(url,retailer):
+ if not isinstance(url,str):return False
+ try:
+  p=urlsplit(url);host=p.hostname or ''
+  if p.scheme!='https' or p.username or p.password or p.port not in (None,443) or not p.path or p.path=='/':return False
+  if retailer in ('Apple Canada','IKEA Canada') and not re.match(r'^/ca(?:/|$)|^/ca-en(?:/|$)',p.path,re.I):return False
+  return any(host==d or host.endswith('.'+d) for d in DOMAINS.get(retailer,[]))
+ except ValueError:return False
+def normalize(row,now,score):
+ if not isinstance(row,dict):return None
+ title=row.get('title');retailer=row.get('retailer');url=row.get('url')
+ if not isinstance(title,str) or not 5<=len(title)<=350 or retailer not in DOMAINS or not domain_matches(url,retailer):return None
+ if row.get('currency')!='CAD' or row.get('availability') not in ('in_stock','unknown'):return None
+ observed=stamp(row.get('observed_at'))
+ if not observed or not -300<=(now-observed).total_seconds()<=26*3600:return None
+ # Prevent prior-day research from leaking into today's edition.
+ if observed.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return None
+ if row.get('expires_at'):
+  expiry=stamp(row['expires_at'])
+  if not expiry or expiry<=now:return None
+ price=number(row.get('price'));regular=number(row.get('regular_price'));saving=number(row.get('saving_cad'))
+ if not all((price,regular,saving)) or regular<=price or abs(regular-price-saving)>.021:return None
+ evidence=row.get('evidence')
+ if not isinstance(evidence,str) or not 10<=len(evidence)<=450:return None
+ condition=row.get('condition')
+ if condition not in ('new','refurbished','open_box','clearance','unknown'):return None
+ # Forbid generic aggregate pages without product-level price evidence; the
+ # task is responsible for verifying that the URL refers to the exact item.
+ c=classify(title)
+ if not c:return None
+ if re.search(r'\b(sold out|expired|out of stock|gift card resale)\b',title,re.I):return None
+ stock='Source reports in stock' if row['availability']=='in_stock' else 'Stock unverified'
+ d=dict(price=price,regular_price=regular,saving_cad=round(regular-price,2),
+        merchant_discount_pct=round((regular-price)/regular*100,2),
+        currency='CAD',product_category=c,retailer=retailer,stock=stock,
+        condition=condition,verified=False,kind='ChatGPT search',observed_at=observed.isoformat(),
+        price_basis='Public retailer page; ChatGPT search; source-reported reference price',
+        evidence=evidence,location=str(row.get('location') or '')[:120],
+        relevance=95,value_score=min(95,45+(regular-price)/regular*100))
+ if row.get('expires_at'):d['expires_at']=row['expires_at']
+ return dict(category='消费折扣',title=title,source=retailer,url=url,published=observed.isoformat(),
+             score=score('消费折扣',title,retailer,0,deal=d),aggregated=False,deal=d)
+def load(now,score,path=INBOX):
+ try:raw=json.loads(path.read_text(encoding='utf-8'))
+ except (OSError,ValueError):return [],{'status':'unavailable','accepted':0,'rejected':0}
+ if not isinstance(raw,dict) or raw.get('version')!=1 or not isinstance(raw.get('offers'),list):return [],{'status':'invalid','accepted':0,'rejected':0}
+ generated=stamp(raw.get('generated_at'))
+ if not generated or not -300<=(now-generated).total_seconds()<=26*3600 or generated.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return [],{'status':'stale','accepted':0,'rejected':len(raw['offers'])}
+ offers=[];seen=set()
+ for row in raw['offers'][:200]:
+  a=normalize(row,now,score)
+  if not a or a['url'] in seen:continue
+  seen.add(a['url']);offers.append(a)
+ return offers,{'status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}

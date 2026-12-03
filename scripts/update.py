@@ -227,8 +227,11 @@ def main():
   if deal_status['errors']:warnings.append(f"{len(deal_status['errors'])} deal sources unavailable; unverified offers are leads only.")
  except Exception as ex:
   deal_status={'observed_skus':0,'history_skus':0,'sources_ok':0,'sources_total':0,'errors':[type(ex).__name__]}
-  articles=[a for a in articles if a['category']!='消费折扣']
-  warnings.append('Deal collection failed; outdated prices are not displayed.')
+  from supplemental_deals import load
+  extra,external_status=load(now,policy.score)
+  deal_status['chatgpt']=external_status
+  articles=rank([a for a in articles if a['category']!='消费折扣']+extra)
+  warnings.append('Direct deal collection failed; only fresh supplemental offers may be shown.')
  # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
  for article in articles:

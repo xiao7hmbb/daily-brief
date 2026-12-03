@@ -167,4 +167,23 @@ class TestNews(unittest.TestCase):
   result=page_amounts(raw,'Apple iPad Pro 512GB tablet')
   self.assertEqual(result['price'],599.99);self.assertEqual(result['saving_cad'],200)
   self.assertIsNone(page_amounts(raw,'Totally different laptop Lenovo Yoga'))
+ def test_chatgpt_supplement(self):
+  from supplemental_deals import normalize
+  from policy import score
+  now=dt.datetime(2026,12,3,0,10,tzinfo=dt.timezone.utc)
+  a=dict(title='Apple iPad Pro tablet',retailer='Costco Canada',url='https://www.costco.ca/product.html',currency='CAD',price=799,regular_price=999,saving_cad=200,availability='unknown',condition='new',observed_at='2026-12-03T00:00:00Z',evidence='Listed at $799, reference $999.')
+  self.assertEqual(normalize(a,now,score)['deal']['saving_cad'],200)
+  self.assertIsNone(normalize(dict(a,saving_cad=500),now,score))
+  self.assertIsNone(normalize(dict(a,url='https://example.com/product'),now,score))
+  self.assertIsNone(normalize(dict(a,observed_at='2026-12-02T00:00:00Z'),now,score))
+  self.assertIsNone(normalize(dict(a,availability='out_of_stock'),now,score))
+ def test_deal_source_diversity(self):
+  import policy
+  rows=[]
+  for n in range(20):
+   name='Best Buy Canada' if n<19 else 'Costco Canada'
+   rows.append({'category':'消费折扣','title':f'Laptop model {n}','source':name,'published':'2026-12-03','url':f'https://example.com/{n}','score':99-n,'deal':{'price':500,'saving_cad':100}})
+  out=policy.select(rows,lambda a,b:a==b)
+  self.assertTrue(any(a['source']=='Costco Canada' for a in out))
+  self.assertEqual(len(out),10)
 if __name__=='__main__':unittest.main()
