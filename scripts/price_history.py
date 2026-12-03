@@ -35,6 +35,8 @@ def listing_key(a):
  # across threads, stores, configurations, conditions or price terms.
  identity=[source,('sku:'+str(d['sku'])) if d.get('source_type')=='official_promotion' and d.get('sku') else canonical(a['url']),normalize_title(a['title']),d.get('condition','unknown'),d.get('seller','unknown'),d.get('location',''),d.get('price_scope','unknown')]
  if d.get('source_type')=='official_promotion':identity.append(d.get('offer_terms',''))
+ if d.get('source_type')=='grocery_listing':
+  identity[1]='grocery-listing';identity.extend([d.get('package_size'),d.get('price_unit'),d.get('offer_terms','')])
  if source=='RedFlagDeals':
   m=re.search(r'(?:[?&]t=)(\d+)',a['url'])
   if m:identity[1]='redflagdeals-thread:'+m.group(1)
@@ -58,7 +60,7 @@ def stats(points,day,price):
  return result
 def snapshot(a,key,day):
  d=a['deal']
- return {'key':key,'title':a['title'],'source':a['source'],'retailer':d.get('retailer') or a['source'],'url':a['url'],'sku':d.get('sku'),'gtin':valid_gtin(d.get('gtin')),'condition':d.get('condition','unknown'),'seller':d.get('seller','unknown'),'location':d.get('location',''),'price_scope':d.get('price_scope','unknown'),'currency':'CAD','price':d['price'],'regular_price':d.get('regular_price'),'saving_cad':d.get('saving_cad'),'stock':d.get('stock','unknown'),'kind':d.get('kind','unknown'),'verified':bool(d.get('verified')),'price_basis':d.get('price_basis'),'observed_at':d.get('observed_at') or a['published'],'date':day,'evidence':d.get('evidence'),'source_type':d.get('source_type'),'offer_terms':d.get('offer_terms'),'verification':d.get('verification')}
+ return {'key':key,'title':a['title'],'source':a['source'],'retailer':d.get('retailer') or a['source'],'url':a['url'],'sku':d.get('sku'),'gtin':valid_gtin(d.get('gtin')),'condition':d.get('condition','unknown'),'seller':d.get('seller','unknown'),'location':d.get('location',''),'price_scope':d.get('price_scope','unknown'),'currency':'CAD','price':d['price'],'regular_price':d.get('regular_price'),'saving_cad':d.get('saving_cad'),'stock':d.get('stock','unknown'),'kind':d.get('kind','unknown'),'verified':bool(d.get('verified')),'price_basis':d.get('price_basis'),'observed_at':d.get('observed_at') or a['published'],'date':day,'evidence':d.get('evidence'),'source_type':d.get('source_type'),'offer_terms':d.get('offer_terms'),'verification':d.get('verification'),'price_unit':d.get('price_unit'),'package_size':d.get('package_size')}
 def collect(history,observations,now):
  day=now.astimezone(TZ).date().isoformat()
  meta=read(META,{})

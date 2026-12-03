@@ -25,7 +25,13 @@ SEARCHES={
  'Staples Canada deals':'(site:staples.ca OR site:forums.redflagdeals.com OR site:dealcanuck.ca) (Staples Canada OR Staples) (deal OR clearance OR sale)',
  'Newegg Canada deals':'(site:newegg.ca OR site:forums.redflagdeals.com) (Newegg Canada OR Newegg.ca) (deal OR sale OR promo)',
  'Memory Express deals':'(site:memoryexpress.com OR site:forums.redflagdeals.com) (Memory Express) (sale OR clearance OR bundle OR deal)',
- 'Canada Computers deals':'(site:canadacomputers.com OR site:forums.redflagdeals.com) (Canada Computers) (sale OR clearance OR bundle OR deal)'}
+ 'Canada Computers deals':'(site:canadacomputers.com OR site:forums.redflagdeals.com) (Canada Computers) (sale OR clearance OR bundle OR deal)',
+ 'No Frills grocery deals':'(site:nofrills.ca OR site:forums.redflagdeals.com) "No Frills" (flyer OR deals OR sale)',
+ 'Loblaws grocery deals':'(site:loblaws.ca OR site:forums.redflagdeals.com) Loblaws (flyer OR deals OR sale)',
+ 'Superstore grocery deals':'(site:realcanadiansuperstore.ca OR site:forums.redflagdeals.com) "Real Canadian Superstore" (flyer OR deals OR sale)',
+ 'Food Basics grocery deals':'(site:foodbasics.ca OR site:forums.redflagdeals.com) "Food Basics" (flyer OR sale OR deals)',
+ 'Metro grocery deals':'(site:metro.ca OR site:forums.redflagdeals.com) Metro Ontario (flyer OR grocery sale)',
+ 'Other Ontario grocery deals':'(site:freshco.com OR site:sobeys.com OR site:fortinos.ca OR site:foodland.ca OR site:tntsupermarket.com OR site:foodmart.ca OR site:walmart.ca) (flyer OR grocery sale OR savings) Ontario'}
 PROMO=r'\b(deals?|discount\w*|sale|saving\w*|clearance|price drop|price cut|refurbished|open.box|coupon|off|offer\w*|promotion\w*)\b|\$\s*\d|\d+\s*%\s*off'
 class FeedLinks(HTMLParser):
  def __init__(self):super().__init__();self.links=[]

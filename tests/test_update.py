@@ -306,4 +306,20 @@ class TestNews(unittest.TestCase):
   self.assertEqual(a['url'],row['url'])
   self.assertNotIn('discovery_url',normalize(dict(row,discovery_url='https://example.com/r/bapcsalescanada/comments/abc123/'),now,score)['deal'])
   self.assertIsNone(normalize(dict(row,url=row['discovery_url']),now,score))
+ def test_grocery_listings(self):
+  from supplemental_deals import normalize
+  from policy import score,offer_identity
+  from deal_categories import classify
+  from price_history import listing_key
+  now=dt.datetime(2026,12,3,12,tzinfo=dt.timezone.utc)
+  row=dict(title='Chicken nuggets 700 g',retailer='No Frills',url='https://www.nofrills.ca/en/collection/deals-centre',currency='CAD',price=5.99,regular_price=12,saving_cad=6.01,availability='unknown',condition='new',observed_at=now.isoformat(),evidence='Synthetic test only, never publish.',source_type='grocery_listing',package_size='700 g',price_unit='pack',location='Store-dependent',offer_terms='Confirm local price')
+  a=normalize(row,now,score)
+  self.assertEqual(a['deal']['product_category'],'Groceries')
+  self.assertIsNone(normalize(dict(row,price_unit=''),now,score))
+  self.assertIsNone(normalize(dict(row,retailer='Loblaws'),now,score))
+  b=normalize(dict(row,title='Chicken nuggets 1 kg',package_size='1 kg'),now,score)
+  self.assertNotEqual(offer_identity(a),offer_identity(b))
+  self.assertNotEqual(listing_key(a),listing_key(b))
+  self.assertEqual(classify('Breyers Vanilla Ice Cream 1410 ml'),'Groceries')
+  self.assertEqual(classify('Raspberries 170 g'),'Groceries')
 if __name__=='__main__':unittest.main()

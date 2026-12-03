@@ -6,7 +6,7 @@ CATEGORIES={
  'PC Components':10,'Monitors & Accessories':10,'Audio & Headphones':9,
  'TV & Home Theatre':8,'Gaming & Consoles':8,'Cameras & Drones':6,
  'Smart Home & Networking':8,'Kitchen & Appliances':12,
- 'Home & Everyday Essentials':12,'Wearables & Personal Care':7}
+ 'Groceries':20,'Home & Everyday Essentials':12,'Wearables & Personal Care':7}
 PATTERNS=[
  ('Monitors & Accessories',r'\b(laptop stand|laptop sleeve|laptop bag|laptop case|laptop riser|monitor arm|monitor mount|tv wall mount|tv mount|keyboard|mouse|mousepad|webcam|docking station|usb hub|charger|charging cable|power bank|printer|ink cartridge|toner|apple pencil|stylus|tablet case|phone case|screen protector)\b'),
  ('Laptops',r'\b(laptop|notebook|macbook|chromebook|surface laptop|mobile workstation)\b'),
@@ -21,6 +21,7 @@ PATTERNS=[
  ('Kitchen & Appliances',r'\b(air fryer|airfryer|coffee maker|espresso|blender|food processor|instant pot|pressure cooker|rice cooker|kettle|toaster|microwave|dishwasher|refrigerator|freezer|washer|dryer|laundry|range oven|cooktop|oven|stand mixer|kitchen appliance|appliance|vacuum|roborock|dyson|air purifier|humidifier|dehumidifier|fan|space heater)\b'),
  ('PC Components',r'\b(graphics card|gpu|rtx\s*\d|radeon|ssd|nvme|hard drive|hdd|memory kit|ddr[45]|ram\b|processor|cpu\b|motherboard|power supply|psu\b|pc case|cpu cooler|thermal paste|pc component)\b'),
  ('Monitors & Accessories',r'\b(monitor|computer accessory|external display|displayport|hdmi|adapter|usb|surge protector|desk lamp)\b'),
+ ('Groceries',r'\b(chicken (?:breast|nuggets?|drumsticks?|thighs?|legs?|wings?)|ground beef|ground turkey|beef|pork|salmon|shrimp|fish fillet|steak|bacon|sausage|eggs|milk|yogou?rt|cheese|butter|ice cream|raspberries|blueberries|blackberries|strawberries|broccoli|carrots?|potatoes|sweet potato|avocados?|apples|oranges|bananas|cucumber|lettuce|mushrooms|grapes|vegetables|tomatoes|tomato soup|noodles?|pasta|pizza|cannelloni|bread|baguette|prosciutto|bone broth|cream puffs|cashews|coffee beans|whole bean coffee|potato chips|cereal|rice|olive oil|chocolate|caramels|snacks?|juice|crackers|oatmeal|flour|sugar|canned beans|chickpeas|tofu|frozen fruit)\b'),
  ('Home & Everyday Essentials',r'\b(grocer\w*|household|laundry detergent|dryer sheets|dish soap|dishwasher tablets|paper towels|toilet paper|tissue|cleaning|storage bin|storage rack|bedding|mattress|pillow|blanket|furniture|desk\b|office chair|tools?|drill|tool kit|battery|batteries|cookware|frying pan|saucepan|knife set|food storage|water bottle|shampoo|soap|diapers|baby wipes|pet food|cat litter|luggage|suitcase|backpack|shoes|jacket|clothing|chocolate|digital photo frame|baby sleeper|velour sleeper|sweater|caramels|coffee beans|whole bean|potato chips|bread|baguette|prosciutto|cannelloni|bone broth|cream puffs|cashews|sweatshirt|hoodie|jogger|trouser|pants?|snack|rice\b|olive oil|cereal|protein bar|vitamin|motorola.*radio)\b')]
 def classify(title):
  t=title.lower()

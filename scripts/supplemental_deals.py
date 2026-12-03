@@ -17,7 +17,11 @@ DOMAINS={
  'London Drugs':['londondrugs.com'],'Visions Electronics':['visions.ca'],
  'Sport Chek':['sportchek.ca'],'Shoppers Drug Mart':['shoppersdrugmart.ca'],
  'Real Canadian Superstore':['realcanadiansuperstore.ca'],'No Frills':['nofrills.ca'],
- 'Giant Tiger':['gianttiger.com'],'The Brick':['thebrick.com']}
+ 'Giant Tiger':['gianttiger.com'],'The Brick':['thebrick.com'],
+ 'Loblaws':['loblaws.ca'],'Food Basics':['foodbasics.ca'],'Metro':['metro.ca'],
+ 'FreshCo':['freshco.com'],'Sobeys':['sobeys.com'],'Fortinos':['fortinos.ca'],
+ 'Foodland':['foodland.ca'],'T&T Supermarket':['tntsupermarket.com'],'Longo’s':['longos.com']}
+GROCERS={'No Frills','Loblaws','Real Canadian Superstore','Food Basics','Metro','FreshCo','Sobeys','Fortinos','Foodland','T&T Supermarket','Longo’s','Walmart Canada','Costco Canada'}
 def number(v):
  if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<=0:return None
  return round(v,2)
@@ -44,7 +48,13 @@ def normalize(row,now,score):
  # Prevent prior-day research from leaking into today's edition.
  if observed.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return None
  source_type=row.get('source_type','product_page')
- if source_type not in ('product_page','official_promotion'):return None
+ if source_type not in ('product_page','official_promotion','grocery_listing'):return None
+ if source_type=='grocery_listing':
+  if retailer not in GROCERS or not isinstance(row.get('price_unit'),str) or row['price_unit'] not in ('pack','each','kg','lb') or not row.get('location') or not row.get('offer_terms'):return None
+  if not isinstance(row.get('package_size'),str) or not 1<=len(row['package_size'])<=80:return None
+  # Only current official indexed listings with exact package/unit and
+  # matching prices. No inferred SKU or expiry.
+  if not row.get('evidence'):return None
  if source_type=='official_promotion' and (not isinstance(row.get('sku'),str) or not re.fullmatch(r'[A-Za-z0-9-]{3,40}',row['sku']) or not row.get('expires_at')):return None
  if row.get('expires_at'):
   expiry=stamp(row['expires_at'])
@@ -65,12 +75,14 @@ def normalize(row,now,score):
         merchant_discount_pct=round((regular-price)/regular*100,2),
         currency='CAD',product_category=c,retailer=retailer,stock=stock,
         condition=condition,verified=False,kind='ChatGPT search',observed_at=observed.isoformat(),
-        price_basis='Official indexed promotion; source-reported reference price' if source_type=='official_promotion' else 'Public retailer page; ChatGPT search; source-reported reference price',
+        price_basis='Official grocery listing; source-reported reference price' if source_type=='grocery_listing' else 'Official indexed promotion; source-reported reference price' if source_type=='official_promotion' else 'Public retailer page; ChatGPT search; source-reported reference price',
         evidence=evidence,location=str(row.get('location') or '')[:120],
         sku=str(row.get('sku') or '')[:80] or None,gtin=valid_gtin(row.get('gtin')),
         source_type=source_type,offer_terms=str(row.get('offer_terms') or '')[:180],verification='Indexed official promotion; check current price' if source_type=='official_promotion' else 'Source-reported retailer price',
         seller=retailer if row.get('seller')==retailer else 'unknown',price_scope='unconditional' if row.get('unconditional') is True and not row.get('location') else 'unknown',
         relevance=95,value_score=min(95,45+(regular-price)/regular*100))
+ if source_type=='grocery_listing':
+  d.update(price_unit=row['price_unit'],package_size=row['package_size'],price_scope='unknown',verification='Indexed grocery price; local price and stock unverified')
  if row.get('expires_at'):d['expires_at']=row['expires_at']
  lead=row.get('discovery_url')
  if isinstance(lead,str):
@@ -91,7 +103,7 @@ def load(now,score,path=INBOX):
  for row in raw['offers'][:200]:
   a=normalize(row,now,score)
   if not a:continue
-  d=a['deal'];key=(a['source'],d.get('sku'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='official_promotion' else (a['url'],)
+  d=a['deal'];key=(a['source'],d.get('sku'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='official_promotion' else (a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='grocery_listing' else (a['url'],)
   if key in seen:continue
   seen.add(key);offers.append(a)
  return offers,{'status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}
