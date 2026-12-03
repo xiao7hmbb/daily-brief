@@ -1,9 +1,364 @@
 {
-  "mode": "preview",
-  "updated_at": null,
-  "gold": null,
-  "warnings": [
-    "尚未执行首次云端采集。"
+  "mode": "live",
+  "updated_at": "2026-12-03T09:31:49.751850+00:00",
+  "gold": {
+    "cny_g": 785.77,
+    "usd_oz": 3661.47998,
+    "fx": 6.674984,
+    "as_of": "2026-12-03T09:30:44.416Z",
+    "stale": false
+  },
+  "articles": [
+    {
+      "category": "AI 与科技",
+      "title": "Billing & Payment | OpenAI Help Center",
+      "summary": "",
+      "source": "OpenAI Help Center",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBPMDNlUURtOHBPVFFEeEM4M3dkNjdGZTFuZE5FSFdRWi1XeFRianJnQXQ0dlAwX0JYZXFWMUJSdTBfY0JISDI3eksxSUhYQUdDb3JGOFMyYm8zbnhZOTZYQU9XY1FmQktwSnNSbg?oc=5",
+      "published": "2026-12-03T08:31:22+00:00",
+      "score": 13.83,
+      "aggregated": true
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Paid weekly Work and Codex rate limit resets | OpenAI Help Center",
+      "summary": "",
+      "source": "OpenAI Help Center",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY21hNjNoUDBDQ1VCLTJxRUxQQXFYREpKeWIydXhhSGQ0cWs5cUU0MnhmRHJjYmt3TGZBcFNyNElJZzZpRk13a01FNmRabzUxd3B5WG1wOXRvVGdTb25YQzh4dEtXODRNakFnVk95Q1JmU2psV2lyQUdkS253b0FvdDZ4bTYtX2R0VXUzRmkwNWtacWs?oc=5",
+      "published": "2026-12-03T07:56:35+00:00",
+      "score": 13.74,
+      "aggregated": true
+    },
+    {
+      "category": "AI 与科技",
+      "title": "An Open Letter to OpenAI: I Paid for a Powerful Tool. Stop Taking It Away and Offering Me an AI Slave Instead",
+      "summary": "",
+      "source": "OpenAI Developer Community",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeHR6OGg1ajdfYk8ydk5vT1M0ckRuTFk1TjIyM2U5Y09lWFNjX002dkJHVVh4YlJjbHBUdFhYWWFja2tTaTU4UWhKbEdNTlpzYjNrSVN4MHpyUWdRbmRnVHZfaVhDck40UHpyVF9BTkNCSUg2OGNFeHlKX29kT3FqYWxxYmp6QmJ0azNQU1hPa2lfaTBwelpMdWxWbERjekh4bEdROWhzem56TzBsRXBYeWNtcjdHVGtLXzNFUHFfVkJ6dlNQWXBBRWxEOUEyXzNSbEU1SktVekk2SERFUTNz?oc=5",
+      "published": "2026-12-03T07:47:51+00:00",
+      "score": 13.71,
+      "aggregated": true
+    },
+    {
+      "category": "AI 与科技",
+      "title": "OpenAI Daybreak - Trusted Access | OpenAI Help Center",
+      "summary": "",
+      "source": "OpenAI Help Center",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTlY4VW93c1VEdVpEdlJyckNiaTJfaVBrYVltWC1EUzlpUDRKc1FNanJCS0NBcS1xdk5BUUJYYjRrWjRhdU1EX2dVc3dKV1ZWT2JsdE9BVENaaG45ZEJTNDN4NXpfaE5aNGw2cG1zTi11TWF4N0dZbk91SXNUdkpZUQ?oc=5",
+      "published": "2026-12-03T07:34:28+00:00",
+      "score": 13.67,
+      "aggregated": true
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Getting started with your dot | OpenAI Help Center",
+      "summary": "",
+      "source": "OpenAI Help Center",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE13di0yRW0tMF9iS1NfZlFCUmVSNEZ6WEVka2U2TkVrMUI5Q0ROdUlrS0tER3NVa0d2eFBUTGdPVERXMXRlMmJET3FVaUxHWFhYOVZJamtBV1JqMGx0MzFKSUdrZmdZNmZPTF8weUdmNmFHdFNVTGNCdTY4QTVjOVE?oc=5",
+      "published": "2026-12-03T07:24:02+00:00",
+      "score": 13.65,
+      "aggregated": true
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Using the built-in browser in the ChatGPT desktop app | OpenAI Help Center",
+      "summary": "",
+      "source": "OpenAI Help Center",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSi1uRW9kMTdsUWlHZlZzRS15b3VMYXVtSDRSVi0wSFFSLWp6aUlXRUNqNkU2NldTOHkxRlFmTWlZRVlRcUIzNEZOU1I3WXhrQmVVV1dxbDIxWFJhZERXSGNTSjFXdDhXcm1jbTBzY0JsNEw3Zkd4MzhLOVhFVUZXMjA2VGRrNGFnXzlPQjlEYmNZZHYwOGpFQThUVXpQQkE?oc=5",
+      "published": "2026-12-03T06:29:39+00:00",
+      "score": 13.49,
+      "aggregated": true
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Custom GPT retirement and migration FAQ | OpenAI Help Center",
+      "summary": "",
+      "source": "OpenAI Help Center",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMzU2eXpCVGpLbE92cU9rWlYwbGtnWjk0MDlBRFRVVmVHaUNuVDBpaW5mY1h5cjRGOE44YlpZSFdzMnVBYThXdEMzTXJuRzVETlItWmgzRHBETmJ4MWwxWkN1S1hKamw2eElfQ2xNWkxJeFNRS2J3ZzV2eDM0ODRIUWpnbjZOMDFyNTk5eA?oc=5",
+      "published": "2026-12-03T06:28:02+00:00",
+      "score": 13.49,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大移民",
+      "title": "Prepare to apply",
+      "summary": "",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYkJhSmJaMTg1LUNYLUlVMHdhdDlUQk9sM2JJUjFwZFVIdWVVX002YzlORGZxOFAySEhjSHFiOUY3eWd2cVNpZFJNR2Q2S1VLWkJMdTl4UndwdmFySU5DczRJT3ViZnhmaUdya3RmOTNQQTVqb1VLOFROWjRmS0laOXY1dlc2YWRnX0pQRm01aG9nNkJOUXZhc3NCVjVmM1YxRUd6NkFkREp2dDVXakVCMTlPV2FVNTA2Nnc0U2FScw?oc=5",
+      "published": "2026-12-03T09:06:51+00:00",
+      "score": 12.93,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大移民",
+      "title": "Backgrounder: Canadian funding to strengthen Ukraine’s security and protect civilians",
+      "summary": "",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPdGVKdURpSUhwN0tRaVhhaW5scVU1czlHenN2U0hIX3gzSVU5b2JzSzN6ZVFxVTRHbTgyWXd5aDVkS2FWU0UwX0lDclhwY1NwVVZhQ0tNWVJIamFZOWt0OGZ5WUM1WVdXMUhqVUtHVzBJS2tEMVdlN0gzYVJ4UGwwbGZRY0lMUHlEYnlPY1ZUVnVtTUo5X3htTnJ5MG8zX1B3TS1BQ1dPTUJrRDNtOTRxVXBIN3VNS245dG9nM0M1NmRBV3E3djR0Y1ZnaHZJN1M5XzV6RlB6bWg?oc=5",
+      "published": "2026-12-03T09:01:48+00:00",
+      "score": 12.92,
+      "aggregated": true
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Stocks up for sixth day, but Nvidia and Fed concerns temper mood",
+      "summary": "",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0wbWVSRm5uOWpLS1NvamFycVQ4eFl0YS0xMVRDOTNTN1prYlljMU5YRUViZC1lWUhZaXFweVN2d0xQRnpIODhEZWhLZkI3VmZSeEh0a3RMR1J5ZkhSTHBSdzRxM3BSS1d2RWRZeHhYNVIxdDVtM18wZnUxUQ?oc=5",
+      "published": "2026-12-03T01:44:00+00:00",
+      "score": 12.7,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大移民",
+      "title": "Invitation to media – Daniel Gobeil to announce Government of Canada support for Mashteuiatsh business",
+      "summary": "",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQSkJITi1TVkpIS2Q4YWdzcHJwbG95TXEyR0pycUxCV21lM3dNR1d3emJndFJBUzNpQnFfR09mVV9uV2FIenRUbEVCZC14R3JPclplVDY4eTRNUmhzZ1VpWl95NHdXY3Azek9TM1hqQUE5ZFB5aFRtVGw4cEJwVmNVN0hodXhpV0N3ZmdqV1RDSlowTGw1Z1NGY29mM0czU010bVY5aTFpd0lGWFJxN09zLUhwaFhNTjcxX1lobHZJaHBkakFJRk90azNucWZoWHhEZnp3TlJtYkJlQVZ4WVBzSjZFVUM3TGluWnU5MlVHQ3BndXM5anUtQnhoUnVaMmx4SWt5RmpWTjIxVUZX?oc=5",
+      "published": "2026-12-03T07:01:06+00:00",
+      "score": 12.58,
+      "aggregated": true
+    },
+    {
+      "category": "宏观金融",
+      "title": "Morning Bid: Nvidia slides as Jensen twists and Teter totters",
+      "summary": "",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQcjU2Z2VIckZRdWFoYWdLZTZObzlxRkY3THhWOUp6c0w3RXg3dUtEeV95Ti1mbnplLVE5ZlFwZDljeGlweXhYSVpKVXByb1B4bHhwREFSLUVfTVY1Wk9uTEJMNHJ6c2lFMFdvQnVMbk1DZ2xvTUo4V1dDeDRBZGwxVnUyZw?oc=5",
+      "published": "2026-12-03T05:33:00+00:00",
+      "score": 12.34,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大移民",
+      "title": "2. Standards Council of Canada Statement",
+      "summary": "",
+      "source": "Accessibility Standards Canada",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE00TFZIWG4yNGE4VFo2MUh1ZHh4YVhkcHp1c0NWbjBnNG9BeWRmd2luX2NkcEhmT1NSNDhqZG81a1Eyay14QktkWGNPV3FhVFNxXy1IRVZ4R3FPb29nNXdTWlNwQmFfWU1JV2ZlNmJNMDdHQWs?oc=5",
+      "published": "2026-12-03T05:21:50+00:00",
+      "score": 12.31,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大移民",
+      "title": "184/26, Phase 2 Expansion of the CAF Digital Release Process",
+      "summary": "",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPVU5XcS12Yk5JbEZ1WkVXa3NSNWhqSUstcW5jdG9CUUozWjJJM1YwTVRBXzBzck1hM3Nzb0ZNOXZUUGdrblJ4WW9uVDZYWm5QVTRGNF9fSFVXZWVNRWF2V01JUkQtN2MzUTZ1NEE4R0c5d0k3TnZ2cUQxeVpmOXJ4anlGdkRDalcybVZqc09LQVZVNmVrQUlPZ1VWZlFvX2FUS3dyZjNRdnJ6SGN4V3RkTVdsZGwxMG1ZdE55QkJja19FSHQ5czB2aG5hUi04Ykx1MVVud0tHNmN3alhpTjBjNDhVNjZnMnNvT1JjWEtaY2c?oc=5",
+      "published": "2026-12-03T04:03:54+00:00",
+      "score": 12.09,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大移民",
+      "title": "Progress report 2026: Employment and Social Development Canada 3-year accessibility plan",
+      "summary": "",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSVZOek5LYzZYall6TUYzcFFOWDdySU5MX0xBb2lGTHk4bUwxbmpPamQwZFZjRTRlUGlldXZZVzl1cFZQbzhWWUtzWnZpeHptZGpwY0VHM1BZeDFwVDk2QU9Cdmx1TXNWWVQxczR0TGNCYmlTT2ZIM1c0ODFtTTVIbXV3Rmt6X1NWc3ZtN0ZsR2JWenFIbS02eDJWYmtfbTJrai1NY2o2aWhoS3lNMllwdDEwZkNxQQ?oc=5",
+      "published": "2026-12-03T03:29:39+00:00",
+      "score": 11.99,
+      "aggregated": true
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Microgrid fault management strategy based on control and protection coordination",
+      "summary": "",
+      "source": "IEEE Xplore",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tVllhUkNjTlN3WFF1MVNqcGJ5RTRfaHlueTdMMVhyRThub0x3bFIzcGVPU0dqMHpDTHhlUDVVZDlPYTZtOVplRzVMWVRKNTI5WGQ4OEE1S2o3QQ?oc=5",
+      "published": "2026-12-03T08:10:38+00:00",
+      "score": 11.77,
+      "aggregated": true
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Coordinated Ground Fault Suppression Using Feeder-Side Power Router With Active Voltage Regulation Considering Line Impedance",
+      "summary": "",
+      "source": "IEEE Xplore",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB0b1BTNENLMUE2Nlgyb3VyZ1Y4M24xWkl0aDN4OVl0WnpBYjR0eTZRN1dhb1JEczloOWZjTk5DNG95LUJKbHVrUlR6VTRkNTVLNEdPcGd3SFM4dkJ2VktPSUpzNGR4TldP?oc=5",
+      "published": "2026-12-03T07:48:06+00:00",
+      "score": 11.71,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大移民",
+      "title": "NC-305 - Medical Discharge",
+      "summary": "",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMjVoU3Vkd3g0bzJmT3FKZExyRm9XVGZNNEc4a2xIUzJPNFY0YXdOWjR5UzU3d1B0QXAzRFV4UGhWTjZPLThLQWRFMTNGbExCUGd0QlVic2ExWG9uZGU3U2RKcWpBNE5GMEFlZTBsU052NmkwRTRfdndFTllJQ0QxcTBsWXBXZ0F4M2RKWDlHdnF0M2VEc1B0OUwzUG5hTEdsSUZMcWRqM00?oc=5",
+      "published": "2026-12-03T01:36:58+00:00",
+      "score": 11.68,
+      "aggregated": true
+    },
+    {
+      "category": "宏观金融",
+      "title": "Dollar rallies on US growth, interest rate bets",
+      "summary": "",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbl90aTdhRXRfaEFDQWdVZjlaN2FxLWcxVU9lOGg5UkItLUVIQUc1OHRkSFlsRDZGVGZSUHU2S1BMYWN4RjRCY0hCWHRYUTNCN2U1T2lka3p3VXRIMmJYUDZYakV2MVZiVHFIVWF2S3N1QlI5SVBjNWk1cWRiM0NkcHZ0a3otQWt0X0c5dEJsVmV0ZlNNQ0ctRVVEeVlIa01OOFYwakNZWQ?oc=5",
+      "published": "2026-12-03T00:40:00+00:00",
+      "score": 11.52,
+      "aggregated": true
+    },
+    {
+      "category": "宏观金融",
+      "title": "OpenAI reverses plan to cut SpaceX-owned Grok Build access to its models",
+      "summary": "",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
+      "published": "2026-12-03T00:04:00+00:00",
+      "score": 11.42,
+      "aggregated": true
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "A Deep Learning-Based Method for Lumbar Disc Degeneration MRI Segmentation",
+      "summary": "",
+      "source": "IEEE Xplore",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBfLVBrMnpDTVp0WFBiUGpEUkp1S0h5X3ZRWFRZSlFOSEVRWW11MFRseUJBTTlJMnZMeWo2YmlXaVVKQ0ZzeHZLcXNlQkRUa3lTcW00Yzh5MjdjeWtPN0RXZ1VDTjJjVmhncC1kN0hiZms?oc=5",
+      "published": "2026-12-03T03:56:38+00:00",
+      "score": 11.07,
+      "aggregated": true
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "A Hybrid Power-to-Hydrogen-to-Power Approach to Improve Frequency and Voltage Stability in Low-Inertia Grids",
+      "summary": "",
+      "source": "IEEE Xplore",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9PWTA1QVVvRDdkYUJwMk0yQk52RlIyZVJ5WFBqVFBzdGFDcUNPY1FOb0N4Zk52cFNOcUQxbjl3S3lQeW94cHM3MUdzbDMzU3NHYVpieExlV21Rdw?oc=5",
+      "published": "2026-12-03T03:46:06+00:00",
+      "score": 11.04,
+      "aggregated": true
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "TEPCO plans outside majority stake in non-nuclear holding company, Nikkei says",
+      "summary": "",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOT2lnRWNPbzRWUTR5V25RSnFmVkdqT1dQVDNDUVYyb2VxZnd5Ti1hc0RGeWtOUjh2SkFBeEsyWUV6ODR0VXM0UVRHajJQUlVPR0dmLVpsc2VOeThMSklIcUxWTjVHR3FtZGVOM3NPblk0ZFhkdkxGR1hCeWtHaWZEdk5hVUZBNENKMlltdjFnRVQzOTd0aVhHSVhfbmVlTmRIVWRYUEpqWUttcEpFelRQWlZfR3JYQ2Z3R011ekVuS0FWLUF3?oc=5",
+      "published": "2026-12-03T03:28:00+00:00",
+      "score": 10.99,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "After $14M spent in federal incentive money, here's how London is doing with office-to-residential conversions",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1rN1hMMm9aVFc1YVJrWnNyWnBfWU94WW92SElaeFo1aTBZblUxdVFCZ1c3V09XU2VRMjJGNzlmZmFfWEZiNlQ3Z1AwVl9PbWFrZm1GbkxsUmhsYXVrbS1zbTJLOVpkcU0telNtZkxOYU9xcW5E?oc=5",
+      "published": "2026-12-03T09:00:00+00:00",
+      "score": 10.91,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "One tenant cost landlords hundreds of thousands in missed payments. Here's what the landlords want to see done",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSkxQbmNVNlctek11SGcyYXdPNmMxLXJ0WXV5SFdlZXgtMUt1T2dtYTFTWGhNaTBlN1kya01OalNvU3hsOHVTMElmRFVKT3NKdDRyMmR4bGZ3QWdyX3dob1FuWlJDM1IyaWdtQy1VT1NteDhhc1VmQWpDamE0R0x2c3dzeFM0czVXYVphVHc4R3JUQlR1?oc=5",
+      "published": "2026-12-03T09:00:00+00:00",
+      "score": 10.91,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "Hall of Famer Anthony Calvillo named Blue Bombers head coach",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5XcFJLZlBmdUxIYmxpa1dNS3dhQjltSTA5WnZ0a1JCRVA2akRQYVFjY2NueXo3dmI3aTVya0xoR0YtM2U4WWxHX2VyYnVBcU90T2p1WGk5QTRqUQ?oc=5",
+      "published": "2026-12-03T08:16:44+00:00",
+      "score": 10.79,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "Edmonton needs more fire stations in the suburbs: report",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnVXQ1ZWtKZXdVRzQ4VDRmTHJkdHZBdS13dndYeU1DN1VzTWxpS1N6OTJZeHczaUhKZ3lxMFU2bDFIRlF6UF8zQTlTaHE3RFZmWlB3dTRBTTRfUQ?oc=5",
+      "published": "2026-12-03T08:00:00+00:00",
+      "score": 10.74,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "CBC Igalaaq - December 02, 2026",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4wNjZJV2ptaFVLeXd2d2hid0JxeFQxSV9KZHk3WlVmQmctbm5QdlRyMlBmWUlqLUxiUXptaDh4S1QwZVBpUkVhOThMMnJpd0tXZFVrWi1Hb3ozdw?oc=5",
+      "published": "2026-12-03T07:55:25+00:00",
+      "score": 10.73,
+      "aggregated": true
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Research on Deadbeat Strategy for Three-Phase Grid-Connected Inverters Based on State Observer",
+      "summary": "",
+      "source": "IEEE Xplore",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBTODEycnVQMjhWcXY1ZDctZWZSWlVvbU1VMFhEV3ZOZkpwOHV2TVdDajgyZDFFZlhsYk16QWtwWFB5d2M5VGlHcXotMEs2UHFLNFpLOHpSRkFFLVdXbXZOQjYxS1BpM3lHYVluV051S0E?oc=5",
+      "published": "2026-12-03T01:16:50+00:00",
+      "score": 10.63,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "Danny Williams not saying more on Churchill River power deal",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZVWEwRjNOdGFJX0hWSlF4TGZPNXM2WEtZRk5xdEdFTFlONTIwMHVReHhVeExEdWpIQUpGZEtZVHFPT0k0WXprb2FZdjlOSy15bUNEWVdkaC1pdw?oc=5",
+      "published": "2026-12-03T07:11:02+00:00",
+      "score": 10.61,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大政策",
+      "title": "A deal to soften Trump's tariffs could come soon, says Carney's diplomat in Washington",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE54MVQ1VDlHNVRoMjV1ZUtYU0ctcWJRQlVDdldjemJfdWRPeUVUV1RtNF9kME82UWlqd0NQeC1GeXZ3MEZVVjhQZkcxMkZxOHlu?oc=5",
+      "published": "2026-12-03T00:38:37+00:00",
+      "score": 10.52,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "NAPE ends contract talks over hiring of private snow plow operators",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QjRVUEc2RHNKWkY2cGROZmlUUlduLWdYUTlIM1FhU0RJTjZKZ2F6OFVDS05NRTJOSktlektuRjRIaVY5Sk9iX3prbmQ1QXo3bzliYU9LUlNNUQ?oc=5",
+      "published": "2026-12-03T06:36:27+00:00",
+      "score": 10.51,
+      "aggregated": true
+    },
+    {
+      "category": "国际动态",
+      "title": "US lawmakers say top Nvidia lawyer contradicted Huang as tech boss set for public hearing",
+      "summary": "",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GZXUxZlBzeDlVQUZqekVxWFUyWHN6REREcFBfNjdlSURoeHJvY0ZNd0lzQkZUWXJVNEU3aG5qZWNSMmcwaEtrai16S2RHZkY3aFBjc3YwRE9sejg?oc=5",
+      "published": "2026-12-03T05:14:35+00:00",
+      "score": 10.29,
+      "aggregated": true
+    },
+    {
+      "category": "宏观金融",
+      "title": "Stagnant labour markets bind central banks",
+      "summary": "",
+      "source": "Breakingviews",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPc0gxdUtPOFBkRG9VOWRyNXlfSU1xZmg1N0MwR2NLSWtSZGZ6XzlWTHdKOENwOVBtd19yLThXeENkMHVsYmZwUk1KYTBkQUZtdm5JbjlGX0lGWS1uaExoaTNvM2dyVWVSdHAxTDhFUnZLMGYyTU0yWmlYaGZ1ODVyWWJSZ042ekNfUGhVVkZYRmtWdTBvQ3RDZjY1RkZvQ0pNcmZFbjhR?oc=5",
+      "published": "2026-12-03T05:10:18+00:00",
+      "score": 10.27,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Windsor's playground upgrades will cost $1.5M more — the Canada-U.S. trade war is behind it",
+      "summary": "",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5tMUxvVExFb0lud2VpMmZPTkhIVWhCa2tBUlJkcl9xYk9tY18zQkxBRE5aU3pkbG0yaFlHeFJwQkExVFhvRkU5SmVWbl9ZTGR0?oc=5",
+      "published": "2026-12-03T09:04:13+00:00",
+      "score": 9.92,
+      "aggregated": true
+    }
   ],
-  "articles": []
+  "warnings": []
 }
