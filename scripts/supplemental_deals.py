@@ -43,6 +43,9 @@ def normalize(row,now,score):
  if not observed or not -300<=(now-observed).total_seconds()<=26*3600:return None
  # Prevent prior-day research from leaking into today's edition.
  if observed.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return None
+ source_type=row.get('source_type','product_page')
+ if source_type not in ('product_page','official_promotion'):return None
+ if source_type=='official_promotion' and (not isinstance(row.get('sku'),str) or not re.fullmatch(r'[A-Za-z0-9-]{3,40}',row['sku']) or not row.get('expires_at')):return None
  if row.get('expires_at'):
   expiry=stamp(row['expires_at'])
   if not expiry or expiry<=now:return None
@@ -62,9 +65,10 @@ def normalize(row,now,score):
         merchant_discount_pct=round((regular-price)/regular*100,2),
         currency='CAD',product_category=c,retailer=retailer,stock=stock,
         condition=condition,verified=False,kind='ChatGPT search',observed_at=observed.isoformat(),
-        price_basis='Public retailer page; ChatGPT search; source-reported reference price',
+        price_basis='Official indexed promotion; source-reported reference price' if source_type=='official_promotion' else 'Public retailer page; ChatGPT search; source-reported reference price',
         evidence=evidence,location=str(row.get('location') or '')[:120],
         sku=str(row.get('sku') or '')[:80] or None,gtin=valid_gtin(row.get('gtin')),
+        source_type=source_type,offer_terms=str(row.get('offer_terms') or '')[:180],verification='Indexed official promotion; check current price' if source_type=='official_promotion' else 'Source-reported retailer price',
         seller=retailer if row.get('seller')==retailer else 'unknown',price_scope='unconditional' if row.get('unconditional') is True and not row.get('location') else 'unknown',
         relevance=95,value_score=min(95,45+(regular-price)/regular*100))
  if row.get('expires_at'):d['expires_at']=row['expires_at']
@@ -79,6 +83,8 @@ def load(now,score,path=INBOX):
  offers=[];seen=set()
  for row in raw['offers'][:200]:
   a=normalize(row,now,score)
-  if not a or a['url'] in seen:continue
-  seen.add(a['url']);offers.append(a)
+  if not a:continue
+  d=a['deal'];key=(a['source'],d.get('sku'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='official_promotion' else (a['url'],)
+  if key in seen:continue
+  seen.add(key);offers.append(a)
  return offers,{'status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}

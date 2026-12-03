@@ -259,4 +259,17 @@ class TestNews(unittest.TestCase):
    self.assertIn('TEST FIXTURE iPad 128GB',html)
    self.assertIn('ChatGPT search',html)
    self.assertIn('history_points',html)
+ def test_shared_official_promotion_url(self):
+  import tempfile
+  from supplemental_deals import load
+  from policy import score
+  now=dt.datetime(2026,12,3,11,27,tzinfo=dt.timezone.utc)
+  first=dict(title='DJI Mini drone bundle',retailer='Costco Canada',url='https://www.costco.ca/o/-/coupons',sku='12345',source_type='official_promotion',currency='CAD',price=399,regular_price=499,saving_cad=100,availability='unknown',condition='new',observed_at=now.isoformat(),expires_at='2026-12-07T00:00:00-05:00',offer_terms='Members only',evidence='Synthetic fixture, not a real product price.')
+  second=dict(first,title='DJI Osmo action camera',sku='67890')
+  with tempfile.TemporaryDirectory() as tmp:
+   path=Path(tmp)/'test.json'
+   path.write_text(json.dumps(dict(version=1,generated_at=now.isoformat(),offers=[first,second,first,dict(first,sku=None)])))
+   offers,status=load(now,score,path=path)
+   self.assertEqual(status['accepted'],2)
+   self.assertEqual(len(u.rank(offers)),2)
 if __name__=='__main__':unittest.main()

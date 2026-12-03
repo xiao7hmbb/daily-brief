@@ -99,6 +99,11 @@ def global_score(a):
  if matches(r'\b(war|ceasefire|earthquake|major earthquake|election|president|central bank|interest rate|trade deal|tariff|invasion|summit|outbreak|global|economic crisis|gdp)\b',t):importance+=35
  if c in ('国际动态','美国新闻','欧洲新闻','中国新闻','国际贸易','宏观金融'):importance+=20
  return importance+.15*a.get('score',0)
+def offer_identity(a):
+ d=a.get('deal',{})
+ if d.get('source_type')=='official_promotion' and d.get('sku'):
+  return (a['source'],d['sku'],d.get('location',''),d.get('offer_terms',''))
+ return (a['url'],)
 def select(items,similar,max_news=135):
  ranked=sorted(items,key=lambda a:(a['score'],a['published']),reverse=True)
  # Separate independent budgets: categories compete only with their own kind.
@@ -118,9 +123,9 @@ def select(items,similar,max_news=135):
   price=d.get('price');saving=d.get('saving_cad')
   if not isinstance(price,(int,float)) or not isinstance(saving,(int,float)) or not math.isfinite(price) or not math.isfinite(saving) or price<=0 or saving<=0:continue
   c=d.get('product_category') or deal_classify(a['title'])
-  if c not in buckets or a['url'] in seen:continue
+  if c not in buckets or offer_identity(a) in seen:continue
   d['product_category']=c
-  buckets[c].append(a);seen.add(a['url'])
+  buckets[c].append(a);seen.add(offer_identity(a))
  offers=[];used={c:0 for c in DEAL_CAPS};retailers={}
  # Aspirational allocation: Best Buy 25, Amazon 20, Costco 15, others
  # collectively 40. Other merchants have a 15-per-merchant target ceiling.
@@ -142,7 +147,7 @@ def select(items,similar,max_news=135):
     for idx,a in enumerate(buckets[c]):
      name=merchant(a)
      if not fallback and retailers.get(name,0)>=cap(name):continue
-     if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in offers):continue
+     if any(offer_identity(a)==offer_identity(b) or similar(a['title'],b['title']) for b in offers):continue
      # Underrepresented sources win within a product group; score breaks ties.
      key=(name=='Best Buy Canada',retailers.get(name,0),-a['score']) if not fallback else (retailers.get(name,0),-a['score'])
      if choice is None or key<choice[0]:choice=(key,idx)
