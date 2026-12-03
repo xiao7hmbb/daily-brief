@@ -385,6 +385,21 @@ class TestNews(unittest.TestCase):
   self.assertEqual(result['rejected']['expired offer'],1)
   self.assertNotEqual(listing_key(result['offers'][0]),listing_key(result['offers'][1]))
   self.assertEqual(len(select(result['offers']+result['observations'],lambda a,b:a==b)),2)
+ def test_bidou_actual_rss_grammar(self):
+  from grocery_feeds import parse
+  from policy import score,select
+  from price_history import listing_key
+  now=dt.datetime(2026,12,3,12,tzinfo=dt.timezone.utc)
+  def entry(title,desc):
+   return f'<item><title>{title}</title><description>{desc}</description><link>https://bidou.store/en/on/product/fixture</link><pubDate>Thu, 03 Dec 2026 10:45:01 GMT</pubDate></item>'
+  rows=[entry('COUNTRY HARVEST BREAD OR BAGELS, 450-650 G: $3.50 at Your Independent Grocer — −56 %','COUNTRY HARVEST BREAD OR BAGELS, 450-650 G — $3.50 (reg. $7.98) at Your Independent Grocer, until 2026-12-09. Price recorded by Bidou.'),entry('Schneiders Pepperettes: $5.00 at Superstore — −55 %','Schneiders Pepperettes — $5.00 (reg. $11.00) at Superstore, until 2026-12-09. Price recorded by Bidou.'),entry('Chicken nuggets 700 g: $5.00 at No Frills','Chicken nuggets 700 g — $5.00 (reg. $10.00) at No Frills, until 2026-12-02. Price recorded by Bidou.')]
+  out=parse(('<rss><channel>'+''.join(rows)+'</channel></rss>').encode(),now,score)
+  self.assertEqual(len(out['offers']),2)
+  self.assertEqual(out['rejected']['expired offer'],1)
+  self.assertEqual(out['offers'][0]['title'],'COUNTRY HARVEST BREAD OR BAGELS, 450-650 G')
+  self.assertEqual(out['offers'][1]['deal']['price_unit'],'listed')
+  self.assertEqual(len(select(out['offers'],lambda a,b:a==b)),2)
+  self.assertNotEqual(listing_key(out['offers'][0]),listing_key(out['offers'][1]))
  def test_price_only_supplement(self):
   import tempfile
   from supplemental_deals import load

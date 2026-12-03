@@ -38,6 +38,7 @@ def domain_matches(url,retailer):
   if retailer in ('Apple Canada','IKEA Canada') and not re.match(r'^/ca(?:/|$)|^/ca-en(?:/|$)',p.path,re.I):return False
   return any(host==d or host.endswith('.'+d) for d in DOMAINS.get(retailer,[]))
  except ValueError:return False
+DISCOVERY_PLATFORMS={'Flipp':('flipp.com',),'Flyers Now':('flyers.now',),'Canadian Savers':('canadiansavers.ca',),'Bidou':('bidou.store',)}
 def normalize(row,now,score,reason=None,observation_only=False):
  def fail(code):
   if reason is not None:reason.append(code)
@@ -90,12 +91,14 @@ def normalize(row,now,score,reason=None,observation_only=False):
  if source_type=='grocery_listing':
   d.update(price_unit=row['price_unit'],package_size=row['package_size'],price_scope='unknown',verification='Indexed grocery price; local price and stock unverified')
  if row.get('expires_at'):d['expires_at']=row['expires_at']
- lead=row.get('discovery_url')
+ lead=row.get('discovery_url');platform=row.get('discovery_platform')
  if isinstance(lead,str):
   try:
    u=urlsplit(lead)
    if u.scheme=='https' and u.hostname in ('www.reddit.com','reddit.com','old.reddit.com') and not u.username and not u.password and u.port in (None,443) and re.match(r'^/r/(bapcsalescanada|ShopCanada)/comments/[a-z0-9]+(?:/|$)',u.path,re.I):
     d['discovery_source']='Reddit';d['discovery_url']=lead
+   elif isinstance(platform,str) and platform in DISCOVERY_PLATFORMS and u.scheme=='https' and not u.username and not u.password and u.port in (None,443) and u.path not in ('','/') and any(u.hostname==host or (u.hostname or '').endswith('.'+host) for host in DISCOVERY_PLATFORMS[platform]):
+    d['discovery_source']=platform;d['discovery_url']=lead
   except ValueError:pass
  return dict(category='消费折扣',title=title,source=retailer,url=url,published=observed.isoformat(),
              score=score('消费折扣',title,retailer,0,deal=d),aggregated=False,deal=d)
@@ -137,4 +140,12 @@ def load(now,score,path=INBOX,price_only=None):
    allowed={'missing price pair','stale or expired','access restricted','stock or seller unclear','discount <=15%','duplicate','other'}
    clean={k:v for k,v in reasons.items() if k in allowed and isinstance(v,int) and not isinstance(v,bool) and 0<=v<=10000}
    research[name]={'examined':seen_count,'rejected':clean}
- return offers,{'price_observations':observation_status,'by_retailer':by_retailer,'research':research,'research_status':'reported' if research else 'not reported','status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'input_limit_skipped':max(0,len(raw['offers'])-1000),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}
+ platform_stats={}
+ platforms=raw.get('research_platforms')
+ if isinstance(platforms,dict):
+  for name,row in platforms.items():
+   if name not in DISCOVERY_PLATFORMS or not isinstance(row,dict):continue
+   n=row.get('examined');state=row.get('status')
+   if type(n) is int and 0<=n<=10000 and state in ('searched','restricted','no current results','unavailable'):
+    platform_stats[name]={'examined':n,'status':state}
+ return offers,{'research_platforms':platform_stats,'price_observations':observation_status,'by_retailer':by_retailer,'research':research,'research_status':'reported' if research else 'not reported','status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'input_limit_skipped':max(0,len(raw['offers'])-1000),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}

@@ -35,7 +35,6 @@ def parse(raw,now,score):
    tags.add(k);fields[k]=plain(''.join(x.itertext())) or x.attrib.get('href','')
   def val(*keys):return next((fields[k] for k in keys if fields.get(k)),'')
   title=val('product_name','name','title');desc=val('description','summary','content','encoded');text=title+' | '+desc
-  if items<=3:print('Bidou RSS schema sample:',repr(title[:160]),repr(desc[:260]),'publication:',repr(val('pubdate','published','updated')[:80]),flush=True)
   link=val('link')
   try:
    parsed=urlsplit(link)
@@ -55,7 +54,7 @@ def parse(raw,now,score):
   if not -300<=age<=48*3600:reject('stale or future price date');continue
   expiry_raw=val('expires_at','valid_until','end_date','sale_end','expiry')
   if not expiry_raw:
-   m=re.search(r'\b(?:valid until|expires?|ends?)\s*[:→]?\s*(\d{4}-\d{2}-\d{2})\b',desc,re.I)
+   m=re.search(r'\b(?:valid until|until|expires?|ends?)\s*[:→]?\s*(\d{4}-\d{2}-\d{2})\b',desc,re.I)
    if m:expiry_raw=m.group(1)
   expiry=date(expiry_raw)
   if expiry:
@@ -82,28 +81,45 @@ def parse(raw,now,score):
   if r is None:
    m=re.search(r'\b(?:regular price|reference price|original price|was|regular)\s*[:=]?\s*(C?\$\s*\d+(?:\.\d{1,2})?)',desc,re.I)
    if m:r=amount(m.group(1).replace(' ',''))
+  # Actual Ontario RSS: "$3.50 (reg. $7.98) at retailer, until YYYY-MM-DD".
+  paired=False
+  m=re.search(r'(\$\s*\d+(?:\.\d{1,2})?)\s*(?:/\s*(kg|lb|each))?\s*\(\s*reg\.?\s*(\$\s*\d+(?:\.\d{1,2})?)\s*(?:/\s*(kg|lb|each))?\s*\)\s+at\s+',desc,re.I)
+  if m:
+   u1=(m.group(2) or '').casefold();u2=(m.group(4) or '').casefold()
+   if u1!=u2:reject('ambiguous reference price unit');continue
+   p=amount(m.group(1).replace(' ',''));r=amount(m.group(3).replace(' ',''));paired=True
+   paired_unit=u1
   if p is None:
    # A single adjacent, explicitly labelled pair, not arbitrary money.
    m=re.search(r'(C?\$\s*\d+(?:\.\d{1,2})?)\s*\(?\s*(?:was|regular(?: price)?)\s*[:=]?\s*(C?\$\s*\d+(?:\.\d{1,2})?)',text,re.I)
    if m:p=amount(m.group(1).replace(' ',''));r=amount(m.group(2).replace(' ',''))
   if p is None:reject('missing explicit sale price');continue
-  product=val('product_name','name') or re.split(r'\s+[–—|]\s+|\s+at\s+(?:'+ '|'.join(re.escape(x) for x in sorted(RETAILERS,key=len,reverse=True))+r')\b',title,maxsplit=1,flags=re.I)[0].strip()
+  product=val('product_name','name') or re.split(r':\s*\$|\s+[–—|]\s+|\s+at\s+(?:'+ '|'.join(re.escape(x) for x in sorted(RETAILERS,key=len,reverse=True))+r')\b',title,maxsplit=1,flags=re.I)[0].strip()
   if classify(product)!='Groceries':reject('unrecognized grocery category');continue
   size=val('package_size','size','format')
   if not size:
-   m=re.search(r'\b\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|lb|oz|pack|pk|ct|count)\b',product,re.I)
+   m=re.search(r'\b\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:kg|g|ml|l|lb|oz|pack|pk|ct|count)\b',product,re.I)
    if m:size=m.group(0)
-  unit=val('price_unit','unit').casefold()
+  unit=val('price_unit','unit').casefold() or (paired_unit if paired else '')
   if unit in ('ea','unit','item'):unit='each'
   if not unit:
    if re.search(r'\$\s*\d+(?:\.\d+)?\s*/\s*kg\b',text,re.I):unit='kg'
    elif re.search(r'\$\s*\d+(?:\.\d+)?\s*/\s*lb\b',text,re.I):unit='lb'
    elif size:unit='pack'
-  if unit not in ('pack','each','kg','lb') or not size:reject('missing exact package or price unit');continue
+  if unit in ('kg','lb') and not size:size='Variable weight'
   if r is not None and r<=p:r=None
+  # Explicit source-reported price pairs are usable even if package size is
+  # unstated; isolate such events from comparable history. Price-only rows
+  # still require an identifiable package or weight unit.
+  ambiguous=not size or bool(re.search(r'\d\s*[-–]\s*\d',size)) or unit not in ('pack','each','kg','lb')
+  if ambiguous and not (paired and r and expiry and re.search(r'Price recorded by Bidou',desc,re.I)):
+   reject('missing exact package or price unit');continue
+  if ambiguous:
+   size=size or 'Package size not stated';unit=unit if unit in ('kg','lb','each') else 'listed'
   scope='Ontario (Bidou regional price; local store unverified)'
   terms='Source-reported regional offer; confirm local price'
   d=dict(price=p,regular_price=r,saving_cad=round(r-p,2) if r else None,currency='CAD',retailer=retailer,condition='new',stock='Stock unverified',verified=False,kind='Bidou RSS',source_type='grocery_listing',location=scope,package_size=size,price_unit=unit,offer_terms=terms,price_scope='unknown',observed_at=observed.isoformat(),price_basis='Bidou RSS; source-reported price and reference; Ontario',product_category='Groceries',evidence='Bidou, price date '+observed.astimezone(TZ).date().isoformat(),relevance=95,value_score=min(95,45+(r-p)/r*100) if r else 45)
+  if ambiguous:d['offer_terms']+='; package/unit as listed, not independently comparable'
   if expiry:d['expires_at']=expiry.isoformat()
   a=dict(category='消费折扣',title=product,source='Bidou',url=link,published=observed.isoformat(),score=score('消费折扣',product,'Bidou',0,deal=d),aggregated=False,deal=d,_deal_channel='Bidou Ontario RSS')
   key=(retailer,product.casefold(),size,unit,scope)
