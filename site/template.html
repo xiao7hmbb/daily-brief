@@ -56,6 +56,10 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
 #marketChart svg{display:block;touch-action:pan-y}
 .market-history-stats{margin-top:7px}
 .toronto-body{margin-top:8px;font-size:13px;overflow-wrap:anywhere}.toronto-body label{margin-inline-end:6px}.toronto-list{list-style:none;padding:0;margin:6px 0}.toronto-list li{padding:7px 0;border-bottom:1px solid var(--line)}.toronto-list li>*{display:block}.toronto-body a{color:var(--accent);text-decoration:underline}.toronto-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.market{width:100%;box-sizing:border-box}
+.market .changegrid.is-historical{position:relative}
+.market .changegrid.is-historical > :not(.history-comparison){visibility:hidden}
+.market .changegrid .history-comparison{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-between;gap:4px;white-space:nowrap}
 </style></head>
 <body><header class="mast"><div class="wrap mastrow"><div><h1 class="brand">Daily Brief <small>PERSONAL EDITION</small></h1><div id="date" class="sub"></div><div id="refreshStatus" class="refresh-status hidden" role="status" aria-live="polite"></div></div><div class="tools"><button class="control" id="refreshBriefButton" type="button" aria-label="Refresh latest published edition" title="Refresh latest edition">↻ Refresh</button><button class="control" id="latest">Latest</button><button class="control" id="archiveToggle" aria-expanded="false">Archive</button><button class="control" id="myBriefToggle" type="button" aria-expanded="false">My Brief</button><button class="control" id="theme" aria-label="Toggle theme">◐</button></div></div></header>
 <main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="brief-tools"><details id="torontoLife"><summary>Toronto Life · 多伦多生活 <span id="torontoCount" class="fine"></span></summary>
@@ -343,9 +347,9 @@ function renderMarketTools(){
  const observed=g.as_of?.slice(0,10);
  if(!g.stale&&Number.isFinite(g.cny_g)&&Number.isFinite(Date.parse(observed)))gold.push([observed,g.cny_g]);
  const series=[
-  {label:'Gold',unit:'CNY/g',raw:gold},
-  {label:'CAD/CNY',unit:'CNY/CAD',raw:fx.cny_history_points},
-  {label:'CAD/USD',unit:'USD/CAD',raw:fx.usd_history_points}
+  {label:'Gold',unit:'CNY/g',raw:gold,current:g.cny_g},
+  {label:'CAD/CNY',unit:'CNY/CAD',raw:fx.cny_history_points,current:fx.cad_cny},
+  {label:'CAD/USD',unit:'USD/CAD',raw:fx.usd_history_points,current:fx.cad_usd}
  ];
  for(const item of series){
   item.values=new Map((Array.isArray(item.raw)?item.raw:[])
@@ -413,15 +417,21 @@ function renderMarketTools(){
   status.textContent=date+' · Historical quotes';
   reset.disabled=false;
   guide.setAttribute('x1',position);guide.setAttribute('x2',position);guide.setAttribute('visibility','visible');
-  const market=$('market');
-  market.replaceChildren(...series.map((item,i)=>{
+  for(const [i,item] of series.entries()){
    const price=item.values.get(date),pct=item.returns.get(date);
    item.dot.setAttribute('visibility',pct===undefined?'hidden':'visible');
    if(pct!==undefined){item.dot.setAttribute('cx',position);item.dot.setAttribute('cy',y(pct))}
-   const label=i===0?'Gold · CNY/g':item.label,prefix=i===2?'USD ':'¥';
-   const detail='History · '+date+(pct===undefined?'':' · '+signed(pct)+' vs period start');
-   return metric(label,price===undefined?'—':prefix+num(price,i===0?2:4),i===0?'gold':'fx',detail,null,false);
-  }));
+   const card=$('market').children[i],prefix=i===2?'USD ':'¥';
+   card.children[1].textContent=price===undefined?'—':prefix+num(price,i===0?2:4);
+   card.children[2].textContent='History · '+date;
+   const grid=card.querySelector('.changegrid');
+   grid.classList.add('is-historical');
+   grid.querySelector('.history-comparison')?.remove();
+   const change=price!==undefined&&Number.isFinite(item.current)&&item.current>0?(price/item.current-1)*100:null;
+   const comparison=el('div','history-comparison');
+   comparison.append(el('span','period','vs now'),el('span','pct '+(change>0?'up':change<0?'down':''),change===null?'—':signed(change)));
+   grid.append(comparison);
+  }
  }
  function pick(event){
   const matrix=svg.getScreenCTM();
