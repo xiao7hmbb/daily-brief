@@ -89,7 +89,7 @@ assert.equal(isOver50(offer(19.99,50)),true);
   self.assertIn("img.src='assets/products/'",s)
  def test_personal_tools(self):
   s=u.TEMPLATE.read_text(encoding='utf-8')
-  for id in ['myBriefToggle','myBrief','morningBrief','marketTools','marketSeries','convertResult']:
+  for id in ['myBriefToggle','myBrief','morningBrief','marketTools','marketPeriod','marketChart','convertResult']:
    self.assertIn('id="'+id+'"',s)
   self.assertIn("localStorage.setItem(PERSONAL_KEY",s)
   self.assertIn("fetch('price-index.json'",s)
