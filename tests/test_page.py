@@ -50,6 +50,11 @@ class TestPage(unittest.TestCase):
   self.assertIn('function applySectionView()',s)
   self.assertIn("sectionView===key",s)
   self.assertIn('aria-pressed="true">All</button>',s)
+ def test_page_scroll_controls(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertIn('id="scrollTop"',s)
+  self.assertIn('id="scrollBottom"',s)
+  self.assertIn("window.scrollTo({top,behavior:",s)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)

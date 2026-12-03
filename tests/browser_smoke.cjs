@@ -66,6 +66,18 @@ const path=require('path');
   }
   if(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1))throw Error('Grouping controls overflow mobile viewport');
   await page.locator('#archiveToggle').click();if(!await page.locator('#archivebar').isVisible())throw Error('Archive not visible');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('#scrollBottom').click();
+  await page.waitForFunction(()=>Math.abs((document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight)-window.scrollY)<=2,{},{timeout:5000});
+  await page.locator('#scrollTop').click();
+  await page.waitForFunction(()=>window.scrollY<=2,{},{timeout:5000});
+  if(!await page.locator('#scrollBottom').isVisible()||!await page.locator('#scrollTop').isVisible())throw Error('Scroll controls unavailable');
+  await page.locator('#jumpGroceries').click();
+  await page.locator('#scrollBottom').click();
+  await page.waitForFunction(()=>Math.abs((document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight)-window.scrollY)<=2,{},{timeout:5000});
+  await page.locator('#scrollTop').click();
+  await page.waitForFunction(()=>window.scrollY<=2,{},{timeout:5000});
+  if(!await page.locator('#groceries-section').isVisible()||await page.locator('#news-section').isVisible())throw Error('Scroll changed active filter');
   if(errors.length)throw Error(errors.join('\n'));
   console.log('Mobile title-only browser test passed:',JSON.stringify(info));
  }finally{await browser.close()}
