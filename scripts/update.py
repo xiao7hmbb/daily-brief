@@ -234,10 +234,10 @@ def main():
  except Exception as ex:
   deal_status={'observed_skus':0,'history_skus':0,'sources_ok':0,'sources_total':0,'errors':[type(ex).__name__]}
   from supplemental_deals import load
-  extra,external_status=load(now,policy.score)
+  price_only=[];extra,external_status=load(now,policy.score,price_only=price_only)
   deal_status['chatgpt']=external_status
   try:
-   h=deals.load_history();deal_status['price_database']=deals.price_history.collect(h,extra,now);deals.save_history(h)
+   h=deals.load_history();deal_status['price_database']=deals.price_history.collect(h,extra+price_only,now);deals.save_history(h)
   except Exception as db_error:warnings.append('Price database update failed: '+type(db_error).__name__)
   articles=rank([a for a in articles if a['category']!='消费折扣']+extra)
   deal_status['diagnostics']=deal_diagnostics.audit(extra,articles,deal_status)

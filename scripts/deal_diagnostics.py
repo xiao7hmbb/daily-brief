@@ -4,7 +4,7 @@ import re
 from urllib.parse import urlsplit
 from supplemental_deals import DOMAINS
 ALIASES={name.casefold():name for name in DOMAINS}
-ALIASES.update({'amazon':'Amazon Canada','amazon.ca':'Amazon Canada','walmart':'Walmart Canada','costco':'Costco Canada','best buy':'Best Buy Canada','bestbuy':'Best Buy Canada','best buy canada':'Best Buy Canada','staples':'Staples Canada','newegg':'Newegg Canada','superstore':'Real Canadian Superstore','longos':'Longo’s',"longo's":'Longo’s'})
+ALIASES.update({'amazon':'Amazon Canada','amazon.ca':'Amazon Canada','walmart':'Walmart Canada','costco':'Costco Canada','best buy':'Best Buy Canada','bestbuy':'Best Buy Canada','best buy canada':'Best Buy Canada','staples':'Staples Canada','newegg':'Newegg Canada','superstore':'Real Canadian Superstore','longos':'Longo’s','adonis':'Adonis','zehrs':'Zehrs','your independent grocer':'Your Independent Grocer',"longo's":'Longo’s'})
 def merchant(a):
  d=a.get('deal',{})
  for v in (d.get('retailer'),a.get('source')):
@@ -23,7 +23,7 @@ def bump(row,key,n=1):
 def reject(row,reason):
  bump(row.setdefault('rejected',{}),reason)
 def audit(candidates,selected,status):
- sources={};merchants={name:{'candidates':0,'selected':0,'rejected':{}} for name in ['Best Buy Canada',*DOMAINS,'Unknown retailer']}
+ sources={};merchants={name:{'candidates':0,'selected':0,'rejected':{}} for name in ['Best Buy Canada',*DOMAINS,'Adonis','Zehrs','Your Independent Grocer','Unknown retailer']}
  queries={x['name']:dict(x,selected=0,selection_rejected={}) for x in status.get('source_results',[]) if x.get('kind')!='product'}
  chosen={id(a) for a in selected if a.get('category')=='消费折扣'}
  for a in candidates:

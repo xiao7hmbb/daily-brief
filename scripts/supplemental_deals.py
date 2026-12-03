@@ -38,7 +38,7 @@ def domain_matches(url,retailer):
   if retailer in ('Apple Canada','IKEA Canada') and not re.match(r'^/ca(?:/|$)|^/ca-en(?:/|$)',p.path,re.I):return False
   return any(host==d or host.endswith('.'+d) for d in DOMAINS.get(retailer,[]))
  except ValueError:return False
-def normalize(row,now,score,reason=None):
+def normalize(row,now,score,reason=None,observation_only=False):
  def fail(code):
   if reason is not None:reason.append(code)
   return None
@@ -63,7 +63,10 @@ def normalize(row,now,score,reason=None):
   expiry=stamp(row['expires_at'])
   if not expiry or expiry<=now:return fail('expired or invalid expiry')
  price=number(row.get('price'));regular=number(row.get('regular_price'));saving=number(row.get('saving_cad'))
- if not all((price,regular,saving)) or regular<=price or abs(regular-price-saving)>.021:return fail('invalid price arithmetic')
+ if observation_only:
+  if source_type!='grocery_listing' or not price or row.get('regular_price') is not None or row.get('saving_cad') is not None:return fail('invalid price-only grocery observation')
+ else:
+  if not all((price,regular,saving)) or regular<=price or abs(regular-price-saving)>.021:return fail('invalid price arithmetic')
  evidence=row.get('evidence')
  if not isinstance(evidence,str) or not 10<=len(evidence)<=450:return fail('missing evidence')
  condition=row.get('condition')
@@ -71,11 +74,11 @@ def normalize(row,now,score,reason=None):
  # Forbid generic aggregate pages without product-level price evidence; the
  # task is responsible for verifying that the URL refers to the exact item.
  c=classify(title)
- if not c:return fail('unsupported product category')
+ if not c or (observation_only and c!='Groceries'):return fail('unsupported product category')
  if re.search(r'\b(sold out|expired|out of stock|gift card resale)\b',title,re.I):return fail('expired or unavailable title')
  stock='Source reports in stock' if row['availability']=='in_stock' else 'Stock unverified'
- d=dict(price=price,regular_price=regular,saving_cad=round(regular-price,2),
-        merchant_discount_pct=round((regular-price)/regular*100,2),
+ d=dict(price=price,regular_price=regular,saving_cad=round(regular-price,2) if regular else None,
+        merchant_discount_pct=round((regular-price)/regular*100,2) if regular else None,
         currency='CAD',product_category=c,retailer=retailer,stock=stock,
         condition=condition,verified=False,kind='ChatGPT search',observed_at=observed.isoformat(),
         price_basis='Official grocery listing; source-reported reference price' if source_type=='grocery_listing' else 'Official indexed promotion; source-reported reference price' if source_type=='official_promotion' else 'Public retailer page; ChatGPT search; source-reported reference price',
@@ -83,7 +86,7 @@ def normalize(row,now,score,reason=None):
         sku=str(row.get('sku') or '')[:80] or None,gtin=valid_gtin(row.get('gtin')),
         source_type=source_type,offer_terms=str(row.get('offer_terms') or '')[:180],verification='Indexed official promotion; check current price' if source_type=='official_promotion' else 'Source-reported retailer price',
         seller=retailer if row.get('seller')==retailer else 'unknown',price_scope='unconditional' if row.get('unconditional') is True and not row.get('location') else 'unknown',
-        relevance=95,value_score=min(95,45+(regular-price)/regular*100))
+        relevance=95,value_score=min(95,45+(regular-price)/regular*100) if regular else 45)
  if source_type=='grocery_listing':
   d.update(price_unit=row['price_unit'],package_size=row['package_size'],price_scope='unknown',verification='Indexed grocery price; local price and stock unverified')
  if row.get('expires_at'):d['expires_at']=row['expires_at']
@@ -96,7 +99,7 @@ def normalize(row,now,score,reason=None):
   except ValueError:pass
  return dict(category='消费折扣',title=title,source=retailer,url=url,published=observed.isoformat(),
              score=score('消费折扣',title,retailer,0,deal=d),aggregated=False,deal=d)
-def load(now,score,path=INBOX):
+def load(now,score,path=INBOX,price_only=None):
  try:raw=json.loads(path.read_text(encoding='utf-8'))
  except (OSError,ValueError):return [],{'status':'unavailable','accepted':0,'rejected':0}
  if not isinstance(raw,dict) or raw.get('version')!=1 or not isinstance(raw.get('offers'),list):return [],{'status':'invalid','accepted':0,'rejected':0}
@@ -112,6 +115,19 @@ def load(now,score,path=INBOX):
   d=a['deal'];key=(a['source'],d.get('sku'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='official_promotion' else (a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='grocery_listing' else (a['url'],)
   if key in seen:r['rejected']['duplicate listing']=r['rejected'].get('duplicate listing',0)+1;continue
   seen.add(key);offers.append(a);r['accepted']+=1
+ observation_status={'submitted':0,'accepted':0,'rejected':{}}
+ raw_observations=raw.get('price_observations',[])
+ if isinstance(raw_observations,list):
+  observation_status['submitted']=len(raw_observations)
+  for row in raw_observations[:1000]:
+   why=[];a=normalize(row,now,score,why,observation_only=True)
+   if not a:
+    k=why[0] if why else 'invalid row';observation_status['rejected'][k]=observation_status['rejected'].get(k,0)+1;continue
+   d=a['deal'];key=(a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms'))
+   if key in seen:observation_status['rejected']['duplicate listing']=observation_status['rejected'].get('duplicate listing',0)+1;continue
+   seen.add(key);observation_status['accepted']+=1
+   if price_only is not None:price_only.append(a)
+  if len(raw_observations)>1000:observation_status['rejected']['input limit']=len(raw_observations)-1000
  research={}
  for name,row in (raw.get('research') or {}).items() if isinstance(raw.get('research'),dict) else []:
   if name not in DOMAINS and name!='Reddit':continue
@@ -121,4 +137,4 @@ def load(now,score,path=INBOX):
    allowed={'missing price pair','stale or expired','access restricted','stock or seller unclear','discount <=15%','duplicate','other'}
    clean={k:v for k,v in reasons.items() if k in allowed and isinstance(v,int) and not isinstance(v,bool) and 0<=v<=10000}
    research[name]={'examined':seen_count,'rejected':clean}
- return offers,{'by_retailer':by_retailer,'research':research,'research_status':'reported' if research else 'not reported','status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'input_limit_skipped':max(0,len(raw['offers'])-1000),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}
+ return offers,{'price_observations':observation_status,'by_retailer':by_retailer,'research':research,'research_status':'reported' if research else 'not reported','status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'input_limit_skipped':max(0,len(raw['offers'])-1000),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}

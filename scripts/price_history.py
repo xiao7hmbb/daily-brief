@@ -37,6 +37,7 @@ def listing_key(a):
  if d.get('source_type')=='official_promotion':identity.append(d.get('offer_terms',''))
  if d.get('source_type')=='grocery_listing':
   identity[1]='grocery-listing';identity.extend([d.get('package_size'),d.get('price_unit'),d.get('offer_terms','')])
+  if source=='Bidou':identity.append(d.get('retailer','Unknown retailer'))
  if source=='RedFlagDeals':
   m=re.search(r'(?:[?&]t=)(\d+)',a['url'])
   if m:identity[1]='redflagdeals-thread:'+m.group(1)

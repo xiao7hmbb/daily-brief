@@ -13,6 +13,7 @@ import urllib.request
 from deal_categories import classify as deal_classify
 import supplemental_deals
 import deal_diagnostics
+import grocery_feeds
 import price_history
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
@@ -218,6 +219,7 @@ def collect(get,now,parse_feed,score):
  history=load_history();query_audit={};day=now.astimezone(price_history.TZ).date().isoformat();articles=[];observations=[];warnings=[];results={}
  def job(task):
   kind,name,url=task
+  if kind=='grocery_rss':return grocery_feeds.parse(get(url),now,score)
   if kind=='discover':url=discover_feed(get,url)
   if kind=='search':
    try:raw=get(url)
@@ -231,7 +233,7 @@ def collect(get,now,parse_feed,score):
    return parse_feed(raw,'消费折扣','Google News',True,now)
   if kind in ('feed','discover'):return parse_feed(get(url),'消费折扣',name,False,now)
   return products(get,name)
- tasks=[('feed',name,url) for name,url in FEEDS]+[('discover',name,url) for name,url in DISCOVERY]+[('search',name,search_url(q)) for name,q in SEARCHES.items()]+[('product',q,'') for q in WATCH]
+ tasks=[('grocery_rss','Bidou Ontario RSS',grocery_feeds.URL)]+[('feed',name,url) for name,url in FEEDS]+[('discover',name,url) for name,url in DISCOVERY]+[('search',name,search_url(q)) for name,q in SEARCHES.items()]+[('product',q,'') for q in WATCH]
  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
   futures={pool.submit(job,t):t for t in tasks}
   for f in concurrent.futures.as_completed(futures):
@@ -242,6 +244,10 @@ def collect(get,now,parse_feed,score):
  candidates=[a for (kind,name),entries in results.items() if name=='DealCanuck' and kind!='product' for a in entries if lead_eligible(a['title'],a['source']) and not reported_prices(a['title'],a.get('_deal_description',a.get('summary','')),a['source'])]
  page_prices=dealcanuck_page_prices(get,candidates) if candidates else {}
  for (kind,name),entries in results.items():
+  if kind=='grocery_rss':
+   articles.extend(entries['offers']);observations.extend(entries['observations'])
+   query_audit[name]={'price_candidates':len(entries['offers']),'price_only_records':len(entries['observations']),'rejected':entries['rejected'],'feed_fields':entries['fields']}
+   continue
   if kind=='product':continue
   for a in entries:
    title=a['title'];source=a['source'];audit=query_audit.setdefault(name,{'price_candidates':0,'rejected':{}})
@@ -278,11 +284,11 @@ def collect(get,now,parse_feed,score):
    if p['stock']!='在线有货':deal['value_score']=min(deal['value_score'],64)
    deal_diagnostics.bump(audit,'price_candidates')
    articles.append(dict(_deal_channel='Best Buy API',category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),score=score('消费折扣',p['title'],'Best Buy Canada',0,deal=deal),aggregated=False,deal=deal))
- extra,external_status=supplemental_deals.load(now,score)
+ extra,external_status=supplemental_deals.load(now,score,price_only=observations)
  for a in extra:a['_deal_channel']='ChatGPT Search'
  articles.extend(extra)
  # Record all accepted leads and all direct observations, not just published deals.
  ledger_status=price_history.collect(history,observations+articles,now)
  save_history(history)
  print(f'Deals with price and savings: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
- return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':len(results.get((kind,name),[])),**query_audit.get(name,{'price_candidates':0,'rejected':{}})} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'price_database':ledger_status}
+ return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':results.get((kind,name),{}).get('items',0) if kind=='grocery_rss' else len(results.get((kind,name),[])),**query_audit.get(name,{'price_candidates':0,'rejected':{}})} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'price_database':ledger_status}

@@ -103,7 +103,7 @@ def global_score(a):
 def offer_identity(a):
  d=a.get('deal',{})
  if d.get('source_type')=='grocery_listing':
-  return (a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms'))
+  return (a['source'],d.get('retailer') or a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms'))
  if d.get('source_type')=='official_promotion' and d.get('sku'):
   return (a['source'],d['sku'],d.get('location',''),d.get('offer_terms',''))
  return (a['url'],)

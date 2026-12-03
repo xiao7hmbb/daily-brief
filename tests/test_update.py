@@ -370,4 +370,32 @@ class TestNews(unittest.TestCase):
    offers,status=load(now,score,path=path)
    self.assertEqual(len(offers),310)
    self.assertEqual(status['input_limit_skipped'],0)
+ def test_bidou_rss_conservative(self):
+  from grocery_feeds import parse
+  from policy import score,select
+  from price_history import listing_key
+  now=dt.datetime(2026,12,3,12,tzinfo=dt.timezone.utc)
+  def entry(name,store,price,reg,expiry):
+   return f'<item><title>{name}</title><link>https://bidou.store/en/on/product/test</link><retailer>{store}</retailer><price>{price}</price><regular_price>{reg}</regular_price><package_size>700 g</package_size><price_unit>pack</price_unit><pubDate>Thu, 03 Dec 2026 10:00:00 GMT</pubDate><valid_until>{expiry}</valid_until></item>'
+  raw=('<rss><channel>'+entry('Chicken nuggets 700 g','No Frills','5.99','12.00','2026-12-09')+entry('Chicken nuggets 700 g','Metro','6.99','12.00','2026-12-09')+entry('Chicken breast 700 g','Metro','5.99','','2026-12-09')+entry('Chicken nuggets 700 g','Loblaws','5.99','12.00','2026-12-02')+'</channel></rss>').encode()
+  result=parse(raw,now,score)
+  self.assertEqual(result['items'],4)
+  self.assertEqual(len(result['offers']),2)
+  self.assertEqual(len(result['observations']),1)
+  self.assertEqual(result['rejected']['expired offer'],1)
+  self.assertNotEqual(listing_key(result['offers'][0]),listing_key(result['offers'][1]))
+  self.assertEqual(len(select(result['offers']+result['observations'],lambda a,b:a==b)),2)
+ def test_price_only_supplement(self):
+  import tempfile
+  from supplemental_deals import load
+  from policy import score
+  now=dt.datetime(2026,12,3,12,tzinfo=dt.timezone.utc)
+  row=dict(title='Chicken nuggets 700 g',retailer='No Frills',url='https://www.nofrills.ca/en/fixture',currency='CAD',price=5.99,availability='unknown',condition='new',observed_at=now.isoformat(),evidence='Synthetic fixture only; not a real price.',source_type='grocery_listing',package_size='700 g',price_unit='pack',location='Toronto fixture',offer_terms='Test terms')
+  with tempfile.TemporaryDirectory() as tmp:
+   path=Path(tmp)/'supplement.json';path.write_text(json.dumps(dict(version=1,generated_at=now.isoformat(),offers=[],price_observations=[row])))
+   obs=[];offers,status=load(now,score,path=path,price_only=obs)
+   self.assertEqual(len(offers),0)
+   self.assertEqual(len(obs),1)
+   self.assertIsNone(obs[0]['deal']['regular_price'])
+   self.assertEqual(status['price_observations']['accepted'],1)
 if __name__=='__main__':unittest.main()
