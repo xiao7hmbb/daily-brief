@@ -3,10 +3,11 @@
 import argparse, concurrent.futures, datetime as dt, email.utils, html, json, math, re, sys, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from reader import enrich
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
 CATEGORIES={
- 'AI 与科技': ['(OpenAI OR ChatGPT OR AI Agent OR 人工智能) (site:reuters.com OR site:openai.com OR site:bbc.com OR site:techcrunch.com)','(OpenAI OR 人工智能 OR 智能体) (site:caixin.com OR site:zaobao.com.sg OR site:reuters.com)'],
+ 'AI 与科技': ['(OpenAI OR ChatGPT OR AI Agent) (site:reuters.com OR site:openai.com OR site:bbc.com OR site:techcrunch.com)','(OpenAI OR 人工智能 OR 智能体) (site:caixin.com OR site:zaobao.com.sg OR site:reuters.com)'],
  '半导体与 EE':['(Nvidia OR AMD OR semiconductor OR FPGA OR electrical engineering OR power grid) (site:reuters.com OR site:ieee.org OR site:nvidia.com OR site:amd.com)','(英伟达 OR 半导体 OR 芯片 OR 电力系统) (site:zaobao.com.sg OR site:caixin.com OR site:reuters.com)'],
  '宏观金融':['(Federal Reserve OR Bank of Canada OR gold OR inflation OR jobs report) (site:reuters.com OR site:federalreserve.gov OR site:bankofcanada.ca OR site:bls.gov)','(美联储 OR 黄金 OR 通胀 OR 加息 OR 加拿大央行) (site:zaobao.com.sg OR site:caixin.com OR site:reuters.com)'],
  '加拿大移民':['(IRCC OR immigration OR spousal sponsorship OR permanent resident OR citizenship) (site:canada.ca OR site:cbc.ca OR site:cicnews.com OR site:ctvnews.ca)'],
@@ -69,8 +70,8 @@ def archive_index():
   try:
    d=json.loads(p.read_text(encoding='utf-8'))
    if edition_day(d)!=p.stem:continue
-   g=d.get('gold') or {}
-   entries.append({'date':p.stem,'count':len(d.get('articles',[])),'gold':g.get('cny_g'),'updated_at':d.get('updated_at')})
+   g=d.get('gold') or {};fx=d.get('fx') or {}
+   entries.append({'date':p.stem,'count':len(d.get('articles',[])),'gold':g.get('cny_g'),'cad_cny':fx.get('cad_cny'),'updated_at':d.get('updated_at')})
   except (OSError,ValueError):continue
  (ARCHIVE/'index.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding='utf-8')
  return entries
@@ -96,7 +97,7 @@ def timestamp(s):
   try:d=email.utils.parsedate_to_datetime(s)
   except (TypeError,ValueError):return None
  return (d if d.tzinfo else d.replace(tzinfo=UTC)).astimezone(UTC)
-def rss_url(q):return 'https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:2d','hl':'zh-CN','gl':'CA','ceid':'CA:zh-Hans'})
+def rss_url(q):return 'https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:2d','hl':'en-CA','gl':'CA','ceid':'CA:en'})
 def parse_feed(raw,category,source,aggregated,now):
  root=ET.fromstring(raw);result=[];feed_category=category
  for node in root.iter():
@@ -112,6 +113,8 @@ def parse_feed(raw,category,source,aggregated,now):
   if aggregated and title.endswith(' - '+publisher):title=title[:-len(publisher)-3]
   # Google News RSS descriptions usually consist of related links, not factual summaries.
   summary='' if aggregated else excerpt(val(node,'description','summary','content'))
+  feed_text='' if aggregated else clean(val(node,'encoded','content'))[:16000]
+  if not feed_text and not aggregated:feed_text=clean(val(node,'description','summary'))[:16000]
   if not relevant(category,title,publisher,summary):continue
   if category!='加拿大移民' and re.search(TOPICS['加拿大移民'],title,re.I):category='加拿大移民'
   elif category in ('宏观金融','国际动态','AI 与科技') and re.search(TOPICS['半导体与 EE'],title,re.I) and not re.search(r'\b(stocks|market|shares|dollar)\b',title,re.I):category='半导体与 EE'
@@ -120,7 +123,7 @@ def parse_feed(raw,category,source,aggregated,now):
   priority={'加拿大移民':5,'AI 与科技':4,'半导体与 EE':4,'宏观金融':3,'加拿大就业':3,'加拿大政策':2,'国际动态':1}[category]
   score=priority+min(hot,6)+max(0,8-age/6)+(6 if summary else 0)+(3 if not aggregated else 0)
   if re.search(r'\b(announc|launch|approv|rate decision|tariff|investment|earnings|ban|export|policy|cut|raises|report)\b|宣布|发布|批准|加息|降息|关税|政策',title,re.I):score+=2
-  result.append(dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated))
+  result.append(dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated,_feed_text=feed_text))
  return result
 def fingerprint(s):return ''.join(c for c in unicodedata.normalize('NFKC',s).casefold() if c.isalnum())
 def similar(a,b):
@@ -141,6 +144,22 @@ def rank(items):
   selected.append(a);counts[c]=counts.get(c,0)+1
   if len(selected)>=MAX_NEWS:break
  return selected
+def cad_fx(old):
+ # BoC publishes CAD per CNY, so invert it for CNY per CAD.
+ d=json.loads(get('https://www.bankofcanada.ca/valet/observations/FXCNYCAD/json?recent=3'))
+ valid=[]
+ for row in d['observations']:
+  try:
+   date=dt.date.fromisoformat(row['d'])
+   rate=float(row['FXCNYCAD']['v'])
+   if math.isfinite(rate) and rate>0 and date<=dt.datetime.now(TZ).date():valid.append((date,rate))
+  except (KeyError,TypeError,ValueError):continue
+ if not valid:raise ValueError('No valid FX observation')
+ valid.sort()
+ date,rate=valid[-1]
+ result={'cad_cny':round(1/rate,4),'as_of':date.isoformat(),'source':'Bank of Canada daily average','stale':(dt.datetime.now(TZ).date()-date).days>4}
+ if len(valid)>1:result['change_pct']=round((valid[-2][1]/rate-1)*100,3)
+ return result
 def gold(old):
  d=json.loads(get('https://xaus.com/api/v1/spot?currency=CNY&unit=gram'))
  x=d['xau'];p=float(x['price']);usd=float(d['spot_usd_oz']);fx=float(d['fx_rate']);as_of=d.get('price_as_of') or d.get('updated_at')
@@ -162,7 +181,7 @@ def main():
  if args.build_only:archive_snapshot(old);archive_index();build(old);return
  # Preserve the previous edition before overwriting; one file per UTC+8 calendar date.
  archive_snapshot(old)
- now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs]
+ now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
  warnings=[];items=[];failed=0;ok=0
  def run(task):
   c,s,u,a=task;return parse_feed(get(u),c,s,a,now)
@@ -171,20 +190,28 @@ def main():
   for f in concurrent.futures.as_completed(futures):
    try:items+=f.result();ok+=1
    except Exception as ex:failed+=1;print(f'Feed failed: {futures[f][0]} ({type(ex).__name__})',file=sys.stderr)
- if failed:warnings.append(f'{failed} 个新闻源暂不可用（共 {len(tasks)} 个），覆盖可能不完整。')
+ if failed:warnings.append(f'{failed} of {len(tasks)} news feeds unavailable; coverage may be incomplete.')
  if not ok:
-  articles=rank(old['articles']);warnings.append('本次所有新闻源请求失败，保留上次新闻；请留意每条原始发布时间。')
+  articles=rank(old['articles']);warnings.append('All news feeds failed; showing the previous edition. Check publication dates.')
  else:
   recent=[a for a in old['articles'] if old.get('mode')!='preview' and timestamp(a.get('published','')) and 0<=(now-timestamp(a['published'])).total_seconds()/3600<=HOURS]
   articles=rank(items+recent)
-  if not articles:warnings.append('没有采集到符合近48小时筛选条件的消息。')
+  if not articles:warnings.append('No relevant stories found in the last 48 hours.')
  try:g=gold(old.get('gold'))
  except Exception as ex:
   g=dict(old['gold'],stale=True) if old.get('gold') else None
-  warnings.append('本次黄金行情未能获取或校验；如保留旧价，已标记。');print('Gold failed:',type(ex).__name__,file=sys.stderr)
- if g and g.get('stale'):warnings.append('黄金或汇率数据源提供旧值，请查看报价时间。')
+  warnings.append('Gold quote unavailable or invalid; any retained quote is marked stale.');print('Gold failed:',type(ex).__name__,file=sys.stderr)
+ if g and g.get('stale'):warnings.append('Gold or underlying FX data is stale; check quote time.')
  mode='preview' if not ok and old.get('mode')=='preview' else 'live'
- data=dict(mode=mode,updated_at=now.isoformat(),gold=g,articles=articles,warnings=warnings)
+ try:fx=cad_fx(old.get('fx'))
+ except Exception as ex:
+  fx=dict(old['fx'],stale=True) if old.get('fx') else None
+  warnings.append('CAD/CNY unavailable; any retained rate is marked stale.')
+  print('CAD/CNY failed:',type(ex).__name__,file=sys.stderr)
+ articles=enrich(articles,old.get('articles',[]))
+ detailed=sum(a.get('reader_kind') in ('official','brief') for a in articles)
+ print(f'{detailed}/{len(articles)} stories with expanded on-site reading')
+ data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings)
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);archive_index();build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')
 if __name__=='__main__':main()

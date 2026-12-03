@@ -37,4 +37,18 @@ class TestNews(unittest.TestCase):
     self.assertEqual([x['date'] for x in idx],['2026-12-04','2026-12-03'])
     self.assertEqual(idx[0]['gold'],789.0)
     self.assertEqual(idx[0]['count'],1)
+ def test_cad_fx(self):
+  from unittest.mock import patch
+  today=dt.datetime.now(u.TZ).date().isoformat()
+  data={'observations':[{'d':today,'FXCNYCAD':{'v':'0.2140'}}]}
+  with patch.object(u,'get',return_value=json.dumps(data).encode()):
+   r=u.cad_fx(None);self.assertAlmostEqual(r['cad_cny'],4.6729,places=4);self.assertEqual(r['as_of'],today)
+ def test_reader_license(self):
+  from reader import official_license
+  self.assertTrue(official_license({'source':'IRCC','url':'https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/test.html'}))
+  self.assertFalse(official_license({'source':'BBC','url':'https://www.bbc.co.uk/news/articles/abc'}))
+ def test_reader_verbatim_rejected(self):
+  from reader import acceptable_brief
+  paragraph='The company announced a new product for enterprise customers this week. It is available to businesses in selected countries and has a focus on security. The company said more information will be released later this year. It has not given a final release date.'
+  self.assertFalse(acceptable_brief(paragraph,paragraph))
 if __name__=='__main__':unittest.main()
