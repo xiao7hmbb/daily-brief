@@ -2,6 +2,7 @@
 """Fetch public news feeds, rank/deduplicate, and build a self-contained static page."""
 import argparse, concurrent.futures, datetime as dt, email.utils, html, json, math, re, sys, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
+from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
 CATEGORIES={
@@ -13,7 +14,67 @@ CATEGORIES={
  '加拿大就业':['(Ontario OR Toronto OR Canada) (employment OR hiring OR layoffs OR housing OR wages OR electricity) (site:statcan.gc.ca OR site:cbc.ca OR site:reuters.com OR site:ontario.ca OR site:ieso.ca)'],
  '国际动态':['(Canada OR United States OR China OR international) (site:reuters.com OR site:apnews.com OR site:bbc.com)','(美国 OR 加拿大 OR 中国 OR 国际经济) (site:zaobao.com.sg OR site:caixin.com OR site:reuters.com)']}
 DIRECT=[('宏观金融','加拿大央行','https://www.bankofcanada.ca/content_type/press-releases/feed/'),('加拿大就业','加拿大统计局','https://www150.statcan.gc.ca/n1/rss/dai-quo/10000-eng.atom'),('AI 与科技','OpenAI','https://openai.com/news/rss.xml')]
-MAX_NEWS=35; HOURS=48; PER_CATEGORY=7
+# Publisher-provided feeds prioritize genuine articles and readable descriptions.
+DIRECT += [
+ ('加拿大移民','IRCC','https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=IRCC'),
+ ('宏观金融','Federal Reserve','https://www.federalreserve.gov/feeds/press_all.xml'),
+ ('宏观金融','BLS','https://www.bls.gov/feed/bls_latest.rss'),
+ ('AI 与科技','TechCrunch','https://techcrunch.com/feed/'),
+ ('AI 与科技','BBC Technology','https://feeds.bbci.co.uk/news/technology/rss.xml'),
+ ('宏观金融','BBC Business','https://feeds.bbci.co.uk/news/business/rss.xml'),
+ ('国际动态','BBC World','https://feeds.bbci.co.uk/news/world/rss.xml'),
+ ('加拿大政策','CBC','https://www.cbc.ca/cmlink/rss-politics'),
+ ('加拿大就业','CBC','https://www.cbc.ca/cmlink/rss-business'),
+ ('加拿大就业','CBC Toronto','https://www.cbc.ca/cmlink/rss-canada-toronto'),
+ ('半导体与 EE','IEEE Spectrum','https://spectrum.ieee.org/feeds/feed.rss'),
+ ('半导体与 EE','NVIDIA','https://blogs.nvidia.com/feed/'),
+ ('加拿大移民','CIC News','https://www.cicnews.com/feed')
+]
+MAX_NEWS=45; HOURS=48; PER_CATEGORY=10
+ARCHIVE=ROOT/'site/archive'
+TZ=ZoneInfo('Asia/Taipei')
+TOPICS={
+ '加拿大移民':r'\b(ircc|immigration|immigrant|visa|citizenship|permanent residen|spousal|express entry|study permit|work permit|refugee|newcomer|international student)|移民|签证|团聚|永久居民|学签|工签|入籍',
+ 'AI 与科技':r'\b(ai\b|artificial intelligence|openai|chatgpt|anthropic|gemini|agentic|agent\b|llm|codex|robot|machine learning)|人工智能|大模型|智能体|机器人',
+ '半导体与 EE':r'\b(nvidia|amd\b|intel|tsmc|semiconductor|chip|silicon|fpga|asic|power grid|electric grid|electricity|electrical|data cent[er]|data centre|gpu|power system)|半导体|芯片|英伟达|电力|电网|电子工程|数据中心',
+ '宏观金融':r'\b(fed\b|federal reserve|bank of canada|inflation|interest rate|gold\b|treasur|bond\b|stocks\b|markets\b|econom|gdp\b|jobs report|payroll|unemployment|central bank|dollar\b|oil\b)|黄金|美联储|央行|通胀|利率|经济|股市|美元|非农',
+ '加拿大就业':r'\b(employ|unemploy|jobs\b|hiring|layoff|labour|labor|wages|salary|housing|rent\b|home prices|affordab|cost of living|manufactur|electricity|power grid)|就业|工资|薪资|裁员|招聘|房价|租金|生活成本|制造业',
+ '加拿大政策':r'\b(canad|ontario|toronto|carney|ottawa|quebec|alberta|british columbia|tariff|trade)|加拿大|安省|多伦多|关税|贸易',
+ '国际动态':r'\b(us\b|u\.s\.|united states|china|canad|trump|europe|global|japan|ukraine|russia|trade|iran|united nations|tariff)|美国|中国|加拿大|国际|欧洲|全球|关税'
+}
+def relevant(category,title,source,summary=''):
+ text=(title+' '+summary).lower()
+ if re.search(r'help center|developer community|ieee xplore|forum|support article',source,re.I):return False
+ if re.search(r'\b(faq|billing & payment|prepare to apply|getting started|invitation to media|hall of famer)\b|^nc-\d+|\bhead coach\b',title,re.I):return False
+ # IRCC's own news releases can be trusted as immigration-domain material.
+ if category=='加拿大移民' and source=='IRCC':return True
+ return bool(re.search(TOPICS[category],text,re.I))
+def excerpt(text,limit=150):
+ # Only use short publisher-supplied descriptions; never reproduce a full story.
+ text=clean(text)
+ if len(text)<=limit:return text
+ return text[:limit].rstrip()+'…'
+def edition_day(data):
+ t=timestamp(data.get('updated_at') or '')
+ return t.astimezone(TZ).date().isoformat() if t else None
+def archive_snapshot(data):
+ if data.get('mode')!='live' or not edition_day(data):return
+ ARCHIVE.mkdir(parents=True,exist_ok=True)
+ day=edition_day(data)
+ (ARCHIVE/(day+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
+def archive_index():
+ ARCHIVE.mkdir(parents=True,exist_ok=True)
+ entries=[]
+ for p in sorted(ARCHIVE.glob('????-??-??.json'),reverse=True):
+  try:
+   d=json.loads(p.read_text(encoding='utf-8'))
+   if edition_day(d)!=p.stem:continue
+   g=d.get('gold') or {}
+   entries.append({'date':p.stem,'count':len(d.get('articles',[])),'gold':g.get('cny_g'),'updated_at':d.get('updated_at')})
+  except (OSError,ValueError):continue
+ (ARCHIVE/'index.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding='utf-8')
+ return entries
+
 def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'DailyBrief/1.0 (public RSS reader)','Accept':'application/rss+xml, application/atom+xml, application/json, text/xml, */*'})
  with urllib.request.urlopen(req,timeout=18) as response:return response.read(4_000_000)
@@ -37,9 +98,10 @@ def timestamp(s):
  return (d if d.tzinfo else d.replace(tzinfo=UTC)).astimezone(UTC)
 def rss_url(q):return 'https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:2d','hl':'zh-CN','gl':'CA','ceid':'CA:zh-Hans'})
 def parse_feed(raw,category,source,aggregated,now):
- root=ET.fromstring(raw);result=[]
+ root=ET.fromstring(raw);result=[];feed_category=category
  for node in root.iter():
   if node.tag.split('}')[-1] not in ('item','entry'):continue
+  category=feed_category
   title=clean(val(node,'title')); date=timestamp(val(node,'pubDate','published','updated','date')); url=val(node,'link');ln=child(node,'link')
   if ln is not None and not url:url=ln.attrib.get('href','')
   if not title or not date or not url.startswith(('https://','http://')):continue
@@ -48,11 +110,16 @@ def parse_feed(raw,category,source,aggregated,now):
   publisher=clean(val(node,'source')) if aggregated else source
   publisher=publisher or '新闻源'
   if aggregated and title.endswith(' - '+publisher):title=title[:-len(publisher)-3]
-  summary='' if aggregated else clean(val(node,'description','summary','content'))[:220]
+  # Google News RSS descriptions usually consist of related links, not factual summaries.
+  summary='' if aggregated else excerpt(val(node,'description','summary','content'))
+  if not relevant(category,title,publisher,summary):continue
+  if category!='加拿大移民' and re.search(TOPICS['加拿大移民'],title,re.I):category='加拿大移民'
+  elif category in ('宏观金融','国际动态','AI 与科技') and re.search(TOPICS['半导体与 EE'],title,re.I) and not re.search(r'\b(stocks|market|shares|dollar)\b',title,re.I):category='半导体与 EE'
   if summary==title:summary=''
   text=title.lower();hot=sum(2 for x in ('openai','nvidia','英伟达','芯片','ircc','spousal','团聚','interest rate','tariff','关税','失业','半导体','电力') if x in text)
   priority={'加拿大移民':5,'AI 与科技':4,'半导体与 EE':4,'宏观金融':3,'加拿大就业':3,'加拿大政策':2,'国际动态':1}[category]
-  score=priority+hot+max(0,8-age/6)+(3 if not aggregated else 0)
+  score=priority+min(hot,6)+max(0,8-age/6)+(6 if summary else 0)+(3 if not aggregated else 0)
+  if re.search(r'\b(announc|launch|approv|rate decision|tariff|investment|earnings|ban|export|policy|cut|raises|report)\b|宣布|发布|批准|加息|降息|关税|政策',title,re.I):score+=2
   result.append(dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated))
  return result
 def fingerprint(s):return ''.join(c for c in unicodedata.normalize('NFKC',s).casefold() if c.isalnum())
@@ -67,7 +134,9 @@ def rank(items):
  selected=[];counts={}
  for a in sorted(items,key=lambda x:(x['score'],x['published']),reverse=True):
   c=a['category']
+  if not relevant(c,a['title'],a['source'],a.get('summary','')):continue
   if counts.get(c,0)>=PER_CATEGORY:continue
+  if sum(b['source']==a['source'] for b in selected)>=8:continue
   if any(a['url']==b['url'] or similar(a['title'],b['title']) for b in selected):continue
   selected.append(a);counts[c]=counts.get(c,0)+1
   if len(selected)>=MAX_NEWS:break
@@ -83,14 +152,16 @@ def gold(old):
   if 18<=elapsed<=30:result['change_pct']=round((p/old['cny_g']-1)*100,2)
  return result
 def build(data):
- payload=json.dumps(data,ensure_ascii=False,separators=(',',':'))
+ payload=json.dumps(dict(data,archive=archive_index()),ensure_ascii=False,separators=(',',':'))
  # Explicit escaping for embedded JSON.
  payload=payload.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
  OUTPUT.write_text(TEMPLATE.read_text(encoding='utf-8').replace('__DATA__',payload),encoding='utf-8')
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--build-only',action='store_true');args=parser.parse_args()
  old=json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() else {'articles':[],'gold':None}
- if args.build_only:build(old);return
+ if args.build_only:archive_snapshot(old);archive_index();build(old);return
+ # Preserve the previous edition before overwriting; one file per UTC+8 calendar date.
+ archive_snapshot(old)
  now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs]
  warnings=[];items=[];failed=0;ok=0
  def run(task):
@@ -102,7 +173,7 @@ def main():
    except Exception as ex:failed+=1;print(f'Feed failed: {futures[f][0]} ({type(ex).__name__})',file=sys.stderr)
  if failed:warnings.append(f'{failed} 个新闻源暂不可用（共 {len(tasks)} 个），覆盖可能不完整。')
  if not ok:
-  articles=old['articles'];warnings.append('本次所有新闻源请求失败，保留上次新闻；请留意每条原始发布时间。')
+  articles=rank(old['articles']);warnings.append('本次所有新闻源请求失败，保留上次新闻；请留意每条原始发布时间。')
  else:
   recent=[a for a in old['articles'] if old.get('mode')!='preview' and timestamp(a.get('published','')) and 0<=(now-timestamp(a['published'])).total_seconds()/3600<=HOURS]
   articles=rank(items+recent)
@@ -114,6 +185,6 @@ def main():
  if g and g.get('stale'):warnings.append('黄金或汇率数据源提供旧值，请查看报价时间。')
  mode='preview' if not ok and old.get('mode')=='preview' else 'live'
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,articles=articles,warnings=warnings)
- DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');build(data)
+ DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);archive_index();build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')
 if __name__=='__main__':main()
