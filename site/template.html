@@ -303,20 +303,31 @@ function chart(root,points,unit){root.replaceChildren();if(points.length<2){root
  const lo=Math.min(...points.map(x=>x[1])),hi=Math.max(...points.map(x=>x[1])),span=hi-lo||1,start=Date.parse(points[0][0]),end=Date.parse(points.at(-1)[0]),range=end-start||1;
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 112');svg.setAttribute('role','img');svg.setAttribute('aria-label','Observed price trend');
  for(const y of [10,56,102]){const l=document.createElementNS(ns,'line');for(const [k,v] of Object.entries({x1:8,x2:312,y1:y,y2:y,stroke:'currentColor',opacity:.14}))l.setAttribute(k,String(v));svg.append(l)}
- const line=document.createElementNS(ns,'polyline');line.setAttribute('points',points.map(([d,p])=>(8+304*(Date.parse(d)-start)/range)+','+(102-92*(p-lo)/span)).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');svg.append(line);root.append(svg,el('p','fine',points[0][0]+' — '+points.at(-1)[0]),el('p','fine','Observed low '+num(lo,4)+' · high '+num(hi,4)+' · average '+num(points.reduce((n,x)=>n+x[1],0)/points.length,4)+' '+unit+' · '+points.length+' samples'))
- if(root.id==='marketChart')addMarketCursor(svg,points,unit,start,range,lo,span);
+ const line=document.createElementNS(ns,'polyline');line.setAttribute('points',points.map(([d,p])=>(8+304*(Date.parse(d)-start)/range)+','+(102-92*(p-lo)/span)).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');svg.append(line);
+ const average=points.reduce((sum,point)=>sum+point[1],0)/points.length;
+ root.append(svg,el('p','fine',points[0][0]+' — '+points.at(-1)[0]));
+ if(root.id==='marketChart'){
+  addMarketCursor(svg,points,unit,start,range,lo,span);
+  const stats=[['Low',lo],['High',hi],['Average',average]];
+  root.append(marketReadout(stats.map(([label,value])=>[label+' · '+unit,el('strong','',num(value,4))])),el('p','fine',points.length+' samples'));
+ }else{
+  root.append(el('p','fine','Observed low '+num(lo,4)+' · high '+num(hi,4)+' · average '+num(average,4)+' '+unit+' · '+points.length+' samples'));
+ }
 }
-function addMarketCursor(svg,points,unit,start,range,low,span){
- const ns=svg.namespaceURI,guide=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');
+function marketReadout(fields){
  const readout=el('div','market-readout');
- const dateValue=el('strong','','—'),priceValue=el('strong','','—'),changeValue=el('strong','','—');
- for(const [label,value] of [['Date',dateValue],[unit,priceValue],['Change vs start',changeValue]]){
+ for(const [label,value] of fields){
   const cell=el('div');
   cell.append(el('span','fine',label),value);
   readout.append(cell);
  }
+ return readout;
+}
+function addMarketCursor(svg,points,unit,start,range,low,span){
+ const ns=svg.namespaceURI,guide=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');
+ const dateValue=el('strong','','—'),priceValue=el('strong','','—'),changeValue=el('strong','','—');
  changeValue.title='Compared with '+points[0][0];
- svg.after(readout);
+ svg.after(marketReadout([['Date',dateValue],[unit,priceValue],['Change vs start',changeValue]]));
  svg.style.touchAction='pan-y';
  for(const [node,attrs] of [[guide,{y1:10,y2:102,stroke:'currentColor','stroke-width':1}],[dot,{r:4,fill:'currentColor',stroke:'var(--paper)','stroke-width':1.5}]]){
   for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
