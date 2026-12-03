@@ -110,7 +110,7 @@ def offer_identity(a):
 def bestbuy_offer(a):
  d=a.get('deal',{})
  return any(re.search(r'\bbest\s*buy\b',str(v),re.I) for v in (a.get('source',''),d.get('retailer',''),d.get('seller',''))) or bool(re.search(r'^\[\s*best\s*buy\b',a.get('title',''),re.I))
-def select(items,similar,max_news=135):
+def select(items,similar,max_news=35):
  ranked=sorted(items,key=lambda a:(a['score'],a['published']),reverse=True)
  # Separate independent budgets: categories compete only with their own kind.
  news=[];counts={};categories={};sources={}
@@ -138,7 +138,13 @@ def select(items,similar,max_news=135):
   if offer_identity(a) in seen:a['_selection_reason']='duplicate listing';continue
   d['product_category']=c
   buckets[c].append(a);seen.add(offer_identity(a))
- offers=[];used={c:0 for c in DEAL_CAPS};retailers={}
+ grocery=select_deals({'Groceries':buckets['Groceries']},{'Groceries':DEAL_CAPS['Groceries']},200,similar)
+ other=select_deals({c:b for c,b in buckets.items() if c!='Groceries'},{c:n for c,n in DEAL_CAPS.items() if c!='Groceries'},100,similar)
+ return news+grocery+other
+
+def select_deals(buckets,limits,total,similar):
+ """One independent budget, with source balance and a section-local Best Buy cap."""
+ offers=[];used={c:0 for c in limits};retailers={}
  def merchant(a):
   name=actual_merchant(a)
   return 'Best Buy Canada' if bestbuy_offer(a) else name if name!='Unknown retailer' else a['source']
@@ -152,12 +158,11 @@ def select(items,similar,max_news=135):
   return similar(a['title'],b['title'])
  def cap(name):
   return {'Amazon Canada':20,'Costco Canada':15}.get(name,15)
- total=min(100,max(0,max_news-len(news)))
  def count_bb():return retailers.get('Best Buy Canada',0)
  def add_until(target,want_bb=False,relax=False):
   while len(offers)<target:
    changed=False
-   for c,limit in DEAL_CAPS.items():
+   for c,limit in limits.items():
     if len(offers)>=target:break
     if used[c]>=limit:continue
     choice=None
@@ -165,7 +170,7 @@ def select(items,similar,max_news=135):
      name=merchant(a)
      if bestbuy_offer(a)!=want_bb:continue
      if want_bb:
-      # 1 Best Buy per 4 other offers; hard cap on actual edition.
+      # 1 Best Buy per 4 other offers within this independent section.
       if count_bb()+1>(len(offers)-count_bb())//4:continue
      elif not relax and retailers.get(name,0)>=cap(name):continue
      if any(duplicate(a,b) for b in offers):continue
@@ -188,13 +193,14 @@ def select(items,similar,max_news=135):
  for c,remaining in buckets.items():
   for a in remaining:
    if any(duplicate(a,b) for b in offers):reason='duplicate or similar listing at same retailer'
-   elif used[c]>=DEAL_CAPS[c]:reason='product category cap'
+   elif used[c]>=limits[c]:reason='product category cap'
    elif bestbuy_offer(a) and (count_bb()+1)>(len(offers)-count_bb())//4:reason='Best Buy 20% cap'
-   elif len(offers)>=total:reason='edition capacity'
+   elif len(offers)>=total:reason='section capacity'
    else:reason='not selected after balancing'
    a['_selection_reason']=reason
 
- return news+offers
+ return offers
+
 def featured(articles):
  personal=[a for a in articles if a['category']!='消费折扣' and CATEGORY_GROUP.get(a['category']) in ('个人生活','加拿大社会','科技与工程') and a.get('score',0)>=65]
  personal.sort(key=lambda a:a.get('score',0),reverse=True)

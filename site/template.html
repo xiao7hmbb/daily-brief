@@ -160,7 +160,7 @@ function renderGroceries(){
   const b=btn(name+' · '+count,()=>{grocerySource=name;renderGroceries()});b.classList.toggle('active',grocerySource===name);nav.append(b);
  }
  const list=all.filter(a=>(grocerySource==='All'||source(a)===grocerySource)&&(!groceryQuery||[a.title,a.source,a.deal?.retailer||'',a.deal?.package_size||''].join(' ').toLowerCase().includes(groceryQuery)));
- $('groceryCount').textContent=list.length+' offers · '+all.length+' in this edition · >15% off';
+ $('groceryCount').textContent=list.length+' offers · '+all.length+'/200 in this edition · >15% off';
  $('jumpGroceries').textContent='Groceries · '+all.length;
  const root=$('grocerynews');root.replaceChildren();
  for(const name of sources){
@@ -184,14 +184,14 @@ function renderDeals(){
   const b=btn(c+' · '+count,()=>{dealCat=c;renderDeals()});b.classList.toggle('active',dealCat===c);nav.append(b);
  }
  let list=all.filter(a=>(dealCat==='All'||category(a)===dealCat)&&(!dealQuery||[a.title,a.source,product(a),a.deal?.retailer||''].join(' ').toLowerCase().includes(dealQuery)));
- $('dealCount').textContent=list.length+' offers · '+all.length+' in this edition · >15% off';$('jumpDeals').textContent='Other Deals · '+all.length;
+ $('dealCount').textContent=list.length+' offers · '+all.length+'/100 in this edition · >15% off';$('jumpDeals').textContent='Other Deals · '+all.length;
  const root=$('dealnews');root.replaceChildren();
  for(const c of categories){
   const entries=list.filter(a=>category(a)===c);if(!entries.length)continue;
   const h=el('h3','groupheading',c);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)));
  }
  if(!list.length)root.append(el('div','empty','No qualifying offers'));
- const status=data.deal_status;$('dealnotice').textContent=status?('Daily price snapshot · '+(status.price_database?.observed_listings??status.observed_skus)+' listings observed · '+(status.price_database?.tracked_listings??status.history_skus)+' tracked · '+status.sources_ok+'/'+status.sources_total+' requests available (all offers). Sources: '+[...new Set((data.articles||[]).filter(a=>a.category==='消费折扣').map(a=>a.source))].join(', ')+'. ChatGPT supplement: '+(status.chatgpt?status.chatgpt.status+' ('+status.chatgpt.accepted+' accepted)':'not available')+'. Best Buy capped at 20% across Groceries and Other Deals. Verify price and stock before buying.'):'Historical edition · prices may no longer apply.';
+ const status=data.deal_status;$('dealnotice').textContent=status?('Daily price snapshot · '+(status.price_database?.observed_listings??status.observed_skus)+' listings observed · '+(status.price_database?.tracked_listings??status.history_skus)+' tracked · '+status.sources_ok+'/'+status.sources_total+' requests available (all offers). Sources: '+[...new Set((data.articles||[]).filter(a=>a.category==='消费折扣').map(a=>a.source))].join(', ')+'. ChatGPT supplement: '+(status.chatgpt?status.chatgpt.status+' ('+status.chatgpt.accepted+' accepted)':'not available')+'. Independent limits: Groceries 200, Other Deals 100. Best Buy capped at 20% within each section. Verify price and stock before buying.'):'Historical edition · prices may no longer apply.';
 }
 function metric(name,value,cls,detail,changes,showChanges){
  const n=el('div');n.append(el('div','label',name),el('div',cls,value),el('div','fine',detail||'—'));

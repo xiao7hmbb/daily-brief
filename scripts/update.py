@@ -37,7 +37,7 @@ DIRECT += [
 ]
 CATEGORIES.update(policy.QUERIES)
 DIRECT += [('多伦多房地产','TRREB','https://trreb.ca/category/market-news/feed/'),('科学研究','MIT News','https://news.mit.edu/rss/feed'),('机器人','The Robot Report','https://www.therobotreport.com/feed/'),('美国新闻','BBC US & Canada','https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml'),('欧洲新闻','BBC Europe','https://feeds.bbci.co.uk/news/world/europe/rss.xml'),('医学与健康','BBC Health','https://feeds.bbci.co.uk/news/health/rss.xml')]
-MAX_NEWS=135; HOURS=48; PER_CATEGORY=3
+MAX_NEWS=35; HOURS=48; PER_CATEGORY=3
 ARCHIVE=ROOT/'site/archive'
 TZ=ZoneInfo('Asia/Taipei')
 TOPICS={

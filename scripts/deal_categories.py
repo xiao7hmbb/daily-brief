@@ -6,7 +6,7 @@ CATEGORIES={
  'PC Components':10,'Monitors & Accessories':10,'Audio & Headphones':9,
  'TV & Home Theatre':8,'Gaming & Consoles':8,'Cameras & Drones':6,
  'Smart Home & Networking':8,'Kitchen & Appliances':12,
- 'Groceries':20,'Home & Everyday Essentials':12,'Wearables & Personal Care':7}
+ 'Groceries':200,'Home & Everyday Essentials':12,'Wearables & Personal Care':7}
 PATTERNS=[
  ('Monitors & Accessories',r'\b(laptop stand|laptop sleeve|laptop bag|laptop case|laptop riser|monitor arm|monitor mount|tv wall mount|tv mount|keyboard|mouse|mousepad|webcam|docking station|usb hub|charger|charging cable|power bank|printer|ink cartridge|toner|apple pencil|stylus|tablet case|phone case|screen protector)\b'),
  ('Laptops',r'\b(laptop|notebook|macbook|chromebook|surface laptop|mobile workstation)\b'),

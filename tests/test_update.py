@@ -343,4 +343,31 @@ class TestNews(unittest.TestCase):
   why=[]
   self.assertIsNone(normalize({},dt.datetime(2026,12,3,tzinfo=dt.timezone.utc),score,why))
   self.assertEqual(why,['unsupported retailer, URL or title'])
+ def test_independent_grocery_other_budgets(self):
+  import policy
+  from deal_categories import CATEGORIES
+  def offer(cat,n,source='Costco Canada'):
+   return dict(category='消费折扣',title=f'{cat} fixture {n}',source=source,url=f'https://example.com/{cat.replace(" ","-")}/{n}',published='2026-12-03',score=80,deal=dict(price=75,regular_price=100,saving_cad=25,product_category=cat))
+  groceries=[offer('Groceries',n) for n in range(225)]
+  other=[offer(cat,n) for cat,limit in CATEGORIES.items() if cat!='Groceries' for n in range(limit+2)]
+  news=[dict(category='AI 与科技',title='News fixture',source='Reuters',url='https://example.com/news',published='2026-12-03',score=90)]
+  def counts(rows):
+   return (sum(a.get('deal',{}).get('product_category')=='Groceries' for a in rows),sum(a['category']=='消费折扣' and a['deal']['product_category']!='Groceries' for a in rows),sum(a['category']!='消费折扣' for a in rows))
+  same=lambda a,b:a==b
+  self.assertEqual(counts(policy.select(groceries+other+news,same)),(200,100,1))
+  self.assertEqual(counts(policy.select(groceries+other[:3],same)),(200,3,0))
+  self.assertEqual(counts(policy.select(groceries[:3]+other,same)),(3,100,0))
+  bb=[offer('Laptops',n,'Best Buy Canada') for n in range(10)]
+  self.assertEqual(counts(policy.select(groceries+bb,same)),(200,0,0))
+ def test_supplement_more_than_200_rows(self):
+  import tempfile
+  from supplemental_deals import load
+  from policy import score
+  now=dt.datetime(2026,12,3,12,tzinfo=dt.timezone.utc)
+  rows=[dict(title=f'Chicken nuggets 700 g fixture {n}',retailer='No Frills',url=f'https://www.nofrills.ca/en/fixture/{n}',currency='CAD',price=5,regular_price=10,saving_cad=5,availability='unknown',condition='new',observed_at=now.isoformat(),evidence='Synthetic fixture; not a real price.') for n in range(310)]
+  with tempfile.TemporaryDirectory() as tmp:
+   path=Path(tmp)/'supplement.json';path.write_text(json.dumps(dict(version=1,generated_at=now.isoformat(),offers=rows)))
+   offers,status=load(now,score,path=path)
+   self.assertEqual(len(offers),310)
+   self.assertEqual(status['input_limit_skipped'],0)
 if __name__=='__main__':unittest.main()

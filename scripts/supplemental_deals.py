@@ -103,7 +103,7 @@ def load(now,score,path=INBOX):
  generated=stamp(raw.get('generated_at'))
  if not generated or not -300<=(now-generated).total_seconds()<=26*3600 or generated.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return [],{'status':'stale','accepted':0,'rejected':len(raw['offers'])}
  offers=[];seen=set();by_retailer={}
- for row in raw['offers'][:200]:
+ for row in raw['offers'][:1000]:
   name=row.get('retailer') if isinstance(row,dict) and row.get('retailer') in DOMAINS else 'Unknown retailer'
   r=by_retailer.setdefault(name,{'submitted':0,'accepted':0,'rejected':{}});r['submitted']+=1
   why=[];a=normalize(row,now,score,why)
@@ -121,4 +121,4 @@ def load(now,score,path=INBOX):
    allowed={'missing price pair','stale or expired','access restricted','stock or seller unclear','discount <=15%','duplicate','other'}
    clean={k:v for k,v in reasons.items() if k in allowed and isinstance(v,int) and not isinstance(v,bool) and 0<=v<=10000}
    research[name]={'examined':seen_count,'rejected':clean}
- return offers,{'by_retailer':by_retailer,'research':research,'research_status':'reported' if research else 'not reported','status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}
+ return offers,{'by_retailer':by_retailer,'research':research,'research_status':'reported' if research else 'not reported','status':'loaded','accepted':len(offers),'rejected':len(raw['offers'])-len(offers),'input_limit_skipped':max(0,len(raw['offers'])-1000),'generated_at':generated.isoformat(),'retailers':sorted(set(a['source'] for a in offers))}
