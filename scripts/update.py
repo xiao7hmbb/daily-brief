@@ -3,6 +3,7 @@
 import argparse, concurrent.futures, datetime as dt, email.utils, html, json, math, re, sys, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from market import load_fx,cad_quote,gold_changes
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
 CATEGORIES={
@@ -112,8 +113,6 @@ def parse_feed(raw,category,source,aggregated,now):
   if aggregated and title.endswith(' - '+publisher):title=title[:-len(publisher)-3]
   # Google News RSS descriptions usually consist of related links, not factual summaries.
   summary='' if aggregated else excerpt(val(node,'description','summary','content'))
-  feed_text='' if aggregated else clean(val(node,'encoded','content'))[:16000]
-  if not feed_text and not aggregated:feed_text=clean(val(node,'description','summary'))[:16000]
   if not relevant(category,title,publisher,summary):continue
   if category!='加拿大移民' and re.search(TOPICS['加拿大移民'],title,re.I):category='加拿大移民'
   elif category in ('宏观金融','国际动态','AI 与科技') and re.search(TOPICS['半导体与 EE'],title,re.I) and not re.search(r'\b(stocks|market|shares|dollar)\b',title,re.I):category='半导体与 EE'
@@ -122,7 +121,7 @@ def parse_feed(raw,category,source,aggregated,now):
   priority={'加拿大移民':5,'AI 与科技':4,'半导体与 EE':4,'宏观金融':3,'加拿大就业':3,'加拿大政策':2,'国际动态':1}[category]
   score=priority+min(hot,6)+max(0,8-age/6)+(6 if summary else 0)+(3 if not aggregated else 0)
   if re.search(r'\b(announc|launch|approv|rate decision|tariff|investment|earnings|ban|export|policy|cut|raises|report)\b|宣布|发布|批准|加息|降息|关税|政策',title,re.I):score+=2
-  result.append(dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated,_feed_text=feed_text))
+  result.append(dict(category=category,title=title,summary=summary,source=publisher,url=url,published=date.isoformat(),score=round(score,2),aggregated=aggregated))
  return result
 def fingerprint(s):return ''.join(c for c in unicodedata.normalize('NFKC',s).casefold() if c.isalnum())
 def similar(a,b):
@@ -143,22 +142,9 @@ def rank(items):
   selected.append(a);counts[c]=counts.get(c,0)+1
   if len(selected)>=MAX_NEWS:break
  return selected
-def cad_fx(old):
- # BoC publishes CAD per CNY, so invert it for CNY per CAD.
- d=json.loads(get('https://www.bankofcanada.ca/valet/observations/FXCNYCAD/json?recent=3'))
- valid=[]
- for row in d['observations']:
-  try:
-   date=dt.date.fromisoformat(row['d'])
-   rate=float(row['FXCNYCAD']['v'])
-   if math.isfinite(rate) and rate>0 and date<=dt.datetime.now(TZ).date():valid.append((date,rate))
-  except (KeyError,TypeError,ValueError):continue
- if not valid:raise ValueError('No valid FX observation')
- valid.sort()
- date,rate=valid[-1]
- result={'cad_cny':round(1/rate,4),'as_of':date.isoformat(),'source':'Bank of Canada daily average','stale':(dt.datetime.now(TZ).date()-date).days>4}
- if len(valid)>1:result['change_pct']=round((valid[-2][1]/rate-1)*100,3)
- return result
+def cad_fx(old,rows=None):
+ today=dt.datetime.now(TZ).date()
+ return cad_quote(rows if rows is not None else load_fx(get,today),today)
 def gold(old):
  d=json.loads(get('https://xaus.com/api/v1/spot?currency=CNY&unit=gram'))
  x=d['xau'];p=float(x['price']);usd=float(d['spot_usd_oz']);fx=float(d['fx_rate']);as_of=d.get('price_as_of') or d.get('updated_at')
@@ -187,7 +173,9 @@ def build(data):
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--build-only',action='store_true');args=parser.parse_args()
  old=json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() else {'articles':[],'gold':None}
- if args.build_only:archive_snapshot(old);build(old);return
+ if args.build_only:
+  from translate_titles import apply_cached
+  apply_cached(old['articles']);DATA.write_text(json.dumps(old,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(old);build(old);return
  # Preserve the previous edition before overwriting; one file per UTC+8 calendar date.
  archive_snapshot(old)
  now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
@@ -212,14 +200,26 @@ def main():
   warnings.append('Gold quote unavailable or invalid; any retained quote is marked stale.');print('Gold failed:',type(ex).__name__,file=sys.stderr)
  if g and g.get('stale'):warnings.append('Gold or underlying FX data is stale; check quote time.')
  mode='preview' if not ok and old.get('mode')=='preview' else 'live'
- try:fx=cad_fx(old.get('fx'))
+ rows={}
+ try:
+  rows=load_fx(get,now.date());fx=cad_fx(old.get('fx'),rows)
  except Exception as ex:
   fx=dict(old['fx'],stale=True) if old.get('fx') else None
   warnings.append('CAD/CNY unavailable; any retained rate is marked stale.')
   print('CAD/CNY failed:',type(ex).__name__,file=sys.stderr)
- # Base publication never downloads or runs a model. Reuse already published
- # reading text for unchanged stories, and never persist raw third-party text.
+ if g and not g.get('stale'):
+  try:
+   g['changes']=gold_changes(get,g,rows,timestamp(g['as_of']).date())
+   g['change_basis']='Current CNY/g spot vs historical XAU/USD close converted with same-day BoC FX'
+   if len(g['changes'])<3:warnings.append('Some historical gold comparisons are unavailable.')
+  except Exception as ex:
+   g['changes']={};warnings.append('Historical gold comparisons unavailable.');print('Gold history failed:',type(ex).__name__,file=sys.stderr)
+ # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
+ from translate_titles import apply_cached
+ apply_cached(articles)
+ for article in articles:
+  for key in ('summary','reader_kind','reader_text','reader_note','_feed_text'):article.pop(key,None)
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings)
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')

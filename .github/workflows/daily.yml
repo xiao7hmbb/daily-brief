@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     outputs:
       edition_sha: ${{ steps.snapshot.outputs.sha }}
     steps:
@@ -33,6 +33,24 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Collect feeds and exchange rates (no AI)
         run: python -u scripts/update.py
+      - name: Cache title translator
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: daily-brief-opus-en-zh-v1
+      - name: Translate new titles (bounded, no article AI)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          if python -c "import json; d=json.load(open('site/data.json')); assert all(a.get('title_zh') for a in d['articles'])"; then
+            echo 'All titles already translated'
+          else
+            python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+            python -m pip install transformers==4.51.3 sentencepiece sacremoses opencc-python-reimplemented
+            timeout --kill-after=5s 120s python -u scripts/translate_titles.py || echo 'Title translation incomplete; use cached translations and original titles'
+          fi
+      - name: Rebuild translated edition
+        run: python scripts/update.py --build-only
       - name: Verify generated HTML and JavaScript
         run: python tests/test_page.py site/index.html
       - name: Mobile browser smoke test
@@ -45,7 +63,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json site/index.html site/archive
+          git add site/data.json site/index.html site/archive site/title_translations.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update daily news snapshot'
             git push origin HEAD:main
@@ -64,69 +82,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish base site first
+      - name: Publish title-only news site
         id: deployment
         uses: actions/deploy-pages@v4
-  reader:
-    needs: [build, deploy]
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    outputs:
-      changed: ${{ steps.snapshot.outputs.changed }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.build.outputs.edition_sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Cache optional model
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface/hub
-          key: daily-brief-qwen-0.5b-v1
-      - name: Install optional local reader dependencies
-        continue-on-error: true
-        timeout-minutes: 4
-        run: |
-          python -m pip install trafilatura==2.0.0
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
-          python -m pip install transformers==4.51.3
-      - name: Generate expanded briefs (bounded; base site already live)
-        continue-on-error: true
-        run: |
-          timeout --kill-after=10s 300s python -u scripts/enrich_edition.py || echo 'Reader unavailable or time budget exhausted; preserving completed briefs.'
-          python scripts/update.py --build-only
-          python tests/test_page.py site/index.html
-      - name: Persist completed reader results
-        id: snapshot
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json site/index.html site/archive
-          if git diff --cached --quiet; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-          else
-            git commit -m 'Add completed expanded reader briefs'
-            git push origin HEAD:main
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.snapshot.outputs.changed == 'true'
-        with:
-          name: github-pages-expanded
-          path: site
-  deploy-reader:
-    needs: reader
-    if: needs.reader.outputs.changed == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publish completed expanded briefs
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-expanded

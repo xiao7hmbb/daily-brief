@@ -63,4 +63,29 @@ class TestNews(unittest.TestCase):
   self.assertEqual(result['reader_kind'],'summary')
   self.assertEqual(result['reader_text'],'')
   self.assertNotIn('_feed_text',result)
+ def test_calendar_changes(self):
+  from market import changes
+  day=dt.date(2026,12,3)
+  result=changes(110,day,{dt.date(2026,12,2):100,dt.date(2026,11,3):80,dt.date(2025,12,3):50})
+  self.assertEqual(result['1d']['pct'],10)
+  self.assertEqual(result['1m']['pct'],37.5)
+  self.assertEqual(result['1y']['pct'],120)
+ def test_cad_usd(self):
+  from market import cad_quote
+  day=dt.date(2026,12,3)
+  result=cad_quote({day:{'cny':.2,'usd':1.4}},day)
+  self.assertEqual(result['cad_cny'],5)
+  self.assertAlmostEqual(result['cad_usd'],.7143,places=4)
+ def test_historical_gold_uses_historical_fx(self):
+  from market import gold_changes
+  day=dt.date(2026,12,3);prev=day-dt.timedelta(days=1)
+  data={'symbol':'XAUUSD','interval':'daily','points':[{'d':prev.isoformat(),'c':3100}]}
+  current={'cny_g':3100*1.4/.2/31.1034768*1.1}
+  v=gold_changes(lambda _:json.dumps(data).encode(),current,{prev:{'cny':.2,'usd':1.4}},day)
+  self.assertAlmostEqual(v['1d']['pct'],10,places=3)
+  self.assertNotIn('1y',v)
+ def test_protected_terms(self):
+  from translate_titles import protected_parts
+  text='OpenAI brings Cursor and AI to AWS'
+  self.assertEqual([s for keep,s in protected_parts(text) if keep],['OpenAI','Cursor','AI','AWS'])
 if __name__=='__main__':unittest.main()
