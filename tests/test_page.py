@@ -33,6 +33,11 @@ class TestPage(unittest.TestCase):
   self.assertLess(s.index('id="market"'),s.index('id="deep-deals"'))
   self.assertLess(s.index('id="deep-deals"'),s.index('id="news-section"'))
   self.assertIn('Math.round(d.saving_cad*100)*2>Math.round(d.regular_price*100)',s)
+ def test_deal_view_controls(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertIn('id="byProduct"',s)
+  self.assertIn('id="bySource"',s)
+  self.assertIn("dealView==='source'?source:product",s)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
