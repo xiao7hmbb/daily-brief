@@ -301,6 +301,48 @@ function chart(root,points,unit){root.replaceChildren();if(points.length<2){root
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 112');svg.setAttribute('role','img');svg.setAttribute('aria-label','Observed price trend');
  for(const y of [10,56,102]){const l=document.createElementNS(ns,'line');for(const [k,v] of Object.entries({x1:8,x2:312,y1:y,y2:y,stroke:'currentColor',opacity:.14}))l.setAttribute(k,String(v));svg.append(l)}
  const line=document.createElementNS(ns,'polyline');line.setAttribute('points',points.map(([d,p])=>(8+304*(Date.parse(d)-start)/range)+','+(102-92*(p-lo)/span)).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');svg.append(line);root.append(svg,el('p','fine',points[0][0]+' — '+points.at(-1)[0]),el('p','fine','Observed low '+num(lo,4)+' · high '+num(hi,4)+' · average '+num(points.reduce((n,x)=>n+x[1],0)/points.length,4)+' '+unit+' · '+points.length+' samples'))
+ if(root.id==='marketChart')addMarketCursor(svg,points,unit,start,range,lo,span);
+}
+function addMarketCursor(svg,points,unit,start,range,low,span){
+ const ns=svg.namespaceURI,guide=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');
+ const readout=el('p','fine');
+ readout.hidden=true;
+ svg.after(readout);
+ svg.style.touchAction='pan-y';
+ for(const [node,attrs] of [[guide,{y1:10,y2:102,stroke:'currentColor','stroke-width':1}],[dot,{r:4,fill:'currentColor',stroke:'var(--paper)','stroke-width':1.5}]]){
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  node.setAttribute('visibility','hidden');
+  node.setAttribute('pointer-events','none');
+  svg.append(node);
+ }
+ const samples=points.map(([date,price])=>({date,price,x:8+304*(Date.parse(date)-start)/range,y:102-92*(price-low)/span}));
+ function show(event){
+  const matrix=svg.getScreenCTM();
+  if(!matrix)return;
+  const point=svg.createSVGPoint();
+  point.x=event.clientX;
+  point.y=event.clientY;
+  const x=point.matrixTransform(matrix.inverse()).x;
+  const sample=samples.reduce((closest,current)=>Math.abs(current.x-x)<Math.abs(closest.x-x)?current:closest);
+  guide.setAttribute('x1',sample.x);
+  guide.setAttribute('x2',sample.x);
+  dot.setAttribute('cx',sample.x);
+  dot.setAttribute('cy',sample.y);
+  guide.setAttribute('visibility','visible');
+  dot.setAttribute('visibility','visible');
+  readout.textContent=sample.date+' · '+num(sample.price,4)+' '+unit;
+  readout.hidden=false;
+ }
+ function hide(){
+  guide.setAttribute('visibility','hidden');
+  dot.setAttribute('visibility','hidden');
+  readout.hidden=true;
+ }
+ svg.addEventListener('pointerdown',show);
+ svg.addEventListener('pointermove',show);
+ svg.addEventListener('pointerleave',hide);
+ svg.addEventListener('pointercancel',hide);
+ svg.addEventListener('pointerup',event=>{if(event.pointerType!=='mouse')hide()});
 }
 function renderMarketTools(){
  const g=data.gold||{},fx=data.fx||{},kind=$('marketSeries').value,period=Number($('marketPeriod').value),series=kind==='gold'?g.history_points:kind==='usd'?fx.usd_history_points:fx.cny_history_points;
