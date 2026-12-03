@@ -28,6 +28,11 @@ class TestPage(unittest.TestCase):
   s=u.TEMPLATE.read_text(encoding='utf-8')
   payload=json.dumps({'articles':[],'archive':[],'gold':None,'fx':None})
   validate(s.replace('__DATA__',payload))
+ def test_deep_deals_placement(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertLess(s.index('id="market"'),s.index('id="deep-deals"'))
+  self.assertLess(s.index('id="deep-deals"'),s.index('id="news-section"'))
+  self.assertIn('Math.round(d.saving_cad*100)*2>Math.round(d.regular_price*100)',s)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
