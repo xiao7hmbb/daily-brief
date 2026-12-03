@@ -87,6 +87,18 @@ assert.equal(isOver50(offer(19.99,50)),true);
   s=u.TEMPLATE.read_text(encoding='utf-8')
   self.assertIn("img.loading='lazy'",s)
   self.assertIn("img.src='assets/products/'",s)
+ def test_personal_tools(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  for id in ['myBriefToggle','myBrief','morningBrief','marketTools','marketSeries','convertResult']:
+   self.assertIn('id="'+id+'"',s)
+  self.assertIn("localStorage.setItem(PERSONAL_KEY",s)
+  self.assertIn("fetch('price-index.json'",s)
+  self.assertIn("fetch('search-index.json'",s)
+  self.assertTrue((u.TEMPLATE.parent/'sw.js').is_file())
+  self.assertTrue((u.TEMPLATE.parent/'manifest.webmanifest').is_file())
+  manifest=json.loads((u.TEMPLATE.parent/'manifest.webmanifest').read_text())
+  self.assertEqual(manifest['start_url'],'./')
+  subprocess.run([shutil.which('node'),'--check',str(u.TEMPLATE.parent/'sw.js')],check=True,capture_output=True)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)

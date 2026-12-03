@@ -175,6 +175,8 @@ def base_reader_fields(articles,old_articles):
    a.update(reader_kind='summary',reader_text='',reader_note='')
  return articles
 def build(data):
+ import personal_index
+ personal_index.build(data)
  data.setdefault('groups',policy.GROUPS)
  data.setdefault('deal_categories',list(DEAL_CATEGORIES))
  data.setdefault('featured',policy.featured(data['articles']))

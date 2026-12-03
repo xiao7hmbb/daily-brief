@@ -64,6 +64,18 @@ const path=require('path');
    await page.locator('#'+reset).click();
    if(await page.locator('#'+root+' .headline').count()!==count)throw Error('Reset mismatch');
   }
+  await page.locator('#showAll').click();
+  if(info.dealCount){
+   const card=page.locator('#groceries-section .offercard, #deals-section .offercard').first();
+   await card.locator('[data-action="watch"]').click();await card.locator('[data-action="basket"]').click();
+   await page.locator('#myBriefToggle').click();
+   if(!await page.locator('#briefContent .brief-entry').count())throw Error('Watchlist empty');
+   await page.locator('[data-brief="basket"]').click();if(!await page.locator('#briefContent .brief-entry').count())throw Error('Shopping list empty');
+   await page.locator('[data-brief="settings"]').click();await page.getByLabel('Compact mode (hide product illustrations)').check();
+   if(!await page.evaluate(()=>document.body.classList.contains('compact-mode')))throw Error('Compact mode failed');
+   await page.getByLabel('Compact mode (hide product illustrations)').uncheck();
+   await page.locator('#briefClose').click();
+  }
   await page.locator('#theme').click();
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Dark mode overflow');
   await page.locator('#theme').click();

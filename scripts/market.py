@@ -42,6 +42,8 @@ def cad_quote(rows,today):
  result={'cad_cny':round(rate,4),'cad_usd':round(1/val['usd'],4) if val.get('usd') else None,'as_of':day.isoformat(),'source':'Bank of Canada daily average','stale':(today-day).days>4,'changes':changes(rate,day,{d:1/x['cny'] for d,x in rows.items()})}
  if val.get('usd'):
   result['usd_changes']=changes(1/val['usd'],day,{d:1/x['usd'] for d,x in rows.items() if x.get('usd')})
+ result['cny_history_points']=[[d.isoformat(),round(1/x['cny'],6)] for d,x in sorted(rows.items()) if x.get('cny')][-380:]
+ result['usd_history_points']=[[d.isoformat(),round(1/x['usd'],6)] for d,x in sorted(rows.items()) if x.get('usd')][-380:]
  if '1d' in result['changes']:result['change_pct']=result['changes']['1d']['pct']
  return result
 
@@ -56,4 +58,5 @@ def gold_changes(get,g,rows,quote_date):
    if close and fx.get('usd') and fx.get('cny') and d<quote_date:
     hist[d]=close*fx['usd']/fx['cny']/31.1034768
   except (KeyError,TypeError,ValueError):continue
+ g['history_points']=[[d.isoformat(),round(v,4)] for d,v in sorted(hist.items())][-380:]
  return changes(g['cny_g'],quote_date,hist)

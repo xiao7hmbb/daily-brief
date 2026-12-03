@@ -1,0 +1,33 @@
+"""Public read-only auxiliary index for the personal dashboard.
+
+The private watchlist is stored exclusively in the visitor's browser.
+"""
+import datetime as dt,json,math
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def read(path,default):
+ try:return json.loads(path.read_text(encoding='utf-8'))
+ except (OSError,ValueError):return default
+def write(path,obj):
+ path.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+def positive(x):return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x) and x>0
+def build(data,root=ROOT):
+ site=root/'site';archives=site/'archive';day=str(data.get('updated_at',''))[:10]
+ history=read(root/'data/deal_prices.json',{})
+ meta=read(root/'data/deal_price_meta.json',{})
+ items={}
+ for k,points in history.items():
+  if not isinstance(points,dict):continue
+  valid=sorted((d,v) for d,v in points.items() if isinstance(d,str) and len(d)==10 and positive(v))
+  if not valid:continue
+  row=meta.get(k,{})
+  if not isinstance(row,dict):row={}
+  items[k]={**{x:row.get(x) for x in ('title','retailer','source','url','condition','price_unit','package_size','location','offer_terms','observed_at','stock','gtin')},'date':valid[-1][0],'price':valid[-1][1],'points':valid[-365:]}
+ write(site/'price-index.json',{'updated_at':data.get('updated_at'),'observation_date':data.get('deal_status',{}).get('price_database',{}).get('ledger_date'),'items':items})
+ editions=[]
+ for f in sorted(archives.glob('????-??-??.json'),reverse=True):
+  row=read(f,{})
+  if not isinstance(row,dict):continue
+  entries=[{x:a.get(x) for x in ('title','url','source','category','published')}|({'retailer':a['deal'].get('retailer'),'price':a['deal'].get('price'),'history_key':a['deal'].get('history_key')} if isinstance(a.get('deal'),dict) else {}) for a in row.get('articles',[]) if isinstance(a,dict) and a.get('title') and a.get('url')]
+  editions.append({'date':f.stem,'articles':entries})
+ write(site/'search-index.json',{'editions':editions})
