@@ -1,23 +1,23 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-03T10:22:30.285503+00:00",
+  "updated_at": "2026-12-03T10:39:06.291903+00:00",
   "gold": {
-    "cny_g": 799.13,
-    "usd_oz": 3723.689941,
+    "cny_g": 798.4,
+    "usd_oz": 3720.300049,
     "fx": 6.674984,
-    "as_of": "2026-12-03T10:21:34.424Z",
+    "as_of": "2026-12-03T10:39:02.578Z",
     "stale": false,
     "changes": {
       "1d": {
-        "pct": 1.411,
+        "pct": 1.318,
         "date": "2026-12-02"
       },
       "1m": {
-        "pct": -5.431,
+        "pct": -5.517,
         "date": "2026-11-03"
       },
       "1y": {
-        "pct": -16.852,
+        "pct": -16.928,
         "date": "2025-12-03"
       }
     },
@@ -43,88 +43,32 @@
         "date": "2025-12-02"
       }
     },
+    "usd_changes": {
+      "1d": {
+        "pct": 0.211,
+        "date": "2026-12-01"
+      },
+      "1m": {
+        "pct": -1.805,
+        "date": "2026-11-02"
+      },
+      "1y": {
+        "pct": -1.749,
+        "date": "2025-12-02"
+      }
+    },
     "change_pct": 0.187
   },
   "articles": [
-    {
-      "category": "半导体与 EE",
-      "title": "US lawmakers say top Nvidia lawyer contradicted Huang as tech boss set for public hearing",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T05:14:35+00:00",
-      "score": 22.26,
-      "aggregated": false,
-      "title_zh": "美国议员称 Nvidia 首席律师的说法与黄仁勋矛盾，黄仁勋将出席公开听证会"
-    },
     {
       "category": "AI 与科技",
       "title": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
       "published": "2026-12-03T02:10:36+00:00",
-      "score": 21.75,
+      "score": 75.04,
       "aggregated": false,
       "title_zh": "OpenAI 与 SpaceX 达成新协议后，撤销对 Cursor 的访问限制"
-    },
-    {
-      "category": "半导体与 EE",
-      "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
-      "source": "NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
-      "published": "2026-12-02T21:58:18+00:00",
-      "score": 21.05,
-      "aggregated": false,
-      "title_zh": "“关键在于行动”：美国能源部 Darío Gil 与 NVIDIA 的 Ian Buck 谈 Genesis Mission 首年进展"
-    },
-    {
-      "category": "AI 与科技",
-      "title": "Tech companies issue urgent call for advanced security over AI threat",
-      "source": "BBC Technology",
-      "url": "https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T09:38:03+00:00",
-      "score": 21.0,
-      "aggregated": false,
-      "title_zh": "科技公司紧急呼吁加强安全措施，应对 AI 威胁"
-    },
-    {
-      "category": "加拿大政策",
-      "title": "Arms export hack may have been aimed at mapping Canada's defence industry: experts",
-      "source": "CBC",
-      "url": "https://www.cbc.ca/news/politics/hack-arms-exports-canada-russia-ukraine-9.7445468?cmp=rss",
-      "published": "2026-12-03T09:00:00+00:00",
-      "score": 20.89,
-      "aggregated": false,
-      "title_zh": "专家：加拿大武器出口系统遭黑客攻击，目的或是摸清国防产业布局"
-    },
-    {
-      "category": "加拿大移民",
-      "title": "New Brunswick immigration doubles residency requirement for Francophone Workers pathway",
-      "source": "CIC News",
-      "url": "https://www.cicnews.com/2026/12/new-brunswick-immigration-doubles-residency-requirement-for-francophone-workers-pathway-1283109.html",
-      "published": "2026-12-02T21:07:38+00:00",
-      "score": 19.91,
-      "aggregated": false,
-      "title_zh": "新不伦瑞克省将法语工人移民通道的居住要求延长一倍"
-    },
-    {
-      "category": "加拿大就业",
-      "title": "One tenant cost landlords hundreds of thousands in missed payments. Here’s what the landlords want to see done",
-      "source": "CBC Toronto",
-      "url": "https://www.cbc.ca/news/canada/toronto/landlord-tenant-rental-housing-bad-tenant-9.7445342?cmp=rss",
-      "published": "2026-12-03T09:00:00+00:00",
-      "score": 19.89,
-      "aggregated": false,
-      "title_zh": "一名租客拖欠数十万租金，房东希望采取哪些措施？"
-    },
-    {
-      "category": "AI 与科技",
-      "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
-      "published": "2026-12-02T14:35:00+00:00",
-      "score": 19.82,
-      "aggregated": false,
-      "title_zh": "OpenAI 向 ChatGPT Plus 用户推出 Dots 智能体"
     },
     {
       "category": "AI 与科技",
@@ -132,9 +76,233 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
       "published": "2026-12-03T01:44:59+00:00",
-      "score": 19.68,
+      "score": 74.99,
       "aggregated": false,
       "title_zh": "AI 法律初创公司 Manifest 收购精品律所，或开启更大规模的行业整合趋势"
+    },
+    {
+      "category": "AI 与科技",
+      "title": "OpenAI reverses plan to cut SpaceX-owned Grok Build access to its models",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
+      "published": "2026-12-03T00:04:00+00:00",
+      "score": 74.08,
+      "aggregated": true,
+      "title_zh": "OpenAI 反向计划削减 SpaceX - 拥有Grok 建立其模型的进入"
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Business Insider to cut around 25% of staff as AI upends web traffic",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSll6a2dtQW1HTEExUHFyUUZVMkExM3U5ZFhaSzhOQ050NVdLUmdTM0RLLUlUWWZBeEFEaWV2VmNOLWJSS1FsUkR4OWMycnlmVWxIUHptdldFR3B1TlQ1bEN6dTZubkN4MTduMzd4WWtlR19nbE9MbWJMWVpvbVhHa0hfMXBHZU1kZDVLZm5KeXphX0RubEI0bGxiSFJ4Q2FvcGdsY2xxcGk0VmNaSkE3MXNR?oc=5",
+      "published": "2026-12-02T21:36:52+00:00",
+      "score": 73.77,
+      "aggregated": true,
+      "title_zh": "企业内部内部人员削减25%左右的工作人员 AI 网络流量"
+    },
+    {
+      "category": "加拿大就业",
+      "title": "Abbotsford falls short on provincial housing completion targets: report",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aMm5PbzdGV3AwcHByckRsTllYS3Z1aU5YX090MWdfNk1MM2FJYXdCb0xoM3puSFQwX2d0d0I3azFIblQ4RTd5cklUVHVkWG9lYmJiTDBVTTZxUQ?oc=5",
+      "published": "2026-12-02T13:03:25+00:00",
+      "score": 73.5,
+      "aggregated": true,
+      "title_zh": "Abbotsford在省级住房完成目标方面没有达到:报告"
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Oxford AI heart attack predictor approved for NHS use",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9TN1M1RkVpRW5uZ1ppYWhUR1RDSHc1YzZLbmlXNkozcFZlYTczUklfRjg3Tk5fek9zT25ZTFNTelppWVF6Zzk2bE12YndKTVktT3pFYVpmLVg?oc=5",
+      "published": "2026-12-02T16:51:03+00:00",
+      "score": 73.17,
+      "aggregated": true,
+      "title_zh": "牛津 AI 批准用于 NHS 使用"
+    },
+    {
+      "category": "加拿大就业",
+      "title": "Major League Baseball locks out players amid battle over salary cap proposal",
+      "source": "CBC Toronto",
+      "url": "https://www.cbc.ca/sports/baseball/mlb/mlb-players-lockout-9.7443819?cmp=rss",
+      "published": "2026-12-02T00:21:27+00:00",
+      "score": 72.61,
+      "aggregated": false,
+      "title_zh": "MLB 因工资帽提案争议实施球员停摆"
+    },
+    {
+      "category": "加拿大税务与福利",
+      "title": "Conservatives say tax code is an 'impossible system,' push for major reform",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
+      "published": "2026-12-02T17:55:16+00:00",
+      "score": 72.01,
+      "aggregated": false,
+      "title_zh": "加拿大保守党称税制难以运作，推动重大改革"
+    },
+    {
+      "category": "温哥华房地产",
+      "title": "Greens, COPE split on 'bold' motion to address Vancouver's affordable housing crisis",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
+      "published": "2026-12-03T00:24:00+00:00",
+      "score": 71.72,
+      "aggregated": true,
+      "title_zh": "绿 COPE 解决温哥华经济适用住房危机的动议"
+    },
+    {
+      "category": "美股",
+      "title": "US stock slide suggests rising investor wariness of earnings strength",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWFKNjJjd255a0FIT09PUTdRV3pMMDMtT2lSLWprLVBYQXlfaGRXUE5WUUx5cU5renBvWHJ1Q0ZRMWpaUjRMSl9YMXRCLTNoWWI3emZ4TmlxU1kyMVYwUThQMzBkYzg2MkNpam1Nem4tcDJaTFN4ajRtdi1telpXdmo1RkswQkItdXZnLUFGT002azNEQlhaaUNpN0tNbGlFYlNabl9qRDBjbUNfUDBuaw?oc=5",
+      "published": "2026-12-03T10:02:53+00:00",
+      "score": 71.32,
+      "aggregated": true,
+      "title_zh": "US 股票幻灯片表明投资者对收益的警惕性不断提高"
+    },
+    {
+      "category": "温哥华房地产",
+      "title": "$18.5M listing breaks MLS home sale record on Vancouver Island",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEpjYm5mODhDZ1hjcnRRWmxISmpKMkRjQTY0emhJeXRTaXJNUW1vTjN1eUlvQ1U3T1RmYzBjem9jWU9LZjl3T0N2dWJ0M0ZfODlYUW4waUQ2dnR6S1pKM29waFExUEV2MmFtRWs4eEdaV25CYm5MVWl5V3BOcTJrbFVwZlZ1eUVCRnNBVHZwb3JwMld2d3MtZ005V2Ztb0lvMFNPcDkyYnFBUUFVc3hrZ3h0d3JzN29HcVVF?oc=5",
+      "published": "2026-12-02T17:49:03+00:00",
+      "score": 70.9,
+      "aggregated": true,
+      "title_zh": "温哥华岛MLS家庭销售记录"
+    },
+    {
+      "category": "消费折扣",
+      "title": "[Walmart] Chefman TurboFry 8-Qt Air Fryer, Windowed Basket, Stainless Steel - $39.98 (was $129.97)",
+      "source": "RedFlagDeals",
+      "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835259&p=41412358#p41412358",
+      "published": "2026-12-03T06:48:17+00:00",
+      "score": 70.4,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "价格及库存待核实",
+        "relevance": 95,
+        "value_score": 45,
+        "observed_at": "2026-12-03T10:39:06.291903+00:00",
+        "kind": "社区线索"
+      },
+      "title_zh": "厨师TurboFry 8-Qt Air Fryer, 玻璃篮子, 钢铁不锈39.98美元(129.97美元)。"
+    },
+    {
+      "category": "消费折扣",
+      "title": "[Costco] $79.99 - Motorola Solutions T603 Rechargeable Waterproof 35 mi (5 way Radio, 2-pack",
+      "source": "RedFlagDeals",
+      "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835227&p=41411950#p41411950",
+      "published": "2026-12-03T01:30:43+00:00",
+      "score": 70.4,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "价格及库存待核实",
+        "relevance": 95,
+        "value_score": 45,
+        "observed_at": "2026-12-03T10:39:06.291903+00:00",
+        "kind": "社区线索"
+      },
+      "title_zh": "[ Costco 79.999美元 - 摩托罗拉解决方案 T603 防水防水35米(5 条无线电,2包"
+    },
+    {
+      "category": "消费折扣",
+      "title": "[Costco] APPLE TV 4K 128GB 3GEN for $199.97 in store YMMV",
+      "source": "RedFlagDeals",
+      "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835219&p=41411785#p41411785",
+      "published": "2026-12-02T23:51:43+00:00",
+      "score": 70.4,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "价格及库存待核实",
+        "relevance": 95,
+        "value_score": 45,
+        "observed_at": "2026-12-03T10:39:06.291903+00:00",
+        "kind": "社区线索"
+      },
+      "title_zh": "[ Costco ]  APPLE   TV 4K 128GB 3GEN 储存199.97美元 YMMV"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Gold extends gains as markets brace for key US jobs report",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
+      "published": "2026-12-03T02:33:00+00:00",
+      "score": 70.39,
+      "aggregated": true,
+      "title_zh": "黄金作为市场支撑关键要素而扩大黄金收益 US 工作报告"
+    },
+    {
+      "category": "美股",
+      "title": "Indian shares reverse early gains as caution prevails ahead of RBI rate decision",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMU5qOHk2SkFPSEYtcGdET1RkNmlIVXVMLVI5Z29NRU9iT0NiVC05ejBGU2NydzRhVkxENDQ1VFdJVk1lY0pGd19VZmRqUjNDamVxckpsbTA0MDJzNHo2YWM0a19NS2xxc2lzMjVqbC0xVTlyeFdfakh5aVV3eVJla1VWY1hoRXdGS3k4aFl5UnRBa1p5MjRsWGUyNG5semFjNVM1aHczdmVpV2ozczMxeW85QV9VUQ?oc=5",
+      "published": "2026-12-03T02:25:00+00:00",
+      "score": 70.37,
+      "aggregated": true,
+      "title_zh": "印度的股权在先于RBI利率决定之前谨慎行事,从而扭转早期收益"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Gold gains $54, silver jumps over 3% despite rising yields, hawkish Fed expectations - Kitco PM Report",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
+      "published": "2026-12-02T22:54:05+00:00",
+      "score": 69.93,
+      "aggregated": true,
+      "title_zh": "银子在产量上升、美联储期望上乘、美联储期待下, PM 报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Suspected China spy Alice Huang asked Jensen Huang for Nvidia job, says lawmaker",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T10:18:30+00:00",
+      "score": 69.81,
+      "aggregated": false,
+      "title_zh": "立法者说,中国间谍Alice Huang 向黄詹宁 黄黄问起Nvidia的工作"
+    },
+    {
+      "category": "加拿大移民",
+      "title": "New Brunswick immigration doubles residency requirement for Francophone Workers pathway",
+      "source": "CIC News",
+      "url": "https://www.cicnews.com/2026/12/new-brunswick-immigration-doubles-residency-requirement-for-francophone-workers-pathway-1283109.html",
+      "published": "2026-12-02T21:07:38+00:00",
+      "score": 69.76,
+      "aggregated": false,
+      "title_zh": "新不伦瑞克省将法语工人移民通道的居住要求延长一倍"
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Tech companies issue urgent call for advanced security over AI threat",
+      "source": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T09:38:03+00:00",
+      "score": 69.72,
+      "aggregated": false,
+      "title_zh": "科技公司紧急呼吁加强安全措施，应对 AI 威胁"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Canadian dollar hits six-day high as investors raise BoC rate hike bets",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeU12eTIySHJNQ0V1RjNCMy1ZT2VDdUktWDQ4VTgwMndoYUVBcDdtSnJTaXpCNjNBT2V1TnpzeHJETW1BU2ZkSS1lSFMtbjVCYjZ0LTZkVmZ0elRSZmtRd0xQOEF0SmRCX1Z6c3ozdVRnYzZZWHI4aDRBa0tkdHhNLVM2UFB1QnFxUmJRa2FyRFNNams1U0cyV0x6RkhZOEs2VzdaRnVMUzRmeVpudGhDeFZTc1lSM0RMeV93?oc=5",
+      "published": "2026-12-02T21:04:50+00:00",
+      "score": 69.7,
+      "aggregated": true,
+      "title_zh": "投资者提高银行利率提高赌注"
+    },
+    {
+      "category": "加拿大就业",
+      "title": "NAPE ends contract talks over hiring of private snow plow operators",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QjRVUEc2RHNKWkY2cGROZmlUUlduLWdYUTlIM1FhU0RJTjZKZ2F6OFVDS05NRTJOSktlektuRjRIaVY5Sk9iX3prbmQ1QXo3bzliYU9LUlNNUQ?oc=5",
+      "published": "2026-12-03T08:06:27+00:00",
+      "score": 69.63,
+      "aggregated": true,
+      "title_zh": "NAPE 合同谈判结束,雇用私人雪犁经营者"
     },
     {
       "category": "加拿大移民",
@@ -142,19 +310,19 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/canada-shuffles-official-classifications-impacting-24-sets-of-occupations-1283095.html",
       "published": "2026-12-02T19:41:39+00:00",
-      "score": 19.67,
+      "score": 69.58,
       "aggregated": false,
       "title_zh": "突发：加拿大调整官方职业分类，影响24组职业"
     },
     {
-      "category": "宏观金融",
-      "title": "'I'm on a low income - this economy's like a bin fire'",
-      "source": "BBC Business",
-      "url": "https://www.bbc.co.uk/news/articles/cqx2elgnjyr0o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T06:39:10+00:00",
-      "score": 19.5,
+      "category": "国际贸易",
+      "title": "Interim trade deal with U.S. could be announced at G20, but nothing finalized yet: sources",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/politics/trump-tariff-deal-canada-progress-9.7445269?cmp=rss",
+      "published": "2026-12-02T20:01:13+00:00",
+      "score": 69.47,
       "aggregated": false,
-      "title_zh": "“我的收入很低，这经济简直一团糟”"
+      "title_zh": "消息人士：美加临时贸易协议可能在 G20 宣布，但尚未敲定"
     },
     {
       "category": "加拿大移民",
@@ -162,19 +330,89 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/canada-sets-study-permit-cap-for-2027-1283086.html",
       "published": "2026-12-02T18:34:49+00:00",
-      "score": 19.49,
+      "score": 69.44,
       "aggregated": false,
       "title_zh": "加拿大公布2027年学习许可数量上限"
     },
     {
-      "category": "宏观金融",
-      "title": "The risks of selling your gold in 'Wild West' market",
-      "source": "BBC Business",
-      "url": "https://www.bbc.co.uk/news/articles/ck792l83ee8eo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T06:24:57+00:00",
-      "score": 19.46,
+      "category": "半导体与 EE",
+      "title": "US lawmakers say top Nvidia lawyer contradicted Huang as tech boss set for public hearing",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T05:14:35+00:00",
+      "score": 69.17,
       "aggregated": false,
-      "title_zh": "在无序黄金市场出售黄金有哪些风险？"
+      "title_zh": "美国议员称 Nvidia 首席律师的说法与黄仁勋矛盾，黄仁勋将出席公开听证会"
+    },
+    {
+      "category": "宏观金融",
+      "title": "Decision on Rosebank oil field likely to be pushed into next year",
+      "source": "BBC Business",
+      "url": "https://www.bbc.co.uk/news/articles/ck7823xn27q9o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-02T22:37:03+00:00",
+      "score": 69.0,
+      "aggregated": false,
+      "title_zh": "Rosebank 油田的决策可能推迟至明年"
+    },
+    {
+      "category": "AI 与科技",
+      "title": "Credit grants - OpenAI Platform",
+      "source": "OpenAI Platform",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1uUmxqaWRhOW91WmIxVWZEcXluWlhGLU5TZ2U4aUdNRndWVEtNUU40MDRPY04zVzZKcm4tS09QS0VtQU9ldTJpZV9XOU1TY1N1NGgxWkZNV3BhcW9tYWFoZUVERWRlY1BrOU14ZGZMTHFOZ3FyZXYtS1FoUQ?oc=5",
+      "published": "2026-12-03T08:43:48+00:00",
+      "score": 68.91,
+      "aggregated": true,
+      "title_zh": "信贷赠款 -- -- OpenAI 平台平台平台平台平台平台平台"
+    },
+    {
+      "category": "多伦多房地产",
+      "title": "TRREB: Consumer Confidence Remains Key Factor in November GTA Real Estate Market",
+      "source": "TRREB",
+      "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
+      "published": "2026-12-03T10:00:00+00:00",
+      "score": 68.87,
+      "aggregated": false,
+      "title_zh": "TRREB: 11月GTA不动产市场消费者信心保持关键因素"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYkNjZVFEZVQ4VDhuZDFpQ1M0VDhMZ0xvcU5MT1U2a1hxaDYzaDdSSzBKOGV1ZTJKa1dabTJQRlJtcXQxdHJHaXo0eW94Mlp3OVVQTTZIMkRxbFZRTkZkWDJNc212S05DWXhLbFZ6MzA3TnRqckZ0UjFHRzlmSDRWTU5zeHQwWTBGWHdJS1JEOHFEVHNMdzNXZGk3YlFETHRXSkVjNGFZbU5ud0dMX3YxMzZjRjZJamFsOWc?oc=5",
+      "published": "2026-12-02T14:13:17+00:00",
+      "score": 68.85,
+      "aggregated": true,
+      "title_zh": "美军私人雇佣人员仍受压抑, AM 报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告"
+    },
+    {
+      "category": "宏观金融",
+      "title": "Dollar rallies on US growth, interest rate bets",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbl90aTdhRXRfaEFDQWdVZjlaN2FxLWcxVU9lOGg5UkItLUVIQUc1OHRkSFlsRDZGVGZSUHU2S1BMYWN4RjRCY0hCWHRYUTNCN2U1T2lka3p3VXRIMmJYUDZYakV2MVZiVHFIVWF2S3N1QlI5SVBjNWk1cWRiM0NkcHZ0a3otQWt0X0c5dEJsVmV0ZlNNQ0ctRVVEeVlIa01OOFYwakNZWQ?oc=5",
+      "published": "2026-12-03T00:40:00+00:00",
+      "score": 68.55,
+      "aggregated": true,
+      "title_zh": "美元集会 US 增长、利率赌注"
+    },
+    {
+      "category": "AI 与科技",
+      "title": "'Do not ignore this' — Big Tech warns world to adopt advanced encryption as AI advances",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOGZzYmdnckFCalFGY2VzcTF6Wk1seEJPSWxXVUdPVHdYTUlJYjZmRWdCbnFiQ1BaWDBha09YUHlvVElVTWdQbU0wVzFrN3E4TzBZU3VwbXpQdlpoS0lJNi1DUFdtNVlYUUVnSWltZmVqam5pU2ljMUs2MWlaTTFmX1BYdloySkJmUUI3SFRGV0ZvTXBGNjdqVl9yY3l5QkdqN0pzNEowaDVxbTFtOHRKUDBYQTNwVmQtNUt4b2VHODE4SktjRy1FbVU0WS1RQQ?oc=5",
+      "published": "2026-12-03T05:28:00+00:00",
+      "score": 68.5,
+      "aggregated": true,
+      "title_zh": "“不要忽视这一点”——大科技警告世界随着AI的进步采用先进的加密方法。"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
+      "source": "NVIDIA",
+      "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+      "published": "2026-12-02T21:58:18+00:00",
+      "score": 68.26,
+      "aggregated": false,
+      "title_zh": "“关键在于行动”：美国能源部 Darío Gil 与 NVIDIA 的 Ian Buck 谈 Genesis Mission 首年进展"
     },
     {
       "category": "AI 与科技",
@@ -182,19 +420,9 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities/",
       "published": "2026-12-02T21:41:32+00:00",
-      "score": 19.0,
+      "score": 68.23,
       "aggregated": false,
       "title_zh": "Waymo 将在另外6座城市向青少年开放自动驾驶出租车服务"
-    },
-    {
-      "category": "加拿大政策",
-      "title": "Polytechnique survivor in Carney's caucus not 'completely satisfied' with gun control progress",
-      "source": "CBC",
-      "url": "https://www.cbc.ca/news/politics/nathalie-provost-gun-control-buyback-9.7445811?cmp=rss",
-      "published": "2026-12-03T09:00:00+00:00",
-      "score": 18.89,
-      "aggregated": false,
-      "title_zh": "卡尼党团中的蒙特利尔理工学院枪击案幸存者对枪支管控进展并不完全满意"
     },
     {
       "category": "AI 与科技",
@@ -202,9 +430,29 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
       "published": "2026-12-02T20:46:53+00:00",
-      "score": 18.85,
+      "score": 68.12,
       "aggregated": false,
       "title_zh": "Bernie Sanders 宣称 AI 构成“国家紧急状态”，呼吁国会防止人类遭遇灾难"
+    },
+    {
+      "category": "加拿大就业",
+      "title": "MLB locks out players: Here’s what you need to know about baseball’s latest fight",
+      "source": "CBC Toronto",
+      "url": "https://www.cbc.ca/sports/major-league-baseball-cba-explainer-toronto-9.7444426?cmp=rss",
+      "published": "2026-12-02T14:22:18+00:00",
+      "score": 68.11,
+      "aggregated": false,
+      "title_zh": "MLB 实施球员停摆：关于这场棒球劳资争端，你需要了解什么"
+    },
+    {
+      "category": "多伦多房地产",
+      "title": "One tenant cost landlords hundreds of thousands in missed payments. Here’s what the landlords want to see done",
+      "source": "CBC Toronto",
+      "url": "https://www.cbc.ca/news/canada/toronto/landlord-tenant-rental-housing-bad-tenant-9.7445342?cmp=rss",
+      "published": "2026-12-03T09:00:00+00:00",
+      "score": 68.04,
+      "aggregated": false,
+      "title_zh": "一名租客拖欠数十万租金，房东希望采取哪些措施？"
     },
     {
       "category": "半导体与 EE",
@@ -212,7 +460,7 @@
       "source": "OpenAI",
       "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
       "published": "2026-12-02T20:00:00+00:00",
-      "score": 18.72,
+      "score": 68.02,
       "aggregated": false,
       "title_zh": "对前沿智能的需求"
     },
@@ -222,9 +470,19 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
       "published": "2026-12-02T19:29:16+00:00",
-      "score": 18.64,
+      "score": 67.95,
       "aggregated": false,
       "title_zh": "Perplexity 发现自主 AI 黑客试图窃取令牌"
+    },
+    {
+      "category": "宏观金融",
+      "title": "Gulf oil exports edge down in November as ship attacks stay near record high",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY1ZCTnhCbGRFOGljUWhYSXFtOHA1cXY0X2Q5QkNuVmJlamtJcmJ5UG5xZlVxTjdzTUFSWWQwNjdOMUxxWm92VDFNQ0dCa0h0dGU2LUhuQzhfbWt4OFNvX0ExcGc5WGxybDhMM1hNVGNxX2hVM1R0Tnl3RWIyUDVLX09YN3RGa1I0MllkaVJ0R3lvazMyb1lUN3k5VTRGSVVXU0g5SFUteTYwUlR0eUtBMXpvMXliaDB5VWRzejJnZw?oc=5",
+      "published": "2026-12-02T18:37:36+00:00",
+      "score": 67.8,
+      "aggregated": true,
+      "title_zh": "11月海湾石油出口因船只袭击保持创纪录的近创纪录高水平而下降"
     },
     {
       "category": "AI 与科技",
@@ -232,209 +490,39 @@
       "source": "BBC Technology",
       "url": "https://www.bbc.co.uk/news/articles/cqpv9dyxm4e3o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-02T17:43:28+00:00",
-      "score": 18.34,
+      "score": 67.73,
       "aggregated": false,
       "title_zh": "加拿大警告：遭遇 AI 网络威胁后，部分公共网站可能下线"
     },
     {
-      "category": "AI 与科技",
-      "title": "AI software factories still need human help, says Sonar CEO Tariq Shaukat",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/",
-      "published": "2026-12-02T17:02:00+00:00",
-      "score": 18.23,
-      "aggregated": false,
-      "title_zh": "Sonar CEO Tariq Shaukat：AI 软件工厂仍需要人类协助"
+      "category": "加拿大就业",
+      "title": "175 workers return to U.S.-owned Stelco plant in Hamilton after fall layoffs",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nT3dncGd3U2Rvb0hoSlI4aFE1UmJFb1IySlhCWjRJbHR6VkpVWEdHdjl4UWZkdlBHeGotLXRVaExscms4ckZ5bmVXbV9pN0VhdUJkcFJDUmF4Zw?oc=5",
+      "published": "2026-12-02T16:01:11+00:00",
+      "score": 67.62,
+      "aggregated": true,
+      "title_zh": "175名工人在裁员后返回美国在汉密尔顿的Stelco工厂"
     },
     {
-      "category": "宏观金融",
-      "title": "Decision on Rosebank oil field likely to be pushed into next year",
-      "source": "BBC Business",
-      "url": "https://www.bbc.co.uk/news/articles/ck7823xn27q9o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-02T22:37:03+00:00",
-      "score": 18.16,
-      "aggregated": false,
-      "title_zh": "Rosebank 油田的决策可能推迟至明年"
-    },
-    {
-      "category": "AI 与科技",
-      "title": "Instagram cracks down on undisclosed realistic AI-generated content",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
-      "published": "2026-12-02T16:00:00+00:00",
-      "score": 18.06,
-      "aggregated": false,
-      "title_zh": "Instagram 加强打击未披露的逼真 AI 生成内容"
-    },
-    {
-      "category": "国际动态",
-      "title": "Record-breaking El Niño pushes global temperatures to new heights",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T09:49:12+00:00",
-      "score": 17.97,
-      "aggregated": false,
-      "title_zh": "创纪录的厄尔尼诺现象推升全球气温至新高"
-    },
-    {
-      "category": "国际动态",
-      "title": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T08:42:30+00:00",
-      "score": 17.84,
-      "aggregated": false,
-      "title_zh": "俄罗斯袭击购物中心，基辅在一连串致命袭击中陷入混乱"
-    },
-    {
-      "category": "半导体与 EE",
-      "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
-      "source": "NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
-      "published": "2026-12-02T01:19:00+00:00",
-      "score": 17.61,
-      "aggregated": false,
-      "title_zh": "NVIDIA 的 Rev Lebaredian：美国制造业复兴将结合人力与机器"
-    },
-    {
-      "category": "国际动态",
-      "title": "'Seven of my relatives secretly left on a boat from Senegal for Europe, they all died'",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/c63egdj4p3wqo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T07:16:28+00:00",
-      "score": 17.6,
-      "aggregated": false,
-      "title_zh": "“我的七名亲属秘密乘船从塞内加尔前往欧洲，全都遇难了”"
-    },
-    {
-      "category": "国际动态",
-      "title": "'Bossy CEOs' and time travel: China cracks down on microdrama tropes as industry booms",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cr5y1v37jnz0o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T07:15:29+00:00",
-      "score": 17.6,
-      "aggregated": false,
-      "title_zh": "随着微短剧行业蓬勃发展，中国整治“霸道总裁”和穿越等套路"
-    },
-    {
-      "category": "国际动态",
-      "title": "Watch: Moment drone strike hits near Kyiv Opera House",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cj752xn29g41o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T05:11:47+00:00",
-      "score": 17.26,
-      "aggregated": false,
-      "title_zh": "视频：无人机袭击发生在基辅歌剧院附近"
-    },
-    {
-      "category": "半导体与 EE",
-      "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
-      "source": "NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
-      "published": "2026-12-01T23:13:57+00:00",
-      "score": 17.26,
-      "aggregated": false,
-      "title_zh": "NVIDIA 的 Kari Briski：开放模型正在推动软件开发与构建方式的根本性转变"
-    },
-    {
-      "category": "半导体与 EE",
-      "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
-      "source": "NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
-      "published": "2026-12-01T22:23:50+00:00",
-      "score": 17.12,
-      "aggregated": false,
-      "title_zh": "NVIDIA 的 Justin Boitano：构建安全可靠的智能体技术基础"
-    },
-    {
-      "category": "半导体与 EE",
-      "title": "NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit",
-      "source": "NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/",
-      "published": "2026-12-01T22:12:59+00:00",
-      "score": 17.09,
-      "aggregated": false,
-      "title_zh": "NVIDIA 的 Ian Buck：美国 SI 基础设施正于本土建设，并将走向太空"
-    },
-    {
-      "category": "国际动态",
+      "category": "加拿大交通与基建",
       "title": "Trump condemns decision to strip John Wayne's name from California airport",
-      "source": "BBC World",
+      "source": "BBC US & Canada",
       "url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T03:46:06+00:00",
-      "score": 17.02,
+      "score": 67.24,
       "aggregated": false,
       "title_zh": "特朗普谴责加州机场移除 John Wayne 名称的决定"
     },
     {
-      "category": "国际动态",
-      "title": "Afghans face deportation from US despite fears for their safety",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/ck9q8y9zgqe5o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T03:32:31+00:00",
-      "score": 16.98,
-      "aggregated": false,
-      "title_zh": "尽管面临安全担忧，阿富汗人仍面临被美国驱逐的风险"
-    },
-    {
-      "category": "加拿大政策",
-      "title": "Federal government to end Own The Podium funding next year",
-      "source": "CBC",
-      "url": "https://www.cbc.ca/sports/olympics/federal-government-own-the-podium-funding-9.7445434?cmp=rss",
-      "published": "2026-12-02T21:31:34+00:00",
-      "score": 16.98,
-      "aggregated": false,
-      "title_zh": "加拿大联邦政府明年将停止为 Own The Podium 提供资金"
-    },
-    {
       "category": "加拿大就业",
-      "title": "MLB locks out players: Here’s what you need to know about baseball’s latest fight",
-      "source": "CBC Toronto",
-      "url": "https://www.cbc.ca/sports/major-league-baseball-cba-explainer-toronto-9.7444426?cmp=rss",
-      "published": "2026-12-02T14:22:18+00:00",
-      "score": 16.78,
-      "aggregated": false,
-      "title_zh": "MLB 实施球员停摆：关于这场棒球劳资争端，你需要了解什么"
-    },
-    {
-      "category": "加拿大政策",
-      "title": "Carney government showing 'degree of arrogance' with lack of sunset clause in C-39: senator",
+      "title": "Abbotsford is building more homes but it's still falling short of the province's housing targets",
       "source": "CBC",
-      "url": "https://www.cbc.ca/news/politics/liberals-c-39-vote-caucus-9.7445292?cmp=rss",
-      "published": "2026-12-02T20:06:01+00:00",
-      "score": 16.74,
-      "aggregated": false,
-      "title_zh": "参议员：卡尼政府未在 C-39 中设置日落条款，表现出一定程度的傲慢"
-    },
-    {
-      "category": "加拿大政策",
-      "title": "Interim trade deal with U.S. could be announced at G20, but nothing finalized yet: sources",
-      "source": "CBC",
-      "url": "https://www.cbc.ca/news/politics/trump-tariff-deal-canada-progress-9.7445269?cmp=rss",
-      "published": "2026-12-02T20:01:13+00:00",
-      "score": 16.73,
-      "aggregated": false,
-      "title_zh": "消息人士：美加临时贸易协议可能在 G20 宣布，但尚未敲定"
-    },
-    {
-      "category": "半导体与 EE",
-      "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
-      "source": "NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
-      "published": "2026-12-01T18:00:22+00:00",
-      "score": 16.39,
-      "aggregated": false,
-      "title_zh": "NVIDIA 与 AWS 在 Amazon EC2 正式推出 Vera Rubin，推动智能体 AI 和物理 AI"
-    },
-    {
-      "category": "加拿大政策",
-      "title": "Conservatives say tax code is an 'impossible system,' push for major reform",
-      "source": "CBC",
-      "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
-      "published": "2026-12-02T17:55:16+00:00",
-      "score": 16.38,
-      "aggregated": false,
-      "title_zh": "加拿大保守党称税制难以运作，推动重大改革"
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQnItdVNFUi04MHBrc0xBVGt4ZGdrRVd6dUMwZmkyb2s0aE5wQ2lReHdjclBWSGFtaF9fQWR5ZE5GeXJtNkRXWFBXM2hTbmRycTFFWFVSc1l3djBxSy1ha1l4amlheFh2U2NjV1ZxSWFUdnhRbV8zZlNpdkxJUnBmYVhJZURhejJKZDNwM0FiMGxobXVEeE9CTnVKNW1GRDNScnpVVGszdnFxWEVidHM4TTFuZDJTMzc2SndOdFlTZ2JpTjhrSzRPd3pHcw?oc=5",
+      "published": "2026-12-02T12:00:00+00:00",
+      "score": 67.12,
+      "aggregated": true,
+      "title_zh": "亚伯茨福德正在建造更多的房屋, 但仍低于该省的住房目标。"
     },
     {
       "category": "加拿大移民",
@@ -442,9 +530,49 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/heres-what-ircc-checks-to-ensure-a-canadian-citizenship-by-descent-application-is-complete-1283014.html",
       "published": "2026-12-01T11:00:56+00:00",
-      "score": 16.23,
+      "score": 67.1,
       "aggregated": false,
       "title_zh": "IRCC 如何核查血统入籍申请是否完整"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Vistra, Diamondback form JV to build $2.3 billion Texas power project for AI data center",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPLXpMd1lrTEd4UVoyRUs5bmctWTYyMHktakoya29zSTFRSTVJa0ZPMlM4aGpKSUxBTVJoOFBLX1hIOTFROW9nbDd3a1I1UVJZRHY1RHNJTjR5ZHplell1Q3laVkJxb1dBSzFfbUJtLUh0VzBYcXJqMmJkandESDFrU2VrWVlJUnVWcml4MTVaV2tDVGVZR2Z3eFEzNDgzWHFOMW5mNm4wZFRzYmZvemVsLXRBYUVpcDU1T3Jva0U2ZnJSV0ZLNjBHQklNaw?oc=5",
+      "published": "2026-12-02T16:46:55+00:00",
+      "score": 66.92,
+      "aggregated": true,
+      "title_zh": "Vestra, Diamondback 格式JV, 用于为AI数据中心建设23亿德克萨斯电力项目"
+    },
+    {
+      "category": "美股",
+      "title": "Gold retreats toward $3,600 as yields rise, silver holds gains amid Wall Street rally - Kitco PM Report",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWdlOU5jR2ZfcjB4NHQyYjh2eHNqdXNDWVJaclRUZXlSQmE1V2REb1dqc21QbURiQ2pqZXhMXzhJQUFyeC1EUzZfY3A5UnFBZjh1MWZRMWZ0cTRCZGQtYXpzdE1rcFptUHRSNnYtMUxvNzBQUlBWY3ZaVzh6TW5WZ3VJc0FwN284Sm9XMkJWV3N4ZnlWUlkyOUdQN1BXdlJLWHlnenV1N3cxZmxVd3ZlVmJYTTZNLU9yMEtr?oc=5",
+      "published": "2026-12-01T22:46:58+00:00",
+      "score": 66.92,
+      "aggregated": true,
+      "title_zh": "黄金在华尔街集会(Kitco)中, 银在收益上占据收益, PM 报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Canadian Grain Commission Compliance and Enforcement Policy",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQUtvc09pOWlaMDNsWi1Mdl9STldMQi1wZUtHSFVvSHlnV2ZDVlVBc04wbktSM3A0UHUtSXZkZXJrU2I0SlAxUmRJUS1aYzhsZXdJU0lsMTdxYk5SUEc3YnJ6VFFWclpLRndUWXo1UlN6c2owNE1PNkU2Q3R5VUhDenVCdmlndTJxRDNxQU5JeGF1eDN5aG1SMDhqdkV5RHRjN19zZFNWa0hFZnpKQU4yOU01UlZ5WVRKOTBGWlFKaE8?oc=5",
+      "published": "2026-12-02T11:33:40+00:00",
+      "score": 66.91,
+      "aggregated": true,
+      "title_zh": "加拿大谷物委员会遵守和执法政策"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "EU countries, European Parliament strike deal to revise power grid rules",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNXzU4LXZzemR1MDFkdlROUDNFa1BEUWRCTC1QcUlyR3p0Vzd2d05ISFB6eGFvaUhINURJN0x0VmNtTzFCeXFfdTkyNXhXX3djSnNjQklUVllBUko0M1hOaVYzaVpLTkpremo0TXZLNmQ0TW1lM1ZrLXZxUFBxSGpzbDcyMnNPRWNPbUtPVTBHQmJ2UlZNaWNsNjFSOHpmaGRnS0I3Y2lkc0pBOGtHS0xnLTh0ZEtpdFZxTl9rZQ?oc=5",
+      "published": "2026-12-02T16:17:38+00:00",
+      "score": 66.86,
+      "aggregated": true,
+      "title_zh": "EU 欧洲议会罢工协议,修改电网规则"
     },
     {
       "category": "加拿大移民",
@@ -452,9 +580,89 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/new-brunswick-immigration-introduces-six-month-residency-requirement-for-francophone-graduates-1283071.html",
       "published": "2026-12-01T21:35:16+00:00",
-      "score": 15.99,
+      "score": 66.82,
       "aggregated": false,
       "title_zh": "新不伦瑞克省为法语毕业生新增六个月居住要求"
+    },
+    {
+      "category": "加拿大就业",
+      "title": "Cruelty won't solve N.L.'s housing and addictions issues, says researcher",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQ0xlU1A0QnFrekJWWGQ0TEFkUnV4ek1YVmdUNktTM25NaTdLbEpWQ2pGYm5VclEwVkR1RG9DemJRb2JjcS1UUjM4TF9Zc0V1NDlhZ3hoeEZ1Q3MwdnNmcTh0UWhBa2hMcXVZd3dGSmZSYURwUG5Xc21KX2pycTd5UkxtNEZIMGR1ZlBfU3FyQURyR2p5TDBsck56QQ?oc=5",
+      "published": "2026-12-02T09:30:00+00:00",
+      "score": 66.81,
+      "aggregated": true,
+      "title_zh": "研究者说,残酷无法解决N. L. 的住房问题和吸毒成瘾问题"
+    },
+    {
+      "category": "宏观金融",
+      "title": "Sterling holds near 20-month low ahead of BoE, Fed rate decisions this month",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWUtUdng4NnFqbWZVT09icWdyODBXbUhkVjJyWnVPVzNBVEpDOEg2dVJFbm0yMHBxN2dsaEVmaEtwcmNhckljYm0tTXhIcWZNVERSdDlDUHU4NFJQQ0tLcU9ROEJMZTZmTzB6V1BJcmw2eHJXVkRIVEc0aE9NeXNzeFdZc2RMRGdMUkxnYmU3LVdUeE9SclZGdXFkZU9KVmQwaXVERUh5S1pmVXRManB5Y3dqVmlNR3d0VENBMA?oc=5",
+      "published": "2026-12-02T10:35:47+00:00",
+      "score": 66.79,
+      "aggregated": true,
+      "title_zh": "斯特林本月的联邦利率决定 领先于BE,"
+    },
+    {
+      "category": "加拿大就业",
+      "title": "Sioux Lookout, Ont., eyes new seniors' housing project amid expected population boom",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOc1A4bUNUb2M0Ym14UGVuQkxzTHU0d3JIZk0yM29kUTJGZm5iOTNpNGRDZXVjQkw0cnJENEk0a190clRZUmhpTFl4TXB3azQtUWFPMEl1azhmbkJKX1lCRzc2OGQyemNZbFk1Q0JRSkRLZ3lTcnN0RXBkQ2NZRXA4N05GMWJlWU1wNnc?oc=5",
+      "published": "2026-12-02T09:00:00+00:00",
+      "score": 66.74,
+      "aggregated": true,
+      "title_zh": "苏苏望、翁特、眼新老者住房项目,"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Chile's ENAP, Spain's Ignis sign MOU on potential data center supply",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMk9uVVZOcUVROXcwcjBWUzBuWm1MMGkwTGFiYzZpMGtzM0xhRDRhNW9WZ24wakJRQTZ4bnBIQmY4akExRmZSazhKcl9zX3dXMXc0SVFGSHBkZmJnOFVsNXVEV29tN2Y1dHhyMkp2RHllb1dneEROSEQwMmVrbHhBNS1MNHhIczZhQURMcVU1cTViY0drZzJyeUxsN1B0MUhQVmZ4MEVfNDZJXzNVMi1GdzQwcVY?oc=5",
+      "published": "2026-12-02T13:44:36+00:00",
+      "score": 66.54,
+      "aggregated": true,
+      "title_zh": "智利 ENAP 西班牙的伊格尼斯标志 MOU 潜在数据中心供应"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "Jensen Huang has argued chip sales to China will help the US. Not everyone agrees",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeDFNTmIxNHRWc21NU0VHVHhLbnhaUWdFaWY1TVdWWEFlR284N2ZmSlBNM3hpd01ubjZjQUppUVhJVjl1YXNyMFpBWUV5cU5CajIyVC1SR29jSVE0YjRfZTNCS3AxOEJwNFlVUjdMTkMtSmtqeV9JeUhmN2FCOFd6dFZnRHc2VjZYaUlRbnVQRk9fRFBfSHpIZlJ5Q0RFWUNCOHc?oc=5",
+      "published": "2026-12-02T11:27:00+00:00",
+      "score": 66.25,
+      "aggregated": true,
+      "title_zh": "黄詹森说中国的芯片销售 有助于中国 US . 并非每个人都同意"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaGQxNHo5TnpSVERDa0sxNlduUnR0RUN0ZnNlaVN5dTBORi1ybzFQa2o5VHo5TDlUNzR2dnRrb2VnamdjcUFXS2pQVlA2Zkt1RXVpdjgtOVUxZzMwak1fQkt5bS1EdDhTLUZYQzVBVUpUeEtlNFlJN091NjdmSkdoTkY1QXhCQVVfT0xkUXF4QzhEbjdYdlJ3VHdYVTZZcWlpRWRJc3NkOGhWaW91RHdTdjJFY251NklH?oc=5",
+      "published": "2026-12-01T17:23:13+00:00",
+      "score": 66.24,
+      "aggregated": true,
+      "title_zh": "黄金“令人失望的一年”促使UBS将年终价格预测削减至4 250美元/美元"
+    },
+    {
+      "category": "宏观金融",
+      "title": "Bank of Japan faces pressure on messaging, rate-hike plans from hawkish Fed and strong dollar",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNWWFQMmNPWjNacU16TzdJMDZCcUtSV25NQW9IVXhkS0tkM0x5Tk9DZUFiY2FHYVdHN1RES2N1TWpRYWtNWUVWM1BiRWZaQnhDdnpXRVpWSU4ycm5iYnZkc29CQlZnc1BSNDRlTUVlaEN1NDRSakdrcUxTWWUydHdST25qbmtMazZ3THhMUUV0ejZYUE00SS1GMlVyY3NFRU51Q0RudXFIYk9GR3BFNmdVT0ZEenZnZmZRVmV2WlpsUQ?oc=5",
+      "published": "2026-12-02T05:45:00+00:00",
+      "score": 66.19,
+      "aggregated": true,
+      "title_zh": "日本银行面临来自美联储和强势美元的消息、利率计划的压力"
+    },
+    {
+      "category": "加拿大移民",
+      "title": "Fact check: Carney and Poilievre on immigration growth",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9DUGwxeW1qazFTamhyaUFuTS1iY05lUnEtd3FUakozRzZGengydFZCVXRMQlhjbHdxUi0wTXBULVg2Q1EzeEF2SUhhLU1LaWpGMGViVDliNUZzQQ?oc=5",
+      "published": "2026-12-01T21:32:32+00:00",
+      "score": 66.11,
+      "aggregated": true,
+      "title_zh": "事实调查:关于移民增长的Carney和Poilievre"
     },
     {
       "category": "加拿大移民",
@@ -462,42 +670,948 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/higher-canadian-immigration-fees-take-effect-1283032.html",
       "published": "2026-12-01T15:57:09+00:00",
-      "score": 15.05,
+      "score": 66.11,
       "aggregated": false,
       "title_zh": "加拿大上调移民申请费用，新收费正式生效"
     },
     {
-      "category": "加拿大政策",
-      "title": "Poilievre's Conservatives face an uphill battle in crucial Brantford byelection",
-      "source": "CBC",
-      "url": "https://www.cbc.ca/news/politics/poilievre-conservative-party-brantford-byelection-9.7443895?cmp=rss",
-      "published": "2026-12-02T09:00:00+00:00",
-      "score": 14.89,
-      "aggregated": false,
-      "title_zh": "Poilievre 领导的保守党在关键的 Brantford 补选中面临艰难挑战"
+      "category": "黄金与汇率",
+      "title": "Gold price hit with more selling pressure as rise in job openings support rate hikes",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNTVqMmsyeXFkRGVJSldtSGNPR0FiM3FPOXR6UHNEdFlCc21TYlI4R0lqR19XYjJxY3cybm4wV1hHZktYY3F4X3JJUnM4Z1cyRTFrM0luRGVhN21nUGtYYWNBTFRxekVEUl8yMVNKNTZQMXlfTGxPSVhfQ2lmUThmODU1VFptcXl4VFFmYnZtQmRQUjdnNDVlZzBhbUdsZDJfMUhoS1k4cW0zcjR3Z3ZUeDVCb0dIbktHTUxj?oc=5",
+      "published": "2026-12-01T15:07:09+00:00",
+      "score": 65.96,
+      "aggregated": true,
+      "title_zh": "黄金价格受到更多的销售压力,因为职位空缺增加,支持率上升"
+    },
+    {
+      "category": "卡尔加里房地产",
+      "title": "Calgary rents decline as homeowners face interest rate hikes, drastic property tax increases",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYXgxTFRjbU9YRlVFek1NWS1nbjZlVTNScmhETEJZWnE3Y2dlYnFLaHpoYk1FWUpWVnplLU9uMUJQVWhvYjJ2aGxnWlpGTUh3RWp3QW5UaDVOZ3o0UGVWb1R5WEpoS3hEVFF4V0txekNadEp1dGlDMm5ib2NmaDF1czRBbUs2QlZfY0VkQWJLdTRBWlM1RUpSTXdJOFJuaGxncmQxRlVIV2plTE94MG5CZnMxYnFqTTIyaXowN3ZCM1NXSGtwTnlWTkhaaw?oc=5",
+      "published": "2026-12-01T01:51:00+00:00",
+      "score": 65.9,
+      "aggregated": true,
+      "title_zh": "由于房主面临利率上涨、财产税大幅提高等后果,卡尔加里房租下降"
     },
     {
       "category": "加拿大政策",
-      "title": "The U.S. has a plan to fast-track big projects. Here's how it compares with Canada's",
+      "title": "Contracting Policy Notice 2026-5: Entry into Force of the Canada–Indonesia Comprehensive Economic Partnership Agreement",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPS1ZOOFNlNGFrZ0M1OG5jZG03VU9jNFBNSDRBQU9zd1AweXg4NVRlcHhCTWg2bFRVOGFYZTZIT2tGX29jS1ZfWnZSMEJlLVI5NFFURHZZSEh4aUxuVFRSSTRiUkVVZ0ZILS1yQThCdnBTM2l5cThNeThVZGVpNkFpWUNBVV83NUp6RDVYX2FUVQ?oc=5",
+      "published": "2026-12-02T03:18:04+00:00",
+      "score": 65.88,
+      "aggregated": true,
+      "title_zh": "2026-5号合同政策通知:加拿大-印度尼西亚经济伙伴关系协定生效"
+    },
+    {
+      "category": "加拿大移民",
+      "title": "2027 provincial and territorial allocations under the international student cap",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPUjVaTk1NTEh3ZnYyM1hnQW43eEFSbjVxeUNiZnRqY3hHdUdnWFdVb2Zmd3JTY2RZUHB4aUtjSUxRclViTXpsSlhXRFY5TFRBQ0R2dmJQSGZGYndhbF95eUViOG96WWZiUGota0YzcTk5b1RLM1Q3MHpUV0JpSF9nSEZReG5DcjZkdUFDckZhWG1CdkpxRVBRT3dnelB6Tl9nbDB0TDZpR3UxZXFzQ0JHenBzbkJCRktLLUUwMmtabi1LSjNyVDl2TnFKUkxPOGRNakhTSW5fYk0?oc=5",
+      "published": "2026-12-01T19:36:21+00:00",
+      "score": 65.87,
+      "aggregated": true,
+      "title_zh": "2027年国际学生上限下省和地区拨款"
+    },
+    {
+      "category": "加拿大法律",
+      "title": "Court tosses Manitoba's appeal of judge's decision on Churchill lodge permits",
       "source": "CBC",
-      "url": "https://www.cbc.ca/news/world/trump-congress-project-approvals-us-canada-9.7442463?cmp=rss",
-      "published": "2026-12-02T09:00:00+00:00",
-      "score": 14.83,
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMEJyLW9POWxIOG9hWkhzZ0REOUFyMGk4N1QyWTczaVdadVA0b0hTc3N2TTE5Z2NfNDVaanN6bHRWcDh6ZFNJYVdza3huOGU0YnZPR3RkWXc3TVJlUlozZXExOFB4cWNEczgwQ21GYVBkQm42ZW9NM3JiYmY4WExfT0p4U184M1dyODRjaG53?oc=5",
+      "published": "2026-12-01T20:11:00+00:00",
+      "score": 65.79,
+      "aggregated": true,
+      "title_zh": "将马尼托巴省对法官关于丘吉尔岛居住许可的决定的上诉"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMGJkMDlaYk9FOWlCLXBOc2p1dTNKUWJMdzIyaGduLUxkeUozVVRqZ1ZfN2ZxeDFlZXZ0a3hiVG9xWFlyb25wTjRWQmE0VGRkbW1MWXR0Y1FWc0d5bzA1dDdMOWtLZnFqZWJmWG0wQkxjTnd6eUphNVU3cUZITFM0MFdKd19tVnJDRlctblB6ZDhLd1NZbmhqVm83Tk1YcmdSalFJenA0bFR5WkNiRDM3SmdWeEc4ZVk?oc=5",
+      "published": "2026-12-01T13:36:35+00:00",
+      "score": 65.77,
+      "aggregated": true,
+      "title_zh": "黄金涨价,银集会 美元宽松, 领先美国主要工作数据 基特科 AM 报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告报告"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+      "source": "NVIDIA",
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+      "published": "2026-12-02T01:19:00+00:00",
+      "score": 65.68,
       "aggregated": false,
-      "title_zh": "美国计划加快大型项目审批，与加拿大的方案有何不同？"
+      "title_zh": "NVIDIA 的 Rev Lebaredian：美国制造业复兴将结合人力与机器"
+    },
+    {
+      "category": "宏观金融",
+      "title": "Inflation pressures see some call for 50 bps rate hike by Indian central bank",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWGlvRmZLQk9fZTFIYlpTU3hSOEFxZ1pleEpNVmhDRlZnckNQbDdQX0poU1J0RmE4WGtVTTRGR096Sk13S0kyUjk3cmtSMjNtbkVxOXhsaGxKSW9yT3ZRLS01dWdJYVpOM2JxVnFjcjIwc1EwdHF6NVk0a1F2eE5acUdWaUZKYXRWSFFwZWdQZmJMZ1I2LW9MTGgyR2FRWFVlXzdqUk9HTFVPY3Y1S2lMUDcyUGFNLXZXOXJWdFNn?oc=5",
+      "published": "2026-12-02T00:34:00+00:00",
+      "score": 65.54,
+      "aggregated": true,
+      "title_zh": "通货膨胀压力看到印度中央银行呼吁提高50个双峰利率"
+    },
+    {
+      "category": "美股",
+      "title": "Major brokerages expect S&P 500 index to extend gains in 2027",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOX1JSWWZZRjMzTlNkU2R4T3VYZ2o5YlRKT3dqdmVfX3daS2NJLUd5Y09oS2R0a3h3Q2FWbnRJMlh0WnlNaDA0d0dpMG9id042dXZFMnRpUTBTV3VCdDZJb1A3R2tjeDdYTzVrVWoxQnpjWHVISDZyQ1JBdTA1TkdFN1hELTVxN0FONnI2aWx1MnQ3VFRGUElMSDFEMXFvZVN1bWVObmNqSmFmdE0?oc=5",
+      "published": "2026-12-01T11:28:00+00:00",
+      "score": 65.5,
+      "aggregated": true,
+      "title_zh": "主要经纪公司预期S & P 500指数将扩大2027年的收益"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
+      "source": "NVIDIA",
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
+      "published": "2026-12-01T23:13:57+00:00",
+      "score": 65.42,
+      "aggregated": false,
+      "title_zh": "NVIDIA 的 Kari Briski：开放模型正在推动软件开发与构建方式的根本性转变"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "National dental care to cost $2B less over next 5 years than AG report projected: budget watchdog",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/politics/pbo-canadian-dental-care-plan-costing-9.7443314?cmp=rss",
+      "published": "2026-12-01T17:39:20+00:00",
+      "score": 65.38,
+      "aggregated": false,
+      "title_zh": "国家牙科护理费用比AG报告预测的2B在今后5年内减少2B美元:预算监督"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeG10Z2lrM0hYR25tU2dLMW1FaEhxSHljR2llellXMDJYc25MTDRLVWhSMmttdERqX3hHTlFGaTZ2VXA1b0Q5Z2FkSFVDTnVvSlp4VlZ2Vnc5dFFza1dSb1hZYzZFWjJsUUtPZFVvU3ZUQ1d3anh4RDhLMFl1akVZOHVpZ1ZMLVdsdzhvakxPeHdEZjNVSzNaWWpkel8wQ0lHTFc1NV9uRVlibUg1RVhoZnZ5SEFuRHJnUmtyaHc5N0EwSWVlWlU4TFdla3NZTHotOFNB?oc=5",
+      "published": "2026-12-02T04:19:00+00:00",
+      "score": 65.36,
+      "aggregated": true,
+      "title_zh": "EXCLUSIVE : 坦森,阿里巴巴, ByteDance 换 Nvidia 之后国内芯片预算 US 控制, 来源称"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "The risks of selling your gold in 'Wild West' market",
+      "source": "BBC Business",
+      "url": "https://www.bbc.co.uk/news/articles/ck792l83ee8eo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T06:24:57+00:00",
+      "score": 65.32,
+      "aggregated": false,
+      "title_zh": "在无序黄金市场出售黄金有哪些风险？"
+    },
+    {
+      "category": "半导体与 EE",
+      "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+      "source": "NVIDIA",
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
+      "published": "2026-12-01T22:23:50+00:00",
+      "score": 65.32,
+      "aggregated": false,
+      "title_zh": "NVIDIA 的 Justin Boitano：构建安全可靠的智能体技术基础"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Significant Nutrition North Canada Reforms Help Lower Food Costs and Strengthen Food Security in the North",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQTnpSbFF5ei13ak5OblEtLTMzRF9ISUhIeGNXUHl2SXE1d3VRY1ZJT09mMlJsWk03RzVGUnVYaDhkQnN5Ujd5bnFOUkgwLTJxNUtpSXRDalo4LVlpZ1VWdUN4SkZjSERVc1RWcjU2YzBGOU91Y3hrWnVoZFBKZ3FRRlQ5czZFcDdwLTVqVmR2ckFGQU9SSFBkMWVxSE5CSU9HZ2laalBIMGNaYnVJWWFNaHdFdnFCNFBFRWVvcjZka09yaUFTRll4c0pYYmZaVVVaRHZiUjloWU1XbnJJTW9XbHpTMW9YYjZIbHJ6OUVyVFF2ckF2QlJrVUtaQm02WTNGb1ZQaXJoU0xXaVhiXzJKR09TQ2kzZ3hGc1ZaYmln?oc=5",
+      "published": "2026-12-01T21:57:40+00:00",
+      "score": 65.21,
+      "aggregated": true,
+      "title_zh": "加拿大北部营养重大改革帮助降低粮食成本,加强北部粮食安全"
     },
     {
       "category": "加拿大就业",
-      "title": "Major League Baseball locks out players amid battle over salary cap proposal",
-      "source": "CBC Toronto",
-      "url": "https://www.cbc.ca/sports/baseball/mlb/mlb-players-lockout-9.7443819?cmp=rss",
-      "published": "2026-12-02T00:21:27+00:00",
-      "score": 14.39,
+      "title": "N.W.T. gov't appoints administrator to oversee Norman Wells Housing Authority",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ud2RiekRjOEQxeXFGN2RzOTMzQUdOT0pGR19kWElOd25VYWJGWnk1R0JhOXR0RDB0SVJxd241Qm9JaHc0RU1QUFcyZlNGaUhl?oc=5",
+      "published": "2026-12-01T19:46:10+00:00",
+      "score": 65.09,
+      "aggregated": true,
+      "title_zh": "NW.T.政府没有任命行政长官监督Norman Wells住房管理局"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Toronto will need to add 100-plus more staff for its plan to take over litter bins: report",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQ2wtdHFZdThUMUNEbFhiRmlFaU5LX3RVME9ZUjRZTno2ek9IN3RtLWM0TDFSZXE3LTR6VktCRTh6cmlWejk3a1kwaXl1MUgtNV9hc1M4V2V4ZFNFZlpHQnRIVG5vWm5SN0thbThDUTBKWVFtNl9ZdldYZ0hTcXFfOXBR?oc=5",
+      "published": "2026-12-01T18:26:07+00:00",
+      "score": 64.77,
+      "aggregated": true,
+      "title_zh": "多伦多需要增加100多名工作人员,以完成接管垃圾箱的计划:报告"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "EXCLUSIVE: Indian lenders seek RBI relief as gold price slump strains borrowers, sources say",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbHdVQ19PREV2WUUyNlR2TTBfM3hWbXhMTTNoSXRyMUJZNkJJMUdqd0Q5OHpiV1dGQ2xSWFVpVWpMaExpajFxZ3c3eGV4aHU4ZlBNYVdwMGJzNG1reE1oSnhoXy1OX0hvRmU2NTRCcTVxUW9pb3l3UDczeEZQUjhlVTY0dFhjUmZVVlVMVFVOVHBVLXg1ZW9pdWNCcXpfMHdxYkpnN3RKTmI2ZGRqRFNRbEtUSDcxN1BFVVdsS2FtUFpTWjQ?oc=5",
+      "published": "2026-12-03T06:34:00+00:00",
+      "score": 64.64,
+      "aggregated": true,
+      "title_zh": "EXCLUSIVE :印度放款人寻求 RBI 来源称,金价暴跌使借款人感到可以减轻金价暴跌的压力,"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Ontario Liberals call for partisan ad ban as auditor general releases report",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQXzIzNTYxeVZLQm1fT3ZtR2t3OExabFNnWURaRDRGR19nc3NpLWpwU2FTcWRBYkppeThuWmtSMTlWbnkwODU1VENDTG5POGVuOFNOUjhnalRTMl9FdzVOcjJ2Nm1MaTNmYTB3NHVYSnhvSHF2RTNmNmJoZUF4MUZaTkMyMDlxV0lnRHc?oc=5",
+      "published": "2026-12-01T17:13:50+00:00",
+      "score": 64.62,
+      "aggregated": true,
+      "title_zh": "安大略自由党呼吁作为审计员一般发布报告,禁止党派性诉讼"
+    },
+    {
+      "category": "温哥华房地产",
+      "title": "Vancouver-area home sales down 5.7% in November as borrowing costs rise: board",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQa1FmWnNlc3ljWjUxU0pvUGh4SzlGTTZ0MWpTeEtBVVlUb3ZCa3BXN2x6RHBVUjhkRC1WcFVYZXlNRTU4M09wZ0IzQ0hfLUg4Q1lLNmphUmwzazM4VmNzWXBxWTBhbnYyYll5M2xJR0ZuLTdvUWwwNnhHaGVjMl9TMVZVcGdvenpoUFVwV3VWNmVwVHBGajl6VWlqYjZvcjFxU1lFQ3FTQ0d4dVk0dTZEWXpmQ0JXQU1sOVA2MnNCemdlQjMtbGQ5RjhVSXg2Z2N5TXYybkp3dw?oc=5",
+      "published": "2026-12-02T16:32:41+00:00",
+      "score": 64.49,
+      "aggregated": true,
+      "title_zh": "11月温哥华地区家庭住房销售额因借贷成本上升而下降5.7%:"
+    },
+    {
+      "category": "科学研究",
+      "title": "Climate change makes a potentially record-breaking El Niño about six times as likely, study finds",
+      "source": "Phys.org",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZOFNXVDUxMGtlRWxIZllpYU84OGhkUnhqTFA3U0M2T1U4MnhpaWNBemdzd1ZxOF9VNHd5cVZYNDZ2Vmp0UXRrNHoydmpXX3Q0anhnaWZHbWdsR25HNk1tNTJnSE5uM0xodTNNejBn?oc=5",
+      "published": "2026-12-01T21:50:01+00:00",
+      "score": 64.4,
+      "aggregated": true,
+      "title_zh": "研究发现,气候变化有可能使创历史新纪录的厄尔尼诺现象的概率达到研究发现的可能性的六倍左右。"
+    },
+    {
+      "category": "机器人",
+      "title": "Watch: Moment drone strike hits near Kyiv Opera House",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cj752xn29g41o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T05:11:47+00:00",
+      "score": 64.37,
       "aggregated": false,
-      "title_zh": "MLB 因工资帽提案争议实施球员停摆"
+      "title_zh": "视频：无人机袭击发生在基辅歌剧院附近"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Precious Metals Prices Canada | Gold, Silver, Platinum, Palladium, Rhodium in CAD",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqalFQMEJZcTRGQUUtck45dzl5MEtzYmFhZURNVVU1NnFwcXZuNG9MQnhoenNBc28yV2RHU18wM3BuT3RpRnJPQ0FKbkNzMmlLbWxUUmduQjdPUFpGSkt3?oc=5",
+      "published": "2026-12-03T04:13:00+00:00",
+      "score": 64.35,
+      "aggregated": true,
+      "title_zh": "加拿大金、银、白金、、、、(CAD)"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Minister Sidhu announces entry into force of Canada-Indonesia Comprehensive Economic Partnership Agreement, creating new opportunities for Canadian businesses",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQQ3N3WTlUU1M2TzA2VFZaTVhyVDRvdmtKaEE1M2V1ZzBYSFV3TFZKUWZCRERkZHFIOVJ0TmNLdW8zeGcyNEktc0RMX3FBSS13cUR3bTk0UTE0MF9McnpNYzltOXZuc0lWMUl4TUdPc2NnZl9BeUU1ZkFjX3FPeDR2b3dpd2NQYzlXYlFRNVFVZW1ETEQ5LS1ETU0xdnJyUEZnTWdKWklfV3N3aUtIQkVSakVtNG5sWWFXM0NVdzJCbVZZdzFnVkp1N09QWWp4Z0ViXzlJQ2NLWDBXU1dPTDRIc3lfOFpTLUk1R1Z3NHFHVTJ0bGlSZUNsZmphZlV6bkE2T1ZoMUZkQm9fWTRHd0NSY1JQZndSSTlEcmY0anNBVHB3U09ESW5EUkp0MzcxUQ?oc=5",
+      "published": "2026-12-01T14:47:39+00:00",
+      "score": 64.32,
+      "aggregated": true,
+      "title_zh": "西德胡部长宣布《加拿大-印度尼西亚经济伙伴关系全面协定》生效,为加拿大企业创造新的机会"
+    },
+    {
+      "category": "国际动态",
+      "title": "North Korea's Kim tours Tianjin, takes cruise before ending China state visit",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZVpnYjFXelF4WHF1UkNMTTVsaEFwVnM4dExkZkVFVE14Tm1kWHZYYV9oczRLQ2hLX3N5a05NbU52OFl0OERLd25qWlJDcnRhcDZWVlFuOFZQbEROSmdkYUtMbEZBNHRDaWlVZi0xZU9HNUFjZHBGa1VOV3gyMjVZMlgtNGRlNzByT3haNUdlOXdNZGlHeDlscHdJZGQwUU8zaWREMGRDMkI?oc=5",
+      "published": "2026-12-02T21:24:00+00:00",
+      "score": 64.29,
+      "aggregated": true,
+      "title_zh": "北韩金朝天津的金朝天津 登上游轮,中国国访结束"
+    },
+    {
+      "category": "加拿大法律",
+      "title": "Fort Hood attacker to appeal firing squad execution to US Supreme Court",
+      "source": "BBC US & Canada",
+      "url": "https://www.bbc.co.uk/news/articles/cm3rg7gpewl7o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T04:03:34+00:00",
+      "score": 64.23,
+      "aggregated": false,
+      "title_zh": "攻击要向Babdah 要求行刑队执行 US 最高法院 最高法院 最高法院 最高法院"
+    },
+    {
+      "category": "国际贸易",
+      "title": "Windsor's playground upgrades will cost $1.5M more — the Canada-U.S. trade war is behind it",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5tMUxvVExFb0lud2VpMmZPTkhIVWhCa2tBUlJkcl9xYk9tY18zQkxBRE5aU3pkbG0yaFlHeFJwQkExVFhvRkU5SmVWbl9ZTGR0?oc=5",
+      "published": "2026-12-03T09:04:13+00:00",
+      "score": 64.15,
+      "aggregated": true,
+      "title_zh": "温莎操场的升级换代将花费1.5亿多美元,"
+    },
+    {
+      "category": "医学与健康",
+      "title": "A modified Delphi consensus on pelvic sarcoma treatment : a report from the Birmingham Orthopaedic Oncology Meeting (BOOM)",
+      "source": "National Institutes of Health (NIH) | (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DX1hIUDJDal9IN1JQdmJzU2w2VXZaaHJMRXYwRV93ZTN2V0hPXzlnVHQxY2FiLXdOQ3RUSjBLbmFPNkJPb09PTmsyUDNaSmhONU5v?oc=5",
+      "published": "2026-12-02T03:40:02+00:00",
+      "score": 64.13,
+      "aggregated": true,
+      "title_zh": "修改过关于骨盆沙眼治疗的德尔斐共识:伯明翰矫形肿瘤会议的报告(Birmingham Orthopaedic Oculogic会议)(A/CONF.198/9,第1段)。 BOOM )"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Arms export hack may have been aimed at mapping Canada's defence industry: experts",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/politics/hack-arms-exports-canada-russia-ukraine-9.7445468?cmp=rss",
+      "published": "2026-12-03T09:00:00+00:00",
+      "score": 64.04,
+      "aggregated": false,
+      "title_zh": "专家：加拿大武器出口系统遭黑客攻击，目的或是摸清国防产业布局"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Polytechnique survivor in Carney's caucus not 'completely satisfied' with gun control progress",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/politics/nathalie-provost-gun-control-buyback-9.7445811?cmp=rss",
+      "published": "2026-12-03T09:00:00+00:00",
+      "score": 64.04,
+      "aggregated": false,
+      "title_zh": "卡尼党团中的蒙特利尔理工学院枪击案幸存者对枪支管控进展并不完全满意"
+    },
+    {
+      "category": "宏观金融",
+      "title": "'I'm on a low income - this economy's like a bin fire'",
+      "source": "BBC Business",
+      "url": "https://www.bbc.co.uk/news/articles/cqx2elgnjyr0o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T06:39:10+00:00",
+      "score": 63.75,
+      "aggregated": false,
+      "title_zh": "“我的收入很低，这经济简直一团糟”"
+    },
+    {
+      "category": "加拿大法律",
+      "title": "US Supreme Court divided over bans on assault-style rifles used in many mass shootings",
+      "source": "BBC US & Canada",
+      "url": "https://www.bbc.co.uk/news/articles/c3174x15x75wo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-02T23:01:50+00:00",
+      "score": 63.6,
+      "aggregated": false,
+      "title_zh": "US 最高法院对许多大规模枪击中使用的突击式步枪的禁令有分歧"
+    },
+    {
+      "category": "机器人",
+      "title": "SafeWorld collaborates with NVIDIA to further safety testing for robotics",
+      "source": "The Robot Report",
+      "url": "https://www.therobotreport.com/safeworld-collaborates-with-nvidia-to-further-safety-testing-for-robotics/",
+      "published": "2026-12-02T22:37:42+00:00",
+      "score": 63.55,
+      "aggregated": false,
+      "title_zh": "SafeWorld 与下列机构合作: NVIDIA 进一步进行机器人安全测试"
+    },
+    {
+      "category": "国际动态",
+      "title": "UN tells BBC it's ending support for third country migrants deported from US to Cameroon",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fVkFIVWRpTjFKYmhibXFTTnJIZjllVEtGRGdQZW5CTFJVNkVKLVBzbDB2TXRTNTUybVU5d3hqMHJWbXYwTlY2eFhKdlJ1VG1lMnctYzNWUVRmM2M?oc=5",
+      "published": "2026-12-02T15:18:20+00:00",
+      "score": 63.53,
+      "aggregated": true,
+      "title_zh": "UN 线报 BBC 结束了对被驱逐出境的第三国移民的支持 US 喀麦隆"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Gold slides as market liquidity evaporates, but U.S. and China currency debasement will supercharge it – Sprott’s Paul Wong",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNaFRkMWZrTTNEUzlQTjNNUTVYcE5Mbjh4YkwtUk9CclczaFRTeWhELU1YdlhKMC01aFpBalhnQVQ3RTcyYkkzWVdNd3lJWnN5X01wcC1VRFdZbWp2LWJTVWNJMGtKcGtjWkQ4bjQ4a3Nqb1RuTGluZG5NNDI4MHJnNEF3YXVMWEpubUlJdWtaNnNwVHNSbzBLWVdTTTVwM1ljV0I5M0I2MU9OQnFFS0FTME5HMFJValV5Q0E?oc=5",
+      "published": "2026-12-02T20:52:19+00:00",
+      "score": 63.43,
+      "aggregated": true,
+      "title_zh": "黄金作为市场流动性蒸发的市场流动性滑动,但美国和中国货币贬值将增加其超额资产 — — 斯波特的保罗·黄"
+    },
+    {
+      "category": "加拿大法律",
+      "title": "US Senate passes bill to compel release of more Epstein documents",
+      "source": "BBC US & Canada",
+      "url": "https://www.bbc.co.uk/news/articles/cm0evdypv4yno?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-02T21:31:29+00:00",
+      "score": 63.41,
+      "aggregated": false,
+      "title_zh": "US 参议院通过法案,强制发布更多的Epstein文件"
+    },
+    {
+      "category": "科学研究",
+      "title": "Past research missed a major blind spot in the teen social media panic",
+      "source": "Phys.org",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4xZElkZV9kYl9rYTFnbGNHV0pkeTNzV0Z2V1NDOW5HUms3Mm9USUhQeS1rRkJmVk94aGJZNFhkR3llbzVzWi1ibHZyemFoOFBiUHQyVzA3WkNCTUxEZTNQSmZKTnNfY0d2Um5YRzRRal9HUQ?oc=5",
+      "published": "2026-12-01T12:30:01+00:00",
+      "score": 63.23,
+      "aggregated": true,
+      "title_zh": "以往的研究错过了青少年社交媒体恐慌中 一大盲点"
+    },
+    {
+      "category": "加拿大法律",
+      "title": "Supreme Court of Canada | R. v. Giroux",
+      "source": "Cour suprême du Canada",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5LRXRrQXBMeWpjRklPYnBFR1VqSEg2YnlTcWtnY0R3TVBZVlVhQjJnU20xV2dOSmp3ejNKY041RmYtQlFjMXYzekNOQmUxcVV5YUdYREt0TmkzRndlQUp0M1dvVlVIa1FP?oc=5",
+      "published": "2026-12-03T00:28:01+00:00",
+      "score": 63.08,
+      "aggregated": true,
+      "title_zh": "加拿大最高法院 R诉Geroux"
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ0lnbTlUODJyLXV6c1FQcHdpTjRjeHRWSUFVbXZsOUEtMFhzSmpSUDRvYzU5SllLR3NrR0RCN1lCdUpuZi1NV0l0RW0zS1gtcmhMMVY2T1pPdHNCTkFWQlM3V0pqMUdxc0tra3pURjZuZFM4N25kRERyYmdEdVczM1QtTURnd180dGlNZ2tDX2VmcEpnNnRnTHRrQzQyYnFKU0UzYUpEdEtBVjdhcHRfSm5SQ0dBTjNj?oc=5",
+      "published": "2026-12-02T17:59:28+00:00",
+      "score": 63.07,
+      "aggregated": true,
+      "title_zh": "黄金风险跌入低价3000美元,"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "2. Standards Council of Canada Statement",
+      "source": "Accessibility Standards Canada",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE00TFZIWG4yNGE4VFo2MUh1ZHh4YVhkcHp1c0NWbjBnNG9BeWRmd2luX2NkcEhmT1NSNDhqZG81a1Eyay14QktkWGNPV3FhVFNxXy1IRVZ4R3FPb29nNXdTWlNwQmFfWU1JV2ZlNmJNMDdHQWs?oc=5",
+      "published": "2026-12-03T05:21:50+00:00",
+      "score": 62.89,
+      "aggregated": true,
+      "title_zh": "2. 加拿大标准理事会的声明"
+    },
+    {
+      "category": "科学研究",
+      "title": "Exploring the “quality of life” factor in drug development",
+      "source": "MIT News",
+      "url": "https://news.mit.edu/2026/thea-appelbaum-licht-quality-life-drug-development-1203",
+      "published": "2026-12-03T05:00:00+00:00",
+      "score": 62.74,
+      "aggregated": false,
+      "title_zh": "探讨药物开发中的“生活质量”因素"
+    },
+    {
+      "category": "科学研究",
+      "title": "What 580,000 ChatGPT messages reveal about how scientists use AI",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1NMUVONTgzUE9nNTNZYzNzQmhac0NOTkRjcDE3NFkyTThfWHRCYkVVZTRIVEVKZTBiSFZQdTEtY21FVGZfaktFVWx6LUJTNUxTSU5wZm1ybks0RUFWbHJN?oc=5",
+      "published": "2026-12-03T09:45:19+00:00",
+      "score": 62.64,
+      "aggregated": true,
+      "title_zh": "什么580,000 ChatGPT 科学家如何使用 AI"
+    },
+    {
+      "category": "多伦多房地产",
+      "title": "Request for a Minister’s Zoning Order for affordable housing and mixed-use development in the City of Toronto",
+      "source": "ontario.ca",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wN2hQRUoxNHNnbHZfT1JwVGo2aUEtLW01Z3FlTFdtVm9EaWY2N1lURDItLVJ6MnY2VDVKR1JfTlg5WEM5U0FHdG84M0QtTXc?oc=5",
+      "published": "2026-12-01T17:47:54+00:00",
+      "score": 62.44,
+      "aggregated": true,
+      "title_zh": "请求多伦多市部长发布可负担得起的住房和混合用途开发区划令"
+    },
+    {
+      "category": "科学研究",
+      "title": "Research articles",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZDBwT09xaXhDQ3JBaTJiUVpxZ0NNcXB3Y051STNLX3Q0MURjT3dXUC11UDc2TEdlQnNrUW9JSjZIN1FMTlhPWlJCbWFwQ05JVWZBUjVJcm1LeGNWZXFoN01oR0t6SGpWM04zaEUxQmY2TG9xUlBNenY5U29QdGRROEpJTWlfN2pXVkZSeGZ5aVNvZndFOUxiUXhidDJZRF9SeFpRQ3ZB?oc=5",
+      "published": "2026-12-03T07:39:08+00:00",
+      "score": 62.38,
+      "aggregated": true,
+      "title_zh": "研究文章"
+    },
+    {
+      "category": "科学研究",
+      "title": "Cholesterol, high-density lipoprotein, and glucose index is associated with the prevalence of cardiovascular disease: a cross-sectional study",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DQnQxWjhnV1hDaERIVlk5MkJXX05tSDJqbWhWdUlQaE0xRmkxaXdRcVN6WmN6QXZ1eW1FTGc3MFc4a3JaWlV2dnBZMG9PbmNGcFIzSG9YdkxiS21IeXgw?oc=5",
+      "published": "2026-12-03T07:07:25+00:00",
+      "score": 62.31,
+      "aggregated": true,
+      "title_zh": "胆酯醇、高密度脂蛋白因和葡萄糖指数与心血管疾病流行有关:一项跨部门研究"
+    },
+    {
+      "category": "科学研究",
+      "title": "HIV/AIDS knowledge and attitudes among university students in non-health-related disciplines: a cross-sectional study",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PMlA2ZjM4dVR4QldSVVBIRXF6V1BSdV8wVlczZ3p2M24wcjVyNzUzT3hObnRPN0Z1TmhHMDBaNm94V0UxLUV6cUtxZURmVnh4ZkxURGozNEpCMzZqS3M4?oc=5",
+      "published": "2026-12-03T07:07:24+00:00",
+      "score": 62.31,
+      "aggregated": true,
+      "title_zh": "HIV/AIDS 大学生在非卫生学科方面的知识和态度:跨部门研究"
+    },
+    {
+      "category": "多伦多房地产",
+      "title": "YWCA Toronto to tighten venue rental rules after event tied to alleged terror group",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUXJHLUZvNk02bnBBbXYyYi1uYWV4Znl2VkpFbkZza0lXYnRIbWp6LTZfeEk1MWJGMDdrRHlwMEV4Nk80cWZvUGpVU0lkUzZieHdscmE4cE1wMFoyVDBVbUhGalc4SjZUTFo1dkdhRW5DS21uOXZCSTZ3Y3pxWVBHbTRnSjhHZjRGbDNLcF9rU0k4NHAwVHBaRC1ZMVRUSDlPa3RxaTZqckdSOFZacVRLY2wtbzdLQS1nYWxabDUzQ0ZoSmlUeXhBcA?oc=5",
+      "published": "2026-12-01T14:37:35+00:00",
+      "score": 62.05,
+      "aggregated": true,
+      "title_zh": "YWCA 与据称的恐怖集团有关的事件之后,多伦多会紧紧地拉租地点规则"
+    },
+    {
+      "category": "科学研究",
+      "title": "Research Technician I/II - Immortalized Cell Line Culture (ICLC)",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd2NfUEY1QVlwbGI2dUVubjFiaHNuek95c0EwcVpYeUZZRGwtcnlQdzVQMmRvaU5mZzUzazM0allDQVR2dzRLZEY3UDhHb25zOC16SEE3SlY4MzRpOEJnbkpXVlRCS3JKLTBfR2RhbmJiaTNsVF91R0I4bVRqU0M5Ylc1UWZLaEc0VFo4d2Qzb1JXZ3pPR2VXcDBhdnRhTndwRFdQZnY0dGdWOGsyOWxLZTdR?oc=5",
+      "published": "2026-12-03T02:04:43+00:00",
+      "score": 61.68,
+      "aggregated": true,
+      "title_zh": "研究技术员一/ II - 细胞线文化(不朽) ICLC )"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Minister Sidhu to advance trade and investment opportunities during visits to India and United Arab Emirates",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQM2JkX3FMdUVmVWo4UUFXd2N4ZGFNcUNjaGdNOTZMeXVrT2tfaFp0T1RhX1BwNWV6YXR2LUVVNjZWWHRiWU55amEwbzY4WkNHdlBJa2NGUTFpVXVzb1NqTXBXUk10U216d21VdFYxN2RIM0NaNHZRLWZLeUJfUjJUZUJnVTJ1Rm1MeGtvRWhzUF81Z3hZSXlYQWpEczN5NjdvUnZFbUhJY2plWTRJUFZFTWduQ08xUFIyZ3F1M2V3UlVRWGZ1SnBBYUJFekFFQWZDS1RaVzF0T3ZsajJnZ3VkOENjaXN0Y016Z2tLbnZVelRNQ0g4MWZWWktB?oc=5",
+      "published": "2026-12-02T19:20:29+00:00",
+      "score": 61.64,
+      "aggregated": true,
+      "title_zh": "Sidhu部长在访问印度和阿拉伯联合酋长国期间推动贸易和投资机会"
+    },
+    {
+      "category": "科学研究",
+      "title": "A study on the characteristics of upcycling fashion design in Christopher Raeburn’s collection",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE42RTMzbDFPVGZhdEt3VXJPV1N0bDFhbHhuT1NjSVlwenE2SDhYN1pkLUotelhsUmMtZE1MZ1RBTUQ0ZEFuNUVQbTZDOXpadnJBdkwtSUVYY3ZocXllTGhV?oc=5",
+      "published": "2026-12-03T01:30:08+00:00",
+      "score": 61.61,
+      "aggregated": true,
+      "title_zh": "克里斯托弗·雷伯恩收藏的关于骑自行车时装设计特点的研究"
+    },
+    {
+      "category": "加拿大政策",
+      "title": "Cree Nation Government and Canada advance Indigenous-led protection in the Eeyou Marine Region",
+      "source": "Canada.ca",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNYlpFcFo2Zks2TDR5cG1rRy1NM3N5U3IyMjhjTWlBR01WMFREVDdOZy05ZWtfOWM2cTZHM1J6VTduZFlZRFhoNlpBUHZ2TFl1ZW9zaXR4LW92ako1b3VTX1Y2UDFNWl9oTjZtaGxRanpqVi00VUVmb252WTRMV21DcUpJZnE5UG9kYnpCMTRkMGdIWlRGY1ZYbW9udUkzRkZlRkNKek1UNVBtcjM0Z3RLSnozTHpaNHFRTjA5bFlOR2RFaFNNOUZwVlZ2dFpMTWs1MEtFWHFZdVg1d0R4WHA4TGljN3c?oc=5",
+      "published": "2026-12-02T18:00:29+00:00",
+      "score": 61.47,
+      "aggregated": true,
+      "title_zh": "克里族政府和加拿大在埃尤海区推进土著主导的保护"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Clinical and radiographic outcomes and associated factors of iRoot BP plus apical barrier treatment in permanent teeth with open apices and periapical lesions: a retrospective study",
+      "source": "National Institutes of Health (NIH) | (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNM1dfRkNvQ05wQVNfTm9FNGNzUFZIV1c1SWFaemhGWC1EZjlTeU1ENm5DcmlNMXVlUks4OWR0M3VlTGQzS2JEbnoyeDdrSVFPcmVlU3Y1LWRYc0pVUTlSTDV0TjVuVFBDZlNHNVh5VjgzWUZEcVJncFQxZEdURjlyZDJBSDhyOE5MOEhOWnVIWElMRXloNVRVaGZqdEtmWHhyU0JaMXpGU2Q0b2lnTlA5dUUyOEJUUkpLVXdfcTlCTUQtWkdUWGVrVHVJZjQ0eDVXRmlGVVBFNjc0TFNvT21nVW52Snl5alBvdkdBeDFCNG1JQ3NqOEJDaUVpNnZ3MWRIaDhyUEhrMWVjcnFXZHNabmNwdE5xREdvRXhXcjlKOFF5NV9wVGdGa2JLVzZFZ2lPRER3?oc=5",
+      "published": "2026-12-03T07:49:30+00:00",
+      "score": 61.4,
+      "aggregated": true,
+      "title_zh": "临床和放射结果及iRoot BP+在长牙中以露天和近视损伤永久牙中进行粉状屏障处理的相关因素:回顾性研究"
+    },
+    {
+      "category": "加拿大医疗",
+      "title": "Saskatchewan bill would allow psychiatric nurses, optometrists to do minor surgeries",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMTM5T1lOZndxa0hsNVEzaEp1LWotemprTXBaRDRGaFlxNU90UEFIaElybnNrVWptY2VmbUJRTGxVbkxJdXAwOG1CaGM4YVBwck1sTXAyUEFxaW1peHM3QWxDQ2FFelNJb0RveFY3ejR6VnM1elcwR3hJbDBFNmpRNzdLd2pmZTFwUXY1Z1V3NGNVeUdWVmtkOGxCb08wWWJLUTdWS2I3bVF0M1NDOFp4MEpZTnFJLTQ3cjZtRDFMRQ?oc=5",
+      "published": "2026-12-02T21:20:14+00:00",
+      "score": 61.09,
+      "aggregated": true,
+      "title_zh": "萨斯喀彻温省法案允许精神病护士、验光师进行小手术"
+    },
+    {
+      "category": "加拿大医疗",
+      "title": "Canadian first: Children’s Hospital adds three facility dogs to care team",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOb0tUWDZqcTJxX051UnRBT3JvVTFlZzlWa2NLQ1lsbmFVcXpnQ0NqazVMVHV2Q2Z6bG5oUXE1aVY0T2FiMzZRVkZ0Ul9pR3ZFUTFvaUpKTjB6NGY5MHJpcVVRd1VqaVlMUlRaZzBOa0lFSlpwYmM4S0QyT2NmNy1hcXpRVGxlNGFiWWRKRk9ZbXRNSWE3QUM2WGFjLWZNdk1TLUJtalZrTHd2ekRMNlFJ?oc=5",
+      "published": "2026-12-02T19:37:24+00:00",
+      "score": 60.87,
+      "aggregated": true,
+      "title_zh": "加拿大第一:儿童医院为护理队增加3只设施犬"
+    },
+    {
+      "category": "国际动态",
+      "title": "Record-breaking El Niño pushes global temperatures to new heights",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T09:49:12+00:00",
+      "score": 60.8,
+      "aggregated": false,
+      "title_zh": "创纪录的厄尔尼诺现象推升全球气温至新高"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Treatment outcomes and associated factors among patients with rifampicin-resistant tuberculosis in Guangxi, 2020-2023",
+      "source": "National Institutes of Health (NIH) | (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxQVUhNZlcyMjJtOGRwREcyc2ZnaFhKR2cxZkNXblVkYlpCYUczZnFuTTZnQ0RmcmFvTi1lbWlCMkxmNVlBRDBiRzJ5S1VzelV3MWxlczlCQTAyVEFHVVZtVVZOMlhfYzZkdkdjWlR5VzVXRS1pdzM1OGJFbFYtOVhKSjgtNk5PVFRPdUhJYTJoZFZzR2JranFHX0F5YjNTaVRNOWkwdkFXX1VIbllGSWE4bUJnZmVHT2ZRVTZUZ29VWmNtUDJzNVpCczRaQ0ZkWTc5aGlTYUN3MkJyckJUb0FzUExoNDFSQnliaERtUHdpMkVrYS1QNzV2WXV3NmpYNTRzQkp0Nm83OWgxeFlmcGs4RzFSU1hTQWdkcHl5MmdOcEViVlRrZm9vRGxXNHE1SkViSk1N?oc=5",
+      "published": "2026-12-02T23:56:41+00:00",
+      "score": 60.41,
+      "aggregated": true,
+      "title_zh": "广西抗风脂耐立素结核病患者的治疗结果和相关因素,2020-2023年"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Advanced Specialist Pharmacist - Home Treatment Team (HTT)",
+      "source": "The BMJ",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZVRPS0V5TkxHT3FGTVlfb2VDaV9YcFNpR0h6RG11aGtzVzlDeU5Way1scXhRejVTUHRpUENnWjBDTWZkRUtrbFc2WmdQZGpTU195SFNyTmNXanhoTC1kSHBCcUVuR2dYTlpxUW54RkMxdnVtSjJOREhPXzBUR2xJNHJPRmI4WV9laDZGVXRuZnNyZUFFQzFXN1JJdS1faWRzVmVpbkpIXzhTU2hqUEg1ZEctY190REh0OVJTS1hSMmhpSjVrdUZhaHln?oc=5",
+      "published": "2026-12-03T03:50:35+00:00",
+      "score": 59.5,
+      "aggregated": true,
+      "title_zh": "高级专家药剂师-家庭治疗小组(PA) HTT )"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI Extension",
+      "source": "The BMJ",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBVRnBja241NDRTOUN3VUpJTk1taU05ZzBlbzV5el82NnlPZ2RkUzJ0OFlvZnM2OFVJeHhLYjdDcVZIYUJTMEZOV1BVaHY0VEdHY2piWUd2S09BUjJ4cGhSTTc5Y24?oc=5",
+      "published": "2026-12-03T02:31:53+00:00",
+      "score": 59.33,
+      "aggregated": true,
+      "title_zh": "人工智能干预临床试验报告报告报告准则: CONSORT-AI 延长"
+    },
+    {
+      "category": "美国新闻",
+      "title": "Heavyweight great Louis given posthumous pardon by Trump",
+      "source": "BBC US & Canada",
+      "url": "https://www.bbc.co.uk/sport/boxing/articles/c90k6ejllyeko?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T07:57:17+00:00",
+      "score": 59.11,
+      "aggregated": false,
+      "title_zh": "路易斯在特朗普赦免后 赦免了路易"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Effect of long term exercise on arrhythmia burden in patients with non-permanent atrial fibrillation (NEXAF): randomised controlled trial",
+      "source": "The BMJ",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9PeURkZU9kX2phUFg0MUl0dWZlTFZfS18xTjA4Y3hWUnU5bFpscy02S0Zra3B4bjhKaWk4QndDcmdmX09vQzNkLUNELXFDUlN4U0RoRW4xZk1JUzQ?oc=5",
+      "published": "2026-12-03T00:07:29+00:00",
+      "score": 59.03,
+      "aggregated": true,
+      "title_zh": "长期工作对非永久性的外审纤维纤维化患者的心律失常负担的影响(第11条) NEXAF :随机控制试验"
+    },
+    {
+      "category": "加拿大教育",
+      "title": "Quebec government plans to tackle violence and civic responsibility in schools",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQN3loQUNSV0NvME41cm1naHRxVW9RcjJCSnlIVVdER2FLVHFKcHJMZlVNRGtzNzF3X3ZqOE1jbG9KR2lmRENHMlRiTHJRMk9LeUNDSUdCRHdUN1NZWTBlYk91RFFfOGRJM0tVZkpJVGlUZGhUMk44ZGhGMWRURThkYmViYnJ0TUJQd2dmb0UxYkJNSThjNE5lTHM1UWFpb1RpUEZYU3oxNEd6S3A2RXUtaFhXQ2dzb3QzZG9R?oc=5",
+      "published": "2026-12-01T15:12:19+00:00",
+      "score": 58.92,
+      "aggregated": true,
+      "title_zh": "魁北克政府计划解决学校中的暴力和公民责任问题"
+    },
+    {
+      "category": "医学与健康",
+      "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults: 2025",
+      "source": "Gut",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE05Q1ROWUFGZm9tQUlMUjlwMnFCVTNNTDh4MlVCYm5UZXJkeW9ZclNfbWZOMlphSlNTTnJPbzJnWE0wVXh3S0t6STZRc2FrVTU1LVFPajlxT055SXdfR3V4OXVWdlZuMzg5?oc=5",
+      "published": "2026-12-02T20:52:02+00:00",
+      "score": 58.63,
+      "aggregated": true,
+      "title_zh": "英国胃肠胃疾病病学会:2025年成人肠胃炎症指南"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Intravenous ferric carboxymaltose versus oral ferrous sulphate for the treatment of moderate to severe postpartum anaemia in Nig",
+      "source": "BMJ Open",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1xbXFxLXlZa2hNaUJlNTZSVG9BQ3JLRVF4NV95ZzJoVzE3aTNKZGgxZ2JmZkZYc0ZnTVY0QnN1a29KLWl6ekhfQm5TeGJpXzBNQUNrRWZWcENsSzNFaVhjZVhCY01TaDdOLXJ4NkFB?oc=5",
+      "published": "2026-12-02T20:08:32+00:00",
+      "score": 58.54,
+      "aggregated": true,
+      "title_zh": "尼格省用于治疗中度至产后严重贫血症的未通风的发酵的碳盒式火炉糖与口服硫酸锡酸盐的口服硫酸盐"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Pragmatic phase II clinical trial to improve depression care in a real",
+      "source": "BMJ Open",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9hSjZqaHk1a0Mxc0lGZkJJZjJCcDJhZEh5blRreXBjSkZmZ1BGS1lNa0tnQllBVUxNdGxGdWNWWXQyZmcyQ2tRU093QTlUdmNmOEstVGk1M3BJVktfUmVPbmktaVZXa3lOa1d3bVRR?oc=5",
+      "published": "2026-12-02T20:02:26+00:00",
+      "score": 58.52,
+      "aggregated": true,
+      "title_zh": "实用阶段 II 临床临床试验,改善实际的抑郁症护理"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Temporal Misalignment and Unequal Agency: What Terminal Cancer Patients Teach Us about Time and Inequality",
+      "source": "National Institutes of Health (NIH) | (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5VZ1hIM3VrNjcyRVhQd1pVQ1JSZkhRSnBPeFFxOHhENi1tS1dzMlNXTE41Vjl2cmw2X0RxcjFFMjlkR3BsTVgybDk5NUdBMHByaWlPVkdkSklqc2ctY1E?oc=5",
+      "published": "2026-12-02T07:58:20+00:00",
+      "score": 58.42,
+      "aggregated": true,
+      "title_zh": "时间失调和不平等机构:什么癌症终期病人教我们时间和不平等"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Leading Medical Research, News, Education, Opinion",
+      "source": "The BMJ",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1jRzcwNFlNaVN2UlQwcTRuMGxqSVJxei1uZ0ZzbTRUeFBUYWNyNlhnQUxhMW5SUEVzWXNXNEdRQTNFRU91VlFGN3RudmhrcnhYQWtsVk5qenYyUQ?oc=5",
+      "published": "2026-12-02T18:27:47+00:00",
+      "score": 58.33,
+      "aggregated": true,
+      "title_zh": "首席医学研究、新闻、教育、意见"
+    },
+    {
+      "category": "加拿大医疗",
+      "title": "1 more soldier injured in fire at CFB Wainwright released from Alberta hospital",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPelFuZTlVVmlPYWlfRjRzc3RFTzVESlJ1c0d0ellBQnFXcHdOdVR5c0tEYTBIMl81NXB3M29ONXVoS3pGRmxiSEoyeTkwUFRMZFAzaDA3S2dwSHVmSFBzTUJNX0w4dG9BaXgtZ1BUV05Mdk1HdG9Qc3BHd2FMVFQ5YUhVSE00RHl4aVBGZVlicVJzcXdfNTdSUWNqdWN2bERUV2hFbElJRjV1Q1BvRkNHSWpRemhaeGttQ1VlTw?oc=5",
+      "published": "2026-12-01T22:05:49+00:00",
+      "score": 58.18,
+      "aggregated": true,
+      "title_zh": "一名士兵在艾伯塔省医院释放的CFB Wainwright被火力击中受伤"
+    },
+    {
+      "category": "中国新闻",
+      "title": "'Bossy CEOs' and time travel: China cracks down on microdrama tropes as industry booms",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5qVDBZVWl5RG5EODNyZTl5SzJxRlY5LS1LaHRRVnZzZGVSalZLSUZyLUI2ekIwOUx0ckxjdldWd3Zra1JlSk96NkM2UW94MWR6NjJiNVZQMHhFenc?oc=5",
+      "published": "2026-12-03T07:15:29+00:00",
+      "score": 57.93,
+      "aggregated": true,
+      "title_zh": "随着微短剧行业蓬勃发展，中国整治“霸道总裁”和穿越等套路"
+    },
+    {
+      "category": "医学与健康",
+      "title": "Using digital health tools for the Remote Assessment of Treatment Prognosis in Depression (RAPID)",
+      "source": "BMJ Open",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00ZEwtOU52bWdyZl9lV1FaQU9VN3BIZ1MxZDJHWnNCNUNBRkZydFRfaGd3M082LU9wRnRWMmNXd0N5Rm1sMlVpNzZ3N3VzWUJMUHdRYUc0aEF6ZWNWUUJTdl9CNU5LQjllVlljR0pR?oc=5",
+      "published": "2026-12-02T14:40:33+00:00",
+      "score": 57.85,
+      "aggregated": true,
+      "title_zh": "利用数字保健工具远程评估萧条期治疗预测(DR) RAPID )"
+    },
+    {
+      "category": "中国新闻",
+      "title": "China and North Korea draw closer as Xi and Kim agree to deepen cooperation",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSUFpbXI2UjlsSzRrNmJ3NW1yZjkzQ2lVa1dsUWo0TXZ0bHR0d0NSQVo3MFRPWWdKMnBPSVFMbnJUbkpRNG14ZXpRREU4ZGRJbC04NnBrY2E4NXJlSl9uNDE3Y19VVlMzMDBKS0RTQzM1X3NoaTFNSzJZc3g4ekNkNTFhVUpNYjh5M2UyWDBlMFdheVFjZDNUYnV5ei1heE0?oc=5",
+      "published": "2026-12-02T23:58:00+00:00",
+      "score": 57.01,
+      "aggregated": true,
+      "title_zh": "习近平和金合合加深合作 朝中朝越近越近"
+    },
+    {
+      "category": "中国新闻",
+      "title": "China",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE14cmpvQUJHVjlsSjVVdzJUM0J1eXhnTU1ZLVRkS1IzOGRsOGRwaG5ER2ZITExjOTJ2MjI3Qk94V3J5QQ?oc=5",
+      "published": "2026-12-02T22:07:01+00:00",
+      "score": 56.78,
+      "aggregated": true,
+      "title_zh": "中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国 中国"
+    },
+    {
+      "category": "国际动态",
+      "title": "Asbestos in the air: Russian strikes spark fears of hidden health crisis in Ukraine",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cmedqgwegjzqo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-02T00:23:36+00:00",
+      "score": 56.62,
+      "aggregated": false,
+      "title_zh": "空气中的石棉:俄罗斯的罢工引发了对乌克兰隐蔽健康危机的恐惧"
+    },
+    {
+      "category": "中国新闻",
+      "title": "Republicans say Huang was evasive in testimony and had 'wilful blindness' in China spy scandal",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3cU5KdUV6TTFQcmo4N3RjZGZmZGZOTFNJQVdpZXV6M1JxYS0tM0wxeVBKcFlOWkVFZjVhM3FVclFhVUVPQlo3dVpqTXZ0N3I2bmFiOXJMVExxVWM?oc=5",
+      "published": "2026-12-02T16:12:07+00:00",
+      "score": 56.04,
+      "aggregated": true,
+      "title_zh": "共和党人说黄四郎在作证时躲在口供中 并在中国间谍丑闻中\"失明\""
+    },
+    {
+      "category": "美国新闻",
+      "title": "Democrats eye big spending and tax rewrites, but Trump likely to narrow what becomes law",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORWd3QmhXWVY2dzBxRF8xc3otRkxubldIRWRQcExWSWh4OVZqVlQ1MEV2U1habVltTWM3QnYycXdZeXhHRVJ0Vm85Tk8zRHpWUmxBM0dTQ1lpUXJyVVQ0QklZQi1BWngtbUYzd1pteWdSZjV4X2dXUm9IN194QmRjZmoxTEJlbTlHcU9ad1ZrTWNKSnVqbWtxNUxSMUVPZTlZTzFHZURoRi0?oc=5",
+      "published": "2026-12-02T12:21:11+00:00",
+      "score": 55.96,
+      "aggregated": true,
+      "title_zh": "民主党人眼视巨额支出和税务重税,但特朗普可能会缩小法律的范围"
+    },
+    {
+      "category": "中国新闻",
+      "title": "China tested a new space-based weapon, Pentagon says",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1pNEpFdmtlVWFEX2czak4tSmFJMFpBajk3WjRWNlRCOFk4UkhwV2Z4ZktEOEZDMUxOTzFKOFJ5NGpmTXAzWW5oOGJqSUFzenhmVHhpQl9ZRW1Hd3M?oc=5",
+      "published": "2026-12-02T11:10:28+00:00",
+      "score": 55.42,
+      "aggregated": true,
+      "title_zh": "五角大楼说 中国测试了一个新的天基武器"
+    },
+    {
+      "category": "中国新闻",
+      "title": "Chinese cuisine gains Unesco cultural heritage status",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE85RlBvRXRkc1FBWUNXdWtvQVY5N29Sb3RaSHlPMGVkT3NPekF5OHJTVGhlRkRwWTFHNUQ3Y25UWE9wU2V5enJBR1NNNnROdTNVT2ZtaFNsSk9mdWc?oc=5",
+      "published": "2026-12-02T08:23:26+00:00",
+      "score": 55.07,
+      "aggregated": true,
+      "title_zh": "华菜菜 取得中国文化传统地位"
+    },
+    {
+      "category": "中国新闻",
+      "title": "How China’s slowdown weighs on global economy and markets",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9raDJkdG8wSlRRQzZjeksyTGlYV3VMMEphTXZGRlY4eTQtUnItbjZhVW1KVWFEMkRiczlFOUFpX0RXelZzeGJiVmE0S1V5UzBGOFE5YWlRTG0tSEFyaV9QUQ?oc=5",
+      "published": "2026-12-02T07:50:02+00:00",
+      "score": 55.0,
+      "aggregated": true,
+      "title_zh": "中国的减速如何对全球经济和市场造成冲击"
+    },
+    {
+      "category": "中国新闻",
+      "title": "Chinese man to be charged with murder after pushing woman onto Tokyo train tracks",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5OellOV1VHalhDTG1MUTVDSm92Nkt4TkxOYTZzZXB2aFhMOGNFX0RHOWotZzZDUWxIRU0wX1haMk8wTEwxZ1FZaWx6ZlBQSWJZN1dKcE0wRzZ5T0k?oc=5",
+      "published": "2026-12-02T07:19:41+00:00",
+      "score": 54.93,
+      "aggregated": true,
+      "title_zh": "将女性推上东京火车道后 被控谋杀的中国男子"
+    },
+    {
+      "category": "中国新闻",
+      "title": "North Korea and China pledged closer ties in Kim's first state visit",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90VUZzZUY3TGctc0ZLb2hJdWZweHJuazRJY2YxcjVyNEZkb3RtaVd5Y0I0VWRIa0Y1NGJpMGVmRnZieTB3Q0dUaW9EcmxVVjEyM1RyTHB2em9JWE0?oc=5",
+      "published": "2026-12-02T05:04:02+00:00",
+      "score": 54.65,
+      "aggregated": true,
+      "title_zh": "金首次国访朝鲜时,朝鲜和中国保证加强关系"
+    },
+    {
+      "category": "中国新闻",
+      "title": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40enU1MGdKTVZPc0ZhNGlfbk5WMlYydWpKci1YRVRQTDhMS1QtbjlqXzQyZ2V2cldlcDJDOUxnTFU4eElDOGVGekJkWEdjSDZqbTk1eDdoeV9oTVE?oc=5",
+      "published": "2026-12-02T04:40:45+00:00",
+      "score": 54.6,
+      "aggregated": true,
+      "title_zh": "黄詹说 US 国会不相信他向中国间谍 提供敏感情报"
+    },
+    {
+      "category": "美国新闻",
+      "title": "Trump given ‘magnificent’ rug with his face on it",
+      "source": "BBC US & Canada",
+      "url": "https://www.bbc.co.uk/news/videos/cm62pvkkrl56o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-01T19:43:01+00:00",
+      "score": 54.58,
+      "aggregated": false,
+      "title_zh": "朗普给的\"巨型\"地毯上面罩着他的脸"
+    },
+    {
+      "category": "国际动态",
+      "title": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T08:42:30+00:00",
+      "score": 54.41,
+      "aggregated": false,
+      "title_zh": "俄罗斯袭击购物中心，基辅在一连串致命袭击中陷入混乱"
+    },
+    {
+      "category": "中国新闻",
+      "title": "Xi gives North Korea’s Kim a lavish welcome in Beijing, pledges closer economic ties",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeFk4aXR3bVFaNkVMdF9MZVlWUk9UZkRZcVJBSnI4MGEwVVo1T2xkMzNLVlUtaUVud2FqVkg1U2txNnVUbG5ESUJUWFlsNnFNYkZQY3VkQ3NFM2xiQnNLQmhMTmRHbjJpaUpjNUhzazZIejR0RktlSFI1Y2RpbGY5MmVENFVFTkRWdi1XdkxwRDVRd3o3a1JF?oc=5",
+      "published": "2026-12-02T02:19:00+00:00",
+      "score": 54.31,
+      "aggregated": true,
+      "title_zh": "习近平在北京给予朝鲜金朝韩盛盛盛的欢迎,保证加强经济联系"
+    },
+    {
+      "category": "国际动态",
+      "title": "'Seven of my relatives secretly left on a boat from Senegal for Europe, they all died'",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c63egdj4p3wqo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T07:16:28+00:00",
+      "score": 54.23,
+      "aggregated": false,
+      "title_zh": "“我的七名亲属秘密乘船从塞内加尔前往欧洲，全都遇难了”"
+    },
+    {
+      "category": "美国新闻",
+      "title": "China pushes back after US warns of growing risks for American firms",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZ1hFQVY1TGthYTY5WkxZWWoxb0p3bmgwSVhYS0RiTUM5TEVMS0ZZMjZRWWRvWTRybUc5b3lDUmM2MGNGRTZVTFZzZUkwRkJNUXpSNWxldEQ2T2dDa1JiME5BWV9ydEJjelZRM0psU0lWeHV4VjBvMDg3NV9JMkpfTkRyTnZhUGU5WUZBVGE4dms?oc=5",
+      "published": "2026-12-01T19:59:00+00:00",
+      "score": 53.92,
+      "aggregated": true,
+      "title_zh": "中国在之后的后退 US 警告美国公司风险日益增加"
+    },
+    {
+      "category": "中国新闻",
+      "title": "China may learn to embrace its forced Nvidia detox",
+      "source": "Breakingviews",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQS2M5X0NjUnoyS1JtZTNJQUU5MVZTMVhyRUZFMXhoZU1FbDdaOUp3RmtrSVVwOGViaWZ6ZExOQ2NUeFJ2anAwbno3ZnJvcHBIdzF6d0g2SHVJd1VEZllZS01YSzRid1lIQ1Mta19TaXp5ZVJJU2NLTGFlSHRobnktT05LRmpCMUg2WjVfSnp2d0pRQUNXYWxqSkk0VENBanlaTmlxdk8yRTE1S1pI?oc=5",
+      "published": "2026-12-01T22:05:38+00:00",
+      "score": 53.78,
+      "aggregated": true,
+      "title_zh": "中国可能学会拥抱它强迫的Nvidia脱毒"
+    },
+    {
+      "category": "国际动态",
+      "title": "Afghans face deportation from US despite fears for their safety",
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/ck9q8y9zgqe5o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-03T03:32:31+00:00",
+      "score": 53.76,
+      "aggregated": false,
+      "title_zh": "尽管面临安全担忧，阿富汗人仍面临被美国驱逐的风险"
     }
   ],
   "warnings": [
-    "1 of 23 news feeds unavailable; coverage may be incomplete."
-  ]
+    "48 个新闻源中 3 个暂不可用；覆盖可能不完整。",
+    "折扣数据源 9 项不可用；未核实的优惠仅作为线索。"
+  ],
+  "groups": {
+    "个人生活": [
+      "消费折扣",
+      "加拿大生活成本",
+      "加拿大税务与福利",
+      "加拿大移民",
+      "加拿大就业"
+    ],
+    "加拿大社会": [
+      "多伦多房地产",
+      "温哥华房地产",
+      "卡尔加里房地产",
+      "加拿大教育",
+      "加拿大医疗",
+      "加拿大法律",
+      "加拿大政策",
+      "加拿大交通与基建"
+    ],
+    "科技与工程": [
+      "AI 与科技",
+      "半导体与 EE",
+      "机器人",
+      "科学研究"
+    ],
+    "财经与市场": [
+      "美股",
+      "宏观金融",
+      "黄金与汇率",
+      "国际贸易"
+    ],
+    "国际与社会": [
+      "美国新闻",
+      "欧洲新闻",
+      "中国新闻",
+      "国际动态",
+      "人口与社会",
+      "医学与健康"
+    ]
+  },
+  "featured": {
+    "personal": [
+      "https://forums.redflagdeals.com/viewtopic.php?t=2835259&p=41412358#p41412358",
+      "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+      "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
+      "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5"
+    ],
+    "global": "https://www.cbc.ca/news/politics/trump-tariff-deal-canada-progress-9.7445269?cmp=rss"
+  },
+  "deal_status": {
+    "observed_skus": 0,
+    "history_skus": 0,
+    "sources_ok": 1,
+    "sources_total": 10,
+    "errors": [
+      "r/bapcsalescanada：HTTPError",
+      "Apple Pencil：HTTPError",
+      "desktop gaming computer：HTTPError",
+      "gaming laptop：HTTPError",
+      "mini PC：HTTPError",
+      "iPad：HTTPError",
+      "graphics card：HTTPError",
+      "laptop：HTTPError",
+      "SSD：HTTPError"
+    ]
+  }
 }
