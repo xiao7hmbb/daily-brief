@@ -55,6 +55,12 @@ class TestPage(unittest.TestCase):
   self.assertIn('id="scrollTop"',s)
   self.assertIn('id="scrollBottom"',s)
   self.assertIn("window.scrollTo({top,behavior:",s)
+ def test_deal_dropdowns(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertIn('<select id="grocerynav"',s)
+  self.assertIn('<select id="dealnav"',s)
+  self.assertIn("$('grocerynav').onchange",s)
+  self.assertIn("$('dealnav').onchange",s)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
