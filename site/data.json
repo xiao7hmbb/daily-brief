@@ -1,23 +1,23 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-03T12:58:05.486982+00:00",
+  "updated_at": "2026-12-03T13:02:45.616985+00:00",
   "gold": {
-    "cny_g": 806.21,
-    "usd_oz": 3756.679932,
+    "cny_g": 805.36,
+    "usd_oz": 3752.72998,
     "fx": 6.674984,
-    "as_of": "2026-12-03T12:57:06.095Z",
+    "as_of": "2026-12-03T13:01:43.827Z",
     "stale": false,
     "changes": {
       "1d": {
-        "pct": 2.309,
+        "pct": 2.201,
         "date": "2026-12-02"
       },
       "1m": {
-        "pct": -4.593,
+        "pct": -4.694,
         "date": "2026-11-03"
       },
       "1y": {
-        "pct": -16.115,
+        "pct": -16.203,
         "date": "2025-12-03"
       }
     },
@@ -66,7 +66,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
       "published": "2026-12-03T02:10:36+00:00",
-      "score": 74.75,
+      "score": 74.74,
       "aggregated": false
     },
     {
@@ -75,7 +75,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
       "published": "2026-12-03T01:44:59+00:00",
-      "score": 74.7,
+      "score": 74.69,
       "aggregated": false
     },
     {
@@ -84,7 +84,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
       "published": "2026-12-03T00:04:00+00:00",
-      "score": 73.79,
+      "score": 73.78,
       "aggregated": true
     },
     {
@@ -93,7 +93,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aMm5PbzdGV3AwcHByckRsTllYS3Z1aU5YX090MWdfNk1MM2FJYXdCb0xoM3puSFQwX2d0d0I3azFIblQ4RTd5cklUVHVkWG9lYmJiTDBVTTZxUQ?oc=5",
       "published": "2026-12-02T13:03:25+00:00",
-      "score": 73.21,
+      "score": 73.2,
       "aggregated": true
     },
     {
@@ -102,7 +102,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/are-you-using-the-right-form-for-your-canadian-citizenship-by-descent-application-1283062.html",
       "published": "2026-12-03T11:00:57+00:00",
-      "score": 72.81,
+      "score": 72.8,
       "aggregated": false
     },
     {
@@ -111,7 +111,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPY3ltVF9iZlNJc0lmVk1uZ0xCa0VVR2JNd0xBUFNpRDFoRmdvaVBoU1pvbnB4ZDhXRnFVZUp3Wl83RHdEY1VmQ2R0QmxzSmNxZDZJMVR3SUZzQU1LbVlkNkltNjdiQUdVUG9WMFk1STBuLTJGMWJhQ095TGNKQk9mOFlQaXBxV2tydlJZYmMxYkZ1TGFMS1R5dHRScVdnYW9uNllFZHpNclFnUVNCaGlZ?oc=5",
       "published": "2026-12-01T19:02:05+00:00",
-      "score": 71.76,
+      "score": 71.75,
       "aggregated": true
     },
     {
@@ -120,7 +120,7 @@
       "source": "CBC",
       "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
       "published": "2026-12-02T17:55:16+00:00",
-      "score": 71.72,
+      "score": 71.71,
       "aggregated": false
     },
     {
@@ -129,7 +129,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
       "published": "2026-12-03T00:24:00+00:00",
-      "score": 71.43,
+      "score": 71.42,
       "aggregated": true
     },
     {
@@ -147,7 +147,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEpjYm5mODhDZ1hjcnRRWmxISmpKMkRjQTY0emhJeXRTaXJNUW1vTjN1eUlvQ1U3T1RmYzBjem9jWU9LZjl3T0N2dWJ0M0ZfODlYUW4waUQ2dnR6S1pKM29waFExUEV2MmFtRWs4eEdaV25CYm5MVWl5V3BOcTJrbFVwZlZ1eUVCRnNBVHZwb3JwMld2d3MtZ005V2Ztb0lvMFNPcDkyYnFBUUFVc3hrZ3h0d3JzN29HcVVF?oc=5",
       "published": "2026-12-02T17:49:03+00:00",
-      "score": 70.61,
+      "score": 70.6,
       "aggregated": true
     },
     {
@@ -156,7 +156,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
       "published": "2026-12-03T02:33:00+00:00",
-      "score": 70.1,
+      "score": 70.09,
       "aggregated": true
     },
     {
@@ -165,7 +165,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMU5qOHk2SkFPSEYtcGdET1RkNmlIVXVMLVI5Z29NRU9iT0NiVC05ejBGU2NydzRhVkxENDQ1VFdJVk1lY0pGd19VZmRqUjNDamVxckpsbTA0MDJzNHo2YWM0a19NS2xxc2lzMjVqbC0xVTlyeFdfakh5aVV3eVJla1VWY1hoRXdGS3k4aFl5UnRBa1p5MjRsWGUyNG5semFjNVM1aHczdmVpV2ozczMxeW85QV9VUQ?oc=5",
       "published": "2026-12-03T02:25:00+00:00",
-      "score": 70.08,
+      "score": 70.07,
       "aggregated": true
     },
     {
@@ -174,7 +174,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaG1hQnNCYnJ5d3Z2LVNnMS1XaFRIVG9PMlJOa3ZCRFF1bjJjbWUwcllpM2pPY0tBTzB5RTE5LWNWZ1c0VzlQSUgyX1FKVjVIR2VDWlFfalAtVW9wV25CazN0NjVGQWlmbnE2SjBKMTAyVGtPem92VUdJVlppNTBvMlpTY2lxSm9QdWRVamV2Tl9xblE0VGptMXdUOTVNRzQ4clBUdmphMVJCOTRzb3MtSFpTZUZfeHdURjJvUW9n?oc=5",
       "published": "2026-12-03T12:00:00+00:00",
-      "score": 69.83,
+      "score": 69.82,
       "aggregated": true
     },
     {
@@ -183,7 +183,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
       "published": "2026-12-02T22:54:05+00:00",
-      "score": 69.64,
+      "score": 69.63,
       "aggregated": true
     },
     {
@@ -192,7 +192,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:18:30+00:00",
-      "score": 69.52,
+      "score": 69.51,
       "aggregated": false
     },
     {
@@ -201,7 +201,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/new-brunswick-immigration-doubles-residency-requirement-for-francophone-workers-pathway-1283109.html",
       "published": "2026-12-02T21:07:38+00:00",
-      "score": 69.47,
+      "score": 69.46,
       "aggregated": false
     },
     {
@@ -210,7 +210,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeU12eTIySHJNQ0V1RjNCMy1ZT2VDdUktWDQ4VTgwMndoYUVBcDdtSnJTaXpCNjNBT2V1TnpzeHJETW1BU2ZkSS1lSFMtbjVCYjZ0LTZkVmZ0elRSZmtRd0xQOEF0SmRCX1Z6c3ozdVRnYzZZWHI4aDRBa0tkdHhNLVM2UFB1QnFxUmJRa2FyRFNNams1U0cyV0x6RkhZOEs2VzdaRnVMUzRmeVpudGhDeFZTc1lSM0RMeV93?oc=5",
       "published": "2026-12-02T21:04:50+00:00",
-      "score": 69.41,
+      "score": 69.4,
       "aggregated": true
     },
     {
@@ -219,7 +219,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QjRVUEc2RHNKWkY2cGROZmlUUlduLWdYUTlIM1FhU0RJTjZKZ2F6OFVDS05NRTJOSktlektuRjRIaVY5Sk9iX3prbmQ1QXo3bzliYU9LUlNNUQ?oc=5",
       "published": "2026-12-03T08:06:27+00:00",
-      "score": 69.34,
+      "score": 69.33,
       "aggregated": true
     },
     {
@@ -228,7 +228,7 @@
       "source": "AP News",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU3RWTHk0aGZNcmY2UlVnWDN5anYtY0VyZW4wVU15SW0zY2hwRGNFWS1qOHJwcnZoNnJUV2RPOTBSLW50b0xjdkdoTTRaaE1fNXR2b2RVSzVYbWN0dGZUQ3llWFlWQ085OXU0dUNIVnBSRUxBVE13RnlRa1lCS2hKdmt1dDFTSEtQRWtLT25SdnpSLVJPNHJGUXRvSUNtdw?oc=5",
       "published": "2026-12-03T02:51:00+00:00",
-      "score": 69.34,
+      "score": 69.33,
       "aggregated": true
     },
     {
@@ -237,7 +237,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T05:14:35+00:00",
-      "score": 68.88,
+      "score": 68.87,
       "aggregated": false
     },
     {
@@ -246,7 +246,7 @@
       "source": "TRREB",
       "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 68.58,
+      "score": 68.57,
       "aggregated": false
     },
     {
@@ -255,7 +255,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZHI3WEtkU2N6VkQtRlUwbHNfSG5UUTZXWlMydW1XVXlrYkJudmhfNE5ZR29MdDAwaUNtQTQtLTNnRm9lNkNJeHJvR1BwNEx5THBKUFBDUHNEaUZuMElLQ0pXX0xQRWNVWmxZd1VjenVOcW8zd2hxenJCSmpmNmViSGFFZ2pNbFczQlJuTFY5Vi1NZ0hOTEo0YWhYS1hZSzFSZlpQNVYtUUpfN3lTLVlz?oc=5",
       "published": "2026-12-03T07:19:00+00:00",
-      "score": 68.44,
+      "score": 68.43,
       "aggregated": true
     },
     {
@@ -264,7 +264,7 @@
       "source": "CBC Toronto",
       "url": "https://www.cbc.ca/news/canada/london/higher-cost-of-everything-forcing-exes-to-live-together-post-breakup-and-divorce-9.7445260?cmp=rss",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 67.88,
+      "score": 67.87,
       "aggregated": false
     },
     {
@@ -273,7 +273,7 @@
       "source": "CBC Toronto",
       "url": "https://www.cbc.ca/news/canada/toronto/landlord-tenant-rental-housing-bad-tenant-9.7445342?cmp=rss",
       "published": "2026-12-03T09:00:00+00:00",
-      "score": 67.75,
+      "score": 67.74,
       "aggregated": false
     },
     {
@@ -282,7 +282,7 @@
       "source": "BBC Health",
       "url": "https://www.bbc.co.uk/news/articles/cqj3kv0ym4jgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:39:32+00:00",
-      "score": 67.01,
+      "score": 67.0,
       "aggregated": false
     },
     {
@@ -291,7 +291,7 @@
       "source": "BBC US & Canada",
       "url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T03:46:06+00:00",
-      "score": 66.95,
+      "score": 66.94,
       "aggregated": false
     },
     {
@@ -300,7 +300,7 @@
       "source": "Canada.ca",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQUtvc09pOWlaMDNsWi1Mdl9STldMQi1wZUtHSFVvSHlnV2ZDVlVBc04wbktSM3A0UHUtSXZkZXJrU2I0SlAxUmRJUS1aYzhsZXdJU0lsMTdxYk5SUEc3YnJ6VFFWclpLRndUWXo1UlN6c2owNE1PNkU2Q3R5VUhDenVCdmlndTJxRDNxQU5JeGF1eDN5aG1SMDhqdkV5RHRjN19zZFNWa0hFZnpKQU4yOU01UlZ5WVRKOTBGWlFKaE8?oc=5",
       "published": "2026-12-02T11:33:40+00:00",
-      "score": 66.62,
+      "score": 66.61,
       "aggregated": true
     },
     {
@@ -309,7 +309,7 @@
       "source": "Canada.ca",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPS1ZOOFNlNGFrZ0M1OG5jZG03VU9jNFBNSDRBQU9zd1AweXg4NVRlcHhCTWg2bFRVOGFYZTZIT2tGX29jS1ZfWnZSMEJlLVI5NFFURHZZSEh4aUxuVFRSSTRiUkVVZ0ZILS1yQThCdnBTM2l5cThNeThVZGVpNkFpWUNBVV83NUp6RDVYX2FUVQ?oc=5",
       "published": "2026-12-02T03:18:04+00:00",
-      "score": 65.59,
+      "score": 65.58,
       "aggregated": true
     },
     {
@@ -318,7 +318,7 @@
       "source": "Phys.org",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZOFNXVDUxMGtlRWxIZllpYU84OGhkUnhqTFA3U0M2T1U4MnhpaWNBemdzd1ZxOF9VNHd5cVZYNDZ2Vmp0UXRrNHoydmpXX3Q0anhnaWZHbWdsR25HNk1tNTJnSE5uM0xodTNNejBn?oc=5",
       "published": "2026-12-01T21:50:01+00:00",
-      "score": 64.11,
+      "score": 64.1,
       "aggregated": true
     },
     {
@@ -327,7 +327,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DX1hIUDJDal9IN1JQdmJzU2w2VXZaaHJMRXYwRV93ZTN2V0hPXzlnVHQxY2FiLXdOQ3RUSjBLbmFPNkJPb09PTmsyUDNaSmhONU5v?oc=5",
       "published": "2026-12-02T03:40:02+00:00",
-      "score": 63.84,
+      "score": 63.83,
       "aggregated": true
     },
     {
@@ -336,7 +336,7 @@
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fVkFIVWRpTjFKYmhibXFTTnJIZjllVEtGRGdQZW5CTFJVNkVKLVBzbDB2TXRTNTUybVU5d3hqMHJWbXYwTlY2eFhKdlJ1VG1lMnctYzNWUVRmM2M?oc=5",
       "published": "2026-12-02T15:18:20+00:00",
-      "score": 63.24,
+      "score": 63.23,
       "aggregated": true
     },
     {
@@ -345,7 +345,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNM1dfRkNvQ05wQVNfTm9FNGNzUFZIV1c1SWFaemhGWC1EZjlTeU1ENm5DcmlNMXVlUks4OWR0M3VlTGQzS2JEbnoyeDdrSVFPcmVlU3Y1LWRYc0pVUTlSTDV0TjVuVFBDZlNHNVh5VjgzWUZEcVJncFQxZEdURjlyZDJBSDhyOE5MOEhOWnVIWElMRXloNVRVaGZqdEtmWHhyU0JaMXpGU2Q0b2lnTlA5dUUyOEJUUkpLVXdfcTlCTUQtWkdUWGVrVHVJZjQ0eDVXRmlGVVBFNjc0TFNvT21nVW52Snl5alBvdkdBeDFCNG1JQ3NqOEJDaUVpNnZ3MWRIaDhyUEhrMWVjcnFXZHNabmNwdE5xREdvRXhXcjlKOFF5NV9wVGdGa2JLVzZFZ2lPRER3?oc=5",
       "published": "2026-12-03T07:49:30+00:00",
-      "score": 61.11,
+      "score": 61.1,
       "aggregated": true
     },
     {
@@ -354,7 +354,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T09:49:12+00:00",
-      "score": 60.51,
+      "score": 60.5,
       "aggregated": false
     },
     {
@@ -363,7 +363,7 @@
       "source": "AP News",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWjc4d3pQTjBMWm9obnFjNlc4TUZkNnJJN0dCSWc3bVlXSnZCWDl3b1dSNWdYODVhbS1wOEg1LWNjR2FXZGd6dGFZaG45TkNWWE9peXRGTFVfR3Z4OVI5bFdFcTZXMTJsMVI0ZlJrRjNHamc5MGxhaUV4TUJxbk02Vmx1V3I5TjA0V3VHamg1TXYwOFU4R3c?oc=5",
       "published": "2026-12-03T10:15:00+00:00",
-      "score": 58.01,
+      "score": 58.0,
       "aggregated": true
     },
     {
@@ -468,52 +468,284 @@
     },
     {
       "category": "消费折扣",
-      "title": "Breyers Natural Vanilla Ice Cream 1410 ml",
-      "source": "Loblaws",
-      "url": "https://www.loblaws.ca/en/search?search-bar=vanilla+ice+cream",
-      "published": "2026-12-03T12:16:29.366000+00:00",
-      "score": 77.22,
+      "title": "Raspberries Half Pint",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/framboises-demi-pinte-033383210001?ref=rss",
+      "published": "2026-12-03T10:59:23+00:00",
+      "score": 82.9,
       "aggregated": false,
       "deal": {
-        "price": 4,
-        "regular_price": 5.5,
-        "saving_cad": 1.5,
-        "merchant_discount_pct": 27.27,
+        "price": 2.0,
+        "regular_price": 4.0,
+        "saving_cad": 2.0,
         "currency": "CAD",
-        "product_category": "Groceries",
-        "retailer": "Loblaws",
-        "stock": "Stock unverified",
+        "retailer": "Zehrs",
         "condition": "new",
+        "stock": "Stock unverified",
         "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T12:16:29.366000+00:00",
-        "price_basis": "Official grocery listing; source-reported reference price",
-        "evidence": "Today's official vanilla ice cream search and frozen dessert listing show $4.00 formerly $5.50; $0.28/100mL matches size.",
-        "location": "Store-dependent; exact store unconfirmed",
-        "sku": null,
-        "gtin": null,
+        "kind": "Bidou RSS",
         "source_type": "grocery_listing",
-        "offer_terms": "Indexed price; confirm local store and stock",
-        "verification": "Indexed grocery price; local price and stock unverified",
-        "seller": "unknown",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:59:23+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
         "relevance": 95,
-        "value_score": 72.27272727272727,
-        "price_unit": "pack",
-        "package_size": "1410 mL",
-        "history_key": "listing:5ab04fa50f1bd303500e8e75cc3796c1",
+        "value_score": 95,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:603040be1a3a6ecb380ac099bf7b14a0",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            4
+            2.0
           ]
         ],
         "history_status": "First observation",
         "samples_30d": 0,
         "samples_90d": 0,
-        "samples_365d": 0
+        "samples_365d": 0,
+        "merchant_discount_pct": 50.0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "COUNTRY HARVEST BREAD OR BAGELS, 450-650 G",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/country-harvest-bread-or-bagels-450-650-g-9853851587696?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 3.5,
+        "regular_price": 7.98,
+        "saving_cad": 4.48,
+        "currency": "CAD",
+        "retailer": "Your Independent Grocer",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "450-650 G",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 95,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:3434436f2524ff16ec4dad9c2ac04cde",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            3.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 56.14
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Schneiders Pepperettes",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/schneiders-pepperettes-9840215443461?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 5.0,
+        "regular_price": 11.0,
+        "saving_cad": 6.0,
+        "currency": "CAD",
+        "retailer": "Real Canadian Superstore",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 95,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:fc26719dd0bad399fb44d3b5eeac60f7",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            5.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 54.55
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Frozen Pepperoni Bacon Pizza Snacks",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pepperoni-et-bacon-pizza-pops-4ct-069052129480?ref=rss",
+      "published": "2026-12-03T09:46:04+00:00",
+      "score": 82.87,
+      "aggregated": false,
+      "deal": {
+        "price": 2.5,
+        "regular_price": 4.99,
+        "saving_cad": 2.49,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T09:46:04+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 94.89979959919839,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:97b5f699af0ba40e9cd32529284870e1",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            2.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 49.9
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Potatoes Mashed Loaded Baked",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pommes-de-terre-puree-029700801489?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 82.64,
+      "aggregated": false,
+      "deal": {
+        "price": 1.0,
+        "regular_price": 1.96,
+        "saving_cad": 0.96,
+        "currency": "CAD",
+        "retailer": "Giant Tiger",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 93.9795918367347,
+        "expires_at": "2026-12-09T00:00:00-05:00",
+        "history_key": "listing:3bee51f98cef54253718c2379effa6ae",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 48.98
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Maple Leaf or Schneiders Smoked Ham 600-700 g",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/maple-leaf-or-schneiders-smoked-ham-600-700-g-9804035084039?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 82.17,
+      "aggregated": false,
+      "deal": {
+        "price": 8.99,
+        "regular_price": 16.99,
+        "saving_cad": 8.0,
+        "currency": "CAD",
+        "retailer": "FreshCo",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "600-700 g",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 92.08652148322543,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:4c4ccf9ee1b6a34a1b02d771450fe0ea",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            8.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 47.09
       }
     },
     {
@@ -557,43 +789,6 @@
           [
             "2026-12-03",
             16.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Elite Gourmet EGC-007B# Rapid Egg Cooker, 7 Easy-To-Peel, Hard, Medium, Soft Boiled Eggs, Poacher, Omelet Maker, Auto Shut-Off, Alarm, 16-Recipe Booklet, BPA-Free, Black",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28591",
-      "published": "2026-12-03T12:43:00+00:00",
-      "score": 71.86,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 66.85,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
-        "kind": "Deal lead",
-        "price": 20.78,
-        "regular_price": 26.59,
-        "saving_cad": 5.81,
-        "currency": "CAD",
-        "merchant_discount_pct": 21.85,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Groceries",
-        "history_key": "listing:f229bbe17e7c4f5f31548930e153ae9d",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            20.78
           ]
         ],
         "history_status": "First observation",
@@ -654,6 +849,288 @@
     },
     {
       "category": "消费折扣",
+      "title": "Potato Chips Party Stack Bbq Flavour",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pringles-croustilles-format-fete-saveur-de-barcecue-188-g-64100158955?ref=rss",
+      "published": "2026-12-03T10:58:04+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 2.5,
+        "regular_price": 5.49,
+        "saving_cad": 2.99,
+        "currency": "CAD",
+        "retailer": "Zehrs",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:58:04+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 95,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:7e34fe2bde31804af614d80df9f07a17",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            2.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 54.46
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Potato Chips Party Stack All Dressed Flavour",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pringles-party-stack-croustilles-assaisonnee-188-g-64100159013?ref=rss",
+      "published": "2026-12-02T13:56:43+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 2.5,
+        "regular_price": 5.49,
+        "saving_cad": 2.99,
+        "currency": "CAD",
+        "retailer": "Your Independent Grocer",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-02T13:56:43+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-02",
+        "relevance": 95,
+        "value_score": 95,
+        "expires_at": "2027-01-01T00:00:00-05:00",
+        "history_key": "listing:9ba65c6c7754fc5a0922e9c5acff04cc",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            2.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 54.46
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Wrap Me Large Flour Tortillas White",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/tortilla-0063400126091?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 82.49,
+      "aggregated": false,
+      "deal": {
+        "price": 2.99,
+        "regular_price": 5.79,
+        "saving_cad": 2.8,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 93.35924006908462,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:bf5c908af5ed4cc82d54169b296c04c8",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            2.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 48.36
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Extra Thick Cut Bacon",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/extra-thick-cut-bacon-060383039387?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 82.49,
+      "aggregated": false,
+      "deal": {
+        "price": 8.0,
+        "regular_price": 15.49,
+        "saving_cad": 7.49,
+        "currency": "CAD",
+        "retailer": "Real Canadian Superstore",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 93.35377663008393,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:7e5f6dbe3b67ff8c28aed11b5cb35900",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            8.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 48.35
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Turkey Stuffing Mix",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/melange-a-farce-pour-dinde-066188043901?ref=rss",
+      "published": "2026-12-02T09:54:39+00:00",
+      "score": 82.45,
+      "aggregated": false,
+      "deal": {
+        "price": 1.29,
+        "regular_price": 2.49,
+        "saving_cad": 1.2,
+        "currency": "CAD",
+        "retailer": "No Frills",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-02T09:54:39+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-02",
+        "relevance": 95,
+        "value_score": 93.19277108433735,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:c7beb56d0897d8f707995370891a1405",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.29
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 48.19
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Compliments Cooked or Raw Pacific White Shrimp or Bay Scallops",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/compliments-cooked-or-raw-pacific-white-shrimp-or-bay-scallo-9839836169632?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 81.76,
+      "aggregated": false,
+      "deal": {
+        "price": 6.0,
+        "regular_price": 11.0,
+        "saving_cad": 5.0,
+        "currency": "CAD",
+        "retailer": "FreshCo",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 90.45454545454545,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:ff8e283075466c562997a3ea288d59e2",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            6.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 45.45
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "Ruffles All Dressed potato chips 612g",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -703,52 +1180,190 @@
     },
     {
       "category": "消费折扣",
-      "title": "Armstrong Marble Cheddar Cheese 400 g",
-      "source": "No Frills",
-      "url": "https://www.nofrills.ca/en/collection/deals-centre",
-      "published": "2026-12-03T12:16:29.366000+00:00",
-      "score": 74.61,
+      "title": "Potato Chips Party Stack Original",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pringles-croustilles-format-fete-original-179-g-64100158993?ref=rss",
+      "published": "2026-12-03T10:58:04+00:00",
+      "score": 82.9,
       "aggregated": false,
       "deal": {
-        "price": 4.99,
-        "regular_price": 6,
-        "saving_cad": 1.01,
-        "merchant_discount_pct": 16.83,
+        "price": 2.5,
+        "regular_price": 5.49,
+        "saving_cad": 2.99,
         "currency": "CAD",
-        "product_category": "Groceries",
-        "retailer": "No Frills",
-        "stock": "Stock unverified",
+        "retailer": "Zehrs",
         "condition": "new",
+        "stock": "Stock unverified",
         "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T12:16:29.366000+00:00",
-        "price_basis": "Official grocery listing; source-reported reference price",
-        "evidence": "Today's official Deals Centre and cheese listing show sale $4.99 formerly $6.00; $1.25/100g matches 400 g.",
-        "location": "Store-dependent; exact store unconfirmed",
-        "sku": null,
-        "gtin": null,
+        "kind": "Bidou RSS",
         "source_type": "grocery_listing",
-        "offer_terms": "Indexed price; confirm local store and stock",
-        "verification": "Indexed grocery price; local price and stock unverified",
-        "seller": "unknown",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:58:04+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
         "relevance": 95,
-        "value_score": 61.83333333333333,
-        "price_unit": "pack",
-        "package_size": "400 g",
-        "history_key": "listing:5b9404cef1ee2b59da339c1e6454d7af",
+        "value_score": 95,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:6fc2fe3435bc9433fc7289e15e262812",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            4.99
+            2.5
           ]
         ],
         "history_status": "First observation",
         "samples_30d": 0,
         "samples_90d": 0,
-        "samples_365d": 0
+        "samples_365d": 0,
+        "merchant_discount_pct": 54.46
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Potato Chips Party Stack Sour Cream & Onion Flavour",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pringles-croustilles-format-fete-saveur-de-creme-sure-et-oig-64100158979?ref=rss",
+      "published": "2026-12-02T13:56:43+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 2.5,
+        "regular_price": 5.49,
+        "saving_cad": 2.99,
+        "currency": "CAD",
+        "retailer": "Your Independent Grocer",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-02T13:56:43+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-02",
+        "relevance": 95,
+        "value_score": 95,
+        "expires_at": "2027-01-01T00:00:00-05:00",
+        "history_key": "listing:b6a14ddb7d53550a3c659d0d0d4dcedb",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            2.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 54.46
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Kosher Extra Virgin Olive Oil",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/huile-d-olive-extra-vierge-zeta-casher-603741001161?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 81.61,
+      "aggregated": false,
+      "deal": {
+        "price": 15.99,
+        "regular_price": 28.99,
+        "saving_cad": 13.0,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.84304932735427,
+        "expires_at": "2026-12-24T00:00:00-05:00",
+        "history_key": "listing:b749e2c6f2a859f85a48af372dac5741",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            15.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.84
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Tomatoes",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/tomates-067800002276?ref=rss",
+      "published": "2026-12-03T09:32:15+00:00",
+      "score": 81.46,
+      "aggregated": false,
+      "deal": {
+        "price": 1.5,
+        "regular_price": 2.69,
+        "saving_cad": 1.19,
+        "currency": "CAD",
+        "retailer": "Real Canadian Superstore",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T09:32:15+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.23791821561338,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:95d36ecbf855e2876cde9f54af21375c",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.24
       }
     },
     {
@@ -842,6 +1457,247 @@
           [
             "2026-12-03",
             12.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Armstrong Marble Cheddar Cheese 400 g",
+      "source": "No Frills",
+      "url": "https://www.nofrills.ca/en/collection/deals-centre",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 74.61,
+      "aggregated": false,
+      "deal": {
+        "price": 4.99,
+        "regular_price": 6,
+        "saving_cad": 1.01,
+        "merchant_discount_pct": 16.83,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "No Frills",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official Deals Centre and cheese listing show sale $4.99 formerly $6.00; $1.25/100g matches 400 g.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
+        "gtin": null,
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 61.83333333333333,
+        "price_unit": "pack",
+        "package_size": "400 g",
+        "history_key": "listing:5b9404cef1ee2b59da339c1e6454d7af",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            4.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Plant Butter Unsalted",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/beurre-vegetal-non-sale-0011115001547?ref=rss",
+      "published": "2026-12-03T08:08:49+00:00",
+      "score": 82.88,
+      "aggregated": false,
+      "deal": {
+        "price": 3.0,
+        "regular_price": 5.99,
+        "saving_cad": 2.99,
+        "currency": "CAD",
+        "retailer": "Zehrs",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T08:08:49+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 94.91652754590984,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:a7e4c1f2766d33a0a3f6e0dc4b0b71d2",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            3.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 49.92
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Clementines",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/clementines-5-livres-33383146027?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 81.51,
+      "aggregated": false,
+      "deal": {
+        "price": 5.0,
+        "regular_price": 9.0,
+        "saving_cad": 4.0,
+        "currency": "CAD",
+        "retailer": "Your Independent Grocer",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.44444444444444,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:1e567999441bed916b9f6420a5d41431",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            5.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.44
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Crushed Tomatoes. No Salt Added",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/tomates-broyees-sans-sel-067800002849?ref=rss",
+      "published": "2026-12-03T09:32:15+00:00",
+      "score": 81.46,
+      "aggregated": false,
+      "deal": {
+        "price": 1.5,
+        "regular_price": 2.69,
+        "saving_cad": 1.19,
+        "currency": "CAD",
+        "retailer": "Real Canadian Superstore",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T09:32:15+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.23791821561338,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:b2ed835c3d28176ec2e2167cb10a8fd4",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.24
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Breyers Natural Vanilla Ice Cream 1410 ml",
+      "source": "Loblaws",
+      "url": "https://www.loblaws.ca/en/search?search-bar=vanilla+ice+cream",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 77.22,
+      "aggregated": false,
+      "deal": {
+        "price": 4,
+        "regular_price": 5.5,
+        "saving_cad": 1.5,
+        "merchant_discount_pct": 27.27,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Loblaws",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official vanilla ice cream search and frozen dessert listing show $4.00 formerly $5.50; $0.28/100mL matches size.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
+        "gtin": null,
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 72.27272727272727,
+        "price_unit": "pack",
+        "package_size": "1410 mL",
+        "history_key": "listing:5ab04fa50f1bd303500e8e75cc3796c1",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            4
           ]
         ],
         "history_status": "First observation",
@@ -951,6 +1807,147 @@
     },
     {
       "category": "消费折扣",
+      "title": "Franco American Turkey Gravy",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/sauce-a-la-dinde-franco-american-063211025545?ref=rss",
+      "published": "2026-12-03T11:10:59+00:00",
+      "score": 82.84,
+      "aggregated": false,
+      "deal": {
+        "price": 1.0,
+        "regular_price": 1.99,
+        "saving_cad": 0.99,
+        "currency": "CAD",
+        "retailer": "Zehrs",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T11:10:59+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 94.74874371859296,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:8f3cebd4f8bd779033761c70b8c25458",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 49.75
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Crushed Tomatoes",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/tomates-broyees-067800002306?ref=rss",
+      "published": "2026-12-03T09:32:12+00:00",
+      "score": 81.46,
+      "aggregated": false,
+      "deal": {
+        "price": 1.5,
+        "regular_price": 2.69,
+        "saving_cad": 1.19,
+        "currency": "CAD",
+        "retailer": "Real Canadian Superstore",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T09:32:12+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.23791821561338,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:c3e0dec690c0efbce4e7a21e346326c0",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.24
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "NESTLÉ CHOCOLATE OR CANDY BARS, 33-60 G",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/nestle-chocolate-or-candy-bars-33-60-g-9899169104134?ref=rss",
+      "published": "2026-12-03T10:45:01+00:00",
+      "score": 81.43,
+      "aggregated": false,
+      "deal": {
+        "price": 1.0,
+        "regular_price": 1.79,
+        "saving_cad": 0.79,
+        "currency": "CAD",
+        "retailer": "Your Independent Grocer",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "33-60 G",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.1340782122905,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:de12f8741c2fa4c57941661f5dfb5731",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.13
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "Poppies mini cream puffs 2 x 750 g",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -1000,6 +1997,100 @@
     },
     {
       "category": "消费折扣",
+      "title": "Franco American Beef Gravy",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/sauce-au-boeuf-franco-american-063211025514?ref=rss",
+      "published": "2026-12-03T11:10:56+00:00",
+      "score": 82.84,
+      "aggregated": false,
+      "deal": {
+        "price": 1.0,
+        "regular_price": 1.99,
+        "saving_cad": 0.99,
+        "currency": "CAD",
+        "retailer": "Zehrs",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T11:10:56+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 94.74874371859296,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:d02004f393f78d2e6e0b79fb19fb3134",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 49.75
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Diced Tomatoes, Herbs & Spices",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/tomates-coupees-en-des-avec-herbes-et-epices-067800002382?ref=rss",
+      "published": "2026-12-03T09:32:12+00:00",
+      "score": 81.46,
+      "aggregated": false,
+      "deal": {
+        "price": 1.5,
+        "regular_price": 2.69,
+        "saving_cad": 1.19,
+        "currency": "CAD",
+        "retailer": "Real Canadian Superstore",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T09:32:12+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.23791821561338,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:42b22e345404174cd1c13bf0334882c2",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.24
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "Olivieri spinach and cheese cannelloni 2 x 582 g",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -1045,6 +2136,100 @@
         "samples_30d": 0,
         "samples_90d": 0,
         "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Light Lemon, Sparkling Fruit Beverage",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/san-pellegrino-boisson-petillante-leger-au-citron-6-x-330-ml-55000210522?ref=rss",
+      "published": "2026-12-03T10:59:00+00:00",
+      "score": 81.5,
+      "aggregated": false,
+      "deal": {
+        "price": 5.0,
+        "regular_price": 8.99,
+        "saving_cad": 3.99,
+        "currency": "CAD",
+        "retailer": "Zehrs",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T10:59:00+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.38264738598443,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:ebd8ff96a6eb703b4e9c1e6882f353d2",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            5.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.38
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Diced Tomatoes",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/tomates-en-de-diced-tomatoes-0067800002351?ref=rss",
+      "published": "2026-12-03T09:32:12+00:00",
+      "score": 81.46,
+      "aggregated": false,
+      "deal": {
+        "price": 1.5,
+        "regular_price": 2.69,
+        "saving_cad": 1.19,
+        "currency": "CAD",
+        "retailer": "Real Canadian Superstore",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-03T09:32:12+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-03",
+        "relevance": 95,
+        "value_score": 89.23791821561338,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:b495fdad92072d406021cdaf329c541d",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 44.24
       }
     },
     {
@@ -1196,43 +2381,6 @@
     },
     {
       "category": "消费折扣",
-      "title": "Samsung Galaxy Buds3 FE, Black (2025, CAD Version | Bluetooth Earbuds with AI Real Time Live Translate, Auto Pairing & Switching, Sweat & Water Resistance, Find My Earbuds Mode",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/2498",
-      "published": "2026-12-03T12:47:00+00:00",
-      "score": 74.04,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 75.56,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
-        "kind": "Deal lead",
-        "price": 124.99,
-        "regular_price": 179.99,
-        "saving_cad": 55.0,
-        "currency": "CAD",
-        "merchant_discount_pct": 30.56,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Audio & Headphones",
-        "history_key": "listing:f3d7a006f1d0cb61d3eadfb28097a92d",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            124.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
       "title": "TCL 55-inch M8L Pro Mini-LED 4K TV",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -1282,82 +2430,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "DualSense Wireless Controller – Chroma Teal - For PS5, PC, MAC & Mobile",
+      "title": "Tapo 1080p Pan/Tilt Indoor Security Camera, AI Track, No Subscription, C200",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/35113",
-      "published": "2026-12-03T12:47:00+00:00",
-      "score": 72.65,
+      "url": "https://dealcanuck.ca/deals/28543",
+      "published": "2026-12-03T12:58:39+00:00",
+      "score": 71.9,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 70.0,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 66.98,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 74.99,
-        "regular_price": 99.99,
-        "saving_cad": 25.0,
+        "price": 21.83,
+        "regular_price": 27.98,
+        "saving_cad": 6.15,
         "currency": "CAD",
-        "merchant_discount_pct": 25.0,
+        "merchant_discount_pct": 21.98,
         "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Gaming & Consoles",
-        "history_key": "listing:fbe6c95581645b6bfaaa6adef6318a1a",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            74.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "DJI Mini 5 Pro Fly More drone bundle",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:27:16+00:00",
-      "score": 74.57,
-      "aggregated": false,
-      "deal": {
-        "price": 999.99,
-        "regular_price": 1199.99,
-        "saving_cad": 200.0,
-        "merchant_discount_pct": 16.67,
-        "currency": "CAD",
         "product_category": "Cameras & Drones",
-        "retailer": "Costco Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:27:16+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 1432121; reference C$1199.99, sale C$999.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only; limit 5 per member. Price from dated indexed source; live checkout and stock not verified.",
-        "location": "Ontario warehouse",
-        "sku": "1432121",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only; limit 5 per member",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 61.66680555671297,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:b02bf452ced39baa7742997aa6acf383",
+        "history_key": "listing:40ad6a376c442fd3d8e475e55922dd38",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            999.99
+            21.83
           ]
         ],
         "history_status": "First observation",
@@ -1465,33 +2564,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Adjustable Laptop Stand for Desk, Metal Foldable Laptop Riser",
+      "title": "HUANUO FlowLift™ Pro Dual Monitor Arm for 13-32 Inch Screens, MechaSpring Dual Monitor Mount, Tilt/Swivel/Rotation, C-Clamp/Grommet Base",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/40754",
-      "published": "2026-12-03T12:43:36+00:00",
-      "score": 76.81,
+      "url": "https://dealcanuck.ca/deals/32387",
+      "published": "2026-12-03T12:58:59+00:00",
+      "score": 75.87,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
-        "relevance": 100,
-        "value_score": 62.65,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "relevance": 85,
+        "value_score": 82.86,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 20.58,
-        "regular_price": 24.99,
-        "saving_cad": 4.41,
+        "price": 55.92,
+        "regular_price": 89.99,
+        "saving_cad": 34.07,
         "currency": "CAD",
-        "merchant_discount_pct": 17.65,
+        "merchant_discount_pct": 37.86,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Monitors & Accessories",
-        "history_key": "listing:dcb7b638a89b01d9bb94c8e67ebcd6cd",
+        "history_key": "listing:e7a2a624e553e476ab81a03fd9f9f6aa",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            20.58
+            55.92
           ]
         ],
         "history_status": "First observation",
@@ -1551,33 +2650,45 @@
     },
     {
       "category": "消费折扣",
-      "title": "WYZE Cam v4 (Latest Model), 2.5K AI Security Camera, Indoor/Outdoor Cameras for Home Security, Vibrant Color Night Vision, No Subscription Required, Free Expert Help, White",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/37565",
-      "published": "2026-12-03T12:42:50+00:00",
-      "score": 78.9,
+      "title": "DJI Mini 5 Pro Fly More drone bundle",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 74.57,
       "aggregated": false,
       "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 95,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
-        "kind": "Deal lead",
-        "price": 24.09,
-        "regular_price": 89.99,
-        "saving_cad": 65.9,
+        "price": 999.99,
+        "regular_price": 1199.99,
+        "saving_cad": 200.0,
+        "merchant_discount_pct": 16.67,
         "currency": "CAD",
-        "merchant_discount_pct": 73.23,
-        "price_basis": "Source-reported deal-page amounts",
         "product_category": "Cameras & Drones",
-        "history_key": "listing:c17f6f087fe41362b4ca2684969ae9ee",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 1432121; reference C$1199.99, sale C$999.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only; limit 5 per member. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse",
+        "sku": "1432121",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only; limit 5 per member",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 61.66680555671297,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:b02bf452ced39baa7742997aa6acf383",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            24.09
+            999.99
           ]
         ],
         "history_status": "First observation",
@@ -1648,7 +2759,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 75.66,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
         "price": 27.57,
         "regular_price": 39.76,
@@ -1674,33 +2785,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Anker Power Strip with 2100J Surge Protector, Outlet Extender, 20W, 12 AC",
+      "title": "NOCO GENIUS2 2A 6/12V Smart Battery Charger, Trickle Charger & Maintainer",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/42743",
-      "published": "2026-12-03T12:43:20+00:00",
-      "score": 74.82,
+      "url": "https://dealcanuck.ca/deals/34954",
+      "published": "2026-12-03T12:58:57+00:00",
+      "score": 73.65,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 78.67,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 74.01,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 33.16,
-        "regular_price": 49.99,
-        "saving_cad": 16.83,
+        "price": 48.24,
+        "regular_price": 67.95,
+        "saving_cad": 19.71,
         "currency": "CAD",
-        "merchant_discount_pct": 33.67,
+        "merchant_discount_pct": 29.01,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Monitors & Accessories",
-        "history_key": "listing:39ba1870034bf655dffe08085ed6a698",
+        "history_key": "listing:7c3184a43a2be1cd911e3c50c9a9223f",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            33.16
+            48.24
           ]
         ],
         "history_status": "First observation",
@@ -1820,7 +2931,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 95,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
         "price": 39.98,
         "regular_price": 129.97,
@@ -1846,45 +2957,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Buffalo men's full-zip sweater",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.88,
+      "title": "BLACK+DECKER Steam Iron for Clothing with Smart Steam Technology",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/28660",
+      "published": "2026-12-03T12:58:41+00:00",
+      "score": 73.02,
       "aggregated": false,
       "deal": {
-        "price": 19.99,
-        "regular_price": 26.99,
-        "saving_cad": 7.0,
-        "merchant_discount_pct": 25.94,
-        "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
         "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Costco official indexed Ontario warehouse offer, item 1903425-9, C$26.99 reference and C$19.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
-        "location": "Ontario warehouse",
-        "sku": "1903425-9",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 70.93553167839941,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:d2fb817a8a6f495af0623baef211f84f",
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 71.49,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
+        "kind": "Deal lead",
+        "price": 19.84,
+        "regular_price": 26.99,
+        "saving_cad": 7.15,
+        "currency": "CAD",
+        "merchant_discount_pct": 26.49,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Home & Everyday Essentials",
+        "history_key": "listing:0811c79abdae1d0961a82a7335f29fe0",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            19.99
+            19.84
           ]
         ],
         "history_status": "First observation",
@@ -1895,33 +2994,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Surge Protector Power Bar, Flat Plug Extension Cord with Multiple Outlets",
+      "title": "VOLTASK Cordless Snow Shovel, 24V | 13-Inch | 4-Ah Cordless Snow Blower, Battery Snow Blower with Directional Plate & Adjustable Front Handle (4-Ah Battery & Quick Charger Included)",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/30396",
-      "published": "2026-12-03T12:43:26+00:00",
-      "score": 70.47,
+      "url": "https://dealcanuck.ca/deals/39631",
+      "published": "2026-12-03T12:58:37+00:00",
+      "score": 72.71,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 61.269999999999996,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 70.24,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 22.6,
-        "regular_price": 26.99,
-        "saving_cad": 4.39,
+        "price": 132.6,
+        "regular_price": 177.36,
+        "saving_cad": 44.76,
         "currency": "CAD",
-        "merchant_discount_pct": 16.27,
+        "merchant_discount_pct": 25.24,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Monitors & Accessories",
-        "history_key": "listing:457ff83fca869c949c2fd6bd6823d014",
+        "history_key": "listing:ded38df411fe809748cf89736f965835",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            22.6
+            132.6
           ]
         ],
         "history_status": "First observation",
@@ -2030,33 +3129,70 @@
     },
     {
       "category": "消费折扣",
-      "title": "Jamie Oliver by Tefal Nonstick Stainless Steel Frying Pan Set 9.5\" & 11\"",
+      "title": "BAGAIL 8 Set Packing Cubes Luggage Packing Organizers for Travel Accessories",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/36861",
-      "published": "2026-12-03T12:43:16+00:00",
-      "score": 75.38,
+      "url": "https://dealcanuck.ca/deals/28626",
+      "published": "2026-12-03T12:58:51+00:00",
+      "score": 72.85,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 80.92,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 70.82,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 51.26,
-        "regular_price": 79.99,
-        "saving_cad": 28.73,
+        "price": 19.51,
+        "regular_price": 26.3,
+        "saving_cad": 6.79,
         "currency": "CAD",
-        "merchant_discount_pct": 35.92,
+        "merchant_discount_pct": 25.82,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Home & Everyday Essentials",
-        "history_key": "listing:ccd9edf983e79c846e03a59648ba3e8f",
+        "history_key": "listing:50ed87f7a16a0a06744e1b6d8fced029",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            51.26
+            19.51
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Spigen GlasTR EZ FIT Screen Protector for iPhone 18 Pro, 17 Pro, 17, 16 Pro",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/29529",
+      "published": "2026-12-03T12:58:37+00:00",
+      "score": 72.52,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 69.47,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
+        "kind": "Deal lead",
+        "price": 19.63,
+        "regular_price": 25.99,
+        "saving_cad": 6.36,
+        "currency": "CAD",
+        "merchant_discount_pct": 24.47,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Monitors & Accessories",
+        "history_key": "listing:91c90e27af896d33b491507def5e0b68",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            19.63
           ]
         ],
         "history_status": "First observation",
@@ -2115,17 +3251,17 @@
     },
     {
       "category": "消费折扣",
-      "title": "Reflex women's trouser pants",
+      "title": "Buffalo men's full-zip sweater",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
       "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.65,
+      "score": 76.88,
       "aggregated": false,
       "deal": {
-        "price": 14.99,
-        "regular_price": 19.99,
-        "saving_cad": 5.0,
-        "merchant_discount_pct": 25.01,
+        "price": 19.99,
+        "regular_price": 26.99,
+        "saving_cad": 7.0,
+        "merchant_discount_pct": 25.94,
         "currency": "CAD",
         "product_category": "Home & Everyday Essentials",
         "retailer": "Costco Canada",
@@ -2135,9 +3271,9 @@
         "kind": "ChatGPT search",
         "observed_at": "2026-12-03T11:33:55.215000+00:00",
         "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Costco official indexed Ontario warehouse offer, item 2048530-4, C$19.99 reference and C$14.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 1903425-9, C$26.99 reference and C$19.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
         "location": "Ontario warehouse",
-        "sku": "2048530-4",
+        "sku": "1903425-9",
         "gtin": null,
         "source_type": "official_promotion",
         "offer_terms": "Members only",
@@ -2145,15 +3281,52 @@
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 70.01250625312656,
+        "value_score": 70.93553167839941,
         "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:3cbb46f67ef5dacd6d6aca2785cf485c",
+        "history_key": "listing:d2fb817a8a6f495af0623baef211f84f",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            14.99
+            19.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Pipishell Full Motion TV Wall Mount for 13–43 inch TVs and Echo Show 21/15",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/28834",
+      "published": "2026-12-03T12:58:49+00:00",
+      "score": 72.42,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 69.08,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
+        "kind": "Deal lead",
+        "price": 17.28,
+        "regular_price": 22.76,
+        "saving_cad": 5.48,
+        "currency": "CAD",
+        "merchant_discount_pct": 24.08,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Monitors & Accessories",
+        "history_key": "listing:d389923aed8dcd89fd5ec6db027c815f",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            17.28
           ]
         ],
         "history_status": "First observation",
@@ -2213,33 +3386,82 @@
     },
     {
       "category": "消费折扣",
-      "title": "Casio F91W Series | Digital Watch | Water Resistant | LED Light | 1/100 SEC Stopwatch | Regular Time Keeping (HR, Min, SEC, PM, Date, Day) | Daily Alarm | Lightweight | 7 Year Battery",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28694",
-      "published": "2026-12-03T12:43:42+00:00",
-      "score": 72.03,
+      "title": "Reflex women's trouser pants",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.65,
       "aggregated": false,
       "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 67.5,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
-        "kind": "Deal lead",
-        "price": 26.31,
-        "regular_price": 33.95,
-        "saving_cad": 7.64,
+        "price": 14.99,
+        "regular_price": 19.99,
+        "saving_cad": 5.0,
+        "merchant_discount_pct": 25.01,
         "currency": "CAD",
-        "merchant_discount_pct": 22.5,
-        "price_basis": "Source-reported deal-page amounts",
         "product_category": "Home & Everyday Essentials",
-        "history_key": "listing:27bf4cb2844957be8b80ed93ea295e21",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 2048530-4, C$19.99 reference and C$14.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "2048530-4",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 70.01250625312656,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:3cbb46f67ef5dacd6d6aca2785cf485c",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            26.31
+            14.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Logitech M196 Compact Ambidextrous Bluetooth Wireless Mouse - Graphite | Bluetooth connectivity, no USB Receiver, Quiet clicks, 3 Non-Customizable Buttons, 12-Month Battery Life, PC Mac Compatible",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/28547",
+      "published": "2026-12-03T12:58:48+00:00",
+      "score": 71.66,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 66.02,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
+        "kind": "Deal lead",
+        "price": 11.05,
+        "regular_price": 13.99,
+        "saving_cad": 2.94,
+        "currency": "CAD",
+        "merchant_discount_pct": 21.02,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Monitors & Accessories",
+        "history_key": "listing:34b1e42568817192032cb80763d34dd9",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            11.05
           ]
         ],
         "history_status": "First observation",
@@ -2347,33 +3569,82 @@
     },
     {
       "category": "消费折扣",
-      "title": "Nutri Bullet NB50100C Pro 1000 Single Serve Blender (1000W) 7-Piece Set, Dark Gray/Light Gray Skirt",
+      "title": "Apple 20W USB-C Power Adapter",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/37577",
-      "published": "2026-12-03T12:42:52+00:00",
-      "score": 77.08,
+      "url": "https://dealcanuck.ca/deals/28548",
+      "published": "2026-12-03T12:58:53+00:00",
+      "score": 71.65,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 87.72,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 66.01,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 67.19,
-        "regular_price": 117.31,
-        "saving_cad": 50.12,
+        "price": 19.74,
+        "regular_price": 24.99,
+        "saving_cad": 5.25,
         "currency": "CAD",
-        "merchant_discount_pct": 42.72,
+        "merchant_discount_pct": 21.01,
         "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Kitchen & Appliances",
-        "history_key": "listing:f32485c07cdf78aa95936fd5be1d95c0",
+        "product_category": "Monitors & Accessories",
+        "history_key": "listing:d4706a97c92ad9f361d8efc6171cf1e2",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            67.19
+            19.74
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Kettle & Fire beef bone broth 6 x 470 mL",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 76.24,
+      "aggregated": false,
+      "deal": {
+        "price": 22.99,
+        "regular_price": 29.99,
+        "saving_cad": 7.0,
+        "merchant_discount_pct": 23.34,
+        "currency": "CAD",
+        "product_category": "Kitchen & Appliances",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 1769679; reference C$29.99, sale C$22.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse",
+        "sku": "1769679",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 68.34111370456819,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:4ecc75b302d0aea6a33761d36894da8c",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            22.99
           ]
         ],
         "history_status": "First observation",
@@ -2433,33 +3704,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Ninja® Foodi® Air Fryer, 8 qt (7.6 L) DualZone, 6-in-1, Grey, DZ201C",
+      "title": "Starfrit 10-Cup Ceramic Rice Cooker, PFAS-Free Non-Stick, Grey",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28624",
-      "published": "2026-12-03T12:43:10+00:00",
-      "score": 76.59,
+      "url": "https://dealcanuck.ca/deals/40697",
+      "published": "2026-12-03T12:58:57+00:00",
+      "score": 76.58,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 85.75,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 85.71000000000001,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 118.48,
-        "regular_price": 199.98,
-        "saving_cad": 81.5,
+        "price": 17.77,
+        "regular_price": 29.97,
+        "saving_cad": 12.2,
         "currency": "CAD",
-        "merchant_discount_pct": 40.75,
+        "merchant_discount_pct": 40.71,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Kitchen & Appliances",
-        "history_key": "listing:ea62b46e051bf098fbe16efff4356e76",
+        "history_key": "listing:b8b2ff459b8e0cf4c5bcfd210771018d",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            118.48
+            17.77
           ]
         ],
         "history_status": "First observation",
@@ -2519,33 +3790,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Cosori Glass Electric Kettle 1500W, Plastic-Free, 1.7L, Cordless, Black",
+      "title": "Chefman 1L Electric Tea Kettle with LED Lights, Automatic Shut Off, Removable Lid, Boil-Dry Protection, Hot Water Electric Kettle Water Boiler, Electric Kettles for Boiling Water",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/28686",
-      "published": "2026-12-03T12:42:52+00:00",
-      "score": 76.52,
+      "url": "https://dealcanuck.ca/deals/40568",
+      "published": "2026-12-03T12:58:59+00:00",
+      "score": 74.94,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 85.47,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 79.18,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 28.57,
-        "regular_price": 47.99,
-        "saving_cad": 19.42,
+        "price": 23.03,
+        "regular_price": 34.99,
+        "saving_cad": 11.96,
         "currency": "CAD",
-        "merchant_discount_pct": 40.47,
+        "merchant_discount_pct": 34.18,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Kitchen & Appliances",
-        "history_key": "listing:9205487f96d9cba4a2ba3206ffe70e73",
+        "history_key": "listing:a39b4a6f2a43c61d1996099b47457809",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            28.57
+            23.03
           ]
         ],
         "history_status": "First observation",
@@ -2605,33 +3876,33 @@
     },
     {
       "category": "消费折扣",
-      "title": "Ninja Crispi Glass Air Fryer, 4-in-1, Green, FN101CSD | Max crisp, bake, air fry, recrisp, 450F/232°C max, 4 Qt/3.8L and 6 Cup containers, PFAS-free glass",
+      "title": "Cuisinart Toaster, Extra-Wide Slots, Stainless Steel, 4-Slice",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/36553",
-      "published": "2026-12-03T12:47:00+00:00",
-      "score": 73.22,
+      "url": "https://dealcanuck.ca/deals/40707",
+      "published": "2026-12-03T12:58:57+00:00",
+      "score": 74.64,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 72.27,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 77.95,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 159.99,
-        "regular_price": 219.99,
-        "saving_cad": 60.0,
+        "price": 46.93,
+        "regular_price": 69.99,
+        "saving_cad": 23.06,
         "currency": "CAD",
-        "merchant_discount_pct": 27.27,
+        "merchant_discount_pct": 32.95,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Kitchen & Appliances",
-        "history_key": "listing:1318e390a2094629e085c325901af621",
+        "history_key": "listing:699f5b2979ef62d566367af5e5149922",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            159.99
+            46.93
           ]
         ],
         "history_status": "First observation",
@@ -2691,33 +3962,70 @@
     },
     {
       "category": "消费折扣",
-      "title": "TRAVELISIMO Electric Lunch Box Food Heater, 100W 1.5L Portable Microwave 12V/24V/110V Heated Lunch Box for Men & Women, Stainless Steel Portable Food Warmer Lunch Box for Car/Truck/Office",
+      "title": "Hamilton Beach Glass Electric Kettle, 1 L, 1500W Fast Boiling Water Boiler, Cordless, Soft Blue LED Light, Auto Shutoff & Boil-Dry Protection, BPA-Free, Compact Size (40930JC)",
       "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/41188",
-      "published": "2026-12-03T12:43:30+00:00",
-      "score": 72.78,
+      "url": "https://dealcanuck.ca/deals/28555",
+      "published": "2026-12-03T12:58:53+00:00",
+      "score": 71.66,
       "aggregated": false,
       "deal": {
         "verified": false,
         "stock": "Price and stock unverified",
         "relevance": 85,
-        "value_score": 70.53,
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "value_score": 66.05,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "kind": "Deal lead",
-        "price": 37.23,
-        "regular_price": 49.99,
-        "saving_cad": 12.76,
+        "price": 19.73,
+        "regular_price": 24.99,
+        "saving_cad": 5.26,
         "currency": "CAD",
-        "merchant_discount_pct": 25.53,
+        "merchant_discount_pct": 21.05,
         "price_basis": "Source-reported deal-page amounts",
         "product_category": "Kitchen & Appliances",
-        "history_key": "listing:0f79a44312ef2d332a3dbfff338be12b",
+        "history_key": "listing:0f29688db44032f95d65896e6cf66556",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            37.23
+            19.73
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Rubbermaid Brilliance Glass Food Storage Containers with Lids, 9 Pack",
+      "source": "DealCanuck",
+      "url": "https://dealcanuck.ca/deals/37571",
+      "published": "2026-12-03T12:59:01+00:00",
+      "score": 71.92,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 67.1,
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
+        "kind": "Deal lead",
+        "price": 85.68,
+        "regular_price": 109.99,
+        "saving_cad": 24.31,
+        "currency": "CAD",
+        "merchant_discount_pct": 22.1,
+        "price_basis": "Source-reported deal-page amounts",
+        "product_category": "Home & Everyday Essentials",
+        "history_key": "listing:4db22d0cdcf1c32c26dc032e9fd46972",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            85.68
           ]
         ],
         "history_status": "First observation",
@@ -2731,7 +4039,7 @@
       "title": "ASUS TUF Gaming F16 16\" Gaming Laptop - Mecha Grey (Intel Core 5 205H/16GB RAM/512GB SSD/GeForce RTX 3050/Win11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-tuf-gaming-f16-16-gaming-laptop-mecha-grey-intel-core-5-205h-16gb-ram-512gb-ssd-geforce-rtx-3050-win11/19872487",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2753,7 +4061,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19872487:as listed",
@@ -2773,7 +4081,7 @@
       "title": "ASUS V500 Mini Tower Desktop PC (AMD Ryzen 5 220/16GB RAM/512GB SSD/Windows 11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-v500-mini-tower-desktop-pc-amd-ryzen-5-220-16gb-ram-512gb-ssd-windows-11/19901749",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2795,7 +4103,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19901749:as listed",
@@ -2815,7 +4123,7 @@
       "title": "Samsung Galaxy Tab A11+ (Plus) 11-inch 128GB, Wi-Fi, 6GB RAM, MediaTek MT8775 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-galaxy-tab-a11-plus-11-inch-128gb-wi-fi-6gb-ram-mediatek-mt8775-grey/19489188",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2837,7 +4145,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19489188:as listed",
@@ -2857,7 +4165,7 @@
       "title": "Lenovo Tab One 8.7-inch 64GB, Wi-Fi, 4GB RAM, MediaTek Helio G85 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/lenovo-tab-one-8-7-inch-64gb-wi-fi-4gb-ram-mediatek-helio-g85-grey/19196736",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2879,7 +4187,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19196736:as listed",
@@ -2899,7 +4207,7 @@
       "title": "Insignia 15.6\" FHD IPS LED Portable Monitor (NS-156PM-C) - USB-C - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/insignia-15-6-fhd-ips-led-portable-monitor-ns-156pm-c-usb-c-only-at-best-buy/19823975",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2921,7 +4229,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19823975:as listed",
@@ -2941,7 +4249,7 @@
       "title": "Beats By Dr. Dre Studio Pro Over-Ear Noise Cancelling Bluetooth Headphones - Khaki - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -2963,7 +4271,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19979327:as listed",
@@ -2983,7 +4291,7 @@
       "title": "Roku 32\" R2 Select Series 720p HD Dolby Atmos LED Roku OS Smart TV (32R2E5CA) - 2026 - Great for Streaming",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/roku-32-r2-select-series-720p-hd-dolby-atmos-led-roku-os-smart-tv-32r2e5ca-2026-great-for-streaming/19948702",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3005,7 +4313,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19948702:as listed",
@@ -3025,7 +4333,7 @@
       "title": "Turtle Beach Stealth Pro Multiplatform Wireless Noise-Cancelling Gaming Headset - Dual Batteries for Xbox Series X|S / Xbox One / PC / PS4 / PS5 / Nintendo Switch - Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/turtle-beach-stealth-pro-multiplatform-wireless-noise-cancelling-gaming-headset-dual-batteries-for-xbox-series-xs-xbox-one-pc-ps4-ps5-nintendo-switch-black/16923816",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3047,7 +4355,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:16923816:as listed",
@@ -3067,7 +4375,7 @@
       "title": "Vivitar VES124 44MP 3x Zoom Digital Camera - White - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/vivitar-ves124-44mp-3x-zoom-digital-camera-white-only-at-best-buy/18390576",
-      "published": "2026-12-03T12:58:05.486982+00:00",
+      "published": "2026-12-03T13:02:45.616985+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3089,7 +4397,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:58:05.486982+00:00",
+        "observed_at": "2026-12-03T13:02:45.616985+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:18390576:as listed",
@@ -3106,7 +4414,7 @@
     }
   ],
   "warnings": [
-    "1 of 48 news feeds unavailable; coverage may be incomplete."
+    "4 of 48 news feeds unavailable; coverage may be incomplete."
   ],
   "groups": {
     "个人生活": [
@@ -3158,7 +4466,7 @@
   },
   "deal_status": {
     "observed_skus": 549,
-    "history_skus": 731,
+    "history_skus": 761,
     "sources_ok": 68,
     "sources_total": 68,
     "errors": [],
@@ -3168,10 +4476,12 @@
         "kind": "grocery_rss",
         "ok": true,
         "items": 60,
-        "price_candidates": 0,
+        "price_candidates": 26,
         "price_only_records": 0,
         "rejected": {
-          "no current validity or confidence": 60
+          "unrecognized grocery category": 25,
+          "ambiguous reference price unit": 2,
+          "no current validity or confidence": 7
         },
         "feed_fields": [
           "description",
@@ -3189,8 +4499,8 @@
         "items": 14,
         "price_candidates": 2,
         "rejected": {
-          "ineligible title or category": 10,
-          "missing or ambiguous price pair": 2
+          "ineligible title or category": 9,
+          "missing or ambiguous price pair": 3
         }
       },
       {
@@ -3218,10 +4528,9 @@
         "kind": "discover",
         "ok": true,
         "items": 50,
-        "price_candidates": 29,
+        "price_candidates": 22,
         "rejected": {
-          "ineligible title or category": 20,
-          "missing or ambiguous price pair": 1
+          "ineligible title or category": 28
         }
       },
       {
@@ -3248,10 +4557,10 @@
         "name": "Canadian retailer deals",
         "kind": "search",
         "ok": true,
-        "items": 9,
+        "items": 8,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 8,
+          "ineligible title or category": 7,
           "missing or ambiguous price pair": 1
         }
       },
@@ -3566,10 +4875,10 @@
         "kind": "product",
         "ok": true,
         "items": 24,
-        "price_candidates": 15,
+        "price_candidates": 14,
         "rejected": {
           "duplicate SKU": 4,
-          "invalid product data": 3,
+          "invalid product data": 4,
           "no qualifying reference price or below preliminary threshold": 2
         }
       },
@@ -3646,8 +4955,8 @@
         "items": 24,
         "price_candidates": 1,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 15,
-          "invalid product data": 8
+          "no qualifying reference price or below preliminary threshold": 16,
+          "invalid product data": 7
         }
       },
       {
@@ -3902,6 +5211,7 @@
     ],
     "candidate_sources": [
       "Best Buy Canada",
+      "Bidou",
       "Canada Computers",
       "Canadian Tire",
       "Costco Canada",
@@ -3913,6 +5223,7 @@
       "Walmart Canada"
     ],
     "chatgpt": {
+      "research_platforms": {},
       "price_observations": {
         "submitted": 0,
         "accepted": 0,
@@ -3975,14 +5286,15 @@
       ]
     },
     "price_database": {
-      "observed_listings": 617,
-      "tracked_listings": 731,
-      "price_points": 731,
+      "observed_listings": 636,
+      "tracked_listings": 761,
+      "price_points": 761,
       "days": 1,
       "by_source": {
         "Best Buy Canada": 549,
         "RedFlagDeals": 2,
-        "DealCanuck": 29,
+        "DealCanuck": 22,
+        "Bidou": 26,
         "Costco Canada": 22,
         "Canadian Tire": 4,
         "Walmart Canada": 3,
@@ -4004,30 +5316,34 @@
           "price_records": 2
         },
         "DealCanuck": {
-          "candidates": 29,
-          "selected": 14,
+          "candidates": 22,
+          "selected": 15,
           "rejected": {
-            "discount <=15%": 13,
+            "discount <=15%": 5,
             "product category cap": 2
           },
-          "price_records": 29
+          "price_records": 22
+        },
+        "Bidou": {
+          "candidates": 26,
+          "selected": 26,
+          "rejected": {},
+          "price_records": 26
         },
         "Best Buy Canada": {
-          "candidates": 333,
+          "candidates": 332,
           "selected": 9,
           "rejected": {
-            "Best Buy 20% cap": 229,
+            "Best Buy 20% cap": 226,
             "discount <=15%": 18,
-            "product category cap": 77
+            "product category cap": 79
           },
           "price_records": 549
         },
         "Costco Canada": {
           "candidates": 22,
-          "selected": 21,
-          "rejected": {
-            "product category cap": 1
-          },
+          "selected": 22,
+          "rejected": {},
           "price_records": 22
         },
         "Canadian Tire": {
@@ -4069,12 +5385,12 @@
       },
       "retailers": {
         "Best Buy Canada": {
-          "candidates": 333,
+          "candidates": 332,
           "selected": 9,
           "rejected": {
-            "Best Buy 20% cap": 229,
+            "Best Buy 20% cap": 226,
             "discount <=15%": 18,
-            "product category cap": 77
+            "product category cap": 79
           }
         },
         "Amazon Canada": {
@@ -4084,10 +5400,8 @@
         },
         "Costco Canada": {
           "candidates": 22,
-          "selected": 21,
-          "rejected": {
-            "product category cap": 1
-          }
+          "selected": 22,
+          "rejected": {}
         },
         "Canada Computers": {
           "candidates": 1,
@@ -4160,18 +5474,18 @@
           "rejected": {}
         },
         "Real Canadian Superstore": {
-          "candidates": 0,
-          "selected": 0,
+          "candidates": 7,
+          "selected": 7,
           "rejected": {}
         },
         "No Frills": {
-          "candidates": 2,
-          "selected": 2,
+          "candidates": 3,
+          "selected": 3,
           "rejected": {}
         },
         "Giant Tiger": {
-          "candidates": 0,
-          "selected": 0,
+          "candidates": 1,
+          "selected": 1,
           "rejected": {}
         },
         "The Brick": {
@@ -4180,8 +5494,8 @@
           "rejected": {}
         },
         "Loblaws": {
-          "candidates": 1,
-          "selected": 1,
+          "candidates": 4,
+          "selected": 4,
           "rejected": {}
         },
         "Food Basics": {
@@ -4195,8 +5509,8 @@
           "rejected": {}
         },
         "FreshCo": {
-          "candidates": 0,
-          "selected": 0,
+          "candidates": 2,
+          "selected": 2,
           "rejected": {}
         },
         "Sobeys": {
@@ -4230,20 +5544,20 @@
           "rejected": {}
         },
         "Zehrs": {
-          "candidates": 0,
-          "selected": 0,
+          "candidates": 7,
+          "selected": 7,
           "rejected": {}
         },
         "Your Independent Grocer": {
-          "candidates": 0,
-          "selected": 0,
+          "candidates": 5,
+          "selected": 5,
           "rejected": {}
         },
         "Unknown retailer": {
-          "candidates": 29,
-          "selected": 14,
+          "candidates": 22,
+          "selected": 15,
           "rejected": {
-            "discount <=15%": 13,
+            "discount <=15%": 5,
             "product category cap": 2
           }
         }
@@ -4254,10 +5568,12 @@
           "kind": "grocery_rss",
           "ok": true,
           "items": 60,
-          "price_candidates": 0,
+          "price_candidates": 26,
           "price_only_records": 0,
           "rejected": {
-            "no current validity or confidence": 60
+            "unrecognized grocery category": 25,
+            "ambiguous reference price unit": 2,
+            "no current validity or confidence": 7
           },
           "feed_fields": [
             "description",
@@ -4267,7 +5583,7 @@
             "pubdate",
             "title"
           ],
-          "selected": 0,
+          "selected": 26,
           "selection_rejected": {}
         },
         {
@@ -4277,8 +5593,8 @@
           "items": 14,
           "price_candidates": 2,
           "rejected": {
-            "ineligible title or category": 10,
-            "missing or ambiguous price pair": 2
+            "ineligible title or category": 9,
+            "missing or ambiguous price pair": 3
           },
           "selected": 2,
           "selection_rejected": {}
@@ -4312,14 +5628,13 @@
           "kind": "discover",
           "ok": true,
           "items": 50,
-          "price_candidates": 29,
+          "price_candidates": 22,
           "rejected": {
-            "ineligible title or category": 20,
-            "missing or ambiguous price pair": 1
+            "ineligible title or category": 28
           },
-          "selected": 14,
+          "selected": 15,
           "selection_rejected": {
-            "discount <=15%": 13,
+            "discount <=15%": 5,
             "product category cap": 2
           }
         },
@@ -4351,10 +5666,10 @@
           "name": "Canadian retailer deals",
           "kind": "search",
           "ok": true,
-          "items": 9,
+          "items": 8,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 8,
+            "ineligible title or category": 7,
             "missing or ambiguous price pair": 1
           },
           "selected": 0,
@@ -4494,6 +5809,7 @@
         }
       ],
       "chatgpt": {
+        "research_platforms": {},
         "price_observations": {
           "submitted": 0,
           "accepted": 0,
@@ -4555,7 +5871,7 @@
           "Walmart Canada"
         ]
       },
-      "selected": 61,
+      "selected": 89,
       "notes": "Query items are parsed, recent results, not raw search hits; overlapping searches are not unique products. Unknown retailer is not inferred. Price records include non-sale quotes. ChatGPT research counts are self-reported when supplied."
     }
   },
