@@ -38,6 +38,12 @@ class TestPage(unittest.TestCase):
   self.assertIn('id="byProduct"',s)
   self.assertIn('id="bySource"',s)
   self.assertIn("dealView==='source'?source:product",s)
+ def test_groceries_separate(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  self.assertLess(s.index('id="groceries-section"'),s.index('id="deals-section"'))
+  self.assertIn('id="jumpGroceries"',s)
+  self.assertIn('<h2>Other Deals</h2>',s)
+  self.assertIn("a.category==='消费折扣'&&!isGrocery(a)",s)
  def test_duplicate_script_rejected(self):
   s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
   with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
