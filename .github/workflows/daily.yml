@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     outputs:
       edition_sha: ${{ steps.snapshot.outputs.sha }}
     steps:
@@ -33,6 +33,13 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Collect feeds and exchange rates (no AI)
         run: python -u scripts/update.py
+      - name: Verify generated HTML and JavaScript
+        run: python tests/test_page.py site/index.html
+      - name: Mobile browser smoke test
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+          node tests/browser_smoke.cjs
       - name: Persist base edition
         id: snapshot
         run: |
@@ -90,6 +97,7 @@ jobs:
         run: |
           timeout --kill-after=10s 300s python -u scripts/enrich_edition.py || echo 'Reader unavailable or time budget exhausted; preserving completed briefs.'
           python scripts/update.py --build-only
+          python tests/test_page.py site/index.html
       - name: Persist completed reader results
         id: snapshot
         run: |

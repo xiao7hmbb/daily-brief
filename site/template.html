@@ -36,24 +36,26 @@ $('closeDetail').onclick=()=>$('detail').close();
 $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 function story(a,hero=false){let n=el('article',hero?'hero':'item');n.append(el('div','kicker',(hero?'HEADLINE / ':'')+label(a.category)));let h=el(hero?'h2':'h3');h.append(btn(a.title,()=>openDetail(a),'headline'));n.append(h);if(a.summary)n.append(el('p','summary',a.summary));else if(ready(a))n.append(el('p','summary',a.reader_text.slice(0,140)+'…'));n.append(meta(a));let act=el('div','actions');act.append(btn('Read here →',()=>openDetail(a)),el('span','readerflag'+(ready(a)?' ready':''),a.reader_kind==='official'?'Official text':ready(a)?'Expanded brief':'Summary only'));n.append(act);return n}
 function renderNews(){let list=(data.articles||[]).filter(a=>(cat==='全部'||a.category===cat)&&(!readerOnly||ready(a))&&(!query||[a.title,a.source,a.summary,a.reader_text,label(a.category)].join(' ').toLowerCase().includes(query)));let featured=cat==='全部'&&!query&&list.length>0;let lead=$('lead');lead.replaceChildren();lead.classList.toggle('hidden',!featured);if(featured){lead.append(story(list[0],true));let s=el('aside','side');s.append(el('div','sidehead','TOP STORIES'));list.slice(1,5).forEach(a=>s.append(story(a)));lead.append(s)}let rest=featured?list.slice(5):list;$('sectionTitle').textContent=cat==='全部'?'More stories':label(cat);$('count').textContent=list.length+' stories · '+list.filter(ready).length+' expanded';$('news').replaceChildren();rest.forEach(a=>$('news').append(story(a)));if(!rest.length)$('news').append(el('div','empty',featured?'No more stories.':'No matching stories.'));document.querySelectorAll('#nav button').forEach(b=>{let active=b.dataset.category===cat;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))})}
-function renderEdition(){let historical=day(data.updated_at)!==day(latest.updated_at);$('date').textContent=(historical?'Archive · ':'Updated ')+fmt(data.updated_at)+' UTC+8';let warns=data.warnings||[];$('notice').textContent=warns.join(' · ')||'Latest relevant news, published within the last 48 hours. Read articles inside this site.';$('notice').classList.toggle('warn',warns.length>0);let g=data.gold,fx=data.fx,market=$('market');market.replaceChildren();const m=(label,value,cls,detail)=>{let n=el('div');n.append(el('div','label',label),el('div',cls||'value',value));if(detail)n.append(el('div','fine',detail));return n};market.append(m('Gold · CNY/g',g?'¥'+num(g.cny_g):'—','gold',g&&g.stale?'Stale quote':'Spot conversion'),m('CAD/CNY',fx?'¥'+num(fx.cad_cny,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of+' · BoC average':'No recorded rate'),m('Gold · USD/oz',g?'(c=>$('nav').append(btn(c,()=>{cat=c;renderNews()})));
-$('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
-let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' stories'+(Number.isFinite(x.gold)?' · Gold ¥'+num(x.gold)+'/g':'')+(Number.isFinite(x.cad_cny)?' · CAD ¥'+num(x.cad_cny,4):''));o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archived editions');o.value='';sel.append(o);sel.disabled=true}
-function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
-function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
-$('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));
-async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;cat='全部';query='';$('search').value='';renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Could not load this edition. Please retry.'}}
-sel.onchange=()=>loadDate(sel.value);
-$('prev').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i+1<dates.length)loadDate(dates[i+1].date)};
-$('next').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i>0)loadDate(dates[i-1].date)};
-$('latest').onclick=()=>{++requestId;data=latest;cat='全部';query='';$('search').value='';sel.value=day(latest.updated_at);$('archiveStatus').textContent='';showArchive(false);renderEdition()};
-sel.value=day(latest.updated_at);
-let dark=false;try{dark=localStorage.getItem('daily-brief-theme')==='dark'||(!localStorage.getItem('daily-brief-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)}catch{}
-function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀ Light':'◐ Dark';try{localStorage.setItem('daily-brief-theme',dark?'dark':'light')}catch{}}$('theme').onclick=()=>{dark=!dark;theme()};theme();renderEdition();archiveButtons();
-</script></body></html>+num(g.usd_oz):'—'),m('USD/CNY',g?num(g.fx,4):'—'),m('Gold quote time',g?fmt(g.as_of):'—','value small'),m('CAD/CNY daily change',fx&&Number.isFinite(fx.change_pct)?(fx.change_pct>0?'+':'')+num(fx.change_pct,2)+'%':'—','value small','vs prior BoC observation'));renderNews()}
+function renderEdition(){
+ const historical=day(data.updated_at)!==day(latest.updated_at);
+ $('date').textContent=(historical?'Archive · ':'Updated ')+fmt(data.updated_at)+' UTC+8';
+ const warns=data.warnings||[];
+ $('notice').textContent=warns.join(' · ')||'Latest relevant news, published within the last 48 hours. Read articles inside this site.';
+ $('notice').classList.toggle('warn',warns.length>0);
+ const g=data.gold,fx=data.fx,market=$('market');market.replaceChildren();
+ const m=(name,value,cls,detail)=>{const n=el('div');n.append(el('div','label',name),el('div',cls||'value',value));if(detail)n.append(el('div','fine',detail));return n};
+ market.append(
+ m('Gold · CNY/g',g?'¥'+num(g.cny_g):'—','gold',g&&g.stale?'Stale quote':'Spot conversion'),
+ m('CAD/CNY',fx?'¥'+num(fx.cad_cny,4):'—','fx',fx?(fx.stale?'Stale · ':'')+fx.as_of+' · BoC average':'No recorded rate'),
+ m('Gold · USD/oz',g?'USD '+num(g.usd_oz):'—'),
+ m('USD/CNY',g?num(g.fx,4):'—'),
+ m('Gold quote time',g?fmt(g.as_of):'—','value small'),
+ m('CAD/CNY daily change',fx&&Number.isFinite(fx.change_pct)?(fx.change_pct>0?'+':'')+num(fx.change_pct,2)+'%':'—','value small','vs prior BoC observation'));
+ renderNews();
+}
 cats.forEach(c=>{let b=btn(label(c),()=>{cat=c;renderNews()});b.dataset.category=c;$('nav').append(b)});$('readerOnly').onchange=e=>{readerOnly=e.target.checked;renderNews()};
 $('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
-let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' 条'+(Number.isFinite(x.gold)?' · ¥'+num(x.gold)+'/g':''));o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archived editions');o.value='';sel.append(o);sel.disabled=true}
+let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' stories'+(Number.isFinite(x.gold)?' · Gold ¥'+num(x.gold)+'/g':'')+(Number.isFinite(x.cad_cny)?' · CAD ¥'+num(x.cad_cny,4):''));o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archived editions');o.value='';sel.append(o);sel.disabled=true}
 function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
 function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
 $('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));

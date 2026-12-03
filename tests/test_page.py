@@ -1,0 +1,38 @@
+"""Validate generated page markup, embedded data and executable JS syntax."""
+import json, re, shutil, subprocess, tempfile, unittest
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import update as u
+
+def validate(page,check_js=True):
+ if len(re.findall(r'<script\b',page,re.I))!=2 or len(re.findall(r'</script\s*>',page,re.I))!=2:
+  raise AssertionError('Expected exactly two complete script elements')
+ if len(re.findall(r'</html\s*>',page,re.I))!=1 or not re.search(r'</html\s*>\s*$',page,re.I):
+  raise AssertionError('Duplicated or stray text after HTML document')
+ payload=re.search(r'<script id="payload" type="application/json">([\s\S]*?)</script>',page)
+ if not payload:raise AssertionError('Missing data script')
+ data=json.loads(payload.group(1))
+ if not isinstance(data.get('articles'),list):raise AssertionError('Missing articles')
+ js=re.search(r'<script>([\s\S]*?)</script>\s*</body>\s*</html>\s*$',page)
+ if not js:raise AssertionError('Missing executable script')
+ if check_js:
+  node=shutil.which('node')
+  if not node:raise AssertionError('Node.js required for syntax validation')
+  with tempfile.TemporaryDirectory() as tmp:
+   p=Path(tmp)/'page.js';p.write_text(js.group(1),encoding='utf-8')
+   subprocess.run([node,'--check',str(p)],check=True,capture_output=True,text=True)
+ return data
+class TestPage(unittest.TestCase):
+ def test_template(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8')
+  payload=json.dumps({'articles':[],'archive':[],'gold':None,'fx':None})
+  validate(s.replace('__DATA__',payload))
+ def test_duplicate_script_rejected(self):
+  s=u.TEMPLATE.read_text(encoding='utf-8').replace('__DATA__','{"articles":[]}')
+  with self.assertRaises(AssertionError):validate(s+'</script>stray text',False)
+if __name__=='__main__':
+ if len(sys.argv)>1:
+  validate(Path(sys.argv[1]).read_text(encoding='utf-8'))
+  print('Generated HTML and JavaScript validation passed')
+ else:unittest.main()
