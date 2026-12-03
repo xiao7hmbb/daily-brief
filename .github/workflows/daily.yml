@@ -1,6 +1,13 @@
 name: Daily news site
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'site/template.html'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/daily.yml'
   schedule:
     - cron: '15 0 * * *'
 permissions:
@@ -26,7 +33,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json site/index.html
+          git add site/data.json site/index.html site/archive
           if ! git diff --cached --quiet; then
             git commit -m 'Update daily news snapshot'
             git push origin HEAD:main
