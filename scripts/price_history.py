@@ -1,0 +1,100 @@
+"""Daily observation ledger for all sources; never merge ambiguous variants."""
+import datetime as dt, hashlib, json, math, re
+from pathlib import Path
+from statistics import mean
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+from zoneinfo import ZoneInfo
+ROOT=Path(__file__).resolve().parents[1]
+META=ROOT/'data/deal_price_meta.json'
+DAILY=ROOT/'data/price_observations'
+TZ=ZoneInfo('Asia/Taipei')
+def read(path,default):
+ try:return json.loads(path.read_text(encoding='utf-8'))
+ except FileNotFoundError:return default
+def write(path,value):
+ path.parent.mkdir(parents=True,exist_ok=True)
+ tmp=path.with_suffix('.tmp')
+ tmp.write_text(json.dumps(value,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+ tmp.replace(path)
+def canonical(url):
+ p=urlsplit(url)
+ # Preserve variant selection, remove only known tracking parameters.
+ q=[(k,v) for k,v in parse_qsl(p.query,keep_blank_values=True) if not (k.lower().startswith('utm_') or k.lower() in ('trk','ref','tag','fbclid','gclid'))]
+ return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip('/'),urlencode(sorted(q)),''))
+def valid_gtin(v):
+ if not isinstance(v,str) or not re.fullmatch(r'\d{8}|\d{12}|\d{13}|\d{14}',v):return None
+ if sum(int(n)*(3 if i%2 else 1) for i,n in enumerate(reversed(v)))%10:return None
+ return v.zfill(14)
+def normalize_title(s):
+ return ' '.join(re.findall(r'[a-z0-9]+',str(s).lower()))
+def listing_key(a):
+ d=a.get('deal',{});source=a['source']
+ if source=='Best Buy Canada' and d.get('sku'):
+  return 'bestbuy-ca:'+str(d['sku'])+':'+d.get('condition','as listed')
+ # Community threads aren't persistent merchant listings: never combine
+ # across threads, stores, configurations, conditions or price terms.
+ identity=[source,canonical(a['url']),normalize_title(a['title']),d.get('condition','unknown'),d.get('seller','unknown'),d.get('location',''),d.get('price_scope','unknown')]
+ if source=='RedFlagDeals':
+  m=re.search(r'(?:[?&]t=)(\d+)',a['url'])
+  if m:identity[1]='redflagdeals-thread:'+m.group(1)
+ # Strip changing price amounts from the title only for community threads.
+ if source=='RedFlagDeals':
+  identity[2]=normalize_title(re.sub(r'(?:C|CA|CAD)?\$\s*\d[\d,.]*','',a['title'],flags=re.I))
+ return 'listing:'+hashlib.sha256(json.dumps(identity,ensure_ascii=False).encode()).hexdigest()[:32]
+def stats(points,day,price):
+ valid={d:v for d,v in points.items() if d<=day and isinstance(v,(int,float)) and math.isfinite(v) and v>0}
+ prior={d:v for d,v in valid.items() if d<day}
+ result={'observations':len(valid),'prior_observations':len(prior),'history_points':[[d,v] for d,v in sorted(valid.items())[-365:]]}
+ if prior:
+  result.update(observed_low=min(valid.values()),observed_high=max(valid.values()),new_observed_low=price<min(prior.values()))
+ else:result['history_status']='First observation'
+ for n in (30,90,365):
+  start=(dt.date.fromisoformat(day)-dt.timedelta(days=n)).isoformat()
+  rows=[v for d,v in prior.items() if d>=start]
+  result[f'samples_{n}d']=len(rows)
+  if len(rows)>=5:
+   avg=mean(rows);result[f'avg_{n}d']=round(avg,2);result[f'vs_{n}d_avg_pct']=round((price/avg-1)*100,2)
+ return result
+def snapshot(a,key,day):
+ d=a['deal']
+ return {'key':key,'title':a['title'],'source':a['source'],'retailer':d.get('retailer') or a['source'],'url':a['url'],'sku':d.get('sku'),'gtin':valid_gtin(d.get('gtin')),'condition':d.get('condition','unknown'),'seller':d.get('seller','unknown'),'location':d.get('location',''),'price_scope':d.get('price_scope','unknown'),'currency':'CAD','price':d['price'],'regular_price':d.get('regular_price'),'saving_cad':d.get('saving_cad'),'stock':d.get('stock','unknown'),'kind':d.get('kind','unknown'),'verified':bool(d.get('verified')),'price_basis':d.get('price_basis'),'observed_at':d.get('observed_at') or a['published'],'date':day,'evidence':d.get('evidence')}
+def collect(history,observations,now):
+ day=now.astimezone(TZ).date().isoformat()
+ meta=read(META,{})
+ ledger=read(DAILY/(day+'.json'),{})
+ today={}
+ # Pick latest same-day observation; do not count multiple runs as days.
+ for a in observations:
+  d=a.get('deal',{})
+  p=d.get('price')
+  if not isinstance(p,(int,float)) or not math.isfinite(p) or p<=0:continue
+  key=listing_key(a);row=snapshot(a,key,day)
+  previous=today.get(key)
+  if previous and previous['observed_at']>row['observed_at']:continue
+  today[key]=row
+ for key,row in today.items():
+  old=ledger.get(key)
+  if old and old.get('observed_at','')>row['observed_at']:continue
+  history.setdefault(key,{})[day]=row['price']
+  ledger[key]=row
+  meta[key]={k:v for k,v in row.items() if k not in ('price','regular_price','saving_cad','evidence')}
+ # Compare exact GTIN only; condition, seller, scope and current availability
+ # must be explicit. Never compare a community lead or unknown condition.
+ groups={}
+ for key,row in today.items():
+  if row['gtin'] and row['condition']=='new' and row['seller']==row['retailer'] and row['price_scope']=='unconditional' and row['stock'] in ('在线有货','In stock online','Source reports in stock'):
+   groups.setdefault(row['gtin'],[]).append(row)
+ for a in observations:
+  d=a.get('deal',{});key=listing_key(a)
+  if key not in today:continue
+  d['history_key']=key;d.update(stats(history[key],day,d['price']))
+  row=today[key]
+  if row not in groups.get(row['gtin'],[]):continue
+  other=[x for x in groups[row['gtin']] if x['retailer']!=row['retailer']]
+  if other:
+   best=min(other,key=lambda x:x['price'])
+   d['same_item_comparison']={'retailer':best['retailer'],'price':best['price'],'url':best['url'],'gtin':row['gtin'],'difference':round(d['price']-best['price'],2)}
+ write(META,meta);write(DAILY/(day+'.json'),ledger)
+ counts={}
+ for row in today.values():counts[row['source']]=counts.get(row['source'],0)+1
+ return {'observed_listings':len(today),'tracked_listings':len(history),'price_points':sum(len(v) for v in history.values()),'days':len({d for v in history.values() for d in v}),'by_source':counts,'ledger_date':day,'same_item_comparisons':sum(bool(a.get('deal',{}).get('same_item_comparison')) for a in observations)}

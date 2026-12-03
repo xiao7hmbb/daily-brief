@@ -186,4 +186,47 @@ class TestNews(unittest.TestCase):
   out=policy.select(rows,lambda a,b:a==b)
   self.assertTrue(any(a['source']=='Costco Canada' for a in out))
   self.assertEqual(len(out),10)
+ def test_all_source_history(self):
+  import tempfile
+  from unittest.mock import patch
+  from price_history import collect,listing_key,stats,valid_gtin
+  now=dt.datetime(2026,12,3,11,tzinfo=dt.timezone.utc)
+  def make(source,url,price):
+   return dict(category='消费折扣',title='Apple iPad 128GB',source=source,url=url,published=now.isoformat(),deal=dict(price=price,regular_price=500,saving_cad=500-price,condition='new',stock='Stock unverified',observed_at=now.isoformat()))
+  h={'bestbuy-ca:12345678:as listed':{'2026-12-02':400}}
+  a=make('Costco Canada','https://www.costco.ca/product.html',399)
+  b=make('DealCanuck','https://dealcanuck.ca/deals/12',379)
+  self.assertNotEqual(listing_key(a),listing_key(b))
+  with tempfile.TemporaryDirectory() as tmp:
+   with patch('price_history.META',Path(tmp)/'meta.json'),patch('price_history.DAILY',Path(tmp)/'daily'):
+    r=collect(h,[a,b],now)
+    self.assertEqual(r['observed_listings'],2)
+    self.assertEqual(len(h),3)
+    self.assertEqual(a['deal']['observations'],1)
+    r=collect(h,[a,b],now)
+    self.assertEqual(r['price_points'],3)
+    self.assertEqual(a['deal']['observations'],1)
+    self.assertEqual(r['by_source']['DealCanuck'],1)
+    self.assertEqual(len(json.loads((Path(tmp)/'daily'/'2026-12-03.json').read_text())),2)
+  self.assertEqual(valid_gtin('036000291452'),'00036000291452')
+  self.assertIsNone(valid_gtin('036000291453'))
+  pts={(dt.date(2026,12,3)-dt.timedelta(days=i)).isoformat():100+i for i in range(6)}
+  s=stats(pts,'2026-12-03',100)
+  self.assertEqual(s['avg_30d'],103);self.assertEqual(s['avg_90d'],103);self.assertEqual(s['avg_365d'],103)
+  self.assertEqual(s['observations'],6);self.assertTrue(s['new_observed_low'])
+ def test_exact_cross_store_match(self):
+  import tempfile
+  from unittest.mock import patch
+  from price_history import collect
+  now=dt.datetime(2026,12,3,11,tzinfo=dt.timezone.utc)
+  def a(name,url,p):
+   return dict(title='Apple iPad 128GB',source=name,url=url,published=now.isoformat(),deal=dict(price=p,regular_price=600,saving_cad=600-p,condition='new',seller=name,retailer=name,gtin='036000291452',price_scope='unconditional',stock='Source reports in stock',observed_at=now.isoformat()))
+  first=a('Costco Canada','https://www.costco.ca/a',399);second=a('Staples Canada','https://www.staples.ca/b',449)
+  with tempfile.TemporaryDirectory() as tmp:
+   with patch('price_history.META',Path(tmp)/'meta.json'),patch('price_history.DAILY',Path(tmp)/'daily'):
+    collect({},[first,second],now)
+    self.assertEqual(second['deal']['same_item_comparison']['difference'],50)
+    first['deal']['condition']='refurbished';second['deal'].pop('same_item_comparison',None)
+    collect({},[first,second],now)
+    self.assertNotIn('same_item_comparison',second['deal'])
 if __name__=='__main__':unittest.main()

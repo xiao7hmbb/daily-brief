@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 from deal_categories import classify, CATEGORIES
+from price_history import valid_gtin
 ROOT=Path(__file__).resolve().parents[1]
 INBOX=ROOT/'data/chatgpt_deals.json'
 DOMAINS={
@@ -63,6 +64,8 @@ def normalize(row,now,score):
         condition=condition,verified=False,kind='ChatGPT search',observed_at=observed.isoformat(),
         price_basis='Public retailer page; ChatGPT search; source-reported reference price',
         evidence=evidence,location=str(row.get('location') or '')[:120],
+        sku=str(row.get('sku') or '')[:80] or None,gtin=valid_gtin(row.get('gtin')),
+        seller=retailer if row.get('seller')==retailer else 'unknown',price_scope='unconditional' if row.get('unconditional') is True and not row.get('location') else 'unknown',
         relevance=95,value_score=min(95,45+(regular-price)/regular*100))
  if row.get('expires_at'):d['expires_at']=row['expires_at']
  return dict(category='消费折扣',title=title,source=retailer,url=url,published=observed.isoformat(),

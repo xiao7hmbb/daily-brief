@@ -12,6 +12,7 @@ import urllib.robotparser
 import urllib.request
 from deal_categories import classify as deal_classify
 import supplemental_deals
+import price_history
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
 FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('r/bapcsalescanada','https://www.reddit.com/r/bapcsalescanada/new/.rss'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
@@ -105,7 +106,7 @@ def reported_prices(title,description='',source=''):
 
 def load_history():
  try:return json.loads(HISTORY.read_text(encoding='utf-8'))
- except (OSError,ValueError):return {}
+ except FileNotFoundError:return {}
 def save_history(d):
  HISTORY.parent.mkdir(parents=True,exist_ok=True)
  p=HISTORY.with_suffix('.tmp');p.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')),encoding='utf-8');p.replace(HISTORY)
@@ -150,7 +151,7 @@ def normalize_product(p):
  else:stock='库存未知'
  relative=p.get('productUrl') or ''
  url=urllib.parse.urljoin('https://www.bestbuy.ca',relative) if isinstance(relative,str) and relative.startswith('/en-ca/product/') else 'https://www.bestbuy.ca/en-ca/product/'+sku
- return {'sku':sku,'title':title,'price':price,'regular':regular,'condition':condition,'stock':stock,'url':url}
+ return {'sku':sku,'title':title,'price':price,'regular':regular,'condition':condition,'stock':stock,'url':url,'gtin':price_history.valid_gtin(str(p.get('upc') or p.get('gtin') or ''))}
 
 class DealPage(HTMLParser):
  """Extract only explicit price information, without scripts or page navigation."""
@@ -202,7 +203,7 @@ def dealcanuck_page_prices(get,candidates):
   return dict(pool.map(fetch,candidates[:50]))
 
 def collect(get,now,parse_feed,score):
- history=load_history();day=now.date().isoformat();articles=[];warnings=[];results={}
+ history=load_history();day=now.astimezone(price_history.TZ).date().isoformat();articles=[];observations=[];warnings=[];results={}
  def job(task):
   kind,name,url=task
   if kind=='discover':url=discover_feed(get,url)
@@ -243,17 +244,20 @@ def collect(get,now,parse_feed,score):
    if not p or p['sku'] in seen:continue
    seen.add(p['sku']);observed+=1
    stats=record(history,'bestbuy-ca:'+p['sku']+':'+p['condition'],p['price'],day)
+   observations.append(dict(category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),deal=dict(price=p['price'],regular_price=p['regular'],saving_cad=round(p['regular']-p['price'],2) if p['regular'] and p['regular']>p['price'] else None,condition=p['condition'],sku=p['sku'],gtin=p.get('gtin'),seller='Best Buy Canada',price_scope='unknown',stock=p['stock'],verified=True,kind='Retailer API',observed_at=now.isoformat(),price_basis='Retailer API')))
    if p['stock']=='无货':continue
    discount=round((1-p['price']/p['regular'])*100,2) if p['regular'] and p['regular']>p['price'] else 0
    if not p['regular'] or p['regular']<=p['price'] or (discount<10 and not stats.get('new_observed_low')):continue
    value=max(45,min(92,40+discount)) if stats.get('prior_observations',0)<5 else min(100,max(45,50-stats.get('vs_30d_avg_pct',0)*1.5))
    if stats.get('new_observed_low'):value=max(value,75)
-   deal=dict(stats,verified=True,price=p['price'],regular_price=p['regular'],saving_cad=round(p['regular']-p['price'],2),price_basis='Retailer-reported reference price',product_category=deal_classify(p['title']),merchant_discount_pct=discount,stock=p['stock'],condition=p['condition'],sku=p['sku'],currency='CAD',kind='商家报价',observed_at=now.isoformat(),relevance=100,value_score=value)
+   deal=dict(stats,verified=True,price=p['price'],regular_price=p['regular'],saving_cad=round(p['regular']-p['price'],2),price_basis='Retailer-reported reference price',product_category=deal_classify(p['title']),merchant_discount_pct=discount,stock=p['stock'],condition=p['condition'],sku=p['sku'],gtin=p.get('gtin'),seller='Best Buy Canada',price_scope='unknown',currency='CAD',kind='商家报价',observed_at=now.isoformat(),relevance=100,value_score=value)
    # The listing price is confirmed from the retailer feed, availability may be unknown.
    if p['stock']!='在线有货':deal['value_score']=min(deal['value_score'],64)
    articles.append(dict(category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),score=score('消费折扣',p['title'],'Best Buy Canada',0,deal=deal),aggregated=False,deal=deal))
  extra,external_status=supplemental_deals.load(now,score)
  articles.extend(extra)
+ # Record all accepted leads and all direct observations, not just published deals.
+ ledger_status=price_history.collect(history,observations+articles,now)
  save_history(history)
  print(f'Deals with price and savings: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
- return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':len(results.get((kind,name),[]))} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status}
+ return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':len(results.get((kind,name),[]))} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'price_database':ledger_status}

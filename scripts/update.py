@@ -230,6 +230,9 @@ def main():
   from supplemental_deals import load
   extra,external_status=load(now,policy.score)
   deal_status['chatgpt']=external_status
+  try:
+   h=deals.load_history();deal_status['price_database']=deals.price_history.collect(h,extra,now);deals.save_history(h)
+  except Exception as db_error:warnings.append('Price database update failed: '+type(db_error).__name__)
   articles=rank([a for a in articles if a['category']!='消费折扣']+extra)
   warnings.append('Direct deal collection failed; only fresh supplemental offers may be shown.')
  # Keep the original headline and direct link; no news bodies or reader text.
