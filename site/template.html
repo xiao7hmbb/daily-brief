@@ -494,7 +494,7 @@ async function refreshPublished(){
   home.searchParams.set('edition',next.updated_at);
   saveFilters();showRefreshStatus('Loading the published edition…');location.replace(home.href);
  }catch{
-  showRefreshStatus(navigator.onLine?'Refresh unavailable. Showing the loaded edition.':'Offline · showing the last loaded edition.');
+  showRefreshStatus(navigator.onLine?'Refresh unavailable. Keeping this edition.':'Offline · showing the last loaded edition.');
  }finally{
   button.disabled=false;button.textContent='↻ Refresh';button.removeAttribute('aria-busy');
  }
