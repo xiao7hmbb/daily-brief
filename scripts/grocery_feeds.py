@@ -35,6 +35,7 @@ def parse(raw,now,score):
    tags.add(k);fields[k]=plain(''.join(x.itertext())) or x.attrib.get('href','')
   def val(*keys):return next((fields[k] for k in keys if fields.get(k)),'')
   title=val('product_name','name','title');desc=val('description','summary','content','encoded');text=title+' | '+desc
+  if items<=3:print('Bidou RSS schema sample:',repr(title[:160]),repr(desc[:260]),'publication:',repr(val('pubdate','published','updated')[:80]),flush=True)
   link=val('link')
   try:
    parsed=urlsplit(link)
