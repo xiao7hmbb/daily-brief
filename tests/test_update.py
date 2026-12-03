@@ -5,12 +5,36 @@ import update as u
 class TestNews(unittest.TestCase):
  def test_feed(self):
   now=dt.datetime(2026,12,3,tzinfo=dt.timezone.utc)
-  xml=b'<rss><channel><item><title>New chip - Test</title><source>Test</source><pubDate>Wed, 02 Dec 2026 19:00:00 GMT</pubDate><link>https://example.com/a</link></item><item><title>Old news</title><pubDate>Sun, 01 Nov 2026 19:00:00 GMT</pubDate><link>https://example.com/b</link></item></channel></rss>'
+  xml=b'<rss><channel><item><title>New AI chip - Test</title><source>Test</source><pubDate>Wed, 02 Dec 2026 19:00:00 GMT</pubDate><link>https://example.com/a</link></item><item><title>Old news</title><pubDate>Sun, 01 Nov 2026 19:00:00 GMT</pubDate><link>https://example.com/b</link></item></channel></rss>'
   x=u.parse_feed(xml,'AI 与科技','Google News',True,now)
-  self.assertEqual(len(x),1);self.assertEqual(x[0]['title'],'New chip');self.assertEqual(x[0]['source'],'Test')
+  self.assertEqual(len(x),1);self.assertEqual(x[0]['title'],'New AI chip');self.assertEqual(x[0]['source'],'Test')
  def test_dedup(self):self.assertTrue(u.similar('New chip announcement','New chip announcement!'))
  def test_gold_conversion(self):
   from unittest.mock import patch
   data={'xau':{'price':4000*7/31.1034768,'currency':'CNY','unit':'gram'},'spot_usd_oz':4000,'fx_rate':7,'updated_at':'2026-12-03T00:00:00Z'}
   with patch.object(u,'get',return_value=json.dumps(data).encode()):self.assertAlmostEqual(u.gold(None)['cny_g'],900.22,places=2)
+ def test_source_filter(self):
+  self.assertFalse(u.relevant('AI 与科技','Billing & Payment | OpenAI Help Center','OpenAI Help Center'))
+  self.assertFalse(u.relevant('加拿大移民','Canadian funding for Ukraine','Canada.ca'))
+  self.assertTrue(u.relevant('加拿大移民','IRCC updates spousal sponsorship','Canada.ca'))
+ def test_public_description(self):
+  now=dt.datetime(2026,12,3,tzinfo=dt.timezone.utc)
+  xml=b'<rss><channel><item><title>AI chip announced</title><description>A chip announcement from the publisher.</description><pubDate>Wed, 02 Dec 2026 19:00:00 GMT</pubDate><link>https://example.com/a</link></item></channel></rss>'
+  x=u.parse_feed(xml,'AI 与科技','Test',False,now)
+  self.assertEqual(len(x),1)
+  self.assertEqual(x[0]['summary'],'A chip announcement from the publisher.')
+ def test_archive(self):
+  import tempfile
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as directory:
+   with patch.object(u,'ARCHIVE',Path(directory)):
+    d={'mode':'live','updated_at':'2026-12-02T18:00:00Z','articles':[{'title':'Test'}],'gold':{'cny_g':789.0}}
+    u.archive_snapshot(d)
+    self.assertTrue((Path(directory)/'2026-12-03.json').exists())
+    d['updated_at']='2026-12-03T18:00:00Z'
+    u.archive_snapshot(d)
+    idx=u.archive_index()
+    self.assertEqual([x['date'] for x in idx],['2026-12-04','2026-12-03'])
+    self.assertEqual(idx[0]['gold'],789.0)
+    self.assertEqual(idx[0]['count'],1)
 if __name__=='__main__':unittest.main()
