@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-03T11:33:55.215Z",
+  "generated_at": "2026-12-03T12:12:56.852Z",
   "offers": [
     {
       "title": "DJI Mini 5 Pro Fly More drone bundle",
@@ -556,6 +556,23 @@
       "offer_terms": "Verify price and stock",
       "location": "Online; confirm store",
       "evidence": "Today's Walmart rollback list and official product index match model 50190C and sale price. Reference C$39.98; current C$29.94. Indexed price; not live checkout."
+    },
+    {
+      "title": "Samsung Odyssey Neo G9 57-inch 7680 x 2160 Mini LED 240Hz Gaming Monitor LS57CG952NNXZA",
+      "retailer": "Canada Computers",
+      "url": "https://www.canadacomputers.com/en/46-over-gaming-monitors/246262/samsung-57-odyssey-neo-g9-curved-mini-led-dual-uhd-gaming-monitor-ls57cg952nnxza.html?keyword=4k+gaming+monitor",
+      "sku": "MTSAS00471",
+      "currency": "CAD",
+      "price": 1999.99,
+      "regular_price": 3299.99,
+      "saving_cad": 1300,
+      "observed_at": "2026-12-03T12:12:56.852Z",
+      "availability": "unknown",
+      "condition": "new",
+      "source_type": "product_page",
+      "expires_at": "2026-12-04T00:00:00-05:00",
+      "offer_terms": "Listed promotion Nov 27–Dec 3; check stock and checkout",
+      "evidence": "Official item index (MTSAS00471) shows C$1,999.99 and C$1,300 savings; official Nov 27–Dec 3 2026 sale guide confirms C$3,299.99 reference and C$1,999.99 promo. Indexed only; direct page access failed; live stock unverified."
     }
   ]
 }

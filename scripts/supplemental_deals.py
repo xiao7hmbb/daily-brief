@@ -72,6 +72,13 @@ def normalize(row,now,score):
         seller=retailer if row.get('seller')==retailer else 'unknown',price_scope='unconditional' if row.get('unconditional') is True and not row.get('location') else 'unknown',
         relevance=95,value_score=min(95,45+(regular-price)/regular*100))
  if row.get('expires_at'):d['expires_at']=row['expires_at']
+ lead=row.get('discovery_url')
+ if isinstance(lead,str):
+  try:
+   u=urlsplit(lead)
+   if u.scheme=='https' and u.hostname in ('www.reddit.com','reddit.com','old.reddit.com') and not u.username and not u.password and u.port in (None,443) and re.match(r'^/r/(bapcsalescanada|ShopCanada)/comments/[a-z0-9]+(?:/|$)',u.path,re.I):
+    d['discovery_source']='Reddit';d['discovery_url']=lead
+  except ValueError:pass
  return dict(category='消费折扣',title=title,source=retailer,url=url,published=observed.isoformat(),
              score=score('消费折扣',title,retailer,0,deal=d),aggregated=False,deal=d)
 def load(now,score,path=INBOX):

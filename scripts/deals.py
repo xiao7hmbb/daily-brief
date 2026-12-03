@@ -15,12 +15,17 @@ import supplemental_deals
 import price_history
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
-FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('r/bapcsalescanada','https://www.reddit.com/r/bapcsalescanada/new/.rss'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
+FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
 DISCOVERY=[('DealCanuck','https://dealcanuck.ca/')]
 SEARCHES={
  'Canadian tech deals':'(site:mobilesyrup.com OR site:iphoneincanada.ca OR site:dealcanuck.ca OR site:dealfeed.ca) (deal OR discount OR sale OR refurbished) (Canada OR Canadian OR Costco OR Amazon.ca OR Best Buy)',
  'Canadian PC deals':'(site:mobilesyrup.com OR site:iphoneincanada.ca OR site:forums.redflagdeals.com) (laptop OR iPad OR desktop OR mini PC OR graphics card OR SSD) (deal OR sale OR discount OR price)',
- 'Canadian retailer deals':'(site:bestbuy.ca OR site:canadacomputers.com OR site:memoryexpress.com OR site:newegg.ca OR site:costco.ca OR site:apple.com/ca) (deal OR sale OR discount OR clearance OR refurbished)'}
+ 'Canadian retailer deals':'(site:canadacomputers.com OR site:memoryexpress.com OR site:newegg.ca OR site:costco.ca OR site:apple.com/ca) (deal OR sale OR discount OR clearance OR refurbished)',
+ 'Amazon Canada deals':'(site:amazon.ca OR site:forums.redflagdeals.com OR site:mobilesyrup.com) (Amazon.ca OR Amazon Canada) (deal OR savings OR sale OR coupon)',
+ 'Staples Canada deals':'(site:staples.ca OR site:forums.redflagdeals.com OR site:dealcanuck.ca) (Staples Canada OR Staples) (deal OR clearance OR sale)',
+ 'Newegg Canada deals':'(site:newegg.ca OR site:forums.redflagdeals.com) (Newegg Canada OR Newegg.ca) (deal OR sale OR promo)',
+ 'Memory Express deals':'(site:memoryexpress.com OR site:forums.redflagdeals.com) (Memory Express) (sale OR clearance OR bundle OR deal)',
+ 'Canada Computers deals':'(site:canadacomputers.com OR site:forums.redflagdeals.com) (Canada Computers) (sale OR clearance OR bundle OR deal)'}
 PROMO=r'\b(deals?|discount\w*|sale|saving\w*|clearance|price drop|price cut|refurbished|open.box|coupon|off|offer\w*|promotion\w*)\b|\$\s*\d|\d+\s*%\s*off'
 class FeedLinks(HTMLParser):
  def __init__(self):super().__init__();self.links=[]

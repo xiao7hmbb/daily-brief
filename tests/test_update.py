@@ -291,4 +291,19 @@ class TestNews(unittest.TestCase):
   self.assertTrue(all(a['deal']['merchant_discount_pct']>15 for a in out))
   self.assertFalse(policy.select(rows[:10],lambda a,b:a==b))
   self.assertTrue(policy.bestbuy_offer(dict(source='RedFlagDeals',title='[Best Buy] iPad offer',deal={})))
+ def test_reddit_discovery_not_rss(self):
+  from deals import FEEDS,SEARCHES
+  self.assertFalse(any('reddit.com' in url for name,url in FEEDS))
+  for name in ('Amazon Canada deals','Staples Canada deals','Newegg Canada deals','Memory Express deals','Canada Computers deals'):
+   self.assertIn(name,SEARCHES)
+  from supplemental_deals import normalize
+  from policy import score
+  now=dt.datetime(2026,12,3,11,tzinfo=dt.timezone.utc)
+  row=dict(title='Samsung 57 inch monitor',retailer='Canada Computers',url='https://www.canadacomputers.com/en/monitor',currency='CAD',price=100,regular_price=200,saving_cad=100,availability='unknown',condition='new',observed_at=now.isoformat(),evidence='Synthetic test only, never publish.',discovery_url='https://www.reddit.com/r/bapcsalescanada/comments/abc123/test/')
+  a=normalize(row,now,score)
+  self.assertEqual(a['source'],'Canada Computers')
+  self.assertEqual(a['deal']['discovery_source'],'Reddit')
+  self.assertEqual(a['url'],row['url'])
+  self.assertNotIn('discovery_url',normalize(dict(row,discovery_url='https://example.com/r/bapcsalescanada/comments/abc123/'),now,score)['deal'])
+  self.assertIsNone(normalize(dict(row,url=row['discovery_url']),now,score))
 if __name__=='__main__':unittest.main()
