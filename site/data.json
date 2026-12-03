@@ -1,23 +1,23 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-03T12:13:16.214036+00:00",
+  "updated_at": "2026-12-03T12:18:11.037531+00:00",
   "gold": {
-    "cny_g": 799.75,
-    "usd_oz": 3726.610107,
+    "cny_g": 801.08,
+    "usd_oz": 3732.780029,
     "fx": 6.674984,
-    "as_of": "2026-12-03T12:12:54.751Z",
+    "as_of": "2026-12-03T12:17:15.729Z",
     "stale": false,
     "changes": {
       "1d": {
-        "pct": 1.49,
+        "pct": 1.658,
         "date": "2026-12-02"
       },
       "1m": {
-        "pct": -5.357,
+        "pct": -5.2,
         "date": "2026-11-03"
       },
       "1y": {
-        "pct": -16.787,
+        "pct": -16.649,
         "date": "2025-12-03"
       }
     },
@@ -66,7 +66,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
       "published": "2026-12-03T02:10:36+00:00",
-      "score": 74.84,
+      "score": 74.83,
       "aggregated": false
     },
     {
@@ -75,7 +75,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
       "published": "2026-12-03T01:44:59+00:00",
-      "score": 74.79,
+      "score": 74.78,
       "aggregated": false
     },
     {
@@ -84,7 +84,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
       "published": "2026-12-03T00:04:00+00:00",
-      "score": 73.88,
+      "score": 73.87,
       "aggregated": true
     },
     {
@@ -93,7 +93,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aMm5PbzdGV3AwcHByckRsTllYS3Z1aU5YX090MWdfNk1MM2FJYXdCb0xoM3puSFQwX2d0d0I3azFIblQ4RTd5cklUVHVkWG9lYmJiTDBVTTZxUQ?oc=5",
       "published": "2026-12-02T13:03:25+00:00",
-      "score": 73.3,
+      "score": 73.29,
       "aggregated": true
     },
     {
@@ -102,7 +102,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/are-you-using-the-right-form-for-your-canadian-citizenship-by-descent-application-1283062.html",
       "published": "2026-12-03T11:00:57+00:00",
-      "score": 72.9,
+      "score": 72.89,
       "aggregated": false
     },
     {
@@ -111,7 +111,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPY3ltVF9iZlNJc0lmVk1uZ0xCa0VVR2JNd0xBUFNpRDFoRmdvaVBoU1pvbnB4ZDhXRnFVZUp3Wl83RHdEY1VmQ2R0QmxzSmNxZDZJMVR3SUZzQU1LbVlkNkltNjdiQUdVUG9WMFk1STBuLTJGMWJhQ095TGNKQk9mOFlQaXBxV2tydlJZYmMxYkZ1TGFMS1R5dHRScVdnYW9uNllFZHpNclFnUVNCaGlZ?oc=5",
       "published": "2026-12-01T19:02:05+00:00",
-      "score": 71.85,
+      "score": 71.84,
       "aggregated": true
     },
     {
@@ -120,7 +120,7 @@
       "source": "CBC",
       "url": "https://www.cbc.ca/news/politics/conservatives-tax-code-9.7445047?cmp=rss",
       "published": "2026-12-02T17:55:16+00:00",
-      "score": 71.81,
+      "score": 71.8,
       "aggregated": false
     },
     {
@@ -129,7 +129,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
       "published": "2026-12-03T00:24:00+00:00",
-      "score": 71.52,
+      "score": 71.51,
       "aggregated": true
     },
     {
@@ -138,7 +138,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWFKNjJjd255a0FIT09PUTdRV3pMMDMtT2lSLWprLVBYQXlfaGRXUE5WUUx5cU5renBvWHJ1Q0ZRMWpaUjRMSl9YMXRCLTNoWWI3emZ4TmlxU1kyMVYwUThQMzBkYzg2MkNpam1Nem4tcDJaTFN4ajRtdi1telpXdmo1RkswQkItdXZnLUFGT002azNEQlhaaUNpN0tNbGlFYlNabl9qRDBjbUNfUDBuaw?oc=5",
       "published": "2026-12-03T10:02:53+00:00",
-      "score": 71.13,
+      "score": 71.12,
       "aggregated": true
     },
     {
@@ -147,7 +147,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEpjYm5mODhDZ1hjcnRRWmxISmpKMkRjQTY0emhJeXRTaXJNUW1vTjN1eUlvQ1U3T1RmYzBjem9jWU9LZjl3T0N2dWJ0M0ZfODlYUW4waUQ2dnR6S1pKM29waFExUEV2MmFtRWs4eEdaV25CYm5MVWl5V3BOcTJrbFVwZlZ1eUVCRnNBVHZwb3JwMld2d3MtZ005V2Ztb0lvMFNPcDkyYnFBUUFVc3hrZ3h0d3JzN29HcVVF?oc=5",
       "published": "2026-12-02T17:49:03+00:00",
-      "score": 70.7,
+      "score": 70.69,
       "aggregated": true
     },
     {
@@ -156,7 +156,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
       "published": "2026-12-03T02:33:00+00:00",
-      "score": 70.19,
+      "score": 70.18,
       "aggregated": true
     },
     {
@@ -165,7 +165,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMU5qOHk2SkFPSEYtcGdET1RkNmlIVXVMLVI5Z29NRU9iT0NiVC05ejBGU2NydzRhVkxENDQ1VFdJVk1lY0pGd19VZmRqUjNDamVxckpsbTA0MDJzNHo2YWM0a19NS2xxc2lzMjVqbC0xVTlyeFdfakh5aVV3eVJla1VWY1hoRXdGS3k4aFl5UnRBa1p5MjRsWGUyNG5semFjNVM1aHczdmVpV2ozczMxeW85QV9VUQ?oc=5",
       "published": "2026-12-03T02:25:00+00:00",
-      "score": 70.17,
+      "score": 70.16,
       "aggregated": true
     },
     {
@@ -174,7 +174,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaG1hQnNCYnJ5d3Z2LVNnMS1XaFRIVG9PMlJOa3ZCRFF1bjJjbWUwcllpM2pPY0tBTzB5RTE5LWNWZ1c0VzlQSUgyX1FKVjVIR2VDWlFfalAtVW9wV25CazN0NjVGQWlmbnE2SjBKMTAyVGtPem92VUdJVlppNTBvMlpTY2lxSm9QdWRVamV2Tl9xblE0VGptMXdUOTVNRzQ4clBUdmphMVJCOTRzb3MtSFpTZUZfeHdURjJvUW9n?oc=5",
       "published": "2026-12-03T12:00:00+00:00",
-      "score": 69.92,
+      "score": 69.91,
       "aggregated": true
     },
     {
@@ -183,7 +183,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
       "published": "2026-12-02T22:54:05+00:00",
-      "score": 69.74,
+      "score": 69.72,
       "aggregated": true
     },
     {
@@ -192,7 +192,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:18:30+00:00",
-      "score": 69.61,
+      "score": 69.6,
       "aggregated": false
     },
     {
@@ -201,7 +201,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/new-brunswick-immigration-doubles-residency-requirement-for-francophone-workers-pathway-1283109.html",
       "published": "2026-12-02T21:07:38+00:00",
-      "score": 69.56,
+      "score": 69.55,
       "aggregated": false
     },
     {
@@ -210,7 +210,7 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeU12eTIySHJNQ0V1RjNCMy1ZT2VDdUktWDQ4VTgwMndoYUVBcDdtSnJTaXpCNjNBT2V1TnpzeHJETW1BU2ZkSS1lSFMtbjVCYjZ0LTZkVmZ0elRSZmtRd0xQOEF0SmRCX1Z6c3ozdVRnYzZZWHI4aDRBa0tkdHhNLVM2UFB1QnFxUmJRa2FyRFNNams1U0cyV0x6RkhZOEs2VzdaRnVMUzRmeVpudGhDeFZTc1lSM0RMeV93?oc=5",
       "published": "2026-12-02T21:04:50+00:00",
-      "score": 69.51,
+      "score": 69.5,
       "aggregated": true
     },
     {
@@ -219,7 +219,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QjRVUEc2RHNKWkY2cGROZmlUUlduLWdYUTlIM1FhU0RJTjZKZ2F6OFVDS05NRTJOSktlektuRjRIaVY5Sk9iX3prbmQ1QXo3bzliYU9LUlNNUQ?oc=5",
       "published": "2026-12-03T08:06:27+00:00",
-      "score": 69.44,
+      "score": 69.43,
       "aggregated": true
     },
     {
@@ -228,7 +228,7 @@
       "source": "AP News",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU3RWTHk0aGZNcmY2UlVnWDN5anYtY0VyZW4wVU15SW0zY2hwRGNFWS1qOHJwcnZoNnJUV2RPOTBSLW50b0xjdkdoTTRaaE1fNXR2b2RVSzVYbWN0dGZUQ3llWFlWQ085OXU0dUNIVnBSRUxBVE13RnlRa1lCS2hKdmt1dDFTSEtQRWtLT25SdnpSLVJPNHJGUXRvSUNtdw?oc=5",
       "published": "2026-12-03T02:51:00+00:00",
-      "score": 69.43,
+      "score": 69.42,
       "aggregated": true
     },
     {
@@ -237,7 +237,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T05:14:35+00:00",
-      "score": 68.98,
+      "score": 68.97,
       "aggregated": false
     },
     {
@@ -246,7 +246,7 @@
       "source": "TRREB",
       "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
       "published": "2026-12-03T10:00:00+00:00",
-      "score": 68.67,
+      "score": 68.66,
       "aggregated": false
     },
     {
@@ -255,8 +255,17 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZHI3WEtkU2N6VkQtRlUwbHNfSG5UUTZXWlMydW1XVXlrYkJudmhfNE5ZR29MdDAwaUNtQTQtLTNnRm9lNkNJeHJvR1BwNEx5THBKUFBDUHNEaUZuMElLQ0pXX0xQRWNVWmxZd1VjenVOcW8zd2hxenJCSmpmNmViSGFFZ2pNbFczQlJuTFY5Vi1NZ0hOTEo0YWhYS1hZSzFSZlpQNVYtUUpfN3lTLVlz?oc=5",
       "published": "2026-12-03T07:19:00+00:00",
-      "score": 68.54,
+      "score": 68.53,
       "aggregated": true
+    },
+    {
+      "category": "多伦多房地产",
+      "title": "Higher cost of everything forcing exes to live together post-breakup and divorce",
+      "source": "CBC Toronto",
+      "url": "https://www.cbc.ca/news/canada/london/higher-cost-of-everything-forcing-exes-to-live-together-post-breakup-and-divorce-9.7445260?cmp=rss",
+      "published": "2026-12-03T10:00:00+00:00",
+      "score": 67.96,
+      "aggregated": false
     },
     {
       "category": "多伦多房地产",
@@ -264,17 +273,8 @@
       "source": "CBC Toronto",
       "url": "https://www.cbc.ca/news/canada/toronto/landlord-tenant-rental-housing-bad-tenant-9.7445342?cmp=rss",
       "published": "2026-12-03T09:00:00+00:00",
-      "score": 67.85,
+      "score": 67.84,
       "aggregated": false
-    },
-    {
-      "category": "多伦多房地产",
-      "title": "Toronto home sales, average prices drop in November: real estate board",
-      "source": "CBC",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9KTGczd21rdGRpSGRMa2JVdkFHQlFHRzFUYkc3ZmhRZmJXc3JxdTFINnd5dlpqLWgyc1BPczBpTEVERmd2ZzdoRE1YQkR3ckw0?oc=5",
-      "published": "2026-12-03T12:00:13+00:00",
-      "score": 67.52,
-      "aggregated": true
     },
     {
       "category": "医学与健康",
@@ -282,7 +282,7 @@
       "source": "BBC Health",
       "url": "https://www.bbc.co.uk/news/articles/cqj3kv0ym4jgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T10:39:32+00:00",
-      "score": 67.1,
+      "score": 67.09,
       "aggregated": false
     },
     {
@@ -291,7 +291,7 @@
       "source": "BBC US & Canada",
       "url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T03:46:06+00:00",
-      "score": 67.04,
+      "score": 67.03,
       "aggregated": false
     },
     {
@@ -300,7 +300,7 @@
       "source": "Canada.ca",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQUtvc09pOWlaMDNsWi1Mdl9STldMQi1wZUtHSFVvSHlnV2ZDVlVBc04wbktSM3A0UHUtSXZkZXJrU2I0SlAxUmRJUS1aYzhsZXdJU0lsMTdxYk5SUEc3YnJ6VFFWclpLRndUWXo1UlN6c2owNE1PNkU2Q3R5VUhDenVCdmlndTJxRDNxQU5JeGF1eDN5aG1SMDhqdkV5RHRjN19zZFNWa0hFZnpKQU4yOU01UlZ5WVRKOTBGWlFKaE8?oc=5",
       "published": "2026-12-02T11:33:40+00:00",
-      "score": 66.72,
+      "score": 66.71,
       "aggregated": true
     },
     {
@@ -309,7 +309,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYXgxTFRjbU9YRlVFek1NWS1nbjZlVTNScmhETEJZWnE3Y2dlYnFLaHpoYk1FWUpWVnplLU9uMUJQVWhvYjJ2aGxnWlpGTUh3RWp3QW5UaDVOZ3o0UGVWb1R5WEpoS3hEVFF4V0txekNadEp1dGlDMm5ib2NmaDF1czRBbUs2QlZfY0VkQWJLdTRBWlM1RUpSTXdJOFJuaGxncmQxRlVIV2plTE94MG5CZnMxYnFqTTIyaXowN3ZCM1NXSGtwTnlWTkhaaw?oc=5",
       "published": "2026-12-01T01:51:00+00:00",
-      "score": 65.7,
+      "score": 65.69,
       "aggregated": true
     },
     {
@@ -318,7 +318,7 @@
       "source": "Phys.org",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZOFNXVDUxMGtlRWxIZllpYU84OGhkUnhqTFA3U0M2T1U4MnhpaWNBemdzd1ZxOF9VNHd5cVZYNDZ2Vmp0UXRrNHoydmpXX3Q0anhnaWZHbWdsR25HNk1tNTJnSE5uM0xodTNNejBn?oc=5",
       "published": "2026-12-01T21:50:01+00:00",
-      "score": 64.2,
+      "score": 64.19,
       "aggregated": true
     },
     {
@@ -327,7 +327,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DX1hIUDJDal9IN1JQdmJzU2w2VXZaaHJMRXYwRV93ZTN2V0hPXzlnVHQxY2FiLXdOQ3RUSjBLbmFPNkJPb09PTmsyUDNaSmhONU5v?oc=5",
       "published": "2026-12-02T03:40:02+00:00",
-      "score": 63.93,
+      "score": 63.92,
       "aggregated": true
     },
     {
@@ -336,7 +336,7 @@
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fVkFIVWRpTjFKYmhibXFTTnJIZjllVEtGRGdQZW5CTFJVNkVKLVBzbDB2TXRTNTUybVU5d3hqMHJWbXYwTlY2eFhKdlJ1VG1lMnctYzNWUVRmM2M?oc=5",
       "published": "2026-12-02T15:18:20+00:00",
-      "score": 63.34,
+      "score": 63.33,
       "aggregated": true
     },
     {
@@ -345,7 +345,7 @@
       "source": "National Institutes of Health (NIH) | (.gov)",
       "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNM1dfRkNvQ05wQVNfTm9FNGNzUFZIV1c1SWFaemhGWC1EZjlTeU1ENm5DcmlNMXVlUks4OWR0M3VlTGQzS2JEbnoyeDdrSVFPcmVlU3Y1LWRYc0pVUTlSTDV0TjVuVFBDZlNHNVh5VjgzWUZEcVJncFQxZEdURjlyZDJBSDhyOE5MOEhOWnVIWElMRXloNVRVaGZqdEtmWHhyU0JaMXpGU2Q0b2lnTlA5dUUyOEJUUkpLVXdfcTlCTUQtWkdUWGVrVHVJZjQ0eDVXRmlGVVBFNjc0TFNvT21nVW52Snl5alBvdkdBeDFCNG1JQ3NqOEJDaUVpNnZ3MWRIaDhyUEhrMWVjcnFXZHNabmNwdE5xREdvRXhXcjlKOFF5NV9wVGdGa2JLVzZFZ2lPRER3?oc=5",
       "published": "2026-12-03T07:49:30+00:00",
-      "score": 61.2,
+      "score": 61.19,
       "aggregated": true
     },
     {
@@ -354,7 +354,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-03T09:49:12+00:00",
-      "score": 60.6,
+      "score": 60.59,
       "aggregated": false
     },
     {
@@ -363,7 +363,7 @@
       "source": "AP News",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUEc3RUp2RXNkUDMxQW1jbjltdzBOaUNKVXZKRENUQ2Mxd0lEVTJxN29Kc1dYb2pqZXBQclRvQ1NfSFRISThSVll1X1JpQ2JUR05uMkR2SmlLS0E5N2pqQzhxX3N3UElCOEJ2SjZTTWhZX0tXZFNKUW96TGVzOFZyQWhGUmNSaTR6N01QTmVEY2cydkZJSnltaG00VW4?oc=5",
       "published": "2026-12-03T08:06:00+00:00",
-      "score": 57.83,
+      "score": 57.82,
       "aggregated": true
     },
     {
@@ -563,6 +563,56 @@
     },
     {
       "category": "消费折扣",
+      "title": "Janes Pub Style Fully Cooked Chicken Nuggets 700 g",
+      "source": "No Frills",
+      "url": "https://www.nofrills.ca/en/food/meat/chicken-turkey/frozen-chicken-strips-nuggets/c/56971",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 5.99,
+        "regular_price": 12,
+        "saving_cad": 6.01,
+        "merchant_discount_pct": 50.08,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "No Frills",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Same item appears in today's official frozen chicken listing and Janes search; $0.86/100g corroborates sale price.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
+        "gtin": null,
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 95,
+        "price_unit": "pack",
+        "package_size": "700 g",
+        "history_key": "listing:ca55c9fb89f8f1a7f7a0adf39f0b4b0a",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            5.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "PADERNO Classic Non-Stick Frying Pan Maroon 12-in",
       "source": "Canadian Tire",
       "url": "https://www.canadiantire.ca/en/pdp/non-stick-30cm-fry-pan-1424521p.html",
@@ -602,43 +652,6 @@
           [
             "2026-12-03",
             29.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Best Choice Products Set of 4 Rechargeable Laser Tag Blasters w/ Docking Station",
-      "source": "DealCanuck",
-      "url": "https://dealcanuck.ca/deals/40287",
-      "published": "2026-12-03T12:10:15+00:00",
-      "score": 78.9,
-      "aggregated": false,
-      "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 95,
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
-        "kind": "Deal lead",
-        "price": 47.0,
-        "regular_price": 124.99,
-        "saving_cad": 77.99,
-        "currency": "CAD",
-        "merchant_discount_pct": 62.4,
-        "price_basis": "Source-reported deal-page amounts",
-        "product_category": "Monitors & Accessories",
-        "history_key": "listing:bfb4c97ab74b7a7388743a53f8a75120",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            47.0
           ]
         ],
         "history_status": "First observation",
@@ -758,7 +771,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 95,
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "kind": "Deal lead",
         "price": 39.98,
         "regular_price": 129.97,
@@ -784,6 +797,56 @@
     },
     {
       "category": "消费折扣",
+      "title": "Wrapped Broccoli Crown 1 un",
+      "source": "Metro",
+      "url": "https://api.metro.ca/en/online-grocery/search",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 1.99,
+        "regular_price": 3.99,
+        "saving_cad": 2.0,
+        "merchant_discount_pct": 50.13,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Metro",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official online grocery index lists one crown, regular $3.99, sale $1.99.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
+        "gtin": null,
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 95,
+        "price_unit": "pack",
+        "package_size": "1 crown",
+        "history_key": "listing:5bbe0492ca21e0b153cc3c13d99b8ade",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            1.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "[Amazon.ca] Klein Tools 32516HD KNECT 16-in-1 Impact-Rated Hybrid Screwdriver/Nut Driver Multitool $27.57 (Reg $39.76)",
       "source": "RedFlagDeals",
       "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835163&p=41410793#p41410793",
@@ -795,7 +858,7 @@
         "stock": "Price and stock unverified",
         "relevance": 85,
         "value_score": 75.66,
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "kind": "Deal lead",
         "price": 27.57,
         "regular_price": 39.76,
@@ -919,93 +982,46 @@
     },
     {
       "category": "消费折扣",
-      "title": "Godiva assorted chocolate creations 320g",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.92,
+      "title": "Breyers Natural Vanilla Ice Cream 1410 ml",
+      "source": "Loblaws",
+      "url": "https://www.loblaws.ca/en/search?search-bar=vanilla+ice+cream",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 77.22,
       "aggregated": false,
       "deal": {
-        "price": 16.99,
-        "regular_price": 22.99,
-        "saving_cad": 6.0,
-        "merchant_discount_pct": 26.1,
+        "price": 4,
+        "regular_price": 5.5,
+        "saving_cad": 1.5,
+        "merchant_discount_pct": 27.27,
         "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
+        "product_category": "Groceries",
+        "retailer": "Loblaws",
         "stock": "Stock unverified",
         "condition": "new",
         "verified": false,
         "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Costco official indexed Ontario warehouse offer, item 1480774, C$22.99 reference and C$16.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
-        "location": "Ontario warehouse",
-        "sku": "1480774",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official vanilla ice cream search and frozen dessert listing show $4.00 formerly $5.50; $0.28/100mL matches size.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
         "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 71.09830361026533,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:660dabd62a0514647f36182a02a158f0",
+        "value_score": 72.27272727272727,
+        "price_unit": "pack",
+        "package_size": "1410 mL",
+        "history_key": "listing:5ab04fa50f1bd303500e8e75cc3796c1",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            16.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Tineco Litevak Wash Pro hard floor mop and vacuum cleaner",
-      "source": "Walmart Canada",
-      "url": "https://www.walmart.ca/en/ip/Tineco-Litevak-Wash-Pro/4EG6E9NZPNDV",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 77.4,
-      "aggregated": false,
-      "deal": {
-        "price": 179.99,
-        "regular_price": 249.98,
-        "saving_cad": 69.99,
-        "merchant_discount_pct": 28.0,
-        "currency": "CAD",
-        "product_category": "Kitchen & Appliances",
-        "retailer": "Walmart Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Public retailer page; ChatGPT search; source-reported reference price",
-        "evidence": "Today's official Walmart rollback list confirms both prices; product index matches exact title and current price. Reference C$249.98; current C$179.99. Indexed price; not live checkout.",
-        "location": "Online; confirm store",
-        "sku": "4EG6E9NZPNDV",
-        "gtin": null,
-        "source_type": "product_page",
-        "offer_terms": "Verify price and stock",
-        "verification": "Source-reported retailer price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 72.99823985918873,
-        "history_key": "listing:196444e1e6c6038510993ae75007aa84",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            179.99
+            4
           ]
         ],
         "history_status": "First observation",
@@ -1065,94 +1081,44 @@
     },
     {
       "category": "消费折扣",
-      "title": "Ninja Crispi 6-Cup Air Fryer with Borosilicate Glassware",
-      "source": "Canadian Tire",
-      "url": "https://www.canadiantire.ca/en/cat/home/appliances/kitchen-appliances/fryers/air-fryers-DC0000657.html?page=2",
-      "published": "2026-12-03T11:27:16+00:00",
-      "score": 79.49,
+      "title": "Tineco Litevak Wash Pro hard floor mop and vacuum cleaner",
+      "source": "Walmart Canada",
+      "url": "https://www.walmart.ca/en/ip/Tineco-Litevak-Wash-Pro/4EG6E9NZPNDV",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 77.4,
       "aggregated": false,
       "deal": {
-        "price": 139.99,
-        "regular_price": 219.99,
-        "saving_cad": 80.0,
-        "merchant_discount_pct": 36.37,
+        "price": 179.99,
+        "regular_price": 249.98,
+        "saving_cad": 69.99,
+        "merchant_discount_pct": 28.0,
         "currency": "CAD",
         "product_category": "Kitchen & Appliances",
-        "retailer": "Canadian Tire",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:27:16+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 0432095; reference C$219.99, sale C$139.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Check local store price and stock. Price from dated indexed source; live checkout and stock not verified.",
-        "location": "Store/location dependent",
-        "sku": "0432095",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Check local store price and stock",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 81.36528933133323,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:05e37e8c6bb48c229d30f055a4516fae",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            139.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Ruffles All Dressed potato chips 612g",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.66,
-      "aggregated": false,
-      "deal": {
-        "price": 5.99,
-        "regular_price": 7.99,
-        "saving_cad": 2.0,
-        "merchant_discount_pct": 25.03,
-        "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
+        "retailer": "Walmart Canada",
         "stock": "Stock unverified",
         "condition": "new",
         "verified": false,
         "kind": "ChatGPT search",
         "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Costco official indexed Ontario warehouse offer, item 4696334, C$7.99 reference and C$5.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
-        "location": "Ontario warehouse",
-        "sku": "4696334",
+        "price_basis": "Public retailer page; ChatGPT search; source-reported reference price",
+        "evidence": "Today's official Walmart rollback list confirms both prices; product index matches exact title and current price. Reference C$249.98; current C$179.99. Indexed price; not live checkout.",
+        "location": "Online; confirm store",
+        "sku": "4EG6E9NZPNDV",
         "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
+        "source_type": "product_page",
+        "offer_terms": "Verify price and stock",
+        "verification": "Source-reported retailer price",
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 70.03128911138924,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:a9cfc4dd3b354ff862585ccdb1a0ba96",
+        "value_score": 72.99823985918873,
+        "history_key": "listing:196444e1e6c6038510993ae75007aa84",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            5.99
+            179.99
           ]
         ],
         "history_status": "First observation",
@@ -1163,33 +1129,46 @@
     },
     {
       "category": "消费折扣",
-      "title": "[Walmart] Chefman 1.2L Electric Tea Kettle with LED Lights – Stainless Steel $14.00 (reg. $24.97)",
-      "source": "RedFlagDeals",
-      "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835217&p=41411738#p41411738",
-      "published": "2026-12-02T23:29:30+00:00",
-      "score": 77.38,
+      "title": "Campbell's Condensed Tomato Soup 284 mL",
+      "source": "Metro",
+      "url": "https://www.metro.ca/en/online-grocery/aisles/pantry",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 82.9,
       "aggregated": false,
       "deal": {
-        "verified": false,
-        "stock": "Price and stock unverified",
-        "relevance": 85,
-        "value_score": 88.93,
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
-        "kind": "Deal lead",
-        "price": 14.0,
-        "regular_price": 24.97,
-        "saving_cad": 10.97,
+        "price": 0.99,
+        "regular_price": 2.79,
+        "saving_cad": 1.8,
+        "merchant_discount_pct": 64.52,
         "currency": "CAD",
-        "merchant_discount_pct": 43.93,
-        "price_basis": "Source-reported price and reference price",
-        "product_category": "Kitchen & Appliances",
-        "history_key": "listing:9abb6c15c54beae68daaa0e8c8ef2872",
+        "product_category": "Groceries",
+        "retailer": "Metro",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official pantry index lists 284 mL soup at $0.99, regular $2.79.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
+        "gtin": null,
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 95,
+        "price_unit": "pack",
+        "package_size": "284 mL",
+        "history_key": "listing:d853c7325149a2bc0d64d991b4e396f9",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            14.0
+            0.99
           ]
         ],
         "history_status": "First observation",
@@ -1249,114 +1228,17 @@
     },
     {
       "category": "消费折扣",
-      "title": "Hamilton Beach 50190C 10-speed smoothie blender",
-      "source": "Walmart Canada",
-      "url": "https://www.walmart.ca/en/ip/Hamilton-Beach-Smoothie-Blender-10-speed-stainless-steel-blades-50190C/6000207649967",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.68,
-      "aggregated": false,
-      "deal": {
-        "price": 29.94,
-        "regular_price": 39.98,
-        "saving_cad": 10.04,
-        "merchant_discount_pct": 25.11,
-        "currency": "CAD",
-        "product_category": "Kitchen & Appliances",
-        "retailer": "Walmart Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Public retailer page; ChatGPT search; source-reported reference price",
-        "evidence": "Today's Walmart rollback list and official product index match model 50190C and sale price. Reference C$39.98; current C$29.94. Indexed price; not live checkout.",
-        "location": "Online; confirm store",
-        "sku": "6000207649967",
-        "gtin": null,
-        "source_type": "product_page",
-        "offer_terms": "Verify price and stock",
-        "verification": "Source-reported retailer price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 70.11255627813907,
-        "history_key": "listing:5776e8435a84c8d99633fb3303be00f2",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            29.94
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Sanders sea salt caramels 1.02kg",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.29,
-      "aggregated": false,
-      "deal": {
-        "price": 12.99,
-        "regular_price": 16.99,
-        "saving_cad": 4.0,
-        "merchant_discount_pct": 23.54,
-        "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Costco official indexed Ontario warehouse offer, item 607021, C$16.99 reference and C$12.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
-        "location": "Ontario warehouse",
-        "sku": "607021",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 68.5432607416127,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:0c945ff6dbded24c57bcd88260702584",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            12.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "iRobot Roomba Plus 415 Robot Vacuum & Mop Combo",
+      "title": "Ninja Crispi 6-Cup Air Fryer with Borosilicate Glassware",
       "source": "Canadian Tire",
-      "url": "https://www.canadiantire.ca/en/cat/home/appliances/vacuum-cleaners/robot-vacuums-DC0000678.html",
+      "url": "https://www.canadiantire.ca/en/cat/home/appliances/kitchen-appliances/fryers/air-fryers-DC0000657.html?page=2",
       "published": "2026-12-03T11:27:16+00:00",
-      "score": 77.54,
+      "score": 79.49,
       "aggregated": false,
       "deal": {
-        "price": 499.99,
-        "regular_price": 699.99,
-        "saving_cad": 200.0,
-        "merchant_discount_pct": 28.57,
+        "price": 139.99,
+        "regular_price": 219.99,
+        "saving_cad": 80.0,
+        "merchant_discount_pct": 36.37,
         "currency": "CAD",
         "product_category": "Kitchen & Appliances",
         "retailer": "Canadian Tire",
@@ -1366,9 +1248,9 @@
         "kind": "ChatGPT search",
         "observed_at": "2026-12-03T11:27:16+00:00",
         "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 0437649; reference C$699.99, sale C$499.99, expires 2026-12-17T00:00:00-05:00 (exclusive). Check local store price and stock. Price from dated indexed source; live checkout and stock not verified.",
+        "evidence": "Official indexed Canadian promotion: item 0432095; reference C$219.99, sale C$139.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Check local store price and stock. Price from dated indexed source; live checkout and stock not verified.",
         "location": "Store/location dependent",
-        "sku": "0437649",
+        "sku": "0432095",
         "gtin": null,
         "source_type": "official_promotion",
         "offer_terms": "Check local store price and stock",
@@ -1376,15 +1258,15 @@
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 73.57183674052487,
-        "expires_at": "2026-12-17T00:00:00-05:00",
-        "history_key": "listing:ffbf0fd840ec590982cbfd835c3f9360",
+        "value_score": 81.36528933133323,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:05e37e8c6bb48c229d30f055a4516fae",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            499.99
+            139.99
           ]
         ],
         "history_status": "First observation",
@@ -1395,143 +1277,46 @@
     },
     {
       "category": "消费折扣",
-      "title": "Yupik raw cashews 1kg",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:33:55.215000+00:00",
-      "score": 76.29,
+      "title": "Armstrong Marble Cheddar Cheese 400 g",
+      "source": "No Frills",
+      "url": "https://www.nofrills.ca/en/collection/deals-centre",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 74.61,
       "aggregated": false,
       "deal": {
-        "price": 12.99,
-        "regular_price": 16.99,
-        "saving_cad": 4.0,
-        "merchant_discount_pct": 23.54,
+        "price": 4.99,
+        "regular_price": 6,
+        "saving_cad": 1.01,
+        "merchant_discount_pct": 16.83,
         "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
+        "product_category": "Groceries",
+        "retailer": "No Frills",
         "stock": "Stock unverified",
         "condition": "new",
         "verified": false,
         "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:33:55.215000+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Costco official indexed Ontario warehouse offer, item 1059668, C$16.99 reference and C$12.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
-        "location": "Ontario warehouse",
-        "sku": "1059668",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official Deals Centre and cheese listing show sale $4.99 formerly $6.00; $1.25/100g matches 400 g.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
         "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
         "seller": "unknown",
         "price_scope": "unknown",
         "relevance": 95,
-        "value_score": 68.5432607416127,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:6bf2a05fbbc5e14ded1e41ab83f772ab",
+        "value_score": 61.83333333333333,
+        "price_unit": "pack",
+        "package_size": "400 g",
+        "history_key": "listing:5b9404cef1ee2b59da339c1e6454d7af",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
             "2026-12-03",
-            12.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Kettle & Fire beef bone broth 6 x 470 mL",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:27:16+00:00",
-      "score": 76.24,
-      "aggregated": false,
-      "deal": {
-        "price": 22.99,
-        "regular_price": 29.99,
-        "saving_cad": 7.0,
-        "merchant_discount_pct": 23.34,
-        "currency": "CAD",
-        "product_category": "Kitchen & Appliances",
-        "retailer": "Costco Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:27:16+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 1769679; reference C$29.99, sale C$22.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
-        "location": "Ontario warehouse",
-        "sku": "1769679",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 68.34111370456819,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:4ecc75b302d0aea6a33761d36894da8c",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            22.99
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Poppies mini cream puffs 2 x 750 g",
-      "source": "Costco Canada",
-      "url": "https://www.costco.ca/o/-/coupons",
-      "published": "2026-12-03T11:27:16+00:00",
-      "score": 76.29,
-      "aggregated": false,
-      "deal": {
-        "price": 12.99,
-        "regular_price": 16.99,
-        "saving_cad": 4.0,
-        "merchant_discount_pct": 23.54,
-        "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
-        "retailer": "Costco Canada",
-        "stock": "Stock unverified",
-        "condition": "new",
-        "verified": false,
-        "kind": "ChatGPT search",
-        "observed_at": "2026-12-03T11:27:16+00:00",
-        "price_basis": "Official indexed promotion; source-reported reference price",
-        "evidence": "Official indexed Canadian promotion: item 5280673; reference C$16.99, sale C$12.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
-        "location": "Ontario warehouse",
-        "sku": "5280673",
-        "gtin": null,
-        "source_type": "official_promotion",
-        "offer_terms": "Members only",
-        "verification": "Indexed official promotion; check current price",
-        "seller": "unknown",
-        "price_scope": "unknown",
-        "relevance": 95,
-        "value_score": 68.5432607416127,
-        "expires_at": "2026-12-07T00:00:00-05:00",
-        "history_key": "listing:10bb413d16ad15274994e785577dd597",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-03",
-            12.99
+            4.99
           ]
         ],
         "history_status": "First observation",
@@ -1591,6 +1376,93 @@
     },
     {
       "category": "消费折扣",
+      "title": "[Walmart] Chefman 1.2L Electric Tea Kettle with LED Lights – Stainless Steel $14.00 (reg. $24.97)",
+      "source": "RedFlagDeals",
+      "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835217&p=41411738#p41411738",
+      "published": "2026-12-02T23:29:30+00:00",
+      "score": 77.38,
+      "aggregated": false,
+      "deal": {
+        "verified": false,
+        "stock": "Price and stock unverified",
+        "relevance": 85,
+        "value_score": 88.93,
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
+        "kind": "Deal lead",
+        "price": 14.0,
+        "regular_price": 24.97,
+        "saving_cad": 10.97,
+        "currency": "CAD",
+        "merchant_discount_pct": 43.93,
+        "price_basis": "Source-reported price and reference price",
+        "product_category": "Kitchen & Appliances",
+        "history_key": "listing:9abb6c15c54beae68daaa0e8c8ef2872",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            14.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Raspberries 170 g",
+      "source": "Metro",
+      "url": "https://api.metro.ca/en/online-grocery/search",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 80.42,
+      "aggregated": false,
+      "deal": {
+        "price": 2.99,
+        "regular_price": 4.99,
+        "saving_cad": 2.0,
+        "merchant_discount_pct": 40.08,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Metro",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official online grocery index lists the item with regular $4.99 and sale $2.99.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
+        "gtin": null,
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 85.08016032064128,
+        "price_unit": "pack",
+        "package_size": "170 g",
+        "history_key": "listing:cf9b1c7003a6a724fb90f02a65b076ca",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            2.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "Sponge Towels Premium paper towels 12 x 106 sheets",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons?SOCID=post-2027-1123-P4W1-P4MVM",
@@ -1640,6 +1512,545 @@
     },
     {
       "category": "消费折扣",
+      "title": "Hamilton Beach 50190C 10-speed smoothie blender",
+      "source": "Walmart Canada",
+      "url": "https://www.walmart.ca/en/ip/Hamilton-Beach-Smoothie-Blender-10-speed-stainless-steel-blades-50190C/6000207649967",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.68,
+      "aggregated": false,
+      "deal": {
+        "price": 29.94,
+        "regular_price": 39.98,
+        "saving_cad": 10.04,
+        "merchant_discount_pct": 25.11,
+        "currency": "CAD",
+        "product_category": "Kitchen & Appliances",
+        "retailer": "Walmart Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Public retailer page; ChatGPT search; source-reported reference price",
+        "evidence": "Today's Walmart rollback list and official product index match model 50190C and sale price. Reference C$39.98; current C$29.94. Indexed price; not live checkout.",
+        "location": "Online; confirm store",
+        "sku": "6000207649967",
+        "gtin": null,
+        "source_type": "product_page",
+        "offer_terms": "Verify price and stock",
+        "verification": "Source-reported retailer price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 70.11255627813907,
+        "history_key": "listing:5776e8435a84c8d99633fb3303be00f2",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            29.94
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Blackberries 170 g",
+      "source": "Metro",
+      "url": "https://api.metro.ca/en/online-grocery/search",
+      "published": "2026-12-03T12:16:29.366000+00:00",
+      "score": 75.41,
+      "aggregated": false,
+      "deal": {
+        "price": 3.99,
+        "regular_price": 4.99,
+        "saving_cad": 1.0,
+        "merchant_discount_pct": 20.04,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Metro",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T12:16:29.366000+00:00",
+        "price_basis": "Official grocery listing; source-reported reference price",
+        "evidence": "Today's official online grocery index shows regular $4.99 and sale $3.99 for 170 g.",
+        "location": "Store-dependent; exact store unconfirmed",
+        "sku": null,
+        "gtin": null,
+        "source_type": "grocery_listing",
+        "offer_terms": "Indexed price; confirm local store and stock",
+        "verification": "Indexed grocery price; local price and stock unverified",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 65.04008016032064,
+        "price_unit": "pack",
+        "package_size": "170 g",
+        "history_key": "listing:ac9b3a071b1b7be1b4d5558e4c5bab04",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            3.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Tahari women's quarter zip sweatshirt",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 75.4,
+      "aggregated": false,
+      "deal": {
+        "price": 19.99,
+        "regular_price": 24.99,
+        "saving_cad": 5.0,
+        "merchant_discount_pct": 20.01,
+        "currency": "CAD",
+        "product_category": "Home & Everyday Essentials",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 5134800-4, C$24.99 reference and C$19.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "5134800-4",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 65.00800320128052,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:8bc214664769d48047468fe008a933cd",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            19.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "iRobot Roomba Plus 415 Robot Vacuum & Mop Combo",
+      "source": "Canadian Tire",
+      "url": "https://www.canadiantire.ca/en/cat/home/appliances/vacuum-cleaners/robot-vacuums-DC0000678.html",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 77.54,
+      "aggregated": false,
+      "deal": {
+        "price": 499.99,
+        "regular_price": 699.99,
+        "saving_cad": 200.0,
+        "merchant_discount_pct": 28.57,
+        "currency": "CAD",
+        "product_category": "Kitchen & Appliances",
+        "retailer": "Canadian Tire",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 0437649; reference C$699.99, sale C$499.99, expires 2026-12-17T00:00:00-05:00 (exclusive). Check local store price and stock. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Store/location dependent",
+        "sku": "0437649",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Check local store price and stock",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 73.57183674052487,
+        "expires_at": "2026-12-17T00:00:00-05:00",
+        "history_key": "listing:ffbf0fd840ec590982cbfd835c3f9360",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            499.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Godiva assorted chocolate creations 320g",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.92,
+      "aggregated": false,
+      "deal": {
+        "price": 16.99,
+        "regular_price": 22.99,
+        "saving_cad": 6.0,
+        "merchant_discount_pct": 26.1,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 1480774, C$22.99 reference and C$16.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "1480774",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 71.09830361026533,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:660dabd62a0514647f36182a02a158f0",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            16.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Lazypants women's fleece hoodie",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 75.4,
+      "aggregated": false,
+      "deal": {
+        "price": 19.99,
+        "regular_price": 24.99,
+        "saving_cad": 5.0,
+        "merchant_discount_pct": 20.01,
+        "currency": "CAD",
+        "product_category": "Home & Everyday Essentials",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 1227445-9, C$24.99 reference and C$19.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "1227445-9",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 65.00800320128052,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:5c5b009521909c1d8adf4b6ec101bc17",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            19.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Kettle & Fire beef bone broth 6 x 470 mL",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 76.24,
+      "aggregated": false,
+      "deal": {
+        "price": 22.99,
+        "regular_price": 29.99,
+        "saving_cad": 7.0,
+        "merchant_discount_pct": 23.34,
+        "currency": "CAD",
+        "product_category": "Kitchen & Appliances",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 1769679; reference C$29.99, sale C$22.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse",
+        "sku": "1769679",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 68.34111370456819,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:4ecc75b302d0aea6a33761d36894da8c",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            22.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Ruffles All Dressed potato chips 612g",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.66,
+      "aggregated": false,
+      "deal": {
+        "price": 5.99,
+        "regular_price": 7.99,
+        "saving_cad": 2.0,
+        "merchant_discount_pct": 25.03,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 4696334, C$7.99 reference and C$5.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "4696334",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 70.03128911138924,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:a9cfc4dd3b354ff862585ccdb1a0ba96",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            5.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Sanders sea salt caramels 1.02kg",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.29,
+      "aggregated": false,
+      "deal": {
+        "price": 12.99,
+        "regular_price": 16.99,
+        "saving_cad": 4.0,
+        "merchant_discount_pct": 23.54,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 607021, C$16.99 reference and C$12.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "607021",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 68.5432607416127,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:0c945ff6dbded24c57bcd88260702584",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            12.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Yupik raw cashews 1kg",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:33:55.215000+00:00",
+      "score": 76.29,
+      "aggregated": false,
+      "deal": {
+        "price": 12.99,
+        "regular_price": 16.99,
+        "saving_cad": 4.0,
+        "merchant_discount_pct": 23.54,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:33:55.215000+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Costco official indexed Ontario warehouse offer, item 1059668, C$16.99 reference and C$12.99 after savings; promotion ends before 2026-12-07. Member price, stock and checkout unverified.",
+        "location": "Ontario warehouse",
+        "sku": "1059668",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 68.5432607416127,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:6bf2a05fbbc5e14ded1e41ab83f772ab",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            12.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Poppies mini cream puffs 2 x 750 g",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 76.29,
+      "aggregated": false,
+      "deal": {
+        "price": 12.99,
+        "regular_price": 16.99,
+        "saving_cad": 4.0,
+        "merchant_discount_pct": 23.54,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 5280673; reference C$16.99, sale C$12.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse",
+        "sku": "5280673",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 68.5432607416127,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:10bb413d16ad15274994e785577dd597",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            12.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "Olivieri spinach and cheese cannelloni 2 x 582 g",
       "source": "Costco Canada",
       "url": "https://www.costco.ca/o/-/coupons",
@@ -1652,7 +2063,7 @@
         "saving_cad": 3.0,
         "merchant_discount_pct": 21.44,
         "currency": "CAD",
-        "product_category": "Home & Everyday Essentials",
+        "product_category": "Groceries",
         "retailer": "Costco Canada",
         "stock": "Stock unverified",
         "condition": "new",
@@ -1689,10 +2100,108 @@
     },
     {
       "category": "消费折扣",
+      "title": "Kicking Horse Three Sisters organic whole bean coffee 1 kg",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 75.4,
+      "aggregated": false,
+      "deal": {
+        "price": 23.99,
+        "regular_price": 29.99,
+        "saving_cad": 6.0,
+        "merchant_discount_pct": 20.01,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 5552410; reference C$29.99, sale C$23.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse",
+        "sku": "5552410",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 65.00666888962988,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:78fd533de7b2f278156eee3dae826121",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            23.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Cappola sliced prosciutto 2 x 300 g",
+      "source": "Costco Canada",
+      "url": "https://www.costco.ca/o/-/coupons",
+      "published": "2026-12-03T11:27:16+00:00",
+      "score": 75.4,
+      "aggregated": false,
+      "deal": {
+        "price": 15.99,
+        "regular_price": 19.99,
+        "saving_cad": 4.0,
+        "merchant_discount_pct": 20.01,
+        "currency": "CAD",
+        "product_category": "Groceries",
+        "retailer": "Costco Canada",
+        "stock": "Stock unverified",
+        "condition": "new",
+        "verified": false,
+        "kind": "ChatGPT search",
+        "observed_at": "2026-12-03T11:27:16+00:00",
+        "price_basis": "Official indexed promotion; source-reported reference price",
+        "evidence": "Official indexed Canadian promotion: item 2163810; reference C$19.99, sale C$15.99, expires 2026-12-07T00:00:00-05:00 (exclusive). Members only. Price from dated indexed source; live checkout and stock not verified.",
+        "location": "Ontario warehouse",
+        "sku": "2163810",
+        "gtin": null,
+        "source_type": "official_promotion",
+        "offer_terms": "Members only",
+        "verification": "Indexed official promotion; check current price",
+        "seller": "unknown",
+        "price_scope": "unknown",
+        "relevance": 95,
+        "value_score": 65.01000500250125,
+        "expires_at": "2026-12-07T00:00:00-05:00",
+        "history_key": "listing:a1ce1bcd1b8ddff487f29b2e80368f30",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-03",
+            15.99
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
       "title": "ASUS TUF Gaming F16 16\" Gaming Laptop - Mecha Grey (Intel Core 5 205H/16GB RAM/512GB SSD/GeForce RTX 3050/Win11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-tuf-gaming-f16-16-gaming-laptop-mecha-grey-intel-core-5-205h-16gb-ram-512gb-ssd-geforce-rtx-3050-win11/19872487",
-      "published": "2026-12-03T12:13:16.214036+00:00",
+      "published": "2026-12-03T12:18:11.037531+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1714,7 +2223,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19872487:as listed",
@@ -1734,7 +2243,7 @@
       "title": "ASUS V500 Mini Tower Desktop PC (AMD Ryzen 5 220/16GB RAM/512GB SSD/Windows 11)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-v500-mini-tower-desktop-pc-amd-ryzen-5-220-16gb-ram-512gb-ssd-windows-11/19901749",
-      "published": "2026-12-03T12:13:16.214036+00:00",
+      "published": "2026-12-03T12:18:11.037531+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1756,7 +2265,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19901749:as listed",
@@ -1776,7 +2285,7 @@
       "title": "Samsung Galaxy Tab A11+ (Plus) 11-inch 128GB, Wi-Fi, 6GB RAM, MediaTek MT8775 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-galaxy-tab-a11-plus-11-inch-128gb-wi-fi-6gb-ram-mediatek-mt8775-grey/19489188",
-      "published": "2026-12-03T12:13:16.214036+00:00",
+      "published": "2026-12-03T12:18:11.037531+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1798,7 +2307,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19489188:as listed",
@@ -1818,7 +2327,7 @@
       "title": "Lenovo Tab One 8.7-inch 64GB, Wi-Fi, 4GB RAM, MediaTek Helio G85 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/lenovo-tab-one-8-7-inch-64gb-wi-fi-4gb-ram-mediatek-helio-g85-grey/19196736",
-      "published": "2026-12-03T12:13:16.214036+00:00",
+      "published": "2026-12-03T12:18:11.037531+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1840,7 +2349,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19196736:as listed",
@@ -1860,7 +2369,7 @@
       "title": "Insignia 15.6\" FHD IPS LED Portable Monitor (NS-156PM-C) - USB-C - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/insignia-15-6-fhd-ips-led-portable-monitor-ns-156pm-c-usb-c-only-at-best-buy/19823975",
-      "published": "2026-12-03T12:13:16.214036+00:00",
+      "published": "2026-12-03T12:18:11.037531+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1882,7 +2391,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19823975:as listed",
@@ -1902,7 +2411,7 @@
       "title": "Beats By Dr. Dre Studio Pro Over-Ear Noise Cancelling Bluetooth Headphones - Khaki - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327",
-      "published": "2026-12-03T12:13:16.214036+00:00",
+      "published": "2026-12-03T12:18:11.037531+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1924,7 +2433,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19979327:as listed",
@@ -1944,7 +2453,7 @@
       "title": "Roku 32\" R2 Select Series 720p HD Dolby Atmos LED Roku OS Smart TV (32R2E5CA) - 2026 - Great for Streaming",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/roku-32-r2-select-series-720p-hd-dolby-atmos-led-roku-os-smart-tv-32r2e5ca-2026-great-for-streaming/19948702",
-      "published": "2026-12-03T12:13:16.214036+00:00",
+      "published": "2026-12-03T12:18:11.037531+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -1966,7 +2475,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-03T12:13:16.214036+00:00",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19948702:as listed",
@@ -1980,10 +2489,95 @@
         "samples_90d": 0,
         "samples_365d": 0
       }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Turtle Beach Stealth Pro Multiplatform Wireless Noise-Cancelling Gaming Headset - Dual Batteries for Xbox Series X|S / Xbox One / PC / PS4 / PS5 / Nintendo Switch - Black",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/turtle-beach-stealth-pro-multiplatform-wireless-noise-cancelling-gaming-headset-dual-batteries-for-xbox-series-xs-xbox-one-pc-ps4-ps5-nintendo-switch-black/16923816",
+      "published": "2026-12-03T12:18:11.037531+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "First observation",
+        "verified": true,
+        "price": 149.99,
+        "regular_price": 449.99,
+        "saving_cad": 300.0,
+        "price_basis": "Retailer-reported reference price",
+        "product_category": "Gaming & Consoles",
+        "merchant_discount_pct": 66.67,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "16923816",
+        "gtin": null,
+        "seller": "Best Buy Canada",
+        "price_scope": "unknown",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
+        "relevance": 100,
+        "value_score": 64,
+        "history_key": "bestbuy-ca:16923816:as listed",
+        "history_points": [
+          [
+            "2026-12-03",
+            149.99
+          ]
+        ],
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Vivitar VES124 44MP 3x Zoom Digital Camera - White - Only at Best Buy",
+      "source": "Best Buy Canada",
+      "url": "https://www.bestbuy.ca/en-ca/product/vivitar-ves124-44mp-3x-zoom-digital-camera-white-only-at-best-buy/18390576",
+      "published": "2026-12-03T12:18:11.037531+00:00",
+      "score": 85.3,
+      "aggregated": false,
+      "deal": {
+        "observations": 1,
+        "prior_observations": 0,
+        "history_status": "First observation",
+        "verified": true,
+        "price": 44.99,
+        "regular_price": 69.99,
+        "saving_cad": 25.0,
+        "price_basis": "Retailer-reported reference price",
+        "product_category": "Cameras & Drones",
+        "merchant_discount_pct": 35.72,
+        "stock": "库存未知",
+        "condition": "as listed",
+        "sku": "18390576",
+        "gtin": null,
+        "seller": "Best Buy Canada",
+        "price_scope": "unknown",
+        "currency": "CAD",
+        "kind": "商家报价",
+        "observed_at": "2026-12-03T12:18:11.037531+00:00",
+        "relevance": 100,
+        "value_score": 64,
+        "history_key": "bestbuy-ca:18390576:as listed",
+        "history_points": [
+          [
+            "2026-12-03",
+            44.99
+          ]
+        ],
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0
+      }
     }
   ],
   "warnings": [
-    "1 of 48 news feeds unavailable; coverage may be incomplete."
+    "1 of 48 news feeds unavailable; coverage may be incomplete.",
+    "2 deal sources unavailable; unverified offers are leads only."
   ],
   "groups": {
     "个人生活": [
@@ -2034,11 +2628,14 @@
     "global": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
   },
   "deal_status": {
-    "observed_skus": 548,
-    "history_skus": 677,
-    "sources_ok": 61,
-    "sources_total": 61,
-    "errors": [],
+    "observed_skus": 551,
+    "history_skus": 686,
+    "sources_ok": 65,
+    "sources_total": 67,
+    "errors": [
+      "Newegg Canada deals: HTTPError 429",
+      "Other Ontario grocery deals: HTTPError 429"
+    ],
     "source_results": [
       {
         "name": "RedFlagDeals",
@@ -2080,13 +2677,13 @@
         "name": "Canadian retailer deals",
         "kind": "search",
         "ok": true,
-        "items": 9
+        "items": 8
       },
       {
         "name": "Amazon Canada deals",
         "kind": "search",
         "ok": true,
-        "items": 93
+        "items": 80
       },
       {
         "name": "Staples Canada deals",
@@ -2097,8 +2694,8 @@
       {
         "name": "Newegg Canada deals",
         "kind": "search",
-        "ok": true,
-        "items": 14
+        "ok": false,
+        "items": 0
       },
       {
         "name": "Memory Express deals",
@@ -2111,6 +2708,42 @@
         "kind": "search",
         "ok": true,
         "items": 14
+      },
+      {
+        "name": "No Frills grocery deals",
+        "kind": "search",
+        "ok": true,
+        "items": 3
+      },
+      {
+        "name": "Loblaws grocery deals",
+        "kind": "search",
+        "ok": true,
+        "items": 7
+      },
+      {
+        "name": "Superstore grocery deals",
+        "kind": "search",
+        "ok": true,
+        "items": 4
+      },
+      {
+        "name": "Food Basics grocery deals",
+        "kind": "search",
+        "ok": true,
+        "items": 0
+      },
+      {
+        "name": "Metro grocery deals",
+        "kind": "search",
+        "ok": true,
+        "items": 1
+      },
+      {
+        "name": "Other Ontario grocery deals",
+        "kind": "search",
+        "ok": false,
+        "items": 0
       },
       {
         "name": "gaming laptop",
@@ -2413,34 +3046,43 @@
       "Canadian Tire",
       "Costco Canada",
       "DealCanuck",
+      "Loblaws",
+      "Metro",
+      "No Frills",
       "RedFlagDeals",
       "Walmart Canada"
     ],
     "chatgpt": {
       "status": "loaded",
-      "accepted": 30,
+      "accepted": 37,
       "rejected": 2,
-      "generated_at": "2026-12-03T12:12:56.852000+00:00",
+      "generated_at": "2026-12-03T12:16:29.366000+00:00",
       "retailers": [
         "Canada Computers",
         "Canadian Tire",
         "Costco Canada",
+        "Loblaws",
+        "Metro",
+        "No Frills",
         "Walmart Canada"
       ]
     },
     "price_database": {
-      "observed_listings": 606,
-      "tracked_listings": 677,
-      "price_points": 677,
+      "observed_listings": 615,
+      "tracked_listings": 686,
+      "price_points": 686,
       "days": 1,
       "by_source": {
-        "Best Buy Canada": 548,
+        "Best Buy Canada": 551,
         "RedFlagDeals": 3,
-        "DealCanuck": 25,
+        "DealCanuck": 24,
         "Costco Canada": 22,
         "Canadian Tire": 4,
         "Walmart Canada": 3,
-        "Canada Computers": 1
+        "Canada Computers": 1,
+        "No Frills": 2,
+        "Loblaws": 1,
+        "Metro": 4
       },
       "ledger_date": "2026-12-03",
       "same_item_comparisons": 0
@@ -2458,6 +3100,7 @@
     "Cameras & Drones",
     "Smart Home & Networking",
     "Kitchen & Appliances",
+    "Groceries",
     "Home & Everyday Essentials",
     "Wearables & Personal Care"
   ]
