@@ -2,11 +2,11 @@
 No catalogue mirroring. Both providers and each retailer require approved use.
 """
 import base64
-import concurrent.futures as cf
 import datetime as dt
 import json
 import os
 import re
+import time
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urlencode
@@ -210,13 +210,22 @@ def quote_from_html(html, url, now):
         raise ValueError('marketplace seller unclear')
     if offer.get('availability','').rsplit('/',1)[-1] != 'InStock':
         raise ValueError('stock not explicitly available')
-    if offer.get('eligibleCustomerType') or offer.get('eligibleQuantity') or offer.get('eligibleRegion') or offer.get('priceValidUntil') is None:
-        raise ValueError('conditions or expiry unclear')
-    expiry = offer['priceValidUntil']
-    # Accept only explicit offset-aware timestamp; do not infer store time zone.
-    end = dt.datetime.fromisoformat(expiry.replace('Z','+00:00'))
-    if end.tzinfo is None or end <= now:
-        raise ValueError('expired or ambiguous expiry')
+    if any(offer.get(k) for k in ('eligibleCustomerType','eligibleQuantity','eligibleRegion','validForMemberTier','membershipPointsEarned','priceCurrencyConversion')):
+        raise ValueError('conditions unclear')
+    expiry = offer.get('priceValidUntil')
+    end = None
+    if expiry:
+        if not isinstance(expiry,str):
+            raise ValueError('invalid expiry')
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}',expiry):
+            # A date-only expiry is usable while clearly current, but do not
+            # invent the store time zone or precise expiry timestamp.
+            if dt.date.fromisoformat(expiry) < now.astimezone(dt.timezone.utc).date():
+                raise ValueError('expired or ambiguous expiry')
+        else:
+            end = dt.datetime.fromisoformat(expiry.replace('Z','+00:00'))
+            if end.tzinfo is None or end <= now:
+                raise ValueError('expired or ambiguous expiry')
     price = money(offer.get('price'))
     specs = offer.get('priceSpecification',[])
     specs = specs if isinstance(specs,list) else [specs]
@@ -236,11 +245,15 @@ def quote_from_html(html, url, now):
     condition = {'NewCondition':'new','RefurbishedCondition':'refurbished'}.get(condition)
     if not condition:
         raise ValueError('condition unclear')
-    return dict(title=title,retailer=retailer,url=url,currency='CAD',
+    quote = dict(title=title,retailer=retailer,url=url,currency='CAD',
                 price=float(price),regular_price=float(regular),saving_cad=float(regular-price),
                 observed_at=now.isoformat(),availability='in_stock',condition=condition,
-                expires_at=end.isoformat(),evidence='Merchant single-product JSON-LD: CAD '+str(price)+
-                ' current and CAD '+str(regular)+' explicit list/strikethrough price; in stock; dated offer.')
+                evidence='Merchant single-product JSON-LD: CAD '+str(price)+
+                ' current and CAD '+str(regular)+' explicit list/strikethrough price; in stock.' +
+                (' Source expiry: '+expiry+'.' if expiry else ' No expiry supplied.'))
+    if end:
+        quote['expires_at'] = end.isoformat()
+    return quote
 
 def verify(url, now, approved):
     retailer = merchant(url)
@@ -252,10 +265,14 @@ def verify(url, now, approved):
     robots.parse(body.splitlines())
     if not robots.can_fetch(USER_AGENT,url):
         raise ValueError('robots restriction')
-    # Respect crawl delay/request rate conservatively by allowing only one quote
-    # per retailer per run, coordinated in collect().
+    # Honor advertised pacing; never bypass a slow or restricted host.
+    rate = robots.request_rate(USER_AGENT)
+    delay = max(1,robots.crawl_delay(USER_AGENT) or 0,rate.seconds/rate.requests if rate and rate.requests else 0)
+    if delay > 15:
+        raise ValueError('retailer crawl delay exceeds pilot budget')
+    time.sleep(delay)
     body,_ = request(url)
-    return quote_from_html(body,url,now)
+    return quote_from_html(body,url,dt.datetime.now(dt.timezone.utc))
 
 def collect(now, score):
     """Return verified offers plus explicit provider diagnostics; never raw leads."""
@@ -290,7 +307,7 @@ def collect(now, score):
             try:
                 quote = verify(url,now,approved)
                 reasons = []
-                a = normalize(quote,now,score,reasons)
+                a = normalize(quote,dt.datetime.now(dt.timezone.utc),score,reasons)
                 if not a:
                     raise ValueError('import validation: '+','.join(reasons))
                 a['_deal_channel'] = name+' discovery / retailer verification'
