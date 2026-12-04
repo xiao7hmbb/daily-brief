@@ -236,7 +236,7 @@ function renderGroceries(){
  const all=(data.articles||[]).filter(isGrocery);
  grocerySource=selectOptions('grocerynav',all,retailer,grocerySource);groceryCat=selectOptions('groceryCategory',all,foodCategory,groceryCat);$('grocerySort').value=grocerySort;$('groceryDeep').checked=groceryDeep;
  const list=sortedOffers(all.filter(a=>(grocerySource==='All'||retailer(a)===grocerySource)&&(groceryCat==='All'||foodCategory(a)===groceryCat)&&matchesOffer(a,groceryQuery)&&(!groceryDeep||isOver50(a))),grocerySort);
- $('groceryCount').textContent=list.length+' of '+all.length+' offers';$('jumpGroceries').textContent='Groceries · '+all.length;const root=$('grocerynews');root.replaceChildren();list.forEach(a=>root.append(story(a)));if(!list.length)root.append(el('div','empty','No matching groceries. Try resetting filters.'))
+ $('groceryCount').textContent=list.length+' of '+all.length+' offers';$('jumpGroceries').textContent='Groceries · '+all.length;const root=$('grocerynews');root.replaceChildren();list.forEach(a=>root.append(story(a)));if(!list.length)root.append(el('div','empty',all.length?'No matching groceries. Try resetting filters.':'No qualifying grocery offers in this edition. See collection diagnostics.'))
 }
 function renderDeals(){
  const all=(data.articles||[]).filter(a=>a.category==='消费折扣'&&!isGrocery(a));
@@ -247,7 +247,7 @@ function renderDeals(){
  $('dealCount').textContent=list.length+' of '+all.length+' offers';$('jumpDeals').textContent='Other Deals · '+all.length;const root=$('dealnews');root.replaceChildren();
  if(dealView==='none')list.forEach(a=>root.append(story(a)));
  else{const category=dealView==='source'?source:product;for(const c of [...new Set(list.map(category))].sort((a,b)=>a.localeCompare(b,'en'))){const entries=list.filter(a=>category(a)===c);const h=el('h3','groupheading',c);h.append(el('small','',entries.length+' offers'));root.append(h);entries.forEach(a=>root.append(story(a)))}}
- if(!list.length)root.append(el('div','empty','No matching offers. Try resetting filters.'));$('dealnotice').textContent='Source-reported discounts over 15%. Confirm current price and stock before buying.';
+ if(!list.length)root.append(el('div','empty',all.length?'No matching offers. Try resetting filters.':'No qualifying other offers in this edition. See collection diagnostics.'));$('dealnotice').textContent='Source-reported discounts over 15%. Confirm current price and stock before buying.';
 }
 function metric(name,value,cls,detail,changes,showChanges){
  const n=el('div');n.append(el('div','label',name),el('div',cls,value),el('div','fine',detail||'—'));
