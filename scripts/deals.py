@@ -1,6 +1,6 @@
 """Independent deal discovery and first-party product price tracking.
 
-Public community feeds are discovery only. Product histories use same retailer
+Public community feeds are display-only references and discovery leads. Product histories use same retailer
 SKU, currency and condition; no cross-SKU or claimed list-price comparisons.
 """
 import re, json, datetime as dt, math, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, concurrent.futures
@@ -128,6 +128,37 @@ def reported_prices(title,description='',source=''):
  if saving<=0 or regular<=price:return None
  return {'price':price,'regular_price':regular,'saving_cad':saving,'currency':'CAD','merchant_discount_pct':round(saving/regular*100,2),'price_basis':'Source-reported price and reference price'}
 
+def reference_offer(a,now,score):
+ """A recent source-reported CAD pair, never a merchant observation."""
+ title=a.get('title','');source=a.get('source','');url=a.get('url','')
+ if not lead_eligible(title,source):return None
+ p=urllib.parse.urlsplit(url)
+ if p.scheme not in ('http','https') or not p.hostname or p.username or p.password:return None
+ # Lowvyn is discovery-only pending authorization, never republish its quotes.
+ if 'lowvyn' in source.casefold() or p.hostname=='lowvyn.com' or p.hostname.endswith('.lowvyn.com'):return None
+ published=price_history.observation_time(a.get('published'))
+ if not published or not -7200<=(now-published).total_seconds()<=48*3600:return None
+ description=a.get('_deal_description',a.get('summary',''))
+ # Do not publish explicitly ended, conditional or ambiguous offers.
+ if re.search(BLOCK,title+' '+description,re.I):return None
+ if re.search(r'\b(?:after coupon|after rebate|mail.in rebate|with trade.in|after trade.in|membership required|subscription required|multi.buy|up to|starting at|as low as)\b',title+' '+description,re.I):return None
+ if re.search(r'\b(?:ended|ends? november 30|ends? nov\.? 30)\b',title,re.I) and now.month==12:return None
+ amounts=reported_prices(title,description,source)
+ if not amounts:return None
+ if round(amounts['saving_cad']*100)*100<=round(amounts['regular_price']*100)*15:return None
+ category=deal_classify(title)
+ if not category:return None
+ d=dict(amounts,kind='Deal lead',reference_only=True,verified=False,stock='Price and stock unverified',
+        observed_at=published.isoformat(),product_category=category,relevance=90,
+        value_score=min(65,35+amounts['merchant_discount_pct']/2),
+        verification='Unverified · Reference only; not included in price history or price alerts',
+        price_basis='Source-reported price and reference price; not independently verified')
+ merchant=deal_diagnostics.merchant(a)
+ if merchant!='Unknown retailer':d['retailer']=merchant
+ # A named Best Buy reference must still count toward the section-local cap.
+ if re.search(r'\bbest\s*buy\b',title,re.I):d['retailer']='Best Buy Canada'
+ return dict(a,deal=d,score=score('消费折扣',title,source,(now-published).total_seconds()/3600,a.get('aggregated',False),deal=d))
+
 def load_history():
  try:return json.loads(HISTORY.read_text(encoding='utf-8'))
  except FileNotFoundError:return {}
@@ -248,7 +279,7 @@ def collect(get,now,parse_feed,score):
  results,task_status=collection_runtime.collect_tasks(tasks,job)
  for (kind,name),row in task_status.items():
   if row['status']=='failed':warnings.append(name+': '+row['error'])
- # Community, news and index quotes are leads only; no price or history copying.
+ # Community/news/index quotes may be displayed as labelled references, never in the ledger.
  public_leads=[]
  for (kind,name),entries in results.items():
   if kind=='grocery_rss':
@@ -261,7 +292,13 @@ def collect(get,now,parse_feed,score):
    if not lead_eligible(a['title'],a['source']):deal_diagnostics.reject(audit,'ineligible title or category');continue
    if deal_discovery.merchant(a['url']):
     public_leads.append((a['url'],None));audit['direct_links']+=1
-   else:deal_diagnostics.reject(audit,'lead only; no direct merchant URL')
+   if name=='Lowvyn index discovery':
+    deal_diagnostics.reject(audit,'discovery only; publication not authorized');continue
+   reference=reference_offer(a,now,score)
+   if reference:
+    reference['_deal_channel']=name;articles.append(reference)
+    deal_diagnostics.bump(audit,'price_candidates');deal_diagnostics.bump(audit,'reference_candidates')
+   else:deal_diagnostics.reject(audit,'no eligible recent source-reported CAD price pair')
  seen=set();observed=0
  for q in WATCH:
   for raw in results.get(('product',q),[]):
@@ -290,8 +327,8 @@ def collect(get,now,parse_feed,score):
  extra,external_status=supplemental_deals.load(now,score,price_only=observations)
  for a in extra:a['_deal_channel']='ChatGPT Search'
  articles.extend(extra)
- # Record all accepted leads and all direct observations, not just published deals.
- ledger_status=price_history.collect(history,observations+articles,now)
+ # Explicitly exclude reference cards before the independent ledger guard.
+ ledger_status=price_history.collect(history,observations+[a for a in articles if not a.get('deal',{}).get('reference_only')],now)
  save_history(history)
  print(f'Deals with price and savings: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
  return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,**task_status[(kind,name)],'items':results.get((kind,name),{}).get('items',0) if kind=='grocery_rss' else len(results.get((kind,name),[])),**query_audit.get(name,{'price_candidates':0,'rejected':{}})} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'discovery':discovery_status,'merchant_queries':MERCHANT_QUERIES,'price_database':ledger_status}

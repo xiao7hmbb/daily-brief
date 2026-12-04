@@ -26,6 +26,35 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(audit[('search','one')]['status'],'completed')
         self.assertEqual(audit[('product','two')]['status'],'failed')
         self.assertEqual(audit[('product','two')]['error'],'ValueError')
+    def test_reference_offer_display_only(self):
+        a=dict(category='消费折扣',title='[Newegg] Laptop $750 (was $1000)',source='RedFlagDeals',
+               url='https://forums.redflagdeals.com/fixture',published=NOW.isoformat(),aggregated=False)
+        r=deals.reference_offer(a,NOW,policy.score)
+        self.assertTrue(r['deal']['reference_only'])
+        self.assertFalse(r['deal']['verified'])
+        self.assertEqual(r['deal']['price'],750)
+        self.assertEqual(r['deal']['retailer'],'Newegg Canada')
+        self.assertEqual(policy.select([r],lambda x,y:x==y),[r])
+        self.assertFalse(price_history.eligible_observation(r))
+        with tempfile.TemporaryDirectory() as t,patch.object(price_history,'META',Path(t)/'meta.json'),patch.object(price_history,'DAILY',Path(t)/'daily'):
+            h={};db=price_history.collect(h,[r],NOW)
+            self.assertEqual(h,{})
+            self.assertNotIn('history_key',r['deal'])
+            self.assertEqual(db['observed_listings'],0)
+        audit=deal_diagnostics.audit([r],[r],{})
+        self.assertEqual(audit['sources']['RedFlagDeals']['reference_selected'],1)
+    def test_reference_rejection(self):
+        a=dict(category='消费折扣',title='Laptop C$85 (was C$100)',source='Example Canada',
+               url='https://example.com/fixture',published=NOW.isoformat(),aggregated=True)
+        self.assertIsNone(deals.reference_offer(a,NOW,policy.score))
+        self.assertIsNone(deals.reference_offer(dict(a,title='Laptop US$50 (was US$100)'),NOW,policy.score))
+        self.assertIsNone(deals.reference_offer(dict(a,title='Laptop C$50 (was C$100)',source='Lowvyn'),NOW,policy.score))
+        self.assertIsNone(deals.reference_offer(dict(a,title='Laptop C$50 (was C$100) expired'),NOW,policy.score))
+    def test_first_party_duplicate_preferred(self):
+        a=dict(category='消费折扣',title='Laptop model A',source='Newegg Canada',url=URL,published=NOW.isoformat(),score=90,
+               deal=dict(price=75,regular_price=100,saving_cad=25,reference_only=True))
+        b=dict(a,score=50,deal=dict(price=80,regular_price=100,saving_cad=20,verified=True))
+        self.assertEqual(policy.select([a,b],lambda x,y:x==y),[b])
     def test_explicit_merchant_coverage(self):
         self.assertEqual(set(deals.MERCHANT_QUERIES),set(supplemental_deals.DOMAINS))
         for merchant,query in deals.MERCHANT_QUERIES.items():

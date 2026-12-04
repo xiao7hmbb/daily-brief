@@ -68,7 +68,7 @@ def snapshot(a,key,day):
 def eligible_observation(a):
  from supplemental_deals import domain_matches
  d=a.get('deal',{});source=a.get('source');url=a.get('url','')
- if d.get('kind')=='Deal lead' or isinstance(d.get('price'),bool):return False
+ if d.get('reference_only') or d.get('kind')=='Deal lead' or isinstance(d.get('price'),bool):return False
  if d.get('discovery_source') in ('Lowvyn','Reddit','Public index') and d.get('kind')!='Retailer product page' and not (d.get('kind')=='ChatGPT search' and d.get('source_type') in ('product_page','official_promotion','grocery_listing') and d.get('evidence')):return False
  try:
   p=urlsplit(url)

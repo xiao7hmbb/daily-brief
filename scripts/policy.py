@@ -124,7 +124,7 @@ def select(items,similar,max_news=35):
   news.append(a);counts[g]=counts.get(g,0)+1;categories[c]=categories.get(c,0)+1;sources[a['source']]=sources.get(a['source'],0)+1
  buckets={c:[] for c in DEAL_CAPS}
  seen=set()
- for a in ranked:
+ for a in sorted(ranked,key=lambda a:bool(a.get('deal',{}).get('reference_only'))):
   if a['category']!='消费折扣':continue
   d=a.get('deal',{});a['_selection_reason']='not selected'
   price=d.get('price');saving=d.get('saving_cad')
@@ -187,7 +187,7 @@ def select_deals(buckets,limits,total,similar):
       if count_bb()+1>(len(offers)-count_bb())//4:continue
      elif not relax and retailers.get(name,0)>=cap(name):continue
      if id(a) in blocked:continue
-     key=(retailers.get(name,0),-a['score'])
+     key=(bool(a['deal'].get('reference_only')),retailers.get(name,0),-a['score'])
      if choice is None or key<choice[0]:choice=(key,idx)
     if choice is None:continue
     a=buckets[c].pop(choice[1]);name=merchant(a)
