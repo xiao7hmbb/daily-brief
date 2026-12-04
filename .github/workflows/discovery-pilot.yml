@@ -1,0 +1,31 @@
+name: Deal discovery pilot tests
+on:
+  push:
+    branches: [deal-discovery-v2]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/discovery-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Lowvyn public MCP handshake only (no catalogue or price collection)
+        run: |
+          python - <<'PY'
+          import sys, json
+          sys.path.insert(0,'scripts')
+          from deal_discovery import request, rpc_payload, MCP
+          headers={'Content-Type':'application/json','Accept':'application/json, text/event-stream'}
+          body,h=request(MCP,json.dumps({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26','capabilities':{},'clientInfo':{'name':'DailyBrief-pilot','version':'1.0'}}}).encode(),headers)
+          result=rpc_payload(body,1)
+          print('MCP handshake protocol:',result['protocolVersion'])
+          PY
