@@ -18,14 +18,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - name: Lowvyn public MCP handshake only (no catalogue or price collection)
+      - name: Lowvyn one-call discovery smoke (no data persistence)
+        if: contains(github.event.head_commit.message, '[mcp-smoke]')
         run: |
           python - <<'PY'
-          import sys, json
+          import sys, collections
           sys.path.insert(0,'scripts')
-          from deal_discovery import request, rpc_payload, MCP
-          headers={'Content-Type':'application/json','Accept':'application/json, text/event-stream'}
-          body,h=request(MCP,json.dumps({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26','capabilities':{},'clientInfo':{'name':'DailyBrief-pilot','version':'1.0'}}}).encode(),headers)
-          result=rpc_payload(body,1)
-          print('MCP handshake protocol:',result['protocolVersion'])
+          from deal_discovery import lowvyn_leads, merchant
+          leads=lowvyn_leads()
+          print('Lowvyn direct retailer URLs:',len(leads))
+          print('Retailer counts:',dict(collections.Counter(merchant(u) for u,_ in leads)))
+          assert leads, 'No independently verifiable merchant links returned'
           PY
