@@ -2,6 +2,7 @@
 No catalogue mirroring. Both providers and each retailer require approved use.
 """
 import base64
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import json
 import os
@@ -15,6 +16,7 @@ from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
 
 from supplemental_deals import DOMAINS, normalize
+from price_history import canonical, valid_gtin
 from deal_categories import classify
 
 MCP = 'https://api.lowvyn.com/mcp'
@@ -220,7 +222,7 @@ def quote_from_html(html, url, now):
         if re.fullmatch(r'\d{4}-\d{2}-\d{2}',expiry):
             # A date-only expiry is usable while clearly current, but do not
             # invent the store time zone or precise expiry timestamp.
-            if dt.date.fromisoformat(expiry) < now.astimezone(dt.timezone.utc).date():
+            if dt.date.fromisoformat(expiry) <= now.astimezone(dt.timezone.utc).date():
                 raise ValueError('expired or ambiguous expiry')
         else:
             end = dt.datetime.fromisoformat(expiry.replace('Z','+00:00'))
@@ -251,6 +253,16 @@ def quote_from_html(html, url, now):
                 evidence='Merchant single-product JSON-LD: CAD '+str(price)+
                 ' current and CAD '+str(regular)+' explicit list/strikethrough price; in stock.' +
                 (' Source expiry: '+expiry+'.' if expiry else ' No expiry supplied.'))
+    sku=product.get('sku')
+    if isinstance(sku,str) and re.fullmatch(r'[A-Za-z0-9-]{3,40}',sku):
+        quote['sku']=sku
+    for field in ('gtin','gtin8','gtin12','gtin13','gtin14'):
+        gtin=valid_gtin(str(product.get(field,'')))
+        if gtin:
+            quote['gtin']=gtin
+            break
+    if retailer in MARKETPLACES:
+        quote['seller']=retailer
     if end:
         quote['expires_at'] = end.isoformat()
     return quote
@@ -274,49 +286,54 @@ def verify(url, now, approved):
     body,_ = request(url)
     return quote_from_html(body,url,dt.datetime.now(dt.timezone.utc))
 
-def collect(now, score):
-    """Return verified offers plus explicit provider diagnostics; never raw leads."""
+def collect(now, score, public_leads=None):
+    """Parallel provider discovery, then independent bounded merchant verification."""
     approved = {x.strip() for x in os.getenv('DEAL_DISCOVERY_APPROVED_RETAILERS','').split(',') if x.strip()}
-    jobs = [('Lowvyn','LOWVYN_DISCOVERY_APPROVED',lowvyn_leads),
-            ('Reddit','REDDIT_DISCOVERY_APPROVED',reddit_leads)]
-    diagnostics = {}
-    accepted = []
-    seen_urls, seen_retailers = set(),set()
-    for name, flag, fn in jobs:
-        row = diagnostics[name] = {'status':'not authorized','discovered':0,'examined':0,'accepted':0,'rejected':{}}
-        if os.getenv(flag) != '1':
-            continue
-        try:
-            leads = fn()
-            row.update(status='searched',discovered=len(leads))
-        except Exception as exc:
-            row['status'] = 'failed'
-            row['error'] = type(exc).__name__ + (' '+str(exc.code) if isinstance(exc,HTTPError) else '')
-            continue
-        for url, origin in leads:
-            retailer = merchant(url)
-            if url in seen_urls or retailer in seen_retailers:
-                row['rejected']['duplicate or per-retailer request budget'] = row['rejected'].get('duplicate or per-retailer request budget',0)+1
-                continue
-            seen_urls.add(url)
-            if retailer not in approved:
-                row['rejected']['retailer not approved'] = row['rejected'].get('retailer not approved',0)+1
-                continue
-            seen_retailers.add(retailer)
-            row['examined'] += 1
+    jobs=[('Lowvyn','LOWVYN_DISCOVERY_APPROVED',lowvyn_leads),('Reddit','REDDIT_DISCOVERY_APPROVED',reddit_leads)]
+    diagnostics={name:{'status':'not authorized','discovered':0,'examined':0,'accepted':0,'rejected':{}} for name,_,_ in jobs}
+    diagnostics['Public index']={'status':'searched','discovered':len(public_leads or []),'examined':0,'accepted':0,'rejected':{}}
+    leads_by_source={'Public index':public_leads or []}
+    def reject(name,reason):
+        row=diagnostics[name]['rejected'];row[reason]=row.get(reason,0)+1
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures={pool.submit(fn):name for name,flag,fn in jobs if os.getenv(flag)=='1'}
+        for f in as_completed(futures):
+            name=futures[f];row=diagnostics[name]
             try:
-                quote = verify(url,now,approved)
-                reasons = []
-                a = normalize(quote,dt.datetime.now(dt.timezone.utc),score,reasons)
-                if not a:
-                    raise ValueError('import validation: '+','.join(reasons))
-                a['_deal_channel'] = name+' discovery / retailer verification'
-                a['deal']['discovery_source'] = name
-                if origin:
-                    a['deal']['discovery_url'] = origin
-                accepted.append(a)
-                row['accepted'] += 1
+                leads=f.result();leads_by_source[name]=leads
+                row.update(status='searched',discovered=len(leads))
             except Exception as exc:
-                reason = str(exc) if isinstance(exc,ValueError) else type(exc).__name__
-                row['rejected'][reason] = row['rejected'].get(reason,0)+1
-    return accepted, diagnostics
+                row['status']='failed'
+                row['error']=type(exc).__name__+(' '+str(exc.code) if isinstance(exc,HTTPError) else '')
+    queue=[];seen_urls=set();seen_retailers=set()
+    for name in ('Lowvyn','Reddit','Public index'):
+        for url,origin in leads_by_source.get(name,[]):
+            retailer=merchant(url)
+            if not retailer:reject(name,'unsupported direct merchant link');continue
+            key=canonical(url)
+            if key in seen_urls or retailer in seen_retailers:
+                reject(name,'duplicate or per-retailer request budget');continue
+            if retailer not in approved:reject(name,'retailer not approved');continue
+            if len(queue)>=MAX_LEADS:reject(name,'global pilot budget');continue
+            seen_urls.add(key);seen_retailers.add(retailer);queue.append((name,url,origin))
+    def fetch(t):
+        name,url,origin=t
+        quote=verify(url,now,approved)
+        reasons=[]
+        a=normalize(quote,dt.datetime.now(dt.timezone.utc),score,reasons)
+        if not a:raise ValueError('import validation: '+','.join(reasons))
+        a['_deal_channel']=name+' discovery / retailer verification'
+        a['deal'].update(discovery_source=name,kind='Retailer product page',verified=True,
+                         verification='Independent merchant structured price; check checkout',
+                         price_basis='Merchant JSON-LD current and explicit reference price')
+        if origin:a['deal']['discovery_url']=origin
+        a['score']=score('消费折扣',a['title'],a['source'],0,deal=a['deal'])
+        return a
+    results={}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures={pool.submit(fetch,t):i for i,t in enumerate(queue)}
+        for f in as_completed(futures):
+            i=futures[f];name=queue[i][0];diagnostics[name]['examined']+=1
+            try:results[i]=f.result();diagnostics[name]['accepted']+=1
+            except Exception as exc:reject(name,(str(exc) if isinstance(exc,ValueError) else type(exc).__name__)[:180])
+    return [results[i] for i in sorted(results)],diagnostics

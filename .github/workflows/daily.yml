@@ -19,11 +19,11 @@ permissions:
   id-token: write
 concurrency:
   group: daily-news-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       edition_sha: ${{ steps.snapshot.outputs.sha }}
     steps:

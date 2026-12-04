@@ -65,7 +65,13 @@ def stats(points,day,price):
 def snapshot(a,key,day):
  d=a['deal']
  return {'key':key,'title':a['title'],'source':a['source'],'retailer':d.get('retailer') or a['source'],'url':a['url'],'sku':d.get('sku'),'gtin':valid_gtin(d.get('gtin')),'condition':d.get('condition','unknown'),'seller':d.get('seller','unknown'),'location':d.get('location',''),'price_scope':d.get('price_scope','unknown'),'currency':'CAD','price':d['price'],'regular_price':d.get('regular_price'),'saving_cad':d.get('saving_cad'),'stock':d.get('stock','unknown'),'kind':d.get('kind','unknown'),'verified':bool(d.get('verified')),'price_basis':d.get('price_basis'),'observed_at':d.get('observed_at') or a['published'],'date':day,'evidence':d.get('evidence'),'source_type':d.get('source_type'),'offer_terms':d.get('offer_terms'),'verification':d.get('verification'),'price_unit':d.get('price_unit'),'package_size':d.get('package_size')}
+def eligible_observation(a):
+ d=a.get('deal',{})
+ if d.get('kind')=='Deal lead':return False
+ if d.get('discovery_source') in ('Lowvyn','Reddit','Public index') and d.get('kind')!='Retailer product page' and not (d.get('kind')=='ChatGPT search' and d.get('source_type') in ('product_page','official_promotion','grocery_listing') and d.get('evidence')):return False
+ return not isinstance(d.get('price'),bool)
 def collect(history,observations,now):
+ observations=[a for a in observations if eligible_observation(a)]
  day=now.astimezone(TZ).date().isoformat()
  meta=read(META,{})
  ledger=read(DAILY/(day+'.json'),{})
@@ -95,11 +101,11 @@ def collect(history,observations,now):
   if not isinstance(p,(int,float)) or not math.isfinite(p) or p<=0:continue
   key=listing_key(a);row=snapshot(a,key,day)
   previous=today.get(key)
-  if previous and previous['observed_at']>row['observed_at']:continue
+  if previous and (bool(previous.get('verified')),previous['observed_at'])>(bool(row.get('verified')),row['observed_at']):continue
   today[key]=row
  for key,row in today.items():
   old=ledger.get(key)
-  if old and old.get('observed_at','')>row['observed_at']:continue
+  if old and (bool(old.get('verified')),old.get('observed_at',''))>(bool(row.get('verified')),row['observed_at']):continue
   history.setdefault(key,{})[day]=row['price']
   ledger[key]=row
   meta[key]={k:v for k,v in row.items() if k not in ('price','regular_price','saving_cad','evidence')}
@@ -112,6 +118,7 @@ def collect(history,observations,now):
  for a in observations:
   d=a.get('deal',{});key=listing_key(a)
   if key not in today:continue
+  if key not in history:continue
   d['history_key']=key;d.update(stats(history[key],day,d['price']))
   row=today[key]
   if row not in groups.get(row['gtin'],[]):continue

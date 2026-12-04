@@ -89,7 +89,10 @@ def archive_index():
 
 def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'DailyBrief/1.0 (public RSS reader)','Accept':'application/rss+xml, application/atom+xml, application/json, text/xml, */*'})
- with urllib.request.urlopen(req,timeout=18) as response:return response.read(4_000_000)
+ with urllib.request.urlopen(req,timeout=18) as response:
+  body=response.read(4_000_001)
+  if len(body)>4_000_000:raise ValueError('feed response exceeds size limit')
+  return body
 def clean(text):return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]*>',' ',text or ''))).strip()
 def child(node,name):
  for x in node:
@@ -127,7 +130,7 @@ def parse_feed(raw,category,source,aggregated,now):
   # Google News RSS descriptions usually consist of related links, not factual summaries.
   summary='' if aggregated else excerpt(val(node,'description','summary','content'))
   if not relevant(category,title,publisher,summary):continue
-  if category!='加拿大移民' and re.search(TOPICS['加拿大移民'],title,re.I):category='加拿大移民'
+  if category not in ('加拿大移民','消费折扣') and re.search(TOPICS['加拿大移民'],title,re.I):category='加拿大移民'
   elif category in ('宏观金融','国际动态','AI 与科技') and re.search(TOPICS['半导体与 EE'],title,re.I) and not re.search(r'\b(stocks|market|shares|dollar)\b',title,re.I):category='半导体与 EE'
   category=policy.classify(category,title,publisher,summary)
   if summary==title:summary=''
@@ -203,7 +206,7 @@ def main():
    except Exception as ex:failed+=1;print(f'Feed failed: {futures[f][0]} ({type(ex).__name__})',file=sys.stderr)
  if failed:warnings.append(f'{failed} of {len(tasks)} news feeds unavailable; coverage may be incomplete.')
  if not ok:
-  articles=rank(old['articles']);warnings.append('All news feeds failed; showing the previous edition. Check publication dates.')
+  articles=rank([a for a in old['articles'] if a.get('category')!='消费折扣']);warnings.append('All news feeds failed; showing the previous edition. Check publication dates.')
  else:
   recent=[dict(a,score=policy.score(a['category'],a['title'],a['source'],(now-timestamp(a['published'])).total_seconds()/3600,a.get('aggregated',False))) for a in old['articles'] if a.get('category')!='消费折扣' and old.get('mode')!='preview' and timestamp(a.get('published','')) and 0<=(now-timestamp(a['published'])).total_seconds()/3600<=HOURS]
   articles=rank(items+recent)
@@ -232,6 +235,7 @@ def main():
   offers,deal_status=deals.collect(get,now,parse_feed,policy.score)
   articles=rank([a for a in articles if a['category']!='消费折扣']+offers)
   deal_status['diagnostics']=deal_diagnostics.audit(offers,articles,deal_status)
+  if deal_status.get('chatgpt',{}).get('status')=='quarantined':warnings.append('Known unverified supplemental batch excluded from publication and history.')
   if deal_status['errors']:warnings.append(f"{len(deal_status['errors'])} deal sources unavailable; unverified offers are leads only.")
  except Exception as ex:
   deal_status={'observed_skus':0,'history_skus':0,'sources_ok':0,'sources_total':0,'errors':[type(ex).__name__]}
