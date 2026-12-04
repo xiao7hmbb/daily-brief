@@ -63,6 +63,37 @@ class PipelineTests(unittest.TestCase):
             h={};price_history.collect(h,[a,b],NOW)
             key=price_history.listing_key(a)
             self.assertEqual(h[key]['2026-12-04'],100)
+    def test_stale_rss_quote_is_not_a_new_daily_price(self):
+        yesterday=NOW-dt.timedelta(days=1)
+        a={'source':'Bidou','title':'Bread 500 g','url':'https://bidou.store/en/on/product/fixture','published':yesterday.isoformat(),
+           'deal':{'kind':'Bidou RSS','price':3.99,'observed_at':yesterday.isoformat(),'retailer':'No Frills'}}
+        with tempfile.TemporaryDirectory() as t,patch.object(price_history,'META',Path(t)/'meta.json'),patch.object(price_history,'DAILY',Path(t)/'daily'):
+            h={};result=price_history.collect(h,[a],NOW)
+            self.assertEqual(h,{})
+            self.assertEqual(result['skipped_observations']['not a fresh local-day observation'],1)
+    def test_prior_verified_price_preserved_on_rerun(self):
+        def row(p,verified,time):
+            return {'source':'Newegg Canada','title':'Example laptop','url':URL,'published':time,
+                    'deal':{'price':p,'verified':verified,'observed_at':time}}
+        a=row(100,True,NOW.isoformat())
+        b=row(90,False,(NOW+dt.timedelta(minutes=1)).isoformat())
+        with tempfile.TemporaryDirectory() as t,patch.object(price_history,'META',Path(t)/'meta.json'),patch.object(price_history,'DAILY',Path(t)/'daily'):
+            h={};price_history.collect(h,[a],NOW)
+            result=price_history.collect(h,[b],NOW+dt.timedelta(minutes=1))
+            self.assertEqual(h[price_history.listing_key(a)]['2026-12-04'],100)
+            self.assertEqual(result['retained_higher_priority'],1)
+            self.assertNotIn('history_key',b['deal'])
+    def test_incremental_selection_preserves_merchant_and_variant(self):
+        def row(name,url,title,sku):
+            return {'category':'消费折扣','title':title,'source':name,'url':url,'published':NOW.isoformat(),'score':90,
+                    'deal':{'price':75,'regular_price':100,'saving_cad':25,'product_category':'Laptops','sku':sku}}
+        a=row('Costco Canada','https://www.costco.ca/a','Laptop model A','111')
+        b=row('Costco Canada','https://www.costco.ca/b','Laptop model A','111')
+        c=row('Staples Canada','https://www.staples.ca/a','Laptop model A','111')
+        d=row('Costco Canada','https://www.costco.ca/c','Laptop model A','222')
+        out=policy.select([a,b,c,d],lambda x,y:x==y)
+        self.assertEqual({id(x) for x in out},{id(a),id(c),id(d)})
+        self.assertIn('duplicate',b['_selection_reason'])
     def test_index_lead_no_retailer_approval(self):
         with patch.dict(os.environ,{},clear=True),patch.object(deal_discovery,'request') as req:
             rows,status=deal_discovery.collect(NOW,policy.score,public_leads=[(URL,None)])

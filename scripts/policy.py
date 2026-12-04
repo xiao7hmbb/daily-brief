@@ -2,6 +2,7 @@
 import re, math
 from deal_diagnostics import merchant as actual_merchant
 from deal_categories import CATEGORIES as DEAL_CAPS, classify as deal_classify
+from price_history import canonical
 GROUPS={
  '个人生活': ['消费折扣','加拿大生活成本','加拿大税务与福利','加拿大移民','加拿大就业'],
  '加拿大社会': ['多伦多房地产','温哥华房地产','卡尔加里房地产','加拿大教育','加拿大医疗','加拿大法律','加拿大政策','加拿大交通与基建'],
@@ -106,7 +107,7 @@ def offer_identity(a):
   return (a['source'],d.get('retailer') or a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms'))
  if d.get('source_type')=='official_promotion' and d.get('sku'):
   return (a['source'],d['sku'],d.get('location',''),d.get('offer_terms',''))
- return (a['url'],)
+ return (canonical(a['url']),)
 def bestbuy_offer(a):
  d=a.get('deal',{})
  return any(re.search(r'\bbest\s*buy\b',str(v),re.I) for v in (a.get('source',''),d.get('retailer',''),d.get('seller',''))) or bool(re.search(r'^\[\s*best\s*buy\b',a.get('title',''),re.I))
@@ -127,9 +128,9 @@ def select(items,similar,max_news=35):
   if a['category']!='消费折扣':continue
   d=a.get('deal',{});a['_selection_reason']='not selected'
   price=d.get('price');saving=d.get('saving_cad')
-  if not isinstance(price,(int,float)) or not isinstance(saving,(int,float)) or not math.isfinite(price) or not math.isfinite(saving) or price<=0 or saving<=0:a['_selection_reason']='invalid price or saving';continue
+  if isinstance(price,bool) or isinstance(saving,bool) or not isinstance(price,(int,float)) or not isinstance(saving,(int,float)) or not math.isfinite(price) or not math.isfinite(saving) or price<=0 or saving<=0:a['_selection_reason']='invalid price or saving';continue
   regular=d.get('regular_price')
-  if not isinstance(regular,(int,float)) or not math.isfinite(regular) or regular<=price or abs(regular-price-saving)>.021:a['_selection_reason']='invalid reference price';continue
+  if isinstance(regular,bool) or not isinstance(regular,(int,float)) or not math.isfinite(regular) or regular<=price or abs(regular-price-saving)>.021:a['_selection_reason']='invalid reference price';continue
   # Strict threshold, integer cents to avoid floating point at exactly 15%.
   if round(saving*100)*100<=round(regular*100)*15:a['_selection_reason']='discount <=15%';continue
   d['merchant_discount_pct']=round(saving/regular*100,2)
@@ -145,17 +146,29 @@ def select(items,similar,max_news=35):
 def select_deals(buckets,limits,total,similar):
  """One independent budget, with source balance and a section-local Best Buy cap."""
  offers=[];used={c:0 for c in limits};retailers={}
+ # Compute identity and merchant once; incrementally block duplicates only
+ # against selected offers. Preserve the previous greedy selection order,
+ # section caps, non-transitive title comparison and exclusion priorities.
+ rows=[a for bucket in buckets.values() for a in bucket]
+ is_bb={id(a):bestbuy_offer(a) for a in rows}
+ merchants={id(a):actual_merchant(a) for a in rows}
+ identities={id(a):offer_identity(a) for a in rows}
+ fields=('condition','package_size','price_unit','location','offer_terms')
  def merchant(a):
-  name=actual_merchant(a)
-  return 'Best Buy Canada' if bestbuy_offer(a) else name if name!='Unknown retailer' else a['source']
+  name=merchants[id(a)]
+  return 'Best Buy Canada' if is_bb[id(a)] else name if name!='Unknown retailer' else a['source']
+ groups={id(a):(merchant(a),tuple(a['deal'].get(k) for k in fields)) for a in rows}
+ blocked=set()
  def duplicate(a,b):
-  if offer_identity(a)==offer_identity(b):return True
-  # Different known merchants may have genuine competing offers.
-  if merchant(a)!=merchant(b):return False
+  if identities[id(a)]==identities[id(b)]:return True
+  if groups[id(a)]!=groups[id(b)]:return False
   x,y=a['deal'],b['deal']
-  if any(x.get(k)!=y.get(k) for k in ('condition','package_size','price_unit','location','offer_terms')):return False
   if x.get('sku') and y.get('sku'):return x['sku']==y['sku']
   return similar(a['title'],b['title'])
+ def block_duplicates(chosen):
+  for remaining in buckets.values():
+   for a in remaining:
+    if id(a) not in blocked and duplicate(a,chosen):blocked.add(id(a))
  def cap(name):
   return {'Amazon Canada':20,'Costco Canada':15}.get(name,15)
  def count_bb():return retailers.get('Best Buy Canada',0)
@@ -168,17 +181,18 @@ def select_deals(buckets,limits,total,similar):
     choice=None
     for idx,a in enumerate(buckets[c]):
      name=merchant(a)
-     if bestbuy_offer(a)!=want_bb:continue
+     if is_bb[id(a)]!=want_bb:continue
      if want_bb:
       # 1 Best Buy per 4 other offers within this independent section.
       if count_bb()+1>(len(offers)-count_bb())//4:continue
      elif not relax and retailers.get(name,0)>=cap(name):continue
-     if any(duplicate(a,b) for b in offers):continue
+     if id(a) in blocked:continue
      key=(retailers.get(name,0),-a['score'])
      if choice is None or key<choice[0]:choice=(key,idx)
     if choice is None:continue
     a=buckets[c].pop(choice[1]);name=merchant(a)
     offers.append(a);used[c]+=1;retailers[name]=retailers.get(name,0)+1;changed=True
+    block_duplicates(a)
    if not changed:break
  # Prefer independent merchants; reserve space for up to 20% Best Buy.
  nonbb_target=total-total//5
@@ -192,9 +206,9 @@ def select_deals(buckets,limits,total,similar):
  assert count_bb()*5<=len(offers)
  for c,remaining in buckets.items():
   for a in remaining:
-   if any(duplicate(a,b) for b in offers):reason='duplicate or similar listing at same retailer'
+   if id(a) in blocked:reason='duplicate or similar listing at same retailer'
    elif used[c]>=limits[c]:reason='product category cap'
-   elif bestbuy_offer(a) and (count_bb()+1)>(len(offers)-count_bb())//4:reason='Best Buy 20% cap'
+   elif is_bb[id(a)] and (count_bb()+1)>(len(offers)-count_bb())//4:reason='Best Buy 20% cap'
    elif len(offers)>=total:reason='section capacity'
    else:reason='not selected after balancing'
    a['_selection_reason']=reason
