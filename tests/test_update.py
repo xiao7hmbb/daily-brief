@@ -200,14 +200,15 @@ class TestNews(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp:
    with patch('price_history.META',Path(tmp)/'meta.json'),patch('price_history.DAILY',Path(tmp)/'daily'):
     r=collect(h,[a,b],now)
-    self.assertEqual(r['observed_listings'],2)
-    self.assertEqual(len(h),3)
+    self.assertEqual(r['observed_listings'],1)
+    self.assertEqual(len(h),2)
     self.assertEqual(a['deal']['observations'],1)
     r=collect(h,[a,b],now)
-    self.assertEqual(r['price_points'],3)
+    self.assertEqual(r['price_points'],2)
     self.assertEqual(a['deal']['observations'],1)
-    self.assertEqual(r['by_source']['DealCanuck'],1)
-    self.assertEqual(len(json.loads((Path(tmp)/'daily'/'2026-12-03.json').read_text())),2)
+    self.assertNotIn('DealCanuck',r['by_source'])
+    self.assertEqual(r['skipped_observations']['untrusted source'],1)
+    self.assertEqual(len(json.loads((Path(tmp)/'daily'/'2026-12-03.json').read_text())),1)
   self.assertEqual(valid_gtin('036000291452'),'00036000291452')
   self.assertIsNone(valid_gtin('036000291453'))
   pts={(dt.date(2026,12,3)-dt.timedelta(days=i)).isoformat():100+i for i in range(6)}

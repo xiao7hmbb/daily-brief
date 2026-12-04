@@ -1,0 +1,32 @@
+name: Deal discovery pilot tests
+on:
+  push:
+    branches: [deal-discovery-v2]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/discovery-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Lowvyn one-call discovery smoke (no data persistence)
+        if: contains(github.event.head_commit.message, '[mcp-smoke]')
+        run: |
+          python - <<'PY'
+          import sys, collections
+          sys.path.insert(0,'scripts')
+          from deal_discovery import lowvyn_leads, merchant
+          leads=lowvyn_leads()
+          print('Lowvyn direct retailer URLs:',len(leads))
+          print('Retailer counts:',dict(collections.Counter(merchant(u) for u,_ in leads)))
+          assert leads, 'No independently verifiable merchant links returned'
+          PY

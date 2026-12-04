@@ -41,4 +41,11 @@ def audit(candidates,selected,status):
    if q:bump(q['selection_rejected'],reason)
  for name,n in status.get('price_database',{}).get('by_source',{}).items():
   sources.setdefault(name,{'candidates':0,'selected':0,'rejected':{}})['price_records']=n
- return {'version':1,'sources':sources,'retailers':merchants,'queries':list(queries.values()),'chatgpt':status.get('chatgpt',{}),'selected':len(chosen),'notes':'Query items are parsed, recent results, not raw search hits; overlapping searches are not unique products. Unknown retailer is not inferred. Price records include non-sale quotes. ChatGPT research counts are self-reported when supplied.'}
+ coverage={}
+ for name,query in status.get('merchant_queries',{}).items():
+  q=queries.get(query,{})
+  reported=status.get('chatgpt',{}).get('research',{}).get(name)
+  coverage[name]={'index_status':q.get('status','not run'),'index_items':q.get('items',0),
+                  'chatgpt_reported':reported is not None,'chatgpt_examined':reported.get('examined') if reported else None,
+                  'merchant_price_candidates':merchants.get(name,{}).get('candidates',0)}
+ return {'version':1,'coverage':coverage,'sources':sources,'retailers':merchants,'queries':list(queries.values()),'chatgpt':status.get('chatgpt',{}),'discovery':status.get('discovery',{}),'selected':len(chosen),'notes':'Query items are parsed, recent results, not raw search hits; overlapping searches are not unique products. Unknown retailer is not inferred. Price records include non-sale quotes. ChatGPT research counts are self-reported when supplied.'}

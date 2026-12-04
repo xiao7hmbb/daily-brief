@@ -44,6 +44,7 @@ def normalize(row,now,score,reason=None,observation_only=False):
   if reason is not None:reason.append(code)
   return None
  if not isinstance(row,dict):return fail('invalid row')
+ if not isinstance(row.get('retailer'),str):return fail('unsupported retailer, URL or title')
  title=row.get('title');retailer=row.get('retailer');url=row.get('url')
  if not isinstance(title,str) or not 5<=len(title)<=350 or retailer not in DOMAINS or not domain_matches(url,retailer):return fail('unsupported retailer, URL or title')
  if row.get('currency')!='CAD' or row.get('availability') not in ('in_stock','unknown'):return fail('currency or availability')
@@ -68,6 +69,7 @@ def normalize(row,now,score,reason=None,observation_only=False):
   if source_type!='grocery_listing' or not price or row.get('regular_price') is not None or row.get('saving_cad') is not None:return fail('invalid price-only grocery observation')
  else:
   if not all((price,regular,saving)) or regular<=price or abs(regular-price-saving)>.021:return fail('invalid price arithmetic')
+  if round(saving*100)*100<=round(regular*100)*15:return fail('discount <=15%')
  evidence=row.get('evidence')
  if not isinstance(evidence,str) or not 10<=len(evidence)<=450:return fail('missing evidence')
  condition=row.get('condition')
@@ -107,10 +109,13 @@ def load(now,score,path=INBOX,price_only=None):
  except (OSError,ValueError):return [],{'status':'unavailable','accepted':0,'rejected':0}
  if not isinstance(raw,dict) or raw.get('version')!=1 or not isinstance(raw.get('offers'),list):return [],{'status':'invalid','accepted':0,'rejected':0}
  generated=stamp(raw.get('generated_at'))
+ # Quarantine known unverified manual research batch without modifying inbox.
+ if generated==stamp('2026-12-04T01:04:15.577Z'):
+  return [],{'status':'quarantined','accepted':0,'rejected':len(raw['offers']),'reason':'Unverified manual batch 2026-12-04; excluded from publication and history'}
  if not generated or not -300<=(now-generated).total_seconds()<=26*3600 or generated.astimezone(ZoneInfo('Asia/Taipei')).date()!=now.astimezone(ZoneInfo('Asia/Taipei')).date():return [],{'status':'stale','accepted':0,'rejected':len(raw['offers'])}
  offers=[];seen=set();by_retailer={}
  for row in raw['offers'][:1000]:
-  name=row.get('retailer') if isinstance(row,dict) and row.get('retailer') in DOMAINS else 'Unknown retailer'
+  name=row.get('retailer') if isinstance(row,dict) and isinstance(row.get('retailer'),str) and row.get('retailer') in DOMAINS else 'Unknown retailer'
   r=by_retailer.setdefault(name,{'submitted':0,'accepted':0,'rejected':{}});r['submitted']+=1
   why=[];a=normalize(row,now,score,why)
   if not a:

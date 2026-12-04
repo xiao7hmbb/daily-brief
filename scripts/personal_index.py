@@ -22,6 +22,7 @@ def build(data,root=ROOT):
   if not valid:continue
   row=meta.get(k,{})
   if not isinstance(row,dict):row={}
+  if row.get('kind')=='Deal lead':continue
   items[k]={**{x:row.get(x) for x in ('title','retailer','source','url','condition','price_unit','package_size','location','offer_terms','observed_at','stock','gtin','seller','price_scope')},'date':valid[-1][0],'price':valid[-1][1],'points':valid[-365:]}
  observed=data.get('deal_status',{}).get('price_database',{}).get('ledger_date')
  # Published cross-store eligibility matches price_history.collect. The ledger

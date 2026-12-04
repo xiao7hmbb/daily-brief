@@ -1,0 +1,17 @@
+# Collection architecture and review — 2026-12-04
+
+## Design
+- Source layer: Best Buy product API and the existing Bidou Ontario public RSS; separate opt-in Lowvyn MCP and approved Reddit OAuth lead providers; independent public search-index tasks for every configured merchant plus Reddit/Lowvyn index discovery. ChatGPT supplemental input remains a separate source.
+- Execution layer: bounded pools for search (2), retail product API (4), feeds (4); every scheduled task produces its actual status and elapsed time. Lowvyn/Reddit discovery runs independently; merchant verification is bounded to four workers and the conservative pilot limits.
+- Evidence layer: direct retailer links only for new discovery. Source-reported third-party headlines cannot become price history or published discounts. Existing Bidou RSS remains labeled as its own source, not first-party verification. No raw Lowvyn history import. Official page parsing requires explicit CAD price pair, stock, condition and reference evidence; reject ambiguous offers and blocked sites.
+- Normalization: strict >15% discount, CAD, source-specific requirements, fresh local-day observations, quarantine of the known invalid 2026-12-04 manual batch. Existing supplemental inbox is not rewritten.
+- Selection: separate news/grocery/other budgets, section-local Best Buy share <=20%; cached identity/merchant and incremental duplicate blocking. Preserve the existing category caps.
+- Storage: exact merchant/URL or grocery listing identity; source-date checks; prefer verified quote over lower-priority same-day conflicting quote. Never mix unverified lead histories into new observations. Old ledger/archive files are not mass-deleted.
+- Publication: website diagnostic tables show real request states, discovered/checked/accepted counts, per-merchant index status and clearly self-reported ChatGPT counts. Build, tests, mobile smoke, snapshot, Pages deploy.
+- Schedule remains 08:15 Asia/Taipei (00:15 UTC). Production build timeout increased from 12 to 20 minutes; concurrent publication is not cancelled by a later run.
+
+## Review and remaining limitations
+Reviewed collection, importer, diagnostics, history, classifier, market/FX, news, reader, translation, personal index, service worker, publication workflow, frontend data paths and automated tests. This is not an exhaustive line-by-line security review of all CSS, SVGs, or generated history files. No third-party API credentials are enabled by this change: Lowvyn recurring access, Reddit approval, and retailer automated access require explicit permission. The official verifier is still a conservative JSON-LD pilot, not a merchant-specific universal scraper; source or schema failures may yield no verified offers. Google News index links frequently lack direct retailer URLs; such hits are audited rather than accepted. Bidou/Flipp REST credentials are pending. Historical community observations are preserved for audit, but legacy lead rows are excluded from the active comparison index. Earlier price dates may require a separate provenance audit; do not infer or backfill historical prices. Lower offer counts are preferable to invented or unchecked prices.
+
+## Validation
+Run python -m unittest discover -s tests -v, then production update/build/page and browser smoke tests. Check actual Actions logs, generated diagnostic data, snapshot SHA and Pages deployment before claiming release success.

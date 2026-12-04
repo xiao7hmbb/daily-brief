@@ -13,6 +13,8 @@ import urllib.request
 from deal_categories import classify as deal_classify
 import supplemental_deals
 import deal_diagnostics
+import deal_discovery
+import collection_runtime
 import grocery_feeds
 import price_history
 ROOT=Path(__file__).resolve().parents[1]
@@ -34,6 +36,15 @@ SEARCHES={
  'Food Basics grocery deals':'(site:foodbasics.ca OR site:forums.redflagdeals.com) "Food Basics" (flyer OR sale OR deals)',
  'Metro grocery deals':'(site:metro.ca OR site:forums.redflagdeals.com) Metro Ontario (flyer OR grocery sale)',
  'Other Ontario grocery deals':'(site:freshco.com OR site:sobeys.com OR site:fortinos.ca OR site:foodland.ca OR site:tntsupermarket.com OR site:foodmart.ca OR site:walmart.ca) (flyer OR grocery sale OR savings) Ontario'}
+# Independent indexed search per supported merchant (not an official price API).
+MERCHANT_QUERIES={}
+for _merchant,_domains in supplemental_deals.DOMAINS.items():
+ _name=_merchant+' official index'
+ SEARCHES[_name]='('+' OR '.join('site:'+d for d in _domains)+') (sale OR deals OR flyer OR savings OR clearance) Canada'
+ MERCHANT_QUERIES[_merchant]=_name
+SEARCHES['Reddit PC discovery']='site:reddit.com/r/bapcsalescanada (deal OR sale OR price)'
+SEARCHES['Reddit shopping discovery']='site:reddit.com/r/ShopCanada (deal OR sale OR price)'
+SEARCHES['Lowvyn index discovery']='site:lowvyn.com (deal OR sale OR discount) Canada'
 PROMO=r'\b(deals?|discount\w*|sale|saving\w*|clearance|price drop|price cut|refurbished|open.box|coupon|off|offer\w*|promotion\w*)\b|\$\s*\d|\d+\s*%\s*off'
 class FeedLinks(HTMLParser):
  def __init__(self):super().__init__();self.links=[]
@@ -234,36 +245,23 @@ def collect(get,now,parse_feed,score):
   if kind in ('feed','discover'):return parse_feed(get(url),'消费折扣',name,False,now)
   return products(get,name)
  tasks=[('grocery_rss','Bidou Ontario RSS',grocery_feeds.URL)]+[('feed',name,url) for name,url in FEEDS]+[('discover',name,url) for name,url in DISCOVERY]+[('search',name,search_url(q)) for name,q in SEARCHES.items()]+[('product',q,'') for q in WATCH]
- with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-  futures={pool.submit(job,t):t for t in tasks}
-  for f in concurrent.futures.as_completed(futures):
-   kind,name,_=futures[f]
-   try:results[(kind,name)]=f.result()
-   except Exception as ex:
-    warnings.append(name+': '+type(ex).__name__+((' '+str(ex.code)) if hasattr(ex,'code') else ''))
- candidates=[a for (kind,name),entries in results.items() if name=='DealCanuck' and kind!='product' for a in entries if lead_eligible(a['title'],a['source']) and not reported_prices(a['title'],a.get('_deal_description',a.get('summary','')),a['source'])]
- page_prices=dealcanuck_page_prices(get,candidates) if candidates else {}
+ results,task_status=collection_runtime.collect_tasks(tasks,job)
+ for (kind,name),row in task_status.items():
+  if row['status']=='failed':warnings.append(name+': '+row['error'])
+ # Community, news and index quotes are leads only; no price or history copying.
+ public_leads=[]
  for (kind,name),entries in results.items():
   if kind=='grocery_rss':
    articles.extend(entries['offers']);observations.extend(entries['observations'])
    query_audit[name]={'price_candidates':len(entries['offers']),'price_only_records':len(entries['observations']),'rejected':entries['rejected'],'feed_fields':entries['fields']}
    continue
   if kind=='product':continue
+  audit=query_audit.setdefault(name,{'price_candidates':0,'rejected':{},'direct_links':0})
   for a in entries:
-   title=a['title'];source=a['source'];audit=query_audit.setdefault(name,{'price_candidates':0,'rejected':{}})
-   if not lead_eligible(title,source):deal_diagnostics.reject(audit,'ineligible title or category');continue
-   # Exclude expired offers and stale Black Friday roundups when the date
-   # in the headline has explicitly passed; otherwise show as unverified.
-   if re.search(r'\b(ended|ends? november 30|ends? nov\.? 30)\b',title,re.I) and now.month==12:deal_diagnostics.reject(audit,'expired headline');continue
-   personal=100 if re.search(r'\b(ipad|apple pencil|desktop|laptop|mini pc|gaming pc|graphics card|rtx|ssd|macbook|computer)\b',title,re.I) else 85
-   deal={'verified':False,'stock':'Price and stock unverified','relevance':personal,'value_score':60 if re.search(r'\b[3-9]\d\s*%\s*off\b',title,re.I) else 45,'observed_at':now.isoformat(),'kind':'Deal lead'}
-   amounts=reported_prices(title,a.get('_deal_description',a.get('summary','')),source)
-   if not amounts:amounts=page_prices.get(a['url'])
-   if not amounts:deal_diagnostics.reject(audit,'missing or ambiguous price pair');continue
-   deal.update(amounts)
-   deal['product_category']=deal_classify(title)
-   deal['value_score']=min(95,45+amounts['merchant_discount_pct'])
-   a['deal']=deal;a['_deal_channel']=name;deal_diagnostics.bump(audit,'price_candidates');a['score']=score('消费折扣',title,source,0,deal=deal);articles.append(a)
+   if not lead_eligible(a['title'],a['source']):deal_diagnostics.reject(audit,'ineligible title or category');continue
+   if deal_discovery.merchant(a['url']):
+    public_leads.append((a['url'],None));audit['direct_links']+=1
+   else:deal_diagnostics.reject(audit,'lead only; no direct merchant URL')
  seen=set();observed=0
  for q in WATCH:
   for raw in results.get(('product',q),[]):
@@ -271,10 +269,11 @@ def collect(get,now,parse_feed,score):
    audit=query_audit.setdefault(q,{'price_candidates':0,'rejected':{}})
    if not p:deal_diagnostics.reject(audit,'invalid product data');continue
    if p['sku'] in seen:deal_diagnostics.reject(audit,'duplicate SKU');continue
-   seen.add(p['sku']);observed+=1
+   seen.add(p['sku'])
+   if p['stock']=='无货':deal_diagnostics.reject(audit,'out of stock');continue
+   observed+=1
    stats=record(history,'bestbuy-ca:'+p['sku']+':'+p['condition'],p['price'],day)
    observations.append(dict(category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),deal=dict(price=p['price'],regular_price=p['regular'],saving_cad=round(p['regular']-p['price'],2) if p['regular'] and p['regular']>p['price'] else None,condition=p['condition'],sku=p['sku'],gtin=p.get('gtin'),seller='Best Buy Canada',price_scope='unknown',stock=p['stock'],verified=True,kind='Retailer API',observed_at=now.isoformat(),price_basis='Retailer API')))
-   if p['stock']=='无货':deal_diagnostics.reject(audit,'out of stock');continue
    discount=round((1-p['price']/p['regular'])*100,2) if p['regular'] and p['regular']>p['price'] else 0
    if not p['regular'] or p['regular']<=p['price'] or (discount<10 and not stats.get('new_observed_low')):deal_diagnostics.reject(audit,'no qualifying reference price or below preliminary threshold');continue
    value=max(45,min(92,40+discount)) if stats.get('prior_observations',0)<5 else min(100,max(45,50-stats.get('vs_30d_avg_pct',0)*1.5))
@@ -284,6 +283,10 @@ def collect(get,now,parse_feed,score):
    if p['stock']!='在线有货':deal['value_score']=min(deal['value_score'],64)
    deal_diagnostics.bump(audit,'price_candidates')
    articles.append(dict(_deal_channel='Best Buy API',category='消费折扣',title=p['title'],source='Best Buy Canada',url=p['url'],published=now.isoformat(),score=score('消费折扣',p['title'],'Best Buy Canada',0,deal=deal),aggregated=False,deal=deal))
+ discovered,discovery_status=deal_discovery.collect(now,score,public_leads=public_leads)
+ articles.extend(discovered)
+ for name,row in discovery_status.items():
+  if row['status']=='failed':warnings.append(name+' discovery: '+row.get('error','unknown error'))
  extra,external_status=supplemental_deals.load(now,score,price_only=observations)
  for a in extra:a['_deal_channel']='ChatGPT Search'
  articles.extend(extra)
@@ -291,4 +294,4 @@ def collect(get,now,parse_feed,score):
  ledger_status=price_history.collect(history,observations+articles,now)
  save_history(history)
  print(f'Deals with price and savings: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
- return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,'items':results.get((kind,name),{}).get('items',0) if kind=='grocery_rss' else len(results.get((kind,name),[])),**query_audit.get(name,{'price_candidates':0,'rejected':{}})} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'price_database':ledger_status}
+ return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,**task_status[(kind,name)],'items':results.get((kind,name),{}).get('items',0) if kind=='grocery_rss' else len(results.get((kind,name),[])),**query_audit.get(name,{'price_candidates':0,'rejected':{}})} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'discovery':discovery_status,'merchant_queries':MERCHANT_QUERIES,'price_database':ledger_status}

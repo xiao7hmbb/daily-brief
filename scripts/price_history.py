@@ -65,8 +65,36 @@ def stats(points,day,price):
 def snapshot(a,key,day):
  d=a['deal']
  return {'key':key,'title':a['title'],'source':a['source'],'retailer':d.get('retailer') or a['source'],'url':a['url'],'sku':d.get('sku'),'gtin':valid_gtin(d.get('gtin')),'condition':d.get('condition','unknown'),'seller':d.get('seller','unknown'),'location':d.get('location',''),'price_scope':d.get('price_scope','unknown'),'currency':'CAD','price':d['price'],'regular_price':d.get('regular_price'),'saving_cad':d.get('saving_cad'),'stock':d.get('stock','unknown'),'kind':d.get('kind','unknown'),'verified':bool(d.get('verified')),'price_basis':d.get('price_basis'),'observed_at':d.get('observed_at') or a['published'],'date':day,'evidence':d.get('evidence'),'source_type':d.get('source_type'),'offer_terms':d.get('offer_terms'),'verification':d.get('verification'),'price_unit':d.get('price_unit'),'package_size':d.get('package_size')}
+def eligible_observation(a):
+ from supplemental_deals import domain_matches
+ d=a.get('deal',{});source=a.get('source');url=a.get('url','')
+ if d.get('kind')=='Deal lead' or isinstance(d.get('price'),bool):return False
+ if d.get('discovery_source') in ('Lowvyn','Reddit','Public index') and d.get('kind')!='Retailer product page' and not (d.get('kind')=='ChatGPT search' and d.get('source_type') in ('product_page','official_promotion','grocery_listing') and d.get('evidence')):return False
+ try:
+  p=urlsplit(url)
+  if p.scheme!='https' or p.username or p.password or p.port not in (None,443):return False
+  if source=='Bidou':return d.get('kind')=='Bidou RSS' and p.hostname in ('bidou.store','www.bidou.store')
+  if source=='Best Buy Canada':return p.hostname in ('bestbuy.ca','www.bestbuy.ca')
+  return isinstance(source,str) and domain_matches(url,source)
+ except (ValueError,TypeError,AttributeError):return False
+def observation_time(value):
+ try:
+  t=dt.datetime.fromisoformat(value.replace('Z','+00:00'))
+  return t.astimezone(dt.timezone.utc) if t.tzinfo else None
+ except (ValueError,TypeError,AttributeError):return None
+def quote_priority(row):
+ return (bool(row.get('verified')),observation_time(row.get('observed_at')) or dt.datetime.min.replace(tzinfo=dt.timezone.utc))
 def collect(history,observations,now):
  day=now.astimezone(TZ).date().isoformat()
+ skipped={'untrusted source':0,'not a fresh local-day observation':0}
+ eligible=[]
+ for a in observations:
+  if not eligible_observation(a):skipped['untrusted source']+=1;continue
+  observed=observation_time(a.get('deal',{}).get('observed_at') or a.get('published'))
+  if not observed or observed.astimezone(TZ).date().isoformat()!=day or observed>now+dt.timedelta(minutes=5):
+   skipped['not a fresh local-day observation']+=1;continue
+  eligible.append(a)
+ observations=eligible
  meta=read(META,{})
  ledger=read(DAILY/(day+'.json'),{})
  # Repair the previous version's accidental extra empty term in legacy
@@ -95,11 +123,14 @@ def collect(history,observations,now):
   if not isinstance(p,(int,float)) or not math.isfinite(p) or p<=0:continue
   key=listing_key(a);row=snapshot(a,key,day)
   previous=today.get(key)
-  if previous and previous['observed_at']>row['observed_at']:continue
+  if previous and quote_priority(previous)>quote_priority(row):continue
   today[key]=row
- for key,row in today.items():
+ retained=0
+ for key,row in list(today.items()):
   old=ledger.get(key)
-  if old and old.get('observed_at','')>row['observed_at']:continue
+  if old and quote_priority(old)>quote_priority(row):
+   today[key]=old;history.setdefault(key,{})[day]=old['price'];retained+=1
+   continue
   history.setdefault(key,{})[day]=row['price']
   ledger[key]=row
   meta[key]={k:v for k,v in row.items() if k not in ('price','regular_price','saving_cad','evidence')}
@@ -112,8 +143,12 @@ def collect(history,observations,now):
  for a in observations:
   d=a.get('deal',{});key=listing_key(a)
   if key not in today:continue
-  d['history_key']=key;d.update(stats(history[key],day,d['price']))
+  if key not in history:continue
   row=today[key]
+  # A lower-priority conflicting quote must not display statistics or
+  # comparisons computed for the winning price.
+  if d.get('price')!=row['price']:continue
+  d['history_key']=key;d.update(stats(history[key],day,d['price']))
   if row not in groups.get(row['gtin'],[]):continue
   other=[x for x in groups[row['gtin']] if x['retailer']!=row['retailer']]
   if other:
@@ -126,4 +161,4 @@ def collect(history,observations,now):
  write(META,meta);write(DAILY/(day+'.json'),ledger)
  counts={}
  for row in today.values():counts[row['source']]=counts.get(row['source'],0)+1
- return {'observed_listings':len(today),'tracked_listings':len(history),'price_points':sum(len(v) for v in history.values()),'days':len({d for v in history.values() for d in v}),'by_source':counts,'ledger_date':day,'same_item_comparisons':sum(bool(a.get('deal',{}).get('same_item_comparison')) for a in observations)}
+ return {'observed_listings':len(today),'tracked_listings':len(history),'price_points':sum(len(v) for v in history.values()),'days':len({d for v in history.values() for d in v}),'by_source':counts,'ledger_date':day,'skipped_observations':skipped,'retained_higher_priority':retained,'same_item_comparisons':sum(bool(a.get('deal',{}).get('same_item_comparison')) for a in observations)}
