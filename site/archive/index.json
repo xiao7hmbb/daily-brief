@@ -2,81 +2,23 @@
   {
     "date": "2026-12-06",
     "count": 75,
+    "news_count": 33,
     "gold": 815.8,
     "cad_cny": 4.6926,
-    "updated_at": "2026-12-06T10:58:17.502182+00:00",
+    "updated_at": "2026-12-06T11:04:48.053931+00:00",
     "versions": [
       {
-        "path": "versions/2026-12-06/185817-502182-6e98463e594bacc0.json",
-        "updated_at": "2026-12-06T10:58:17.502182+00:00",
+        "path": "versions/2026-12-06/190448-053931-e877421abe7a801c.json",
+        "updated_at": "2026-12-06T11:04:48.053931+00:00",
         "count": 75,
         "latest": true
-      },
-      {
-        "path": "versions/2026-12-06/181743-241373-496ccb78b6103993.json",
-        "updated_at": "2026-12-06T10:17:43.241373+00:00",
-        "count": 75,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/174417-187882-bfb8e0f74f9ec99d.json",
-        "updated_at": "2026-12-06T09:44:17.187882+00:00",
-        "count": 76,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/174001-402361-7429857bfac8346c.json",
-        "updated_at": "2026-12-06T09:40:01.402361+00:00",
-        "count": 76,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/171851-741523-c307fc53ddd87060.json",
-        "updated_at": "2026-12-06T09:18:51.741523+00:00",
-        "count": 50,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/171444-467868-7e39e35d7bddd711.json",
-        "updated_at": "2026-12-06T09:14:44.467868+00:00",
-        "count": 50,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/165844-725144-45fd1ca0bd3a51c9.json",
-        "updated_at": "2026-12-06T08:58:44.725144+00:00",
-        "count": 50,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/135125-315708-04f589750e1efdaa.json",
-        "updated_at": "2026-12-06T05:51:25.315708+00:00",
-        "count": 50,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/134936-909442-e6d88c5e5c221d27.json",
-        "updated_at": "2026-12-06T05:49:36.909442+00:00",
-        "count": 50,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/104154-647764-7dfa110425a16f66.json",
-        "updated_at": "2026-12-06T02:41:54.647764+00:00",
-        "count": 49,
-        "latest": false
-      },
-      {
-        "path": "versions/2026-12-06/101316-453987-002893050fdefb54.json",
-        "updated_at": "2026-12-06T02:13:16.453987+00:00",
-        "count": 49,
-        "latest": false
       }
     ]
   },
   {
     "date": "2026-12-05",
     "count": 46,
+    "news_count": 34,
     "gold": 815.15,
     "cad_cny": 4.6926,
     "updated_at": "2026-12-05T07:44:53.530677+00:00",
@@ -92,6 +34,7 @@
   {
     "date": "2026-12-04",
     "count": 59,
+    "news_count": 35,
     "gold": 780.28,
     "cad_cny": 4.6685,
     "updated_at": "2026-12-04T13:26:57.189949+00:00",
@@ -107,6 +50,7 @@
   {
     "date": "2026-12-03",
     "count": 122,
+    "news_count": 33,
     "gold": 806.43,
     "cad_cny": 4.6795,
     "updated_at": "2026-12-03T15:55:56.424973+00:00",
