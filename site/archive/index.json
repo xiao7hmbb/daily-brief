@@ -1,16 +1,16 @@
 [
   {
     "date": "2026-12-06",
-    "count": 75,
+    "count": 87,
     "news_count": 33,
     "gold": 815.8,
     "cad_cny": 4.6926,
-    "updated_at": "2026-12-06T11:28:44.630728+00:00",
+    "updated_at": "2026-12-06T11:38:48.441491+00:00",
     "versions": [
       {
-        "path": "versions/2026-12-06/192844-630728-bd9ecd1ff8b9c0e4.json",
-        "updated_at": "2026-12-06T11:28:44.630728+00:00",
-        "count": 75,
+        "path": "versions/2026-12-06/193848-441491-a5675afebc2dbc95.json",
+        "updated_at": "2026-12-06T11:38:48.441491+00:00",
+        "count": 87,
         "latest": true
       }
     ]
