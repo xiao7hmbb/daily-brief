@@ -46,7 +46,7 @@ const path=require('path');
    await page.locator('#'+ret).selectOption({index:1});const r=await page.locator('#'+ret).inputValue();
    const rows=await page.locator('#'+root+' .offercard').evaluateAll(cards=>cards.map(c=>({ret:c.dataset.retailer,cat:c.dataset.category})));
    if(!rows.length||!rows.every(c=>c.ret===r))throw Error('Retailer filter mismatch');
-   if(root==='grocerynews')await page.locator('#groceryCategories button').filter({hasText:rows[0].cat+' · '}).click();
+   if(root==='grocerynews')await page.getByRole('button',{name:new RegExp('^'+rows[0].cat+' · ')}).click();
    else await page.locator('#'+cat).selectOption(rows[0].cat);
    const joint=await page.locator('#'+root+' .offercard').evaluateAll((cards,x)=>cards.length>0&&cards.every(c=>c.dataset.category===x.cat&&c.dataset.retailer===x.ret),{cat:rows[0].cat,ret:r});
    if(!joint)throw Error('Combined filters mismatch');await page.locator('#'+reset).click();
@@ -109,24 +109,41 @@ const path=require('path');
   if(!await page.locator('#groceries-section').isVisible())throw Error('Refresh failure changed active view');
   await page.evaluate(()=>{
    const original=window.fetch;
+   Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition:ok=>ok({coords:{latitude:43.7,longitude:-79.4}})}});
    window.fetch=(url,options)=>{
     const link=String(url);
     if(link.includes('openfuel.ca/api/v1/stations')){
      const station=(name,price,lon)=>({name,latitude:43.66,longitude:lon,prices:{regular:price},observedAt:{regular:new Date().toISOString()}});
-     return Promise.resolve(new Response(JSON.stringify({is_demo:false,currency:'CAD',unit:'L',stations:[station('Far Station',1400,-79.2),station('Close Station',1500,-79.38)]})));
+     const mode=new URL(url).searchParams.get('fuel');
+     if(mode==='diesel')return Promise.resolve(new Response('',{status:429}));
+     const all=[station('Far Station',1400,-79.2),station('Close Station',1500,-79.38),station('Unpriced Station',null,-79.35)];
+     return Promise.resolve(new Response(JSON.stringify({is_demo:false,currency:'CAD',unit:'L',stations:all})));
     }
     if(link.includes('routing.openstreetmap.de/'))return Promise.resolve(new Response(JSON.stringify({code:'Ok',distances:[[0,30000,1400],[30000,0,28000],[1600,28000,0]]})));
     return original(url,options);
    };
   });
   await page.locator('#fuelPlanner > summary').click();
+  await page.locator('#fuelUseAreaPosition').click();
+  if(await page.locator('#fuelArea').inputValue()!=='43.700000, -79.400000'||await page.locator('#fuelStart').inputValue())throw Error('Current area changed the departure field');
+  await page.locator('#fuelUsePosition').click();
+  if(await page.locator('#fuelStart').inputValue()!=='43.700000, -79.400000')throw Error('Current departure was not set');
   await page.locator('#fuelStart').fill('43.65, -79.38');
   await page.locator('#fuelSaveStart').click();
   if(await page.evaluate(()=>localStorage.getItem('daily-brief-fuel-start'))!=='43.65, -79.38')throw Error('Default departure not saved');
   await page.locator('#fuelSearch').click();
   await page.locator('#fuelResults .fuel-summary').waitFor();
-  const fuel=await page.locator('#fuelResults').textContent();
-  if(!fuel.includes('Lowest pump price · Far Station')||!fuel.includes('Lowest estimated trip total · Close Station')||!fuel.includes('3.0 km'))throw Error('Gas rankings or directional round-trip distances incorrect');
+  const highlights=await page.locator('#fuelResults .fuel-highlight').allTextContents();
+  if(!highlights[0]?.includes('Far Station')||!highlights[1]?.includes('Close Station')||!(await page.locator('#fuelResults').textContent()).includes('3.0 km'))throw Error('Gas rankings or directional round-trip distances incorrect');
+  await page.locator('#fuelGrade').selectOption('premium');
+  await page.locator('#fuelSearch').click();
+  await page.locator('#fuelResults .fuel-station').first().waitFor();
+  if(await page.locator('#fuelResults .fuel-station').count()!==3||!(await page.locator('#fuelStatus').textContent()).includes('No premium prices'))throw Error('Stations disappeared when fresh prices were missing');
+  await page.locator('#fuelGrade').selectOption('diesel');
+  await page.locator('#fuelSearch').click();
+  await page.getByRole('link',{name:'View search area on OpenStreetMap'}).waitFor();
+  if(!(await page.locator('#fuelStatus').textContent()).includes('too many requests'))throw Error('Rate limit was confused with missing prices');
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Fuel planner overflows mobile viewport');
   await page.locator('#fuelClearStart').click();
   if(await page.evaluate(()=>localStorage.getItem('daily-brief-fuel-start'))!==null)throw Error('Departure default was not cleared');
   if(errors.length)throw Error(errors.join('\n'));
@@ -138,11 +155,14 @@ const path=require('path');
     if(String(url)!=='price-index.json')return fetchPage(url,options);
     const edition=JSON.parse(document.getElementById('payload').textContent);
     const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(edition.updated_at));
+    const previous=new Date(Date.parse(date)-86400000).toISOString().slice(0,10);
     const fixture={title:'Fresh bone-in chicken thighs',url:'https://www.farmboy.ca/weekly-flyer-specials/',source:'Farm Boy',retailer:'Farm Boy',source_type:'grocery_listing',price:4.99,price_unit:'lb',package_size:'Variable weight',location:'Toronto fixture',date,observed_at:edition.updated_at,points:[[date,4.99]]};
     return Promise.resolve(new Response(JSON.stringify({updated_at:edition.updated_at,observation_date:date,comparable:{'fixture-gtin':['fixture','fixture2','fixture3']},items:{
      fixture:{...fixture,gtin:'fixture-gtin',package_size:'454 g',price_unit:'pack'},
      fixture2:{...fixture,retailer:'No Frills',source:'No Frills',price:9.99,price_unit:'kg',gtin:'fixture-gtin'},
      fixture3:{...fixture,retailer:'Loblaws',source:'Loblaws',price:5.49,price_unit:'pack',package_size:'454 g',gtin:'fixture-gtin'},
+     bagel:{...fixture,title:'COUNTRY HARVEST BREAD OR BAGELS, 450-650 G',package_size:'450–650 g',price_unit:'pack'},
+     oldBagel:{...fixture,title:'Plain bagels',package_size:'6 pack',price_unit:'pack',date:previous,observed_at:previous+'T15:00:00Z'},
      stale:{...fixture,title:'Expired chicken thighs',expires_at:'2000-01-01T00:00:00Z'},
     }})));
    };
@@ -163,6 +183,17 @@ const path=require('path');
   if(await ordinary.count())throw Error('Deals only includes regular grocery prices');
   await groceriesPage.locator('#groceryOnlyDeals').uncheck();
   if(await ordinary.count()!==3)throw Error('Regular grocery prices did not return');
+  await groceriesPage.locator('#grocerySearch').fill('bagels');
+  const bagelGroup=groceriesPage.locator('#grocerynews .grocery-group').filter({has:groceriesPage.locator('summary strong',{hasText:/^Bagels$/})});
+  await bagelGroup.waitFor();
+  if(!await groceriesPage.getByRole('button',{name:/^Bakery · [1-9]/}).count())throw Error('Bakery category is missing its count');
+  await groceriesPage.getByRole('button',{name:'Collapse all',exact:true}).click();
+  if(await bagelGroup.locator('.headline').first().isVisible())throw Error('Collapse all left listings visible');
+  await groceriesPage.getByRole('button',{name:'Expand all',exact:true}).click();
+  if(!await bagelGroup.getByText('450–650 g',{exact:true}).isVisible())throw Error('Expanded bagels did not show the size');
+  await groceriesPage.locator('#groceryRecent').check();
+  const previous=bagelGroup.locator('.offercard').filter({hasText:'Last observed'});
+  if(await previous.count()!==1||await previous.locator('[data-action="basket"],[data-action="watch"]').count())throw Error('Historical quote appeared as a current shopping option');
   if(await groceriesPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Grocery group overflows mobile viewport');
   await groceriesPage.close();
   console.log('Mobile title-only browser test passed:',JSON.stringify(info));
