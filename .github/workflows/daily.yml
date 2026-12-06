@@ -18,6 +18,13 @@ on:
     - cron: '17 1 * * *'
     - cron: '7 2 * * *'
     - cron: '37 4 * * *'
+    # One-off schedule diagnostics for 2026-12-06 (Taipei); year guarded in gate.
+    - cron: '58 2 6 12 *' # 10:58 UTC+8
+    - cron: '8 3 6 12 *' # 11:08 UTC+8
+    - cron: '18 3 6 12 *' # 11:18 UTC+8
+    - cron: '28 3 6 12 *' # 11:28 UTC+8
+    - cron: '38 3 6 12 *' # 11:38 UTC+8
+    - cron: '48 4 6 12 *' # 12:48 UTC+8
 permissions:
   actions: read
   contents: write
@@ -39,6 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
           RUN_ID: ${{ github.run_id }}
         run: |
           python3 - <<'PY'
@@ -60,6 +68,24 @@ jobs:
 
           tz = ZoneInfo("Asia/Taipei")
           now = dt.datetime.now(tz)
+          # Test native GitHub scheduling, even when today's site is already published.
+          ONE_OFF_TEST_SLOTS = {
+              "58 2 6 12 *": "10:58",
+              "8 3 6 12 *": "11:08",
+              "18 3 6 12 *": "11:18",
+              "28 3 6 12 *": "11:28",
+              "38 3 6 12 *": "11:38",
+              "48 4 6 12 *": "12:48",
+          }
+          test_slot = ONE_OFF_TEST_SLOTS.get(os.environ.get("EVENT_SCHEDULE", ""))
+          if test_slot:
+              expected = dt.datetime.fromisoformat("2026-12-06T" + test_slot + ":00").replace(tzinfo=tz)
+              if now.date() != expected.date() or now < expected:
+                  decision(False, "One-off test expired or not yet due; no publication.")
+              else:
+                  decision(True, f"Native schedule test: planned {expected.isoformat()}, gate {now.isoformat()}; force full build and deployment.")
+              raise SystemExit(0)
+
           cutoff = now.replace(hour=8, minute=15, second=0, microsecond=0)
           if now < cutoff:
               decision(False, "Before the daily supplement cutoff; skip delayed schedule.")
