@@ -348,6 +348,8 @@ class TestNews(unittest.TestCase):
   self.assertNotEqual(listing_key(a),listing_key(b))
   self.assertEqual(classify('Breyers Vanilla Ice Cream 1410 ml'),'Groceries')
   self.assertEqual(classify('Raspberries 170 g'),'Groceries')
+  for spelling in ('Yogurt', 'Yoghurt', 'Yogourt'):
+   self.assertEqual(classify('Plain '+spelling+' 500 g'),'Groceries')
  def test_collection_diagnostics(self):
   from deal_diagnostics import audit,merchant
   from policy import select
