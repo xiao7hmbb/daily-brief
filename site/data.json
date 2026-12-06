@@ -1,17 +1,14 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-05T07:44:53.530677+00:00",
+  "updated_at": "2026-12-06T02:13:16.453987+00:00",
   "gold": {
-    "cny_g": 815.15,
+    "cny_g": 815.8,
     "usd_oz": 3795.149902,
-    "fx": 6.68063,
-    "as_of": "2026-12-05T07:43:36.303Z",
+    "fx": 6.685924,
+    "as_of": "2026-12-06T02:12:34.566Z",
     "stale": false,
+    "change_pct": 0.08,
     "history_points": [
-      [
-        "2025-11-20",
-        928.6968
-      ],
       [
         "2025-11-21",
         932.1278
@@ -1022,20 +1019,20 @@
       ],
       [
         "2026-12-04",
-        819.1588
+        811.2676
       ]
     ],
     "changes": {
       "1d": {
-        "pct": -0.489,
+        "pct": 0.559,
         "date": "2026-12-04"
       },
       "1m": {
-        "pct": -7.561,
-        "date": "2026-11-05"
+        "pct": -6.726,
+        "date": "2026-11-06"
       },
       "1y": {
-        "pct": -15.498,
+        "pct": -15.431,
         "date": "2025-12-05"
       }
     },
@@ -1076,10 +1073,6 @@
       }
     },
     "cny_history_points": [
-      [
-        "2025-11-20",
-        5.053057
-      ],
       [
         "2025-11-21",
         5.040323
@@ -2118,10 +2111,6 @@
       ]
     ],
     "usd_history_points": [
-      [
-        "2025-11-20",
-        0.710227
-      ],
       [
         "2025-11-21",
         0.70922
@@ -3163,12 +3152,30 @@
   },
   "articles": [
     {
+      "category": "AI 与科技",
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "published": "2026-12-05T18:51:03+00:00",
+      "score": 75.18,
+      "aggregated": false
+    },
+    {
+      "category": "加拿大移民",
+      "title": "U.S. judge strikes down Trump administration policy that allows detention of refugees in country legally",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOS15YU96TEpmRmg3UjE3blVsZ3UzcjlOdGNKQVFENE82LU04Tk9JeGJqRlVmSURFTkxkWkxwamc1NXhac0o2NUZockdDcHNSMTNrQjN3TE5tNG9RZ3Y2ZjJhcWh4bmdmNzJiYjRSakNZWVdhWmRsZERrb28tVWdZaEV4SWg2cVZ2MkNKWkVJc1I4bVVSUnozRGNHSkZQOGhjb2hYaUcwVjdwMGxfUW44ODhWUDl0MmdEWEw4dk1wemVlXzd2OGZDVGFTb2lfcS1aV3NMMkE4Zw?oc=5",
+      "published": "2026-12-05T01:22:00+00:00",
+      "score": 73.89,
+      "aggregated": true
+    },
+    {
       "category": "加拿大就业",
       "title": "Windsor's unemployment rate has shot back up to #1 in the country: here's what's behind the numbers",
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPb3NKcndBeDhXRkxjc24xelc5dzYzMWh1WjY5VU9DQ3FWWmpJLVBBTi1tVkxpRktJY1c5c0tGTjdDQzR5SGVLR3pUdElwU2JYMnRfQWJKREc4WjBTVkxVVVV5MWNHWm5Rdm1PeG9IWWJYS01wRkpxeDJGeHZrdFdFcnoxeW8xNEttRGhicUlR?oc=5",
       "published": "2026-12-04T21:02:55+00:00",
-      "score": 74.86,
+      "score": 72.55,
       "aggregated": true
     },
     {
@@ -3177,43 +3184,52 @@
       "source": "CBC",
       "url": "https://www.cbc.ca/news/business/canada-jobs-unemployment-november-9.7447796?cmp=rss",
       "published": "2026-12-04T13:38:36+00:00",
-      "score": 74.64,
+      "score": 72.33,
       "aggregated": false
     },
     {
-      "category": "加拿大政策",
-      "title": "Alberta libraries race to meet Jan. 1 deadline to restrict sexually explicit images",
-      "source": "CBC",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9qVGZPclJxRjViaUdnd1o1aGZKek5NN0JHVFk4NFU5dmVnOFNScFRURl9vcHJHRkczN1pUaDlCYlJPOVVIN0pFdTJZaVJfRTdwTmpfMDJIQXlMQQ?oc=5",
-      "published": "2026-12-03T23:31:11+00:00",
-      "score": 71.52,
-      "aggregated": true
-    },
-    {
-      "category": "加拿大移民",
-      "title": "Generations of Chicagoans may already be Canadian by descent, under updated citizenship law",
-      "source": "CIC News",
-      "url": "https://www.cicnews.com/2026/12/generations-of-chicagoans-may-already-be-canadian-by-descent-under-updated-citizenship-law-1283173.html",
-      "published": "2026-12-04T14:40:48+00:00",
-      "score": 70.92,
-      "aggregated": false
-    },
-    {
-      "category": "半导体与 EE",
-      "title": "Nvidia agreed to keep key tech outside US to secure China's approval of Mellanox deal, lawmaker says",
+      "category": "AI 与科技",
+      "title": "Few clients report cost savings from law firms' AI use",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZUpoYXpqYVBJZnNHbmRqbzVDNFRPOXJWWElIZlh0UVFkbGg1V2hTbUY4WFBNUEhZLTk5bnQ2amhhSDR1dl9VZnlhQXVOZl8tV0FldlR5amRWTEtIU0lVZVBDdlZWU2F1eF9WOTAtWU1MWThwWmN3VlB2aWZxTlh4WTdJam95bkR4eWY5Zy1wUmhVM25CUUxZbmdldGhadXJ4cnJuYTRFNlR2N05GRzNmUWotdUZZazU5c1gyc1FDb3hwMFA0ZVI4?oc=5",
-      "published": "2026-12-03T19:36:41+00:00",
-      "score": 70.88,
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTXAtOFJ3UU1SSlFGcjE5Sl9iMEZXQThQaVN3ejR5X214RlJLZzRweHdKb0VER25aVE1JYnlIOThOVng4X1NfU3AxdlZFWHFURXhpX0pLWWM0a1hublBMUEllZ0ExRE1FZGJEam9TaVh5d05icUJ3aWRYR2tFLUtBNllERklkM1NJMjZmelRacWJ2SEJrcEMwUHFXTHoxU1JzQzJ6UUw2dw?oc=5",
+      "published": "2026-12-04T20:30:10+00:00",
+      "score": 71.69,
       "aggregated": true
     },
     {
       "category": "加拿大移民",
-      "title": "Hack of Immigration Department's access card system compromises data of 18,000 workers",
+      "title": "Requesting urgent processing for your Canadian citizenship by descent application? Five things to keep in mind",
+      "source": "CIC News",
+      "url": "https://www.cicnews.com/2026/12/requesting-urgent-processing-for-your-canadian-citizenship-by-descent-application-five-things-to-know-1283208.html",
+      "published": "2026-12-05T11:00:14+00:00",
+      "score": 71.15,
+      "aggregated": false
+    },
+    {
+      "category": "加拿大移民",
+      "title": "Montreal protesters urge Quebec government to reopen immigration program",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSnlSbWJrSmdXRUJiU3Z4TlMwdGJrSFRJeVBGSk9aMXFxbERLa2R1VTNNRlhtSkV6S1JjX09OTHVjVU1XcEJ4bWRiUVZCazFnRWVRSTNzak1KWENmanZaUC1JOHpQdUVxajh0cXNfV1MxX3o0amJBQWE5WG1iRlpPT1RkRkttMHl0RGNtaG5aQVdteno4UjYzYWpoTlpBWU9qY3EtRTI3eFpuWDh6QWdiWXN6UExqSkdyYjlfSzVYUnc?oc=5",
+      "published": "2026-12-05T22:03:00+00:00",
+      "score": 70.23,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大就业",
+      "title": "CBC speaks with Sundeep Gokhale about Unifor warning of further plant layoffs",
       "source": "CBC",
-      "url": "https://www.cbc.ca/news/politics/cyber-attack-immigration-refugees-citizenship-canada-9.7449183?cmp=rss",
-      "published": "2026-12-05T00:48:14+00:00",
-      "score": 70.58,
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83cXFyRUtMbzU3V1N6a1I1R0pMWlgwV1VLYVdVVGhBZy1oWWpBNkFjM3Nwbk5FcC1tMjVjdnlEeFV0U2x2U2JIWkk0aEstZWJESVhQTW9mTTRPUQ?oc=5",
+      "published": "2026-12-06T01:29:46+00:00",
+      "score": 69.86,
+      "aggregated": true
+    },
+    {
+      "category": "AI 与科技",
+      "title": "OpenAI and Anthropic say their discovery prompted US encryption warning",
+      "source": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-05T20:56:26+00:00",
+      "score": 69.19,
       "aggregated": false
     },
     {
@@ -3222,7 +3238,16 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMHNFaXh0S0JlOFJXZkVGbnIxeDd4T2pJMmpocnhjLW9hcU5ELVBrWWtLMV93WlY5TjFITmxHSTh1THdCT0c4anFNUGsxMVBNOFkzaHh3MTdjWGdLcm1hcS11N3Jmb2U3QlBROUQtc2ZkaGtLMGVlWDBwdUsydF92ZTNGbldMeHFhYVdGVjVsSmxxcTNUTUFrSkUxQnRqUGplN3B2Y0xEN1VqaUw1c1ZxNUVhNUZkMDFvU2dwTGpubkkwSE9KaVhSMU5JNA?oc=5",
       "published": "2026-12-04T23:33:41+00:00",
-      "score": 70.38,
+      "score": 68.07,
+      "aggregated": true
+    },
+    {
+      "category": "科学研究",
+      "title": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBfbkdfeVBPSVljZEhkd2YxbUxvTTRRcjIwMnNzemxvbloxOEhROUgxWTNrbVp5SkFRMUtyNi1sdk5hcmlrQ3JBaXFPajkzVGtBRWxXY0g2VWZvUGlvQTZr?oc=5",
+      "published": "2026-12-05T18:14:42+00:00",
+      "score": 68.0,
       "aggregated": true
     },
     {
@@ -3231,7 +3256,16 @@
       "source": "Kitco",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNem8wSEFfLUhNYTYybnRyM19vVFkwRGJNRTAxS1I3bmZZcGhkOWZDd25DMFZBUm5peVpBay1wZWk1dl9TQ202WXFGOC1wc2VKdWdxNm0zX1M0QTJHeFFxdi1DRDRTalpiVkQyTWxxOXFKMTRLTjFaYWJkY3BlMFVwNFRzRnpuUTVONXJKRUF4TC02SDBuSHFOU2FKcllqRnJXZmlhT3hRWW5id3dZUnZMWS1hb0FlNUJYWmxn?oc=5",
       "published": "2026-12-04T22:24:19+00:00",
-      "score": 70.23,
+      "score": 67.92,
+      "aggregated": true
+    },
+    {
+      "category": "黄金与汇率",
+      "title": "Canadian dollar notches weekly gain as jobs data supports rate hike bets",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYXhhUHlrcjJiaFdFTk1qNUkwS0RCQVZ3Q1JwLU9NTFVMR3VaS3BSekltMS1rQWM2NEtXbU5pT2M3UktlTDJpM1VwaC1zNzFCbVJ3YlNvSUNhUUJwYVBPMDlvV1NsSWNfaFVkZ3NhSkdaN1B4SWYwVm52YjAtaU5CUFh3TFZhMmpHS19rUzQ3RjJ5QXI3V1lQbklkVDdDMS1YTTZXQWxuV0NUcy1BdU1YUThwSFFQQQ?oc=5",
+      "published": "2026-12-04T22:11:20+00:00",
+      "score": 67.9,
       "aggregated": true
     },
     {
@@ -3240,17 +3274,8 @@
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yZHBoUUF2Qlpzd2lBT0lKQXdzbW90UlBJTzlQclBDbUwwNVNFb2pGZk5MYWg0UWQ4TEV4bHZ4aWYxNEhqeG5RWmN3cXRpVUhTWklWRVlTVEZ3VWs?oc=5",
       "published": "2026-12-05T03:57:42+00:00",
-      "score": 70.13,
+      "score": 67.82,
       "aggregated": true
-    },
-    {
-      "category": "加拿大移民",
-      "title": "Yukon outlines plan for selecting economic immigrants for 2027",
-      "source": "CIC News",
-      "url": "https://www.cicnews.com/2026/12/yukon-outlines-plan-for-selecting-economic-immigrants-for-2027-1283199.html",
-      "published": "2026-12-04T19:46:52+00:00",
-      "score": 69.95,
-      "aggregated": false
     },
     {
       "category": "宏观金融",
@@ -3258,7 +3283,7 @@
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
       "published": "2026-12-04T21:30:00+00:00",
-      "score": 69.92,
+      "score": 67.61,
       "aggregated": false
     },
     {
@@ -3267,34 +3292,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
       "published": "2026-12-04T19:24:13+00:00",
-      "score": 69.86,
-      "aggregated": true
-    },
-    {
-      "category": "美股",
-      "title": "Wall Street to launch all-night share trading",
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/c94gnlype6g8o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-04T13:26:00+00:00",
-      "score": 69.81,
-      "aggregated": false
-    },
-    {
-      "category": "AI 与科技",
-      "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
-      "source": "BBC Technology",
-      "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-05T06:57:02+00:00",
-      "score": 69.75,
-      "aggregated": false
-    },
-    {
-      "category": "加拿大就业",
-      "title": "Affordable housing coming to former Eric Cormack Centre site",
-      "source": "CBC",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VblNwVHdHQnlJRW1FbjlaZU5KeXlrY2VYUC1NTEhIV2VlRE9lbWJoRU5UNHBpNmhFNm8xTHM3dnBQTGRWZ2Zhak5memkzRVhKMHVSYXk0WWt4dw?oc=5",
-      "published": "2026-12-05T02:28:55+00:00",
-      "score": 69.29,
+      "score": 67.55,
       "aggregated": true
     },
     {
@@ -3303,7 +3301,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HdWl4amZlY1gtWjZRemFkeElnczlWLTdTTEhVUWRmRHdZMFcwb2wyZk9QUE5Nb2hpeUY1NGpSUTBJcU11cWVXNHlPb1FQSUtKalpQdENxaF9sdw?oc=5",
       "published": "2026-12-05T03:20:13+00:00",
-      "score": 69.25,
+      "score": 66.94,
       "aggregated": true
     },
     {
@@ -3312,25 +3310,7 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-05T02:34:15+00:00",
-      "score": 69.2,
-      "aggregated": false
-    },
-    {
-      "category": "AI 与科技",
-      "title": "Credit grants - OpenAI Platform",
-      "source": "OpenAI Platform",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1uUmxqaWRhOW91WmIxVWZEcXluWlhGLU5TZ2U4aUdNRndWVEtNUU40MDRPY04zVzZKcm4tS09QS0VtQU9ldTJpZV9XOU1TY1N1NGgxWkZNV3BhcW9tYWFoZUVERWRlY1BrOU14ZGZMTHFOZ3FyZXYtS1FoUQ?oc=5",
-      "published": "2026-12-05T05:55:56+00:00",
-      "score": 68.92,
-      "aggregated": true
-    },
-    {
-      "category": "AI 与科技",
-      "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-      "published": "2026-12-05T00:14:47+00:00",
-      "score": 68.91,
+      "score": 66.89,
       "aggregated": false
     },
     {
@@ -3339,7 +3319,7 @@
       "source": "IEEE Spectrum",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4xdlpsZGlTOHJuMkpsRGczM3Ffa0M2aGRnN0FoSHNzWGVEN3NxUUVoS1RvUGVNRjhnNVBWVkxhdjBUUGZybXpmb0Fnci1wUGFvLVptZmUxNnBSOW5nd282LVgwTWVEY282RjM0cDItOVhhQQ?oc=5",
       "published": "2026-12-04T18:12:04+00:00",
-      "score": 68.91,
+      "score": 66.6,
       "aggregated": true
     },
     {
@@ -3348,7 +3328,7 @@
       "source": "Canada.ca",
       "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNRVNCVFZPVGRPSm9vZm41dzhzYmlYZ203alJhdnBhRC1CcGE1RnJ4V0FsN2hjRF9mZzNQcG5VclJBVDBvZkoyRWIwYzNycC1ZaGdrWlMzbUFnR2tidjRYMlcwX1VDY2RxaUpXdkpkUUY5RVA3R01QUnJHMTJMWHh0U0I5TVYzMHBPMXZMNC1nekNVbTJHQXR4VzJEclFFNllkX2tnMDdkRXFRV2ZabzFIcW5HbUp0eUphOUxrU3NkdU91YlhpUXk1WjFUa2pKSWoxUmQ4aHp0Zk9PMWdPOTdpbGlDUzdHdTd0ZDV6RFloQmRlNk13OXktdFFIakxncUR6N3lYX0RCWTlYREdJVnFIUlZzai1mVjJVUTFv?oc=5",
       "published": "2026-12-04T21:16:49+00:00",
-      "score": 68.49,
+      "score": 66.18,
       "aggregated": true
     },
     {
@@ -3357,25 +3337,61 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cqm25j2dv11yo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-04T20:03:12+00:00",
-      "score": 68.39,
+      "score": 66.08,
       "aggregated": false
     },
     {
-      "category": "加拿大法律",
-      "title": "Carney admits Canada will miss climate targets as major projects Bill C-39 passes in the House",
-      "source": "BBC",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwaElXV3ZvX2wweGhNSlRxcXE2Y051VEtxZGNIaXFnUjdLQldVRm9yc1U0a1RzVHBXQ3VvSUFIck1oTmcwZGlQTnFoS1p6UnFnX2R2OU9MOURiTGs?oc=5",
-      "published": "2026-12-04T01:41:18+00:00",
-      "score": 66.84,
+      "category": "医学与健康",
+      "title": "Impact of clinical decision support software on empirical antibiotic prescribing and patient outcomes: a systematic review and meta- analysis",
+      "source": "BMJ Open",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE90QUxKVjk4cjE0ZDRqejVhZ053ZklwQTVRQmx6QkxqZUZuNUxUOXd1ZW5raC1iNmtqNC1weWswMnNqVGRHVkE0Zmt2YWhWNmZqREpoX0puRlhCRXktSVY2RHhMTVdwX09jMlQyS1g3Zw?oc=5",
+      "published": "2026-12-05T19:17:41+00:00",
+      "score": 65.73,
       "aggregated": true
     },
     {
-      "category": "加拿大教育",
-      "title": "Ontario education minister promises for-profit private school reforms",
+      "category": "温哥华房地产",
+      "title": "Greens, COPE split on 'bold' motion to address Vancouver's affordable housing crisis",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaXRVRzhEajQ5ZjhrakUybkhqZldEOTMtc0lVZFNkMVdmcXgyOHhvdHhtUWh3aUpmeFFySVRUcUxoZmVpcTYyN0ZYQjlOWlhGUUh1bGdlZGxkTEsxU01LMEl5SGpMS0RPRWFsVV9GRG1wVGJfc0hEZTlwRGhQM1Q1ZVVxV08tTDR5MmlQRlM5MEVOa3FNWWV2dEN3?oc=5",
+      "published": "2026-12-03T00:24:00+00:00",
+      "score": 64.5,
+      "aggregated": true
+    },
+    {
+      "category": "温哥华房地产",
+      "title": "$18.5M listing breaks MLS home sale record on Vancouver Island",
       "source": "CTV News",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQeXUya0pmMjJ6NnV2V1lLT0F4ZjhnbDg0N0VHYmZSZ3dFNWs3T0t3Y3kwV0s5WkJtV3N5R1VkakVVNXdGNHlrXzlrVHI0YmgwR3dGdUZ2cXU4cjBGaE43U2s5c01mM0R3dmFoV0VWTDZrVlp5eC1DcGIxbV9DcVZTdFUxVV8xUWN5Q2tfd2tpRkt0WTM3N0hVbWVKNFZQSDVrcnN6SnhqQXctdktobDhzaHhUdjRXOVNld2V0YjVxbC1KQzFHWk9RRm01X1VrVzZ6dEt4ZUprOFpvU0VMdWc2Z25PT1pBdjdL?oc=5",
-      "published": "2026-12-03T21:50:48+00:00",
-      "score": 66.36,
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEpjYm5mODhDZ1hjcnRRWmxISmpKMkRjQTY0emhJeXRTaXJNUW1vTjN1eUlvQ1U3T1RmYzBjem9jWU9LZjl3T0N2dWJ0M0ZfODlYUW4waUQ2dnR6S1pKM29waFExUEV2MmFtRWs4eEdaV25CYm5MVWl5V3BOcTJrbFVwZlZ1eUVCRnNBVHZwb3JwMld2d3MtZ005V2Ztb0lvMFNPcDkyYnFBUUFVc3hrZ3h0d3JzN29HcVVF?oc=5",
+      "published": "2026-12-02T17:49:03+00:00",
+      "score": 64.5,
+      "aggregated": true
+    },
+    {
+      "category": "卡尔加里房地产",
+      "title": "Calgary rents decline as homeowners face interest rate hikes, drastic property tax increases",
+      "source": "CTV News",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYXgxTFRjbU9YRlVFek1NWS1nbjZlVTNScmhETEJZWnE3Y2dlYnFLaHpoYk1FWUpWVnplLU9uMUJQVWhvYjJ2aGxnWlpGTUh3RWp3QW5UaDVOZ3o0UGVWb1R5WEpoS3hEVFF4V0txekNadEp1dGlDMm5ib2NmaDF1czRBbUs2QlZfY0VkQWJLdTRBWlM1RUpSTXdJOFJuaGxncmQxRlVIV2plTE94MG5CZnMxYnFqTTIyaXowN3ZCM1NXSGtwTnlWTkhaaw?oc=5",
+      "published": "2026-12-01T01:51:00+00:00",
+      "score": 64.5,
+      "aggregated": true
+    },
+    {
+      "category": "加拿大生活成本",
+      "title": "Cost of living increases outpace Manitoba income assistance",
+      "source": "CBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fR1RNTW1UR3BSZkV2aEd2MDRQSzRSYlRXVmk3a3AzbWFDbHBwQkZscDF3NHFlM1VLRDJPR0N5cmgwNXRnYjRKRW00dXVBYXh0dFp5RjkycmxEQQ?oc=5",
+      "published": "2026-12-04T10:07:58+00:00",
+      "score": 64.14,
+      "aggregated": true
+    },
+    {
+      "category": "美国新闻",
+      "title": "Trump uses Reagan Library speech to defend a foreign policy that's caused him electoral headaches",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWUR6bFl1NmNZNFU2bVh2enQ0ZVFFYnh6SnluOTZ6enVDM3ZTNUtvZEJHQmt5akpVXzJwQktCanhJTldST1NGNmxGRU5QNUFJRlFYRU5leFRLeDI5VU5wODB3cFcwZzFuWWc3cVZjZlNyQ2habUVKSEJjbG9BLWlmeVNWM2xXX0c3TVVsYkhKQ1RkQzZFQ1pHZ0FB?oc=5",
+      "published": "2026-12-05T17:39:15+00:00",
+      "score": 63.93,
       "aggregated": true
     },
     {
@@ -3384,7 +3400,7 @@
       "source": "Canada.ca",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQekx2YmpmTGdtcjJPZlRtS1h2bE9lY01rc3ZLZkhfWE9fYi1DTWI5amRzaFVMd045ci0tTUNvbGhjZjJKdmQtdTVGYXhoeTFwRUdTZnNMQ1FHQXFDTHVZbXc5ME5FLWo3eTBXbWEwWkRMd2gtVnBBSWh4V2VCOXU5V3FxSG1vSkZ6MnVSeGdsRDVFM3ZMdGdnSFFNUmNZaHdnX1NFRURGU3FBRkZXcWUwYVVtSzBDVHdHV1E?oc=5",
       "published": "2026-12-04T16:46:48+00:00",
-      "score": 65.53,
+      "score": 63.22,
       "aggregated": true
     },
     {
@@ -3393,25 +3409,34 @@
       "source": "CBC Toronto",
       "url": "https://www.cbc.ca/player/play/9.7447460?cmp=rss",
       "published": "2026-12-04T09:00:00+00:00",
-      "score": 65.41,
+      "score": 63.1,
       "aggregated": false
     },
     {
-      "category": "温哥华房地产",
-      "title": "$18.5M listing breaks MLS home sale record on Vancouver Island",
-      "source": "CTV News",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEpjYm5mODhDZ1hjcnRRWmxISmpKMkRjQTY0emhJeXRTaXJNUW1vTjN1eUlvQ1U3T1RmYzBjem9jWU9LZjl3T0N2dWJ0M0ZfODlYUW4waUQ2dnR6S1pKM29waFExUEV2MmFtRWs4eEdaV25CYm5MVWl5V3BOcTJrbFVwZlZ1eUVCRnNBVHZwb3JwMld2d3MtZ005V2Ztb0lvMFNPcDkyYnFBUUFVc3hrZ3h0d3JzN29HcVVF?oc=5",
-      "published": "2026-12-02T17:49:03+00:00",
-      "score": 65.26,
+      "category": "欧洲新闻",
+      "title": "Italy working to meet year-end deadline for quantum-safe migration strategy, sources say",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZjJ1bEhrU2I5RFhkcjM4MjRDX0RWUGI4UUhTa04tcV94T1k2UlIybXpITmpqYkw3WkplaTJVLUNvTXB1eXpQNlJUZzdQeUdMSW1WOU93QThMUVBjN21zVTN6elNNWm00Y1V0U19RcFlMMUdKcS1GcWl3eHZfRmNxcmZmbEdYZG1Ba2pRekhrdG54VFpqRVNnUVVfNk9BMkhjckpqamR4OGN2Rm16UVl4bjUyaW1EUjJjejJ4Qzc2aklKWUVqcFE?oc=5",
+      "published": "2026-12-04T18:01:07+00:00",
+      "score": 62.32,
       "aggregated": true
     },
     {
-      "category": "美国新闻",
-      "title": "Trump uses Reagan Library speech to defend a foreign policy that's caused him electoral headaches",
-      "source": "AP News",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWUR6bFl1NmNZNFU2bVh2enQ0ZVFFYnh6SnluOTZ6enVDM3ZTNUtvZEJHQmt5akpVXzJwQktCanhJTldST1NGNmxGRU5QNUFJRlFYRU5leFRLeDI5VU5wODB3cFcwZzFuWWc3cVZjZlNyQ2habUVKSEJjbG9BLWlmeVNWM2xXX0c3TVVsYkhKQ1RkQzZFQ1pHZ0FB?oc=5",
-      "published": "2026-12-05T02:24:00+00:00",
-      "score": 64.33,
+      "category": "加拿大法律",
+      "title": "Second US judge blocks Trump's plan to build giant arch",
+      "source": "BBC US & Canada",
+      "url": "https://www.bbc.co.uk/news/articles/cwg7lymzrx1do?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-05T01:32:05+00:00",
+      "score": 61.96,
+      "aggregated": false
+    },
+    {
+      "category": "医学与健康",
+      "title": "EEG biomarkers for neurodegenerative diseases: Machine learning applications and clinical trial insights",
+      "source": "National Institutes of Health (NIH) | (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUTzl2Qk94UHhvMG5HaVlxdmZ2TmlDUEZ4V1h3QVJlbm5wT2g2NDBhQ0FMNk9FUmNOYS1OUGJfN283anBfT2g2Skl4dGowOFZnTm5MaU5sTGxHdw?oc=5",
+      "published": "2026-12-05T16:30:08+00:00",
+      "score": 60.54,
       "aggregated": true
     },
     {
@@ -3420,60 +3445,24 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbFJRSzVSNHpQRmU4RUtsZFctMm5xbUJSUENyQ0FETGstWnNwUDQ0QXNtdXNHSms4RnV5QXktVXF0bmRuQlNZV1o3UVhjNzJfem1EeGZMeUFUU3lTeEZVdmFjYzJFa0NGZXhkR3VIcjRSWEJSNUdMYU9uSllicGhzc0R2RGpsdk9EWDM2YjJQejIzbXB1VmE5QXJxNVBLSkdBeGpPV1VWN3BadVI4YUdMMXZZdw?oc=5",
       "published": "2026-12-04T16:39:11+00:00",
-      "score": 62.71,
+      "score": 60.4,
       "aggregated": true
-    },
-    {
-      "category": "加拿大税务与福利",
-      "title": "Statement from the Taxpayers’ Ombudsperson on improving access to benefits and CRA services for persons with disabilities",
-      "source": "Canada.ca",
-      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNaVRpU25Ia2pxNjd1OGVLdzJZQjZ6T0NscEJoOUJnM3d0U0FLWTdfRFE0UVB6aUV1ampmc1VLUldxWHdDUk1sdTZabk5NSk9TcW52djZLVnJqNk8wYXg1QThJZWVNSFhqMlRfUVhuMktrbklGS2c4UzdSVy15T29DWVJJM3NGMXUtMUJqR0pyVzV5aTh2RjNZUEw5Um55WkpzQ0VYRHhsTktCZE9hRG5WeEloMmRfeERvc2o3M1JkUk84ZkU4Mi0wZ1ZlX0gtMjJYbHl3YmtHdG9KaUpQcEJOWkhIV21xbXdybTJHUUFRalE1OXdxUUw0ckRPTUExNVFZcUNUazk4QldBRmxYWlVsd3BvS1c?oc=5",
-      "published": "2026-12-03T19:36:48+00:00",
-      "score": 62.63,
-      "aggregated": true
-    },
-    {
-      "category": "医学与健康",
-      "title": "Early flu surge sees record number of patients in hospital for this time of year",
-      "source": "BBC Health",
-      "url": "https://www.bbc.co.uk/news/articles/cqj3kv0ym4jgo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-03T10:39:32+00:00",
-      "score": 61.66,
-      "aggregated": false
-    },
-    {
-      "category": "医学与健康",
-      "title": "I planned to travel and run a marathon - then bowel disease left me fighting for my life",
-      "source": "BBC Health",
-      "url": "https://www.bbc.co.uk/news/articles/c6205g33g5w7o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-05T07:19:53+00:00",
-      "score": 61.0,
-      "aggregated": false
     },
     {
       "category": "医学与健康",
       "title": "Heart surgeon linked to seven patient deaths sacked by NHS",
       "source": "BBC Health",
-      "url": "https://www.bbc.co.uk/news/articles/c6zxvp2z2ndlo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-05T06:05:01+00:00",
-      "score": 60.84,
+      "url": "https://www.bbc.co.uk/news/videos/cqr7g3450j2eo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-05T12:45:03+00:00",
+      "score": 59.37,
       "aggregated": false
-    },
-    {
-      "category": "中国新闻",
-      "title": "India's JSW launches own-brand car leveraging Chinese technology",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZm44UEtkN3l4XzFacm1rUkdObm9zVWNWWnMtNkRZdldreUZ4ZUw3WFN6MUlva3EzQjEzUWc1aEVzN0VsZlhnTnhWVDVTNnowdnM0eE11aE5KcndSSUJiVTYyX09CeG1vRkp5bmQtbG9GWFRsOWwtdm54N2pzbENCY1dWSGVkNlF4cDZUSFg1TWdPLWJvNW1wWnk0bU9xTG1Pbm44Wkx0Q183N1VZZ0ctUw?oc=5",
-      "published": "2026-12-03T18:09:00+00:00",
-      "score": 59.9,
-      "aggregated": true
     },
     {
       "category": "消费折扣",
       "title": "COUNTRY HARVEST BREAD OR BAGELS, 450-650 G",
       "source": "Bidou",
       "url": "https://bidou.store/en/on/produit/country-harvest-bread-or-bagels-450-650-g-9853851587696?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
+      "published": "2026-12-05T18:45:01+00:00",
       "score": 82.9,
       "aggregated": false,
       "deal": {
@@ -3492,26 +3481,32 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T18:45:01+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
         "value_score": 95,
         "expires_at": "2026-12-10T00:00:00-05:00",
         "history_key": "listing:c34b8baf798391ff74f666f56be14a26",
-        "observations": 1,
-        "prior_observations": 0,
+        "observations": 2,
+        "prior_observations": 1,
         "history_points": [
           [
             "2026-12-05",
             3.5
+          ],
+          [
+            "2026-12-06",
+            3.5
           ]
         ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0,
+        "observed_low": 3.5,
+        "observed_high": 3.5,
+        "new_observed_low": false,
+        "samples_30d": 1,
+        "samples_90d": 1,
+        "samples_365d": 1,
         "merchant_discount_pct": 56.14
       }
     },
@@ -3520,7 +3515,7 @@
       "title": "Schneiders Pepperettes",
       "source": "Bidou",
       "url": "https://bidou.store/en/on/produit/schneiders-pepperettes-9840215443461?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
+      "published": "2026-12-05T18:45:01+00:00",
       "score": 82.9,
       "aggregated": false,
       "deal": {
@@ -3539,43 +3534,49 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T18:45:01+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
         "value_score": 95,
         "expires_at": "2026-12-10T00:00:00-05:00",
         "history_key": "listing:e1819cb9b14dcec77c88634996699367",
-        "observations": 1,
-        "prior_observations": 0,
+        "observations": 2,
+        "prior_observations": 1,
         "history_points": [
           [
             "2026-12-05",
             5.0
+          ],
+          [
+            "2026-12-06",
+            5.0
           ]
         ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0,
+        "observed_low": 5.0,
+        "observed_high": 5.0,
+        "new_observed_low": false,
+        "samples_30d": 1,
+        "samples_90d": 1,
+        "samples_365d": 1,
         "merchant_discount_pct": 54.55
       }
     },
     {
       "category": "消费折扣",
-      "title": "Potato Chips Party Stack Bbq Flavour",
+      "title": "Carrots, case",
       "source": "Bidou",
-      "url": "https://bidou.store/en/on/produit/pringles-croustilles-format-fete-saveur-de-barcecue-188-g-64100158955?ref=rss",
-      "published": "2026-12-04T11:00:34+00:00",
+      "url": "https://bidou.store/en/on/produit/carottes-sac-de-3-lb-061483014601?ref=rss",
+      "published": "2026-12-05T18:09:26+00:00",
       "score": 82.9,
       "aggregated": false,
       "deal": {
-        "price": 2.5,
-        "regular_price": 5.49,
-        "saving_cad": 2.99,
+        "price": 1.5,
+        "regular_price": 3.0,
+        "saving_cad": 1.5,
         "currency": "CAD",
-        "retailer": "Zehrs",
+        "retailer": "Loblaws",
         "condition": "new",
         "stock": "Stock unverified",
         "verified": false,
@@ -3586,14 +3587,27 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-04T11:00:34+00:00",
+        "observed_at": "2026-12-05T18:09:26+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
         "value_score": 95,
         "expires_at": "2026-12-10T00:00:00-05:00",
-        "merchant_discount_pct": 54.46
+        "history_key": "listing:587de75d5a30818d00398e780525cb8b",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-06",
+            1.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 50.0
       }
     },
     {
@@ -3601,7 +3615,7 @@
       "title": "Potatoes Mashed Loaded Baked",
       "source": "Bidou",
       "url": "https://bidou.store/en/on/produit/pommes-de-terre-puree-029700801489?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
+      "published": "2026-12-05T18:45:01+00:00",
       "score": 82.64,
       "aggregated": false,
       "deal": {
@@ -3620,74 +3634,33 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T18:45:01+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
         "value_score": 93.9795918367347,
         "expires_at": "2026-12-09T00:00:00-05:00",
         "history_key": "listing:8fd02feb06b30da2f3cc192daae261ba",
-        "observations": 1,
-        "prior_observations": 0,
+        "observations": 2,
+        "prior_observations": 1,
         "history_points": [
           [
             "2026-12-05",
             1.0
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0,
-        "merchant_discount_pct": 48.98
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Wrap Me Large Flour Tortillas White",
-      "source": "Bidou",
-      "url": "https://bidou.store/en/on/produit/tortilla-0063400126091?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
-      "score": 82.49,
-      "aggregated": false,
-      "deal": {
-        "price": 2.99,
-        "regular_price": 5.79,
-        "saving_cad": 2.8,
-        "currency": "CAD",
-        "retailer": "Loblaws",
-        "condition": "new",
-        "stock": "Stock unverified",
-        "verified": false,
-        "kind": "Bidou RSS",
-        "source_type": "grocery_listing",
-        "location": "Ontario (Bidou regional price; local store unverified)",
-        "package_size": "Package size not stated",
-        "price_unit": "listed",
-        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
-        "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
-        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
-        "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
-        "relevance": 95,
-        "value_score": 93.35924006908462,
-        "expires_at": "2026-12-10T00:00:00-05:00",
-        "history_key": "listing:ad40eafce7be215fbf750f82e8af437b",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
+          ],
           [
-            "2026-12-05",
-            2.99
+            "2026-12-06",
+            1.0
           ]
         ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0,
-        "merchant_discount_pct": 48.36
+        "observed_low": 1.0,
+        "observed_high": 1.0,
+        "new_observed_low": false,
+        "samples_30d": 1,
+        "samples_90d": 1,
+        "samples_365d": 1,
+        "merchant_discount_pct": 48.98
       }
     },
     {
@@ -3695,7 +3668,7 @@
       "title": "Maple Leaf or Schneiders Smoked Ham 600-700 g",
       "source": "Bidou",
       "url": "https://bidou.store/en/on/produit/maple-leaf-or-schneiders-smoked-ham-600-700-g-9804035084039?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
+      "published": "2026-12-05T18:45:01+00:00",
       "score": 82.17,
       "aggregated": false,
       "deal": {
@@ -3714,26 +3687,32 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T18:45:01+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
         "value_score": 92.08652148322543,
         "expires_at": "2026-12-10T00:00:00-05:00",
         "history_key": "listing:2a5f02e749c05373081f4fd104022144",
-        "observations": 1,
-        "prior_observations": 0,
+        "observations": 2,
+        "prior_observations": 1,
         "history_points": [
           [
             "2026-12-05",
             8.99
+          ],
+          [
+            "2026-12-06",
+            8.99
           ]
         ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0,
+        "observed_low": 8.99,
+        "observed_high": 8.99,
+        "new_observed_low": false,
+        "samples_30d": 1,
+        "samples_90d": 1,
+        "samples_365d": 1,
         "merchant_discount_pct": 47.09
       }
     },
@@ -3742,7 +3721,7 @@
       "title": "Avocado",
       "source": "Bidou",
       "url": "https://bidou.store/en/on/produit/avocat-ripe-4046?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
+      "published": "2026-12-05T18:45:01+00:00",
       "score": 82.9,
       "aggregated": false,
       "deal": {
@@ -3761,20 +3740,73 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T18:45:01+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
         "value_score": 95,
         "expires_at": "2026-12-10T00:00:00-05:00",
         "history_key": "listing:de627e4c3142e7a935d2ebafb532fcd7",
-        "observations": 1,
-        "prior_observations": 0,
+        "observations": 2,
+        "prior_observations": 1,
         "history_points": [
           [
             "2026-12-05",
             1.0
+          ],
+          [
+            "2026-12-06",
+            1.0
+          ]
+        ],
+        "observed_low": 1.0,
+        "observed_high": 1.0,
+        "new_observed_low": false,
+        "samples_30d": 1,
+        "samples_90d": 1,
+        "samples_365d": 1,
+        "merchant_discount_pct": 50.0
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Yellow Onions, 3 lb Bag",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/oignons-jaunes-sac-de-3-lb-061483033015?ref=rss",
+      "published": "2026-12-05T18:09:16+00:00",
+      "score": 82.9,
+      "aggregated": false,
+      "deal": {
+        "price": 1.5,
+        "regular_price": 3.0,
+        "saving_cad": 1.5,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "3 lb",
+        "price_unit": "pack",
+        "offer_terms": "Source-reported regional offer; confirm local price",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-05T18:09:16+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-05",
+        "relevance": 95,
+        "value_score": 95,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:a106ff584e5cc4354b5750005438a66c",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-06",
+            1.5
           ]
         ],
         "history_status": "First observation",
@@ -3786,44 +3818,10 @@
     },
     {
       "category": "消费折扣",
-      "title": "Potato Chips Party Stack Original",
-      "source": "Bidou",
-      "url": "https://bidou.store/en/on/produit/pringles-croustilles-format-fete-original-179-g-64100158993?ref=rss",
-      "published": "2026-12-04T11:00:34+00:00",
-      "score": 82.9,
-      "aggregated": false,
-      "deal": {
-        "price": 2.5,
-        "regular_price": 5.49,
-        "saving_cad": 2.99,
-        "currency": "CAD",
-        "retailer": "Zehrs",
-        "condition": "new",
-        "stock": "Stock unverified",
-        "verified": false,
-        "kind": "Bidou RSS",
-        "source_type": "grocery_listing",
-        "location": "Ontario (Bidou regional price; local store unverified)",
-        "package_size": "Package size not stated",
-        "price_unit": "listed",
-        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
-        "price_scope": "unknown",
-        "observed_at": "2026-12-04T11:00:34+00:00",
-        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
-        "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
-        "relevance": 95,
-        "value_score": 95,
-        "expires_at": "2026-12-10T00:00:00-05:00",
-        "merchant_discount_pct": 54.46
-      }
-    },
-    {
-      "category": "消费折扣",
       "title": "Extra Thick Cut Bacon",
       "source": "Bidou",
       "url": "https://bidou.store/en/on/produit/extra-thick-cut-bacon-060383039387?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
+      "published": "2026-12-05T18:45:01+00:00",
       "score": 82.49,
       "aggregated": false,
       "deal": {
@@ -3842,88 +3840,47 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T18:45:01+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
         "value_score": 93.35377663008393,
         "expires_at": "2026-12-10T00:00:00-05:00",
         "history_key": "listing:f0cfc659bcd47a9583806746dbd50098",
-        "observations": 1,
-        "prior_observations": 0,
+        "observations": 2,
+        "prior_observations": 1,
         "history_points": [
           [
             "2026-12-05",
             8.0
+          ],
+          [
+            "2026-12-06",
+            8.0
           ]
         ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0,
+        "observed_low": 8.0,
+        "observed_high": 8.0,
+        "new_observed_low": false,
+        "samples_30d": 1,
+        "samples_90d": 1,
+        "samples_365d": 1,
         "merchant_discount_pct": 48.35
       }
     },
     {
       "category": "消费折扣",
-      "title": "Compliments Cooked or Raw Pacific White Shrimp or Bay Scallops",
+      "title": "Chef's Signature with 8% Clarified Butter, Unsalted",
       "source": "Bidou",
-      "url": "https://bidou.store/en/on/produit/compliments-cooked-or-raw-pacific-white-shrimp-or-bay-scallo-9839836169632?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
-      "score": 81.76,
+      "url": "https://bidou.store/en/on/produit/signature-du-chef-non-sale-011115157008?ref=rss",
+      "published": "2026-12-05T18:02:23+00:00",
+      "score": 82.9,
       "aggregated": false,
       "deal": {
-        "price": 6.0,
-        "regular_price": 11.0,
-        "saving_cad": 5.0,
-        "currency": "CAD",
-        "retailer": "FreshCo",
-        "condition": "new",
-        "stock": "Stock unverified",
-        "verified": false,
-        "kind": "Bidou RSS",
-        "source_type": "grocery_listing",
-        "location": "Ontario (Bidou regional price; local store unverified)",
-        "package_size": "Package size not stated",
-        "price_unit": "listed",
-        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
-        "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
-        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
-        "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
-        "relevance": 95,
-        "value_score": 90.45454545454545,
-        "expires_at": "2026-12-10T00:00:00-05:00",
-        "history_key": "listing:2213edbba0cf98c45cf195a185cdd9ce",
-        "observations": 1,
-        "prior_observations": 0,
-        "history_points": [
-          [
-            "2026-12-05",
-            6.0
-          ]
-        ],
-        "history_status": "First observation",
-        "samples_30d": 0,
-        "samples_90d": 0,
-        "samples_365d": 0,
-        "merchant_discount_pct": 45.45
-      }
-    },
-    {
-      "category": "消费折扣",
-      "title": "Kosher Extra Virgin Olive Oil",
-      "source": "Bidou",
-      "url": "https://bidou.store/en/on/produit/huile-d-olive-extra-vierge-zeta-casher-603741001161?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
-      "score": 81.61,
-      "aggregated": false,
-      "deal": {
-        "price": 15.99,
-        "regular_price": 28.99,
-        "saving_cad": 13.0,
+        "price": 3.0,
+        "regular_price": 6.99,
+        "saving_cad": 3.99,
         "currency": "CAD",
         "retailer": "Loblaws",
         "condition": "new",
@@ -3936,41 +3893,41 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T18:02:23+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
-        "value_score": 89.84304932735427,
-        "expires_at": "2026-12-24T00:00:00-05:00",
-        "history_key": "listing:76940741a1dd5e8893a1d754d2d8bc71",
+        "value_score": 95,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:4c30418cc898201ed5f5d247b4306891",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
-            "2026-12-05",
-            15.99
+            "2026-12-06",
+            3.0
           ]
         ],
         "history_status": "First observation",
         "samples_30d": 0,
         "samples_90d": 0,
         "samples_365d": 0,
-        "merchant_discount_pct": 44.84
+        "merchant_discount_pct": 57.08
       }
     },
     {
       "category": "消费折扣",
-      "title": "Clementines",
+      "title": "Pizza Pops 3 Cheese Flavour",
       "source": "Bidou",
-      "url": "https://bidou.store/en/on/produit/clementines-5-livres-33383146027?ref=rss",
-      "published": "2026-12-05T02:45:07+00:00",
-      "score": 81.51,
+      "url": "https://bidou.store/en/on/produit/pillsbury-pizza-pops-collations-pizza-3-fromages-mozzarella-69052129527?ref=rss",
+      "published": "2026-12-05T13:57:43+00:00",
+      "score": 82.87,
       "aggregated": false,
       "deal": {
-        "price": 5.0,
-        "regular_price": 9.0,
-        "saving_cad": 4.0,
+        "price": 2.5,
+        "regular_price": 4.99,
+        "saving_cad": 2.49,
         "currency": "CAD",
         "retailer": "Your Independent Grocer",
         "condition": "new",
@@ -3983,27 +3940,255 @@
         "price_unit": "listed",
         "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
         "price_scope": "unknown",
-        "observed_at": "2026-12-05T02:45:07+00:00",
+        "observed_at": "2026-12-05T13:57:43+00:00",
         "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
         "product_category": "Groceries",
-        "evidence": "Bidou, price date 2026-12-04",
+        "evidence": "Bidou, price date 2026-12-05",
         "relevance": 95,
-        "value_score": 89.44444444444444,
+        "value_score": 94.89979959919839,
         "expires_at": "2026-12-10T00:00:00-05:00",
-        "history_key": "listing:db66da0e0fe241224a45687d1433d62a",
+        "merchant_discount_pct": 49.9
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Salted Plant-Based Butter",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/becel-beurre-vegetal-avec-huile-d-olive-sale-454-g-011115001554?ref=rss",
+      "published": "2026-12-05T18:02:23+00:00",
+      "score": 82.88,
+      "aggregated": false,
+      "deal": {
+        "price": 3.0,
+        "regular_price": 5.99,
+        "saving_cad": 2.99,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-05T18:02:23+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-05",
+        "relevance": 95,
+        "value_score": 94.91652754590984,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:8eed708a1226aefb6772d2534deae844",
         "observations": 1,
         "prior_observations": 0,
         "history_points": [
           [
-            "2026-12-05",
-            5.0
+            "2026-12-06",
+            3.0
           ]
         ],
         "history_status": "First observation",
         "samples_30d": 0,
         "samples_90d": 0,
         "samples_365d": 0,
-        "merchant_discount_pct": 44.44
+        "merchant_discount_pct": 49.92
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Plant Butter Unsalted",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/beurre-vegetal-non-sale-0011115001547?ref=rss",
+      "published": "2026-12-05T18:02:23+00:00",
+      "score": 82.88,
+      "aggregated": false,
+      "deal": {
+        "price": 3.0,
+        "regular_price": 5.99,
+        "saving_cad": 2.99,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-05T18:02:23+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-05",
+        "relevance": 95,
+        "value_score": 94.91652754590984,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:66f57bdb10d08b78356af5a3baf4b05d",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-06",
+            3.0
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 49.92
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Pizza Pops Pepperoni, 4 ct",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pizza-pops-pepperoni-4ct-069052129534?ref=rss",
+      "published": "2026-12-05T18:09:44+00:00",
+      "score": 82.87,
+      "aggregated": false,
+      "deal": {
+        "price": 2.5,
+        "regular_price": 4.99,
+        "saving_cad": 2.49,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "4 ct",
+        "price_unit": "pack",
+        "offer_terms": "Source-reported regional offer; confirm local price",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-05T18:09:44+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-05",
+        "relevance": 95,
+        "value_score": 94.89979959919839,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:4f45fb809b8bcc7b4f9451ff033f6571",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-06",
+            2.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 49.9
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Frozen Pepperoni Bacon Pizza Snacks",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/pepperoni-et-bacon-pizza-pops-4ct-069052129480?ref=rss",
+      "published": "2026-12-05T18:03:31+00:00",
+      "score": 82.87,
+      "aggregated": false,
+      "deal": {
+        "price": 2.5,
+        "regular_price": 4.99,
+        "saving_cad": 2.49,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-05T18:03:31+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-05",
+        "relevance": 95,
+        "value_score": 94.89979959919839,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:cc1e7aa8bd5b71bea221b7228cfa022e",
+        "observations": 1,
+        "prior_observations": 0,
+        "history_points": [
+          [
+            "2026-12-06",
+            2.5
+          ]
+        ],
+        "history_status": "First observation",
+        "samples_30d": 0,
+        "samples_90d": 0,
+        "samples_365d": 0,
+        "merchant_discount_pct": 49.9
+      }
+    },
+    {
+      "category": "消费折扣",
+      "title": "Wrap Me Large Flour Tortillas White",
+      "source": "Bidou",
+      "url": "https://bidou.store/en/on/produit/tortilla-0063400126091?ref=rss",
+      "published": "2026-12-05T18:45:01+00:00",
+      "score": 82.49,
+      "aggregated": false,
+      "deal": {
+        "price": 2.99,
+        "regular_price": 5.79,
+        "saving_cad": 2.8,
+        "currency": "CAD",
+        "retailer": "Loblaws",
+        "condition": "new",
+        "stock": "Stock unverified",
+        "verified": false,
+        "kind": "Bidou RSS",
+        "source_type": "grocery_listing",
+        "location": "Ontario (Bidou regional price; local store unverified)",
+        "package_size": "Package size not stated",
+        "price_unit": "listed",
+        "offer_terms": "Source-reported regional offer; confirm local price; package/unit as listed, not independently comparable",
+        "price_scope": "unknown",
+        "observed_at": "2026-12-05T18:45:01+00:00",
+        "price_basis": "Bidou RSS; source-reported price and reference; Ontario",
+        "product_category": "Groceries",
+        "evidence": "Bidou, price date 2026-12-05",
+        "relevance": 95,
+        "value_score": 93.35924006908462,
+        "expires_at": "2026-12-10T00:00:00-05:00",
+        "history_key": "listing:ad40eafce7be215fbf750f82e8af437b",
+        "observations": 2,
+        "prior_observations": 1,
+        "history_points": [
+          [
+            "2026-12-05",
+            2.99
+          ],
+          [
+            "2026-12-06",
+            2.99
+          ]
+        ],
+        "observed_low": 2.99,
+        "observed_high": 2.99,
+        "new_observed_low": false,
+        "samples_30d": 1,
+        "samples_90d": 1,
+        "samples_365d": 1,
+        "merchant_discount_pct": 48.36
       }
     }
   ],
@@ -4052,16 +4237,16 @@
   },
   "featured": {
     "personal": [
+      "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOS15YU96TEpmRmg3UjE3blVsZ3UzcjlOdGNKQVFENE82LU04Tk9JeGJqRlVmSURFTkxkWkxwamc1NXhac0o2NUZockdDcHNSMTNrQjN3TE5tNG9RZ3Y2ZjJhcWh4bmdmNzJiYjRSakNZWVdhWmRsZERrb28tVWdZaEV4SWg2cVZ2MkNKWkVJc1I4bVVSUnozRGNHSkZQOGhjb2hYaUcwVjdwMGxfUW44ODhWUDl0MmdEWEw4dk1wemVlXzd2OGZDVGFTb2lfcS1aV3NMMkE4Zw?oc=5",
       "https://news.google.com/rss/articles/CBMijgFBVV95cUxPb3NKcndBeDhXRkxjc24xelc5dzYzMWh1WjY5VU9DQ3FWWmpJLVBBTi1tVkxpRktJY1c5c0tGTjdDQzR5SGVLR3pUdElwU2JYMnRfQWJKREc4WjBTVkxVVVV5MWNHWm5Rdm1PeG9IWWJYS01wRkpxeDJGeHZrdFdFcnoxeW8xNEttRGhicUlR?oc=5",
-      "https://www.cbc.ca/news/business/canada-jobs-unemployment-november-9.7447796?cmp=rss",
-      "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9qVGZPclJxRjViaUdnd1o1aGZKek5NN0JHVFk4NFU5dmVnOFNScFRURl9vcHJHRkczN1pUaDlCYlJPOVVIN0pFdTJZaVJfRTdwTmpfMDJIQXlMQQ?oc=5",
-      "https://www.cicnews.com/2026/12/generations-of-chicagoans-may-already-be-canadian-by-descent-under-updated-citizenship-law-1283173.html"
+      "https://www.cbc.ca/news/business/canada-jobs-unemployment-november-9.7447796?cmp=rss"
     ],
     "global": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMHNFaXh0S0JlOFJXZkVGbnIxeDd4T2pJMmpocnhjLW9hcU5ELVBrWWtLMV93WlY5TjFITmxHSTh1THdCT0c4anFNUGsxMVBNOFkzaHh3MTdjWGdLcm1hcS11N3Jmb2U3QlBROUQtc2ZkaGtLMGVlWDBwdUsydF92ZTNGbldMeHFhYVdGVjVsSmxxcTNUTUFrSkUxQnRqUGplN3B2Y0xEN1VqaUw1c1ZxNUVhNUZkMDFvU2dwTGpubkkwSE9KaVhSMU5JNA?oc=5"
   },
   "deal_status": {
-    "observed_skus": 541,
-    "history_skus": 992,
+    "observed_skus": 545,
+    "history_skus": 1018,
     "sources_ok": 100,
     "sources_total": 100,
     "errors": [],
@@ -4071,13 +4256,14 @@
         "kind": "grocery_rss",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 118,
+        "elapsed_ms": 2620,
         "items": 60,
-        "price_candidates": 12,
+        "price_candidates": 16,
         "price_only_records": 0,
         "rejected": {
-          "unrecognized grocery category": 24,
-          "no current validity or confidence": 24
+          "unrecognized grocery category": 15,
+          "no current validity or confidence": 28,
+          "ambiguous reference price unit": 1
         },
         "feed_fields": [
           "description",
@@ -4093,12 +4279,12 @@
         "kind": "feed",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 119,
+        "elapsed_ms": 249,
         "items": 15,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 9,
-          "no eligible recent source-reported CAD price pair": 6
+          "ineligible title or category": 12,
+          "no eligible recent source-reported CAD price pair": 3
         },
         "direct_links": 0
       },
@@ -4107,11 +4293,11 @@
         "kind": "feed",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 14,
-        "items": 15,
+        "elapsed_ms": 156,
+        "items": 6,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 15
+          "ineligible title or category": 6
         },
         "direct_links": 0
       },
@@ -4120,7 +4306,7 @@
         "kind": "feed",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 22,
+        "elapsed_ms": 269,
         "items": 10,
         "price_candidates": 0,
         "rejected": {
@@ -4134,7 +4320,7 @@
         "kind": "discover",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 1067,
+        "elapsed_ms": 1498,
         "items": 50,
         "price_candidates": 0,
         "rejected": {
@@ -4148,11 +4334,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 479,
-        "items": 23,
+        "elapsed_ms": 403,
+        "items": 13,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 23
+          "ineligible title or category": 13
         },
         "direct_links": 0
       },
@@ -4161,11 +4347,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 233,
-        "items": 9,
+        "elapsed_ms": 229,
+        "items": 4,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 9
+          "ineligible title or category": 4
         },
         "direct_links": 0
       },
@@ -4174,34 +4360,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 510,
-        "items": 13,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 12,
-          "no eligible recent source-reported CAD price pair": 1
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Amazon Canada deals",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 423,
-        "items": 20,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 20
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Staples Canada deals",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 353,
+        "elapsed_ms": 644,
         "items": 2,
         "price_candidates": 0,
         "rejected": {
@@ -4210,11 +4369,37 @@
         "direct_links": 0
       },
       {
+        "name": "Amazon Canada deals",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 615,
+        "items": 19,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 19
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "Staples Canada deals",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 520,
+        "items": 4,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 4
+        },
+        "direct_links": 0
+      },
+      {
         "name": "Newegg Canada deals",
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 210,
+        "elapsed_ms": 342,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4225,12 +4410,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 282,
-        "items": 22,
+        "elapsed_ms": 288,
+        "items": 21,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 21,
-          "no eligible recent source-reported CAD price pair": 1
+          "ineligible title or category": 21
         },
         "direct_links": 0
       },
@@ -4239,12 +4423,10 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 339,
-        "items": 2,
+        "elapsed_ms": 396,
+        "items": 0,
         "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 2
-        },
+        "rejected": {},
         "direct_links": 0
       },
       {
@@ -4252,11 +4434,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 259,
-        "items": 10,
+        "elapsed_ms": 328,
+        "items": 57,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 10
+          "ineligible title or category": 56,
+          "no eligible recent source-reported CAD price pair": 1
         },
         "direct_links": 0
       },
@@ -4265,11 +4448,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 353,
-        "items": 51,
+        "elapsed_ms": 450,
+        "items": 100,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 50,
+          "ineligible title or category": 99,
           "no eligible recent source-reported CAD price pair": 1
         },
         "direct_links": 0
@@ -4279,12 +4462,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 461,
+        "elapsed_ms": 540,
         "items": 100,
         "price_candidates": 0,
         "rejected": {
-          "no eligible recent source-reported CAD price pair": 1,
-          "ineligible title or category": 99
+          "no eligible recent source-reported CAD price pair": 2,
+          "ineligible title or category": 98
         },
         "direct_links": 0
       },
@@ -4293,70 +4476,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 195,
-        "items": 0,
-        "price_candidates": 0,
-        "rejected": {},
-        "direct_links": 0
-      },
-      {
-        "name": "Metro grocery deals",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 249,
-        "items": 1,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 1
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Other Ontario grocery deals",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 300,
-        "items": 12,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 12
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Amazon Canada official index",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 311,
-        "items": 46,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 46
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Costco Canada official index",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 395,
-        "items": 7,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 7
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Canada Computers official index",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 212,
+        "elapsed_ms": 341,
         "items": 2,
         "price_candidates": 0,
         "rejected": {
@@ -4365,11 +4485,72 @@
         "direct_links": 0
       },
       {
+        "name": "Metro grocery deals",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 245,
+        "items": 0,
+        "price_candidates": 0,
+        "rejected": {},
+        "direct_links": 0
+      },
+      {
+        "name": "Other Ontario grocery deals",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 291,
+        "items": 18,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 18
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "Amazon Canada official index",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 469,
+        "items": 74,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 74
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "Costco Canada official index",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 552,
+        "items": 6,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 6
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "Canada Computers official index",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 293,
+        "items": 0,
+        "price_candidates": 0,
+        "rejected": {},
+        "direct_links": 0
+      },
+      {
         "name": "Memory Express official index",
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 143,
+        "elapsed_ms": 199,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4380,12 +4561,10 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 191,
-        "items": 2,
+        "elapsed_ms": 206,
+        "items": 0,
         "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 2
-        },
+        "rejected": {},
         "direct_links": 0
       },
       {
@@ -4393,12 +4572,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 471,
-        "items": 78,
+        "elapsed_ms": 561,
+        "items": 75,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 75,
-          "no eligible recent source-reported CAD price pair": 3
+          "ineligible title or category": 74,
+          "no eligible recent source-reported CAD price pair": 1
         },
         "direct_links": 0
       },
@@ -4407,12 +4586,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 349,
-        "items": 73,
+        "elapsed_ms": 501,
+        "items": 70,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 72,
-          "no eligible recent source-reported CAD price pair": 1
+          "ineligible title or category": 68,
+          "no eligible recent source-reported CAD price pair": 2
         },
         "direct_links": 0
       },
@@ -4421,11 +4600,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 267,
-        "items": 90,
+        "elapsed_ms": 376,
+        "items": 100,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 90
+          "ineligible title or category": 100
         },
         "direct_links": 0
       },
@@ -4434,7 +4613,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 177,
+        "elapsed_ms": 287,
         "items": 1,
         "price_candidates": 0,
         "rejected": {
@@ -4447,11 +4626,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 308,
-        "items": 13,
+        "elapsed_ms": 433,
+        "items": 11,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 13
+          "ineligible title or category": 11
         },
         "direct_links": 0
       },
@@ -4460,11 +4639,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 394,
-        "items": 7,
+        "elapsed_ms": 517,
+        "items": 12,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 7
+          "ineligible title or category": 9,
+          "no eligible recent source-reported CAD price pair": 3
         },
         "direct_links": 0
       },
@@ -4473,11 +4653,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 262,
-        "items": 16,
+        "elapsed_ms": 343,
+        "items": 14,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 16
+          "ineligible title or category": 14
         },
         "direct_links": 0
       },
@@ -4486,11 +4666,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 258,
-        "items": 20,
+        "elapsed_ms": 349,
+        "items": 17,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 20
+          "ineligible title or category": 16,
+          "no eligible recent source-reported CAD price pair": 1
         },
         "direct_links": 0
       },
@@ -4499,11 +4680,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 285,
-        "items": 46,
+        "elapsed_ms": 314,
+        "items": 49,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 46
+          "ineligible title or category": 49
         },
         "direct_links": 0
       },
@@ -4512,11 +4693,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 241,
-        "items": 10,
+        "elapsed_ms": 321,
+        "items": 8,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 10
+          "ineligible title or category": 8
         },
         "direct_links": 0
       },
@@ -4525,11 +4706,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 223,
-        "items": 7,
+        "elapsed_ms": 391,
+        "items": 10,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 7
+          "ineligible title or category": 10
         },
         "direct_links": 0
       },
@@ -4538,7 +4719,61 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 393,
+        "elapsed_ms": 533,
+        "items": 100,
+        "price_candidates": 0,
+        "rejected": {
+          "no eligible recent source-reported CAD price pair": 2,
+          "ineligible title or category": 98
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "No Frills official index",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 286,
+        "items": 61,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 60,
+          "no eligible recent source-reported CAD price pair": 1
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "Giant Tiger official index",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 311,
+        "items": 21,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 21
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "The Brick official index",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 361,
+        "items": 8,
+        "price_candidates": 0,
+        "rejected": {
+          "ineligible title or category": 8
+        },
+        "direct_links": 0
+      },
+      {
+        "name": "Loblaws official index",
+        "kind": "search",
+        "ok": true,
+        "status": "completed",
+        "elapsed_ms": 523,
         "items": 100,
         "price_candidates": 0,
         "rejected": {
@@ -4548,67 +4783,16 @@
         "direct_links": 0
       },
       {
-        "name": "No Frills official index",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 197,
-        "items": 8,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 8
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Giant Tiger official index",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 330,
-        "items": 60,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 60
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "The Brick official index",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 315,
-        "items": 44,
-        "price_candidates": 0,
-        "rejected": {
-          "ineligible title or category": 44
-        },
-        "direct_links": 0
-      },
-      {
-        "name": "Loblaws official index",
-        "kind": "search",
-        "ok": true,
-        "status": "completed",
-        "elapsed_ms": 278,
-        "items": 51,
-        "price_candidates": 0,
-        "rejected": {
-          "no eligible recent source-reported CAD price pair": 1,
-          "ineligible title or category": 50
-        },
-        "direct_links": 0
-      },
-      {
         "name": "Food Basics official index",
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 193,
-        "items": 0,
+        "elapsed_ms": 234,
+        "items": 3,
         "price_candidates": 0,
-        "rejected": {},
+        "rejected": {
+          "ineligible title or category": 3
+        },
         "direct_links": 0
       },
       {
@@ -4616,11 +4800,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 189,
-        "items": 5,
+        "elapsed_ms": 261,
+        "items": 2,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 5
+          "ineligible title or category": 2
         },
         "direct_links": 0
       },
@@ -4629,11 +4813,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 177,
-        "items": 7,
+        "elapsed_ms": 374,
+        "items": 2,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 7
+          "ineligible title or category": 2
         },
         "direct_links": 0
       },
@@ -4642,7 +4826,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 406,
+        "elapsed_ms": 458,
         "items": 100,
         "price_candidates": 0,
         "rejected": {
@@ -4655,11 +4839,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 285,
-        "items": 92,
+        "elapsed_ms": 449,
+        "items": 100,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 92
+          "ineligible title or category": 100
         },
         "direct_links": 0
       },
@@ -4668,11 +4852,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 274,
-        "items": 4,
+        "elapsed_ms": 330,
+        "items": 11,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 4
+          "ineligible title or category": 11
         },
         "direct_links": 0
       },
@@ -4681,7 +4865,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 215,
+        "elapsed_ms": 192,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4692,7 +4876,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 154,
+        "elapsed_ms": 304,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4703,11 +4887,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 239,
-        "items": 8,
+        "elapsed_ms": 323,
+        "items": 4,
         "price_candidates": 0,
         "rejected": {
-          "no eligible recent source-reported CAD price pair": 6,
+          "no eligible recent source-reported CAD price pair": 2,
           "ineligible title or category": 2
         },
         "direct_links": 0
@@ -4717,12 +4901,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 179,
-        "items": 3,
+        "elapsed_ms": 323,
+        "items": 2,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 2,
-          "no eligible recent source-reported CAD price pair": 1
+          "no eligible recent source-reported CAD price pair": 1,
+          "ineligible title or category": 1
         },
         "direct_links": 0
       },
@@ -4731,10 +4915,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 171,
-        "items": 0,
+        "elapsed_ms": 278,
+        "items": 4,
         "price_candidates": 0,
-        "rejected": {},
+        "rejected": {
+          "ineligible title or category": 4
+        },
         "direct_links": 0
       },
       {
@@ -4742,7 +4928,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8302,
+        "elapsed_ms": 489,
         "items": 24,
         "price_candidates": 7,
         "rejected": {
@@ -4755,12 +4941,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9456,
+        "elapsed_ms": 418,
         "items": 24,
-        "price_candidates": 5,
+        "price_candidates": 6,
         "rejected": {
           "no qualifying reference price or below preliminary threshold": 13,
-          "invalid product data": 5,
+          "invalid product data": 4,
           "duplicate SKU": 1
         }
       },
@@ -4769,7 +4955,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8246,
+        "elapsed_ms": 413,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -4782,12 +4968,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8387,
+        "elapsed_ms": 627,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 7,
-          "invalid product data": 17
+          "no qualifying reference price or below preliminary threshold": 8,
+          "invalid product data": 16
         }
       },
       {
@@ -4795,12 +4981,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10401,
+        "elapsed_ms": 407,
         "items": 24,
-        "price_candidates": 0,
+        "price_candidates": 1,
         "rejected": {
           "no qualifying reference price or below preliminary threshold": 3,
-          "invalid product data": 21
+          "invalid product data": 20
         }
       },
       {
@@ -4808,7 +4994,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10302,
+        "elapsed_ms": 395,
         "items": 24,
         "price_candidates": 5,
         "rejected": {
@@ -4821,7 +5007,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8350,
+        "elapsed_ms": 454,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -4833,7 +5019,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9333,
+        "elapsed_ms": 479,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -4846,7 +5032,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10289,
+        "elapsed_ms": 457,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -4859,7 +5045,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8294,
+        "elapsed_ms": 384,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -4872,7 +5058,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8358,
+        "elapsed_ms": 355,
         "items": 24,
         "price_candidates": 2,
         "rejected": {
@@ -4885,7 +5071,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9314,
+        "elapsed_ms": 421,
         "items": 24,
         "price_candidates": 2,
         "rejected": {
@@ -4898,12 +5084,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10297,
+        "elapsed_ms": 278,
         "items": 24,
-        "price_candidates": 9,
+        "price_candidates": 7,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 6,
-          "invalid product data": 9
+          "no qualifying reference price or below preliminary threshold": 7,
+          "invalid product data": 10
         }
       },
       {
@@ -4911,11 +5097,11 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9333,
+        "elapsed_ms": 374,
         "items": 24,
-        "price_candidates": 3,
+        "price_candidates": 4,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 18,
+          "no qualifying reference price or below preliminary threshold": 17,
           "invalid product data": 3
         }
       },
@@ -4924,7 +5110,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10333,
+        "elapsed_ms": 378,
         "items": 24,
         "price_candidates": 7,
         "rejected": {
@@ -4937,7 +5123,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9342,
+        "elapsed_ms": 373,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -4950,7 +5136,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8351,
+        "elapsed_ms": 470,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -4963,7 +5149,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8304,
+        "elapsed_ms": 407,
         "items": 24,
         "price_candidates": 10,
         "rejected": {
@@ -4976,13 +5162,13 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10457,
+        "elapsed_ms": 451,
         "items": 24,
-        "price_candidates": 3,
+        "price_candidates": 4,
         "rejected": {
           "duplicate SKU": 4,
           "invalid product data": 3,
-          "no qualifying reference price or below preliminary threshold": 14
+          "no qualifying reference price or below preliminary threshold": 13
         }
       },
       {
@@ -4990,11 +5176,11 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8351,
+        "elapsed_ms": 382,
         "items": 24,
-        "price_candidates": 9,
+        "price_candidates": 8,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 9,
+          "no qualifying reference price or below preliminary threshold": 10,
           "invalid product data": 6
         }
       },
@@ -5003,12 +5189,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9375,
+        "elapsed_ms": 382,
         "items": 24,
-        "price_candidates": 1,
+        "price_candidates": 2,
         "rejected": {
           "invalid product data": 20,
-          "no qualifying reference price or below preliminary threshold": 3
+          "no qualifying reference price or below preliminary threshold": 2
         }
       },
       {
@@ -5016,7 +5202,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10324,
+        "elapsed_ms": 391,
         "items": 24,
         "price_candidates": 9,
         "rejected": {
@@ -5029,7 +5215,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9362,
+        "elapsed_ms": 351,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -5042,12 +5228,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9342,
+        "elapsed_ms": 312,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 6,
-          "invalid product data": 18
+          "no qualifying reference price or below preliminary threshold": 5,
+          "invalid product data": 19
         }
       },
       {
@@ -5055,7 +5241,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8409,
+        "elapsed_ms": 390,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5067,7 +5253,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9366,
+        "elapsed_ms": 631,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5080,12 +5266,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8311,
+        "elapsed_ms": 309,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
-          "invalid product data": 12,
-          "no qualifying reference price or below preliminary threshold": 12
+          "invalid product data": 11,
+          "no qualifying reference price or below preliminary threshold": 13
         }
       },
       {
@@ -5093,12 +5279,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9270,
+        "elapsed_ms": 360,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
-          "invalid product data": 10,
-          "no qualifying reference price or below preliminary threshold": 13
+          "invalid product data": 11,
+          "no qualifying reference price or below preliminary threshold": 12
         }
       },
       {
@@ -5106,7 +5292,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9373,
+        "elapsed_ms": 356,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5119,12 +5305,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10319,
+        "elapsed_ms": 713,
         "items": 24,
-        "price_candidates": 3,
+        "price_candidates": 4,
         "rejected": {
           "invalid product data": 11,
-          "no qualifying reference price or below preliminary threshold": 10
+          "no qualifying reference price or below preliminary threshold": 9
         }
       },
       {
@@ -5132,7 +5318,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9350,
+        "elapsed_ms": 375,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5145,7 +5331,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9414,
+        "elapsed_ms": 484,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5158,7 +5344,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10317,
+        "elapsed_ms": 458,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5171,7 +5357,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8607,
+        "elapsed_ms": 313,
         "items": 24,
         "price_candidates": 7,
         "rejected": {
@@ -5184,12 +5370,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9464,
+        "elapsed_ms": 390,
         "items": 24,
         "price_candidates": 5,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 18,
-          "invalid product data": 1
+          "no qualifying reference price or below preliminary threshold": 17,
+          "invalid product data": 2
         }
       },
       {
@@ -5197,7 +5383,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8425,
+        "elapsed_ms": 387,
         "items": 24,
         "price_candidates": 5,
         "rejected": {
@@ -5210,12 +5396,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8293,
+        "elapsed_ms": 342,
         "items": 24,
-        "price_candidates": 2,
+        "price_candidates": 4,
         "rejected": {
-          "invalid product data": 8,
-          "no qualifying reference price or below preliminary threshold": 14
+          "invalid product data": 7,
+          "no qualifying reference price or below preliminary threshold": 13
         }
       },
       {
@@ -5223,12 +5409,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10298,
+        "elapsed_ms": 388,
         "items": 24,
         "price_candidates": 3,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 14,
-          "invalid product data": 7
+          "no qualifying reference price or below preliminary threshold": 13,
+          "invalid product data": 8
         }
       },
       {
@@ -5236,7 +5422,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8291,
+        "elapsed_ms": 355,
         "items": 24,
         "price_candidates": 7,
         "rejected": {
@@ -5249,7 +5435,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9256,
+        "elapsed_ms": 313,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5262,7 +5448,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10300,
+        "elapsed_ms": 544,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5275,12 +5461,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10462,
+        "elapsed_ms": 460,
         "items": 24,
         "price_candidates": 6,
         "rejected": {
-          "no qualifying reference price or below preliminary threshold": 11,
-          "invalid product data": 7
+          "invalid product data": 7,
+          "no qualifying reference price or below preliminary threshold": 11
         }
       },
       {
@@ -5288,7 +5474,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8477,
+        "elapsed_ms": 464,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5301,12 +5487,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8317,
+        "elapsed_ms": 374,
         "items": 24,
-        "price_candidates": 1,
+        "price_candidates": 2,
         "rejected": {
-          "invalid product data": 14,
-          "no qualifying reference price or below preliminary threshold": 9
+          "invalid product data": 12,
+          "no qualifying reference price or below preliminary threshold": 10
         }
       },
       {
@@ -5314,7 +5500,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9370,
+        "elapsed_ms": 408,
         "items": 24,
         "price_candidates": 6,
         "rejected": {
@@ -5327,11 +5513,11 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 10337,
+        "elapsed_ms": 469,
         "items": 24,
-        "price_candidates": 1,
+        "price_candidates": 2,
         "rejected": {
-          "invalid product data": 23
+          "invalid product data": 22
         }
       },
       {
@@ -5339,12 +5525,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8453,
+        "elapsed_ms": 429,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
-          "invalid product data": 23,
-          "no qualifying reference price or below preliminary threshold": 1
+          "invalid product data": 22,
+          "no qualifying reference price or below preliminary threshold": 2
         }
       },
       {
@@ -5352,7 +5538,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 9308,
+        "elapsed_ms": 383,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5364,12 +5550,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 8242,
+        "elapsed_ms": 394,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
-          "invalid product data": 21,
-          "no qualifying reference price or below preliminary threshold": 3
+          "no qualifying reference price or below preliminary threshold": 3,
+          "invalid product data": 21
         }
       }
     ],
@@ -5438,18 +5624,18 @@
       "Longo’s": "Longo’s official index"
     },
     "price_database": {
-      "observed_listings": 551,
-      "tracked_listings": 992,
-      "price_points": 2092,
-      "days": 3,
+      "observed_listings": 560,
+      "tracked_listings": 1018,
+      "price_points": 2652,
+      "days": 4,
       "by_source": {
-        "Best Buy Canada": 541,
-        "Bidou": 10
+        "Best Buy Canada": 545,
+        "Bidou": 15
       },
-      "ledger_date": "2026-12-05",
+      "ledger_date": "2026-12-06",
       "skipped_observations": {
         "untrusted source": 0,
-        "not a fresh local-day observation": 2
+        "not a fresh local-day observation": 1
       },
       "retained_higher_priority": 0,
       "same_item_comparisons": 0
@@ -5459,21 +5645,21 @@
       "coverage": {
         "Amazon Canada": {
           "index_status": "completed",
-          "index_items": 46,
+          "index_items": 74,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Costco Canada": {
           "index_status": "completed",
-          "index_items": 7,
+          "index_items": 6,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Canada Computers": {
           "index_status": "completed",
-          "index_items": 2,
+          "index_items": 0,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5487,28 +5673,28 @@
         },
         "Newegg Canada": {
           "index_status": "completed",
-          "index_items": 2,
+          "index_items": 0,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Apple Canada": {
           "index_status": "completed",
-          "index_items": 78,
+          "index_items": 75,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Walmart Canada": {
           "index_status": "completed",
-          "index_items": 73,
+          "index_items": 70,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Staples Canada": {
           "index_status": "completed",
-          "index_items": 90,
+          "index_items": 100,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5522,49 +5708,49 @@
         },
         "IKEA Canada": {
           "index_status": "completed",
-          "index_items": 13,
+          "index_items": 11,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "The Home Depot Canada": {
           "index_status": "completed",
-          "index_items": 7,
+          "index_items": 12,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "RONA": {
           "index_status": "completed",
-          "index_items": 16,
+          "index_items": 14,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "London Drugs": {
           "index_status": "completed",
-          "index_items": 20,
+          "index_items": 17,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Visions Electronics": {
           "index_status": "completed",
-          "index_items": 46,
+          "index_items": 49,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Sport Chek": {
           "index_status": "completed",
-          "index_items": 10,
+          "index_items": 8,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Shoppers Drug Mart": {
           "index_status": "completed",
-          "index_items": 7,
+          "index_items": 10,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5578,52 +5764,52 @@
         },
         "No Frills": {
           "index_status": "completed",
-          "index_items": 8,
+          "index_items": 61,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Giant Tiger": {
           "index_status": "completed",
-          "index_items": 60,
+          "index_items": 21,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 1
         },
         "The Brick": {
           "index_status": "completed",
-          "index_items": 44,
+          "index_items": 8,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Loblaws": {
           "index_status": "completed",
-          "index_items": 51,
+          "index_items": 100,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
-          "merchant_price_candidates": 2
+          "merchant_price_candidates": 9
         },
         "Food Basics": {
           "index_status": "completed",
-          "index_items": 0,
+          "index_items": 3,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Metro": {
           "index_status": "completed",
-          "index_items": 5,
+          "index_items": 2,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "FreshCo": {
           "index_status": "completed",
-          "index_items": 7,
+          "index_items": 2,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
-          "merchant_price_candidates": 2
+          "merchant_price_candidates": 1
         },
         "Sobeys": {
           "index_status": "completed",
@@ -5634,14 +5820,14 @@
         },
         "Fortinos": {
           "index_status": "completed",
-          "index_items": 92,
+          "index_items": 100,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Foodland": {
           "index_status": "completed",
-          "index_items": 4,
+          "index_items": 11,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5663,28 +5849,30 @@
       },
       "sources": {
         "Bidou": {
-          "candidates": 12,
-          "selected": 12,
-          "rejected": {},
-          "price_records": 10
+          "candidates": 16,
+          "selected": 15,
+          "rejected": {
+            "duplicate or similar listing at same retailer": 1
+          },
+          "price_records": 15
         },
         "Best Buy Canada": {
-          "candidates": 133,
+          "candidates": 140,
           "selected": 0,
           "rejected": {
-            "Best Buy 20% cap": 113,
-            "discount <=15%": 20
+            "Best Buy 20% cap": 121,
+            "discount <=15%": 19
           },
-          "price_records": 541
+          "price_records": 545
         }
       },
       "retailers": {
         "Best Buy Canada": {
-          "candidates": 133,
+          "candidates": 140,
           "selected": 0,
           "rejected": {
-            "Best Buy 20% cap": 113,
-            "discount <=15%": 20
+            "Best Buy 20% cap": 121,
+            "discount <=15%": 19
           }
         },
         "Amazon Canada": {
@@ -5788,9 +5976,11 @@
           "rejected": {}
         },
         "Loblaws": {
-          "candidates": 2,
-          "selected": 2,
-          "rejected": {}
+          "candidates": 9,
+          "selected": 8,
+          "rejected": {
+            "duplicate or similar listing at same retailer": 1
+          }
         },
         "Food Basics": {
           "candidates": 0,
@@ -5803,8 +5993,8 @@
           "rejected": {}
         },
         "FreshCo": {
-          "candidates": 2,
-          "selected": 2,
+          "candidates": 1,
+          "selected": 1,
           "rejected": {}
         },
         "Sobeys": {
@@ -5838,8 +6028,8 @@
           "rejected": {}
         },
         "Zehrs": {
-          "candidates": 2,
-          "selected": 2,
+          "candidates": 0,
+          "selected": 0,
           "rejected": {}
         },
         "Your Independent Grocer": {
@@ -5859,13 +6049,14 @@
           "kind": "grocery_rss",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 118,
+          "elapsed_ms": 2620,
           "items": 60,
-          "price_candidates": 12,
+          "price_candidates": 16,
           "price_only_records": 0,
           "rejected": {
-            "unrecognized grocery category": 24,
-            "no current validity or confidence": 24
+            "unrecognized grocery category": 15,
+            "no current validity or confidence": 28,
+            "ambiguous reference price unit": 1
           },
           "feed_fields": [
             "description",
@@ -5875,20 +6066,22 @@
             "pubdate",
             "title"
           ],
-          "selected": 12,
-          "selection_rejected": {}
+          "selected": 15,
+          "selection_rejected": {
+            "duplicate or similar listing at same retailer": 1
+          }
         },
         {
           "name": "RedFlagDeals",
           "kind": "feed",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 119,
+          "elapsed_ms": 249,
           "items": 15,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 9,
-            "no eligible recent source-reported CAD price pair": 6
+            "ineligible title or category": 12,
+            "no eligible recent source-reported CAD price pair": 3
           },
           "direct_links": 0,
           "selected": 0,
@@ -5899,11 +6092,11 @@
           "kind": "feed",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 14,
-          "items": 15,
+          "elapsed_ms": 156,
+          "items": 6,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 15
+            "ineligible title or category": 6
           },
           "direct_links": 0,
           "selected": 0,
@@ -5914,7 +6107,7 @@
           "kind": "feed",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 22,
+          "elapsed_ms": 269,
           "items": 10,
           "price_candidates": 0,
           "rejected": {
@@ -5930,7 +6123,7 @@
           "kind": "discover",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 1067,
+          "elapsed_ms": 1498,
           "items": 50,
           "price_candidates": 0,
           "rejected": {
@@ -5946,11 +6139,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 479,
-          "items": 23,
+          "elapsed_ms": 403,
+          "items": 13,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 23
+            "ineligible title or category": 13
           },
           "direct_links": 0,
           "selected": 0,
@@ -5961,11 +6154,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 233,
-          "items": 9,
+          "elapsed_ms": 229,
+          "items": 4,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 9
+            "ineligible title or category": 4
           },
           "direct_links": 0,
           "selected": 0,
@@ -5976,38 +6169,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 510,
-          "items": 13,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 12,
-            "no eligible recent source-reported CAD price pair": 1
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Amazon Canada deals",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 423,
-          "items": 20,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 20
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Staples Canada deals",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 353,
+          "elapsed_ms": 644,
           "items": 2,
           "price_candidates": 0,
           "rejected": {
@@ -6018,11 +6180,41 @@
           "selection_rejected": {}
         },
         {
+          "name": "Amazon Canada deals",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 615,
+          "items": 19,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 19
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "Staples Canada deals",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 520,
+          "items": 4,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 4
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
           "name": "Newegg Canada deals",
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 210,
+          "elapsed_ms": 342,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6035,12 +6227,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 282,
-          "items": 22,
+          "elapsed_ms": 288,
+          "items": 21,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 21,
-            "no eligible recent source-reported CAD price pair": 1
+            "ineligible title or category": 21
           },
           "direct_links": 0,
           "selected": 0,
@@ -6051,12 +6242,10 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 339,
-          "items": 2,
+          "elapsed_ms": 396,
+          "items": 0,
           "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 2
-          },
+          "rejected": {},
           "direct_links": 0,
           "selected": 0,
           "selection_rejected": {}
@@ -6066,11 +6255,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 259,
-          "items": 10,
+          "elapsed_ms": 328,
+          "items": 57,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 10
+            "ineligible title or category": 56,
+            "no eligible recent source-reported CAD price pair": 1
           },
           "direct_links": 0,
           "selected": 0,
@@ -6081,11 +6271,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 353,
-          "items": 51,
+          "elapsed_ms": 450,
+          "items": 100,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 50,
+            "ineligible title or category": 99,
             "no eligible recent source-reported CAD price pair": 1
           },
           "direct_links": 0,
@@ -6097,12 +6287,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 461,
+          "elapsed_ms": 540,
           "items": 100,
           "price_candidates": 0,
           "rejected": {
-            "no eligible recent source-reported CAD price pair": 1,
-            "ineligible title or category": 99
+            "no eligible recent source-reported CAD price pair": 2,
+            "ineligible title or category": 98
           },
           "direct_links": 0,
           "selected": 0,
@@ -6113,80 +6303,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 195,
-          "items": 0,
-          "price_candidates": 0,
-          "rejected": {},
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Metro grocery deals",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 249,
-          "items": 1,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 1
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Other Ontario grocery deals",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 300,
-          "items": 12,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 12
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Amazon Canada official index",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 311,
-          "items": 46,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 46
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Costco Canada official index",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 395,
-          "items": 7,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 7
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Canada Computers official index",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 212,
+          "elapsed_ms": 341,
           "items": 2,
           "price_candidates": 0,
           "rejected": {
@@ -6197,11 +6314,82 @@
           "selection_rejected": {}
         },
         {
+          "name": "Metro grocery deals",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 245,
+          "items": 0,
+          "price_candidates": 0,
+          "rejected": {},
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "Other Ontario grocery deals",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 291,
+          "items": 18,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 18
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "Amazon Canada official index",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 469,
+          "items": 74,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 74
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "Costco Canada official index",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 552,
+          "items": 6,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 6
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "Canada Computers official index",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 293,
+          "items": 0,
+          "price_candidates": 0,
+          "rejected": {},
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
           "name": "Memory Express official index",
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 143,
+          "elapsed_ms": 199,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6214,12 +6402,10 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 191,
-          "items": 2,
+          "elapsed_ms": 206,
+          "items": 0,
           "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 2
-          },
+          "rejected": {},
           "direct_links": 0,
           "selected": 0,
           "selection_rejected": {}
@@ -6229,12 +6415,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 471,
-          "items": 78,
+          "elapsed_ms": 561,
+          "items": 75,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 75,
-            "no eligible recent source-reported CAD price pair": 3
+            "ineligible title or category": 74,
+            "no eligible recent source-reported CAD price pair": 1
           },
           "direct_links": 0,
           "selected": 0,
@@ -6245,12 +6431,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 349,
-          "items": 73,
+          "elapsed_ms": 501,
+          "items": 70,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 72,
-            "no eligible recent source-reported CAD price pair": 1
+            "ineligible title or category": 68,
+            "no eligible recent source-reported CAD price pair": 2
           },
           "direct_links": 0,
           "selected": 0,
@@ -6261,11 +6447,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 267,
-          "items": 90,
+          "elapsed_ms": 376,
+          "items": 100,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 90
+            "ineligible title or category": 100
           },
           "direct_links": 0,
           "selected": 0,
@@ -6276,7 +6462,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 177,
+          "elapsed_ms": 287,
           "items": 1,
           "price_candidates": 0,
           "rejected": {
@@ -6291,11 +6477,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 308,
-          "items": 13,
+          "elapsed_ms": 433,
+          "items": 11,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 13
+            "ineligible title or category": 11
           },
           "direct_links": 0,
           "selected": 0,
@@ -6306,11 +6492,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 394,
-          "items": 7,
+          "elapsed_ms": 517,
+          "items": 12,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 7
+            "ineligible title or category": 9,
+            "no eligible recent source-reported CAD price pair": 3
           },
           "direct_links": 0,
           "selected": 0,
@@ -6321,11 +6508,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 262,
-          "items": 16,
+          "elapsed_ms": 343,
+          "items": 14,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 16
+            "ineligible title or category": 14
           },
           "direct_links": 0,
           "selected": 0,
@@ -6336,11 +6523,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 258,
-          "items": 20,
+          "elapsed_ms": 349,
+          "items": 17,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 20
+            "ineligible title or category": 16,
+            "no eligible recent source-reported CAD price pair": 1
           },
           "direct_links": 0,
           "selected": 0,
@@ -6351,11 +6539,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 285,
-          "items": 46,
+          "elapsed_ms": 314,
+          "items": 49,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 46
+            "ineligible title or category": 49
           },
           "direct_links": 0,
           "selected": 0,
@@ -6366,11 +6554,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 241,
-          "items": 10,
+          "elapsed_ms": 321,
+          "items": 8,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 10
+            "ineligible title or category": 8
           },
           "direct_links": 0,
           "selected": 0,
@@ -6381,11 +6569,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 223,
-          "items": 7,
+          "elapsed_ms": 391,
+          "items": 10,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 7
+            "ineligible title or category": 10
           },
           "direct_links": 0,
           "selected": 0,
@@ -6396,7 +6584,69 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 393,
+          "elapsed_ms": 533,
+          "items": 100,
+          "price_candidates": 0,
+          "rejected": {
+            "no eligible recent source-reported CAD price pair": 2,
+            "ineligible title or category": 98
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "No Frills official index",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 286,
+          "items": 61,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 60,
+            "no eligible recent source-reported CAD price pair": 1
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "Giant Tiger official index",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 311,
+          "items": 21,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 21
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "The Brick official index",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 361,
+          "items": 8,
+          "price_candidates": 0,
+          "rejected": {
+            "ineligible title or category": 8
+          },
+          "direct_links": 0,
+          "selected": 0,
+          "selection_rejected": {}
+        },
+        {
+          "name": "Loblaws official index",
+          "kind": "search",
+          "ok": true,
+          "status": "completed",
+          "elapsed_ms": 523,
           "items": 100,
           "price_candidates": 0,
           "rejected": {
@@ -6408,75 +6658,16 @@
           "selection_rejected": {}
         },
         {
-          "name": "No Frills official index",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 197,
-          "items": 8,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 8
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Giant Tiger official index",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 330,
-          "items": 60,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 60
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "The Brick official index",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 315,
-          "items": 44,
-          "price_candidates": 0,
-          "rejected": {
-            "ineligible title or category": 44
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
-          "name": "Loblaws official index",
-          "kind": "search",
-          "ok": true,
-          "status": "completed",
-          "elapsed_ms": 278,
-          "items": 51,
-          "price_candidates": 0,
-          "rejected": {
-            "no eligible recent source-reported CAD price pair": 1,
-            "ineligible title or category": 50
-          },
-          "direct_links": 0,
-          "selected": 0,
-          "selection_rejected": {}
-        },
-        {
           "name": "Food Basics official index",
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 193,
-          "items": 0,
+          "elapsed_ms": 234,
+          "items": 3,
           "price_candidates": 0,
-          "rejected": {},
+          "rejected": {
+            "ineligible title or category": 3
+          },
           "direct_links": 0,
           "selected": 0,
           "selection_rejected": {}
@@ -6486,11 +6677,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 189,
-          "items": 5,
+          "elapsed_ms": 261,
+          "items": 2,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 5
+            "ineligible title or category": 2
           },
           "direct_links": 0,
           "selected": 0,
@@ -6501,11 +6692,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 177,
-          "items": 7,
+          "elapsed_ms": 374,
+          "items": 2,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 7
+            "ineligible title or category": 2
           },
           "direct_links": 0,
           "selected": 0,
@@ -6516,7 +6707,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 406,
+          "elapsed_ms": 458,
           "items": 100,
           "price_candidates": 0,
           "rejected": {
@@ -6531,11 +6722,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 285,
-          "items": 92,
+          "elapsed_ms": 449,
+          "items": 100,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 92
+            "ineligible title or category": 100
           },
           "direct_links": 0,
           "selected": 0,
@@ -6546,11 +6737,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 274,
-          "items": 4,
+          "elapsed_ms": 330,
+          "items": 11,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 4
+            "ineligible title or category": 11
           },
           "direct_links": 0,
           "selected": 0,
@@ -6561,7 +6752,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 215,
+          "elapsed_ms": 192,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6574,7 +6765,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 154,
+          "elapsed_ms": 304,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6587,11 +6778,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 239,
-          "items": 8,
+          "elapsed_ms": 323,
+          "items": 4,
           "price_candidates": 0,
           "rejected": {
-            "no eligible recent source-reported CAD price pair": 6,
+            "no eligible recent source-reported CAD price pair": 2,
             "ineligible title or category": 2
           },
           "direct_links": 0,
@@ -6603,12 +6794,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 179,
-          "items": 3,
+          "elapsed_ms": 323,
+          "items": 2,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 2,
-            "no eligible recent source-reported CAD price pair": 1
+            "no eligible recent source-reported CAD price pair": 1,
+            "ineligible title or category": 1
           },
           "direct_links": 0,
           "selected": 0,
@@ -6619,10 +6810,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 171,
-          "items": 0,
+          "elapsed_ms": 278,
+          "items": 4,
           "price_candidates": 0,
-          "rejected": {},
+          "rejected": {
+            "ineligible title or category": 4
+          },
           "direct_links": 0,
           "selected": 0,
           "selection_rejected": {}
@@ -6657,7 +6850,7 @@
           "rejected": {}
         }
       },
-      "selected": 12,
+      "selected": 15,
       "notes": "Query items are parsed, recent results, not raw search hits; overlapping searches are not unique products. Unknown retailer is not inferred. Price records include non-sale quotes. ChatGPT research counts are self-reported when supplied."
     }
   },
