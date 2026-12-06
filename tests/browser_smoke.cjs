@@ -117,6 +117,8 @@ const path=require('path');
      const mode=new URL(url).searchParams.get('fuel');
      if(mode==='diesel')return Promise.resolve(new Response('',{status:429}));
      const all=[station('Far Station',1400,-79.2),station('Close Station',1500,-79.38),station('Unpriced Station',null,-79.35)];
+     all[2].prices.premium=1739;
+     all[2].observedAt.premium=new Date(Date.now()-48*3600000).toISOString();
      return Promise.resolve(new Response(JSON.stringify({is_demo:false,currency:'CAD',unit:'L',stations:all})));
     }
     if(link.includes('routing.openstreetmap.de/'))return Promise.resolve(new Response(JSON.stringify({code:'Ok',distances:[[0,30000,1400],[30000,0,28000],[1600,28000,0]]})));
@@ -139,6 +141,9 @@ const path=require('path');
   await page.locator('#fuelSearch').click();
   await page.locator('#fuelResults .fuel-station').first().waitFor();
   if(await page.locator('#fuelResults .fuel-station').count()!==3||!(await page.locator('#fuelStatus').textContent()).includes('No premium prices'))throw Error('Stations disappeared when fresh prices were missing');
+  const oldPrice=page.locator('#fuelResults .fuel-station').filter({hasText:'Unpriced Station'});
+  if(!(await oldPrice.textContent()).includes('173.9¢/L · older report')||await page.locator('#fuelResults .fuel-highlight').count())throw Error('Older pump prices entered the current ranking or were hidden');
+  if(await page.getByRole('link',{name:'Check this station on Google Maps'}).count()!==3)throw Error('Missing per-station Google Maps entry');
   await page.locator('#fuelGrade').selectOption('diesel');
   await page.locator('#fuelSearch').click();
   await page.getByRole('link',{name:'View search area on OpenStreetMap'}).waitFor();
@@ -162,6 +167,7 @@ const path=require('path');
      fixture2:{...fixture,retailer:'No Frills',source:'No Frills',price:9.99,price_unit:'kg',gtin:'fixture-gtin'},
      fixture3:{...fixture,retailer:'Loblaws',source:'Loblaws',price:5.49,price_unit:'pack',package_size:'454 g',gtin:'fixture-gtin'},
      bagel:{...fixture,title:'COUNTRY HARVEST BREAD OR BAGELS, 450-650 G',package_size:'450–650 g',price_unit:'pack'},
+     availableBread:{...fixture,title:'Active flyer bread',package_size:'450 g',price_unit:'each',date:previous,observed_at:previous+'T15:00:00Z',expires_at:new Date(Date.now()+86400000).toISOString()},
      oldBagel:{...fixture,title:'Plain bagels',package_size:'6 pack',price_unit:'pack',date:previous,observed_at:previous+'T15:00:00Z'},
      stale:{...fixture,title:'Expired chicken thighs',expires_at:'2000-01-01T00:00:00Z'},
     }})));
@@ -183,6 +189,9 @@ const path=require('path');
   if(await ordinary.count())throw Error('Deals only includes regular grocery prices');
   await groceriesPage.locator('#groceryOnlyDeals').uncheck();
   if(await ordinary.count()!==3)throw Error('Regular grocery prices did not return');
+  await groceriesPage.locator('#grocerySearch').fill('active flyer bread');
+  const flyer=ordinary.filter({hasText:'Active flyer bread'});
+  if(!await flyer.isVisible()||!(await flyer.textContent()).includes('Last observed'))throw Error('An active flyer quote disappeared the day after recording');
   await groceriesPage.locator('#grocerySearch').fill('bagels');
   const bagelGroup=groceriesPage.locator('#grocerynews .grocery-group').filter({has:groceriesPage.locator('summary strong',{hasText:/^Bagels$/})});
   await bagelGroup.waitFor();

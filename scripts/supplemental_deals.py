@@ -113,6 +113,14 @@ def normalize(row,now,score,reason=None,observation_only=False):
   except ValueError:pass
  return dict(category='消费折扣',title=title,source=retailer,url=url,published=observed.isoformat(),
              score=score('消费折扣',title,retailer,0,deal=d),aggregated=False,deal=d)
+def listing_identity(article):
+ d=article['deal']
+ if d.get('source_type')=='official_promotion':
+  return (article['source'],d['sku'],d['location'],d['offer_terms'])
+ if d.get('source_type')=='grocery_listing':
+  return (article['source'],article['title'].casefold(),d['package_size'],d['price_unit'],d['location'],d['offer_terms'])
+ return (article['url'],)
+
 def load(now,score,path=INBOX,price_only=None):
  try:raw=json.loads(path.read_text(encoding='utf-8'))
  except (OSError,ValueError):return [],{'status':'unavailable','accepted':0,'rejected':0}
@@ -129,7 +137,7 @@ def load(now,score,path=INBOX,price_only=None):
   why=[];a=normalize(row,now,score,why)
   if not a:
    key=why[0] if why else 'invalid row';r['rejected'][key]=r['rejected'].get(key,0)+1;continue
-  d=a['deal'];key=(a['source'],d.get('sku'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='official_promotion' else (a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms')) if d.get('source_type')=='grocery_listing' else (a['url'],)
+  key=listing_identity(a)
   if key in seen:r['rejected']['duplicate listing']=r['rejected'].get('duplicate listing',0)+1;continue
   seen.add(key);offers.append(a);r['accepted']+=1
  observation_status={'submitted':0,'accepted':0,'rejected':{}}
@@ -140,7 +148,7 @@ def load(now,score,path=INBOX,price_only=None):
    why=[];a=normalize(row,now,score,why,observation_only=True)
    if not a:
     k=why[0] if why else 'invalid row';observation_status['rejected'][k]=observation_status['rejected'].get(k,0)+1;continue
-   d=a['deal'];key=(a['source'],a['title'].casefold(),d.get('package_size'),d.get('price_unit'),d.get('location'),d.get('offer_terms'))
+   key=listing_identity(a)
    if key in seen:observation_status['rejected']['duplicate listing']=observation_status['rejected'].get('duplicate listing',0)+1;continue
    seen.add(key);observation_status['accepted']+=1
    if price_only is not None:price_only.append(a)

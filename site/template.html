@@ -160,7 +160,7 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
  </form>
  <p id="fuelStatus" class="fine" role="status"></p>
  <div id="fuelResults"></div>
- <p class="fine">Station prices are community reports from <a href="https://openfuel.ca/">OpenFuel</a>. Routes use <a href="https://routing.openstreetmap.de/about.html">OSRM</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>. Coordinates are sent to these services when you compare.</p>
+ <p class="fine">In-page prices come from <a href="https://openfuel.ca/">OpenFuel</a>. Routes use <a href="https://routing.openstreetmap.de/about.html">OSRM</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>. Coordinates are sent to these services when you compare.</p>
 </details>
 <div class="editionlinks" id="sectionFilters" role="group" aria-label="Show sections"><button type="button" id="showAll" aria-pressed="true">All</button><button type="button" id="jumpNews" aria-pressed="false">News</button><button type="button" id="jumpDeep" aria-pressed="false">Deep Deals</button><button type="button" id="jumpGroceries" aria-pressed="false">Groceries</button><button type="button" id="jumpDeals" aria-pressed="false">Other Deals</button></div><div id="notice" class="notice"></div><section id="deep-deals" class="deepdeals editionsection hidden" aria-labelledby="deepTitle"><div class="deephead"><div><h2 id="deepTitle">Deep Deals</h2><span id="deepCount" class="fine"></span></div><span class="deepthreshold">OVER 50% OFF · C$20+</span></div><div id="deepnews" class="news"></div><p class="deepnote">Highlights from Groceries and Other Deals · current listed price C$20+ · reference-price savings · verify price and stock.</p></section><section id="news-section" class="editionsection"><div class="filterbar newsfilter"><label>Topic<select id="groupnav" aria-label="News sections"></select></label><label>Category<select id="nav" aria-label="News categories"></select></label></div><section id="personal" class="personal"><div class="personalhead"><h2>For You</h2><span class="fine">Personal priorities</span></div><div id="personalnews" class="news"></div></section><section id="lead" class="globallead" aria-label="Top Story"></section><div class="sectionhead"><div><h2 id="sectionTitle">More news</h2><span id="count" class="fine"></span></div><div class="right"><input id="search" type="search" placeholder="Search news" aria-label="Search news"></div></div><section id="news" class="news" aria-live="polite"></section></section><section id="groceries-section" class="editionsection dealssection" aria-labelledby="groceryTitle">
 <div class="sectionhead"><div><h2 id="groceryTitle">Groceries</h2><span id="groceryCount" class="fine" aria-live="polite"></span></div><button type="button" id="groceryCart" class="control grocery-cart">🛒 Cart <span id="groceryCartCount">0</span></button></div>
@@ -435,15 +435,17 @@ function groceryObservations(offers){
  const date=day(latest.updated_at),known=new Set(offers.map(keyFor)),rows=[];
  const oldest=new Date(Date.parse(date)-6*86400000).toISOString().slice(0,10);
  for(const [key,row] of Object.entries(priceIndex.items)){
-  const past=row.date!==date;
-  if((past&&(!groceryRecent||!row.date||row.date<oldest||row.date>date))||known.has(key)||!row.title||!safeURL(row.url)||!Number.isFinite(row.price)||row.price<=0)continue;
+  if(!row.date||row.date>date||known.has(key)||!row.title||!safeURL(row.url)||!Number.isFinite(row.price)||row.price<=0)continue;
   if(row.source_type!=='grocery_listing'&&row.product_category!=='Groceries')continue;
-  if(!past&&row.expires_at&&Date.parse(row.expires_at)<=Date.now())continue;
-  if(past&&(!row.package_size||!['each','pack','lb','kg'].includes(row.price_unit)))continue;
+  const seenEarlier=row.date<date,expires=Date.parse(row.expires_at);
+  if(!seenEarlier&&Number.isFinite(expires)&&expires<=Date.now())continue;
+  if(seenEarlier&&(!row.package_size||!['each','pack','lb','kg'].includes(row.price_unit)))continue;
+  const inFlyer=seenEarlier&&row.source_type==='grocery_listing'&&expires>Date.now();
+  if(seenEarlier&&!inFlyer&&(!groceryRecent||row.date<oldest))continue;
   const points=Array.isArray(row.points)?row.points:[];
   rows.push({
    category:'消费折扣',title:row.title,url:row.url,source:row.source,published:row.observed_at||date,
-   deal:{...row,product_category:'Groceries',history_key:key,observation_only:true,past_observation:past,history_points:points,observations:points.length,
+   deal:{...row,product_category:'Groceries',history_key:key,observation_only:true,past_observation:seenEarlier,history_points:points,observations:points.length,
     observed_low:points.reduce((v,p)=>Math.min(v,p[1]),row.price),observed_high:points.reduce((v,p)=>Math.max(v,p[1]),row.price)}
   });
  }
@@ -1111,15 +1113,24 @@ function fuelMapLink([lat,lon],label){
  url.hash='map=15/'+lat+'/'+lon;
  return link(url.href,label);
 }
+function googleFuelLink(query,label){
+ const url=new URL('https://www.google.com/maps/search/');
+ url.searchParams.set('api','1');
+ url.searchParams.set('query',query);
+ return link(url.href,label);
+}
 function fuelStationName(row){return row.station.name||row.station.brand||'Gas station'}
 function renderFuelStation(row){
- const {station,price,observed,cost}=row,card=el('article','fuel-station'),heading=el('div','fuel-station-header'),currency=n=>'C$'+num(n);
- heading.append(fuelMapLink([station.latitude,station.longitude],fuelStationName(row)),el('strong','',price?num(price*100,1)+'¢/L':'No recent price'));
+ const {station,price,observed,cost,stale}=row,card=el('article','fuel-station'),heading=el('div','fuel-station-header'),currency=n=>'C$'+num(n);
+ const address=typeof station.address==='string'?station.address:'';
+ const label=price?num(price*100,1)+'¢/L'+(stale?' · older report':''):'No OpenFuel price';
+ heading.append(fuelMapLink([station.latitude,station.longitude],fuelStationName(row)),el('strong','',label));
  const distance=Number.isFinite(station.distanceMetres)?num(station.distanceMetres/1000,1)+' km from search centre':'';
  const time=price?'Reported '+new Intl.DateTimeFormat('en-CA',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Toronto'}).format(observed):'';
  card.append(heading);
- const details=[typeof station.address==='string'?station.address:'',distance,time].filter(Boolean).join(' · ');
+ const details=[address,distance,time].filter(Boolean).join(' · ');
  if(details)card.append(el('div','fine',details));
+ if(!price||stale)card.append(googleFuelLink(fuelStationName(row)+' '+(address||station.latitude+','+station.longitude),'Check this station on Google Maps'));
  if(cost)card.append(el('div','',num(cost.km,1)+' km round trip · Fill '+currency(cost.fill)+' + driving '+currency(cost.travel)+' = '+currency(cost.total)));
  return card;
 }
@@ -1177,15 +1188,17 @@ function setupFuel(){
    for(const station of payload.stations){
     if(!station||station.synthetic||!fuelCoordinates(station.latitude+', '+station.longitude))continue;
     const milli=station.prices?.[grade],observed=Date.parse(station.observedAt?.[grade]||'');
-    const fresh=Number.isInteger(milli)&&milli>0&&Number.isFinite(observed)&&observed<=now+300000&&now-observed<=86400000&&!station.stale?.[grade];
-    if(fresh)prices.push({station,price:milli/1000,observed});
-    else unpriced.push({station});
+    if(Number.isInteger(milli)&&milli>0&&Number.isFinite(observed)&&observed<=now+300000){
+     const stale=now-observed>86400000||station.stale?.[grade]===true;
+     (stale?unpriced:prices).push({station,price:milli/1000,observed,stale});
+    }else unpriced.push({station});
    }
    prices.sort((a,b)=>a.price-b.price||(a.station.distanceMetres??Infinity)-(b.station.distanceMetres??Infinity));
    const found=prices.length+unpriced.length;
    const coverage=(payload.coverage?.truncated?'Showing the nearest ':'Found ')+found+(found===1?' station':' stations')+'. ';
    if(!prices.length){
     status.textContent=found?coverage+'No '+grade+' prices reported in the past 24 hours.':'OpenFuel returned no stations. Try a larger radius or check the search area.';
+    results.append(googleFuelLink('gas stations near '+center.join(','),'See nearby gas stations on Google Maps'));
     for(const row of unpriced)results.append(renderFuelStation(row));
     if(!found)results.append(fuelMapLink(center,'View search area on OpenStreetMap'));
     return;
@@ -1226,7 +1239,7 @@ function setupFuel(){
    status.textContent=coverage+prices.length+' with recent prices. '+(best?'Driving costs estimated for '+ranked.length+' priced stations.':'Road distances unavailable. Showing pump prices.');
   }catch(error){
    status.textContent=error.status===429?'OpenFuel is receiving too many requests. Try again shortly.':'Could not load stations from OpenFuel. Try again later.';
-   results.append(fuelMapLink(center,'View search area on OpenStreetMap'));
+   results.append(googleFuelLink('gas stations near '+center.join(','),'See nearby gas stations on Google Maps'),el('span','',' · '),fuelMapLink(center,'View search area on OpenStreetMap'));
   }
   finally{button.disabled=false}
  };
