@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch public news feeds, rank/deduplicate, and build a self-contained static page."""
-import argparse, concurrent.futures, datetime as dt, email.utils, html, json, math, re, sys, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import argparse, concurrent.futures, contextlib, datetime as dt, email.utils, html, json, math, re, sys, threading, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from market import load_fx,cad_quote,gold_changes
@@ -10,6 +10,9 @@ import deal_diagnostics
 from deal_categories import CATEGORIES as DEAL_CATEGORIES
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
+NEWS_WORKERS=12
+# Headline feeds and deal discovery both query this host.
+GOOGLE_NEWS_REQUESTS=threading.BoundedSemaphore(NEWS_WORKERS)
 CATEGORIES={
  'AI 与科技': ['(OpenAI OR ChatGPT OR AI Agent) (site:reuters.com OR site:openai.com OR site:bbc.com OR site:techcrunch.com)','(OpenAI OR 人工智能 OR 智能体) (site:caixin.com OR site:zaobao.com.sg OR site:reuters.com)'],
  '半导体与 EE':['(Nvidia OR AMD OR semiconductor OR FPGA OR electrical engineering OR power grid) (site:reuters.com OR site:ieee.org OR site:nvidia.com OR site:amd.com)','(英伟达 OR 半导体 OR 芯片 OR 电力系统) (site:zaobao.com.sg OR site:caixin.com OR site:reuters.com)'],
@@ -113,7 +116,8 @@ def archive_index():
 
 def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'DailyBrief/1.0 (public RSS reader)','Accept':'application/rss+xml, application/atom+xml, application/json, text/xml, */*'})
- with urllib.request.urlopen(req,timeout=18) as response:
+ limit=GOOGLE_NEWS_REQUESTS if urllib.parse.urlsplit(url).hostname=='news.google.com' else contextlib.nullcontext()
+ with limit, urllib.request.urlopen(req,timeout=18) as response:
   body=response.read(4_000_001)
   if len(body)>4_000_000:raise ValueError('feed response exceeds size limit')
   return body
@@ -211,19 +215,12 @@ def build(data):
  # Explicit escaping for embedded JSON.
  payload=payload.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
  OUTPUT.write_text(TEMPLATE.read_text(encoding='utf-8').replace('__DATA__',payload),encoding='utf-8')
-def main():
- parser=argparse.ArgumentParser();parser.add_argument('--build-only',action='store_true');args=parser.parse_args()
- old=json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() else {'articles':[],'gold':None}
- if args.build_only:
-  for a in old['articles']:a.pop('title_zh',None)
-  DATA.write_text(json.dumps(old,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(old);build(old);return
- # Preserve the previous edition before overwriting; keep immutable versions plus a latest-per-day alias.
- archive_snapshot(old)
- now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
+def collect_news(old,now):
+ tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
  warnings=[];items=[];failed=0;ok=0
  def run(task):
   c,s,u,a=task;return parse_feed(get(u),c,s,a,now)
- with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+ with concurrent.futures.ThreadPoolExecutor(max_workers=NEWS_WORKERS) as pool:
   futures={pool.submit(run,t):t for t in tasks}
   for f in concurrent.futures.as_completed(futures):
    try:items+=f.result();ok+=1
@@ -235,12 +232,15 @@ def main():
   recent=[dict(a,score=policy.score(a['category'],a['title'],a['source'],(now-timestamp(a['published'])).total_seconds()/3600,a.get('aggregated',False))) for a in old['articles'] if a.get('category')!='消费折扣' and old.get('mode')!='preview' and timestamp(a.get('published','')) and 0<=(now-timestamp(a['published'])).total_seconds()/3600<=HOURS]
   articles=rank(items+recent)
   if not articles:warnings.append('No relevant stories found in the last 48 hours.')
+ return articles,ok,len(tasks),warnings
+
+def collect_market(old,now):
+ warnings=[]
  try:g=gold(old.get('gold'))
  except Exception as ex:
   g=dict(old['gold'],stale=True) if old.get('gold') else None
   warnings.append('Gold quote unavailable or invalid; any retained quote is marked stale.');print('Gold failed:',type(ex).__name__,file=sys.stderr)
  if g and g.get('stale'):warnings.append('Gold or underlying FX data is stale; check quote time.')
- mode='preview' if not ok and old.get('mode')=='preview' else 'live'
  rows={}
  try:
   rows=load_fx(get,now.date());fx=cad_fx(old.get('fx'),rows)
@@ -255,8 +255,28 @@ def main():
    if len(g['changes'])<3:warnings.append('Some historical gold comparisons are unavailable.')
   except Exception as ex:
    g['changes']={};warnings.append('Historical gold comparisons unavailable.');print('Gold history failed:',type(ex).__name__,file=sys.stderr)
+ return g,fx,warnings
+
+def main():
+ parser=argparse.ArgumentParser();parser.add_argument('--build-only',action='store_true');args=parser.parse_args()
+ old=json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() else {'articles':[],'gold':None}
+ if args.build_only:
+  for a in old['articles']:a.pop('title_zh',None)
+  DATA.write_text(json.dumps(old,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(old);build(old);return
+ # Preserve the previous edition before overwriting; keep immutable versions plus a latest-per-day alias.
+ archive_snapshot(old)
+ now=dt.datetime.now(UTC)
+ # These stages read independent inputs. Merge results before rendering or publishing.
+ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+  news_task=pool.submit(collect_news,old,now)
+  market_task=pool.submit(collect_market,old,now)
+  deal_task=pool.submit(deals.collect,get,now,parse_feed,policy.score)
+  articles,ok,feed_count,warnings=news_task.result()
+  g,fx,market_warnings=market_task.result()
+ warnings.extend(market_warnings)
+ mode='preview' if not ok and old.get('mode')=='preview' else 'live'
  try:
-  offers,deal_status=deals.collect(get,now,parse_feed,policy.score)
+  offers,deal_status=deal_task.result()
   articles=rank([a for a in articles if a['category']!='消费折扣']+offers)
   deal_status['diagnostics']=deal_diagnostics.audit(offers,articles,deal_status)
   if deal_status.get('chatgpt',{}).get('status')=='quarantined':warnings.append('Known unverified supplemental batch excluded from publication and history.')
@@ -278,5 +298,5 @@ def main():
   for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh','_deal_description','_selection_reason','_deal_channel'):article.pop(key,None)
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status,deal_categories=list(DEAL_CATEGORIES))
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
- print(f'{len(articles)} articles, {ok}/{len(tasks)} feeds fetched')
+ print(f'{len(articles)} articles, {ok}/{feed_count} feeds fetched')
 if __name__=='__main__':main()
