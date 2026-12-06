@@ -21,13 +21,6 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/daily.yml'
-  schedule:
-    - cron: '15 0 * * *'
-    # Staggered recovery slots; gate prevents a second successful daily edition.
-    - cron: '43 0 * * *'
-    - cron: '17 1 * * *'
-    - cron: '7 2 * * *'
-    - cron: '37 4 * * *'
 permissions:
   actions: read
   contents: write
