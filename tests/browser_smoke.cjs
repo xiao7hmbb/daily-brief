@@ -9,15 +9,16 @@ const path=require('path');
   await page.waitForSelector('#market > div',{timeout:10000});
   const info=await page.evaluate(()=>{
    const p=JSON.parse(document.getElementById('payload').textContent);
-   const links=[...document.querySelectorAll('#news-section .headline,#groceries-section .headline,#deals-section .headline')];
+   const allHeadlines='#news-section .headline,#groceries-section .offercard[data-observation-only="false"] .headline,#deals-section .headline';
+   const links=[...document.querySelectorAll(allHeadlines)];
    const deep=p.articles.filter(a=>a.category==='消费折扣'&&Number.isFinite(a.deal?.price)&&Math.round(a.deal.price*100)>=2000&&Number.isFinite(a.deal?.regular_price)&&Math.round(a.deal.saving_cad*100)*2>Math.round(a.deal.regular_price*100)).sort((a,b)=>(b.deal.saving_cad/b.deal.regular_price-a.deal.saving_cad/a.deal.regular_price)||b.deal.saving_cad-a.deal.saving_cad);
    const deepLinks=[...document.querySelectorAll('#deepnews .headline')];
    const deepOK=deepLinks.length===deep.length&&deepLinks.every((a,i)=>a.textContent===deep[i].title&&a.tagName==='A'&&/^https?:/.test(a.href))&&document.getElementById('deep-deals').classList.contains('hidden')===!deep.length&&!!(document.getElementById('deep-deals').compareDocumentPosition(document.getElementById('news-section'))&Node.DOCUMENT_POSITION_FOLLOWING)&&document.querySelectorAll('#deepnews .deeppercent').length===deep.length;
    const groceries=p.articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category==='Groceries');
    const other=p.articles.filter(a=>a.category==='消费折扣'&&a.deal?.product_category!=='Groceries');
-   const sectionMatches=(id,rows)=>{const actual=[...document.querySelectorAll(id+' .headline')].map(a=>JSON.stringify([a.textContent,a.href])).sort();const expected=rows.map(a=>JSON.stringify([a.title,new URL(a.url).href])).sort();return JSON.stringify(actual)===JSON.stringify(expected)};
+   const sectionMatches=(id,rows)=>{const actual=[...document.querySelectorAll(id+' :not([data-observation-only="true"]).offercard .headline')].map(a=>JSON.stringify([a.textContent,a.href])).sort();const expected=rows.map(a=>JSON.stringify([a.title,new URL(a.url).href])).sort();return JSON.stringify(actual)===JSON.stringify(expected)};
    const splitOK=sectionMatches('#groceries-section',groceries)&&sectionMatches('#deals-section',other)&&!Array.from(document.querySelectorAll('#dealnav option')).some(b=>b.textContent.startsWith('Groceries ·'))&&document.querySelector('#deals-section h2').textContent==='Other Deals'&&document.querySelector('#groceries-section h2').textContent==='Groceries';
-   return {splitOK,groceryCount:groceries.length,otherCount:other.length,deepOK,deepCount:deep.length,stories:p.articles.length,originalTitles:links.every(a=>p.articles.some(x=>x.title===a.textContent)),headlines:links.length,links:links.every(a=>a.tagName==='A'&&/^https?:/.test(a.href)),cols:getComputedStyle(document.getElementById('news')).gridTemplateColumns.trim().split(/\s+/).length,market:document.getElementById('market').innerText,panels:document.querySelectorAll('#market > div').length,changes:document.querySelectorAll('#market .changegrid').length,groupCount:document.querySelectorAll('#groupnav option').length,summaryCount:document.querySelectorAll('.summary,dialog').length,marketFirst:!!(document.getElementById('market').compareDocumentPosition(document.getElementById('groupnav'))&Node.DOCUMENT_POSITION_FOLLOWING),dealPrices:document.querySelectorAll('#deals-section .dealprices,#groceries-section .dealprices').length,historyCards:document.querySelectorAll('#deals-section details.pricehistory,#groceries-section details.pricehistory').length,expectedHistoryCards:[...groceries,...other].filter(a=>!a.deal?.reference_only&&a.deal?.kind!=='Deal lead'&&a.deal?.history_key&&Number.isFinite(a.deal?.observations)).length,referenceOK:[...document.querySelectorAll('.offercard[data-reference-only="true"]')].every(c=>c.textContent.includes('Unverified · Reference only')&&!c.querySelector('.pricehistory,[data-action="watch"],[data-action="basket"]')),emptyOK:(groceries.length>0||document.querySelector('#grocerynews .empty')?.textContent.includes('No qualifying grocery offers'))&&(other.length>0||document.querySelector('#dealnews .empty')?.textContent.includes('No qualifying other offers')),dealCount:p.articles.filter(a=>a.category==='消费折扣').length,newsCount:p.articles.filter(a=>a.category!=='消费折扣').length,newsDealCards:document.querySelectorAll('#news-section .dealprices').length,dealHeadlines:document.querySelectorAll('#deals-section .headline,#groceries-section .headline').length,dealCols:getComputedStyle(document.getElementById('dealnews')).gridTemplateColumns.trim().split(/\s+/).length,dealCategories:p.articles.filter(a=>a.category==='消费折扣').every(a=>Boolean(a.deal?.product_category)),validPrices:p.articles.filter(a=>a.category==='消费折扣').every(a=>Number.isFinite(a.deal?.price)&&Number.isFinite(a.deal?.regular_price)&&Number.isFinite(a.deal?.saving_cad)&&Math.round(a.deal.saving_cad*100)*100>Math.round(a.deal.regular_price*100)*15),bestBuyCount:p.articles.filter(a=>a.category==='消费折扣'&&([a.source,a.deal?.retailer,a.deal?.seller].some(v=>/\bbest\s*buy\b/i.test(v||''))||/^\[\s*best\s*buy\b/i.test(a.title))).length,overflow:document.documentElement.scrollWidth>window.innerWidth+1};
+   return {splitOK,groceryCount:groceries.length,otherCount:other.length,deepOK,deepCount:deep.length,stories:p.articles.length,originalTitles:links.every(a=>p.articles.some(x=>x.title===a.textContent)),headlines:links.length,links:links.every(a=>a.tagName==='A'&&/^https?:/.test(a.href)),cols:getComputedStyle(document.getElementById('news')).gridTemplateColumns.trim().split(/\s+/).length,market:document.getElementById('market').innerText,panels:document.querySelectorAll('#market > div').length,changes:document.querySelectorAll('#market .changegrid').length,groupCount:document.querySelectorAll('#groupnav option').length,summaryCount:document.querySelectorAll('.summary,dialog').length,marketFirst:!!(document.getElementById('market').compareDocumentPosition(document.getElementById('groupnav'))&Node.DOCUMENT_POSITION_FOLLOWING),dealPrices:document.querySelectorAll('#deals-section .dealprices,#groceries-section .offercard[data-observation-only="false"] .dealprices').length,historyCards:document.querySelectorAll('#deals-section details.pricehistory,#groceries-section .offercard[data-observation-only="false"] details.pricehistory').length,expectedHistoryCards:[...groceries,...other].filter(a=>!a.deal?.reference_only&&a.deal?.kind!=='Deal lead'&&a.deal?.history_key&&Number.isFinite(a.deal?.observations)).length,referenceOK:[...document.querySelectorAll('.offercard[data-reference-only="true"]')].every(c=>c.textContent.includes('Unverified · Reference only')&&!c.querySelector('.pricehistory,[data-action="watch"],[data-action="basket"]')),emptyOK:(groceries.length>0||document.querySelector('#grocerynews .empty')?.textContent.includes('No recorded grocery prices'))&&(other.length>0||document.querySelector('#dealnews .empty')?.textContent.includes('No qualifying other offers')),dealCount:p.articles.filter(a=>a.category==='消费折扣').length,newsCount:p.articles.filter(a=>a.category!=='消费折扣').length,newsDealCards:document.querySelectorAll('#news-section .dealprices').length,dealHeadlines:document.querySelectorAll('#deals-section .headline,#groceries-section .offercard[data-observation-only="false"] .headline').length,dealCols:getComputedStyle(document.getElementById('dealnews')).gridTemplateColumns.trim().split(/\s+/).length,dealCategories:p.articles.filter(a=>a.category==='消费折扣').every(a=>Boolean(a.deal?.product_category)),validPrices:p.articles.filter(a=>a.category==='消费折扣').every(a=>Number.isFinite(a.deal?.price)&&Number.isFinite(a.deal?.regular_price)&&Number.isFinite(a.deal?.saving_cad)&&Math.round(a.deal.saving_cad*100)*100>Math.round(a.deal.regular_price*100)*15),bestBuyCount:p.articles.filter(a=>a.category==='消费折扣'&&([a.source,a.deal?.retailer,a.deal?.seller].some(v=>/\bbest\s*buy\b/i.test(v||''))||/^\[\s*best\s*buy\b/i.test(a.title))).length,overflow:document.documentElement.scrollWidth>window.innerWidth+1};
   });
   if(!info.referenceOK||!info.splitOK||!info.deepOK||info.bestBuyCount*5>info.dealCount||info.historyCards!==info.expectedHistoryCards||!info.emptyOK||!info.marketFirst||!info.validPrices||info.dealPrices!==info.dealCount||info.newsCount>35||info.groceryCount>200||info.otherCount>100||info.dealCount>300||info.newsDealCards!==0||info.dealHeadlines!==info.dealCount||info.dealCols!==2||!info.dealCategories||info.stories>335||!info.originalTitles||info.cols!==2||info.overflow||info.panels!==3||info.changes!==3||info.groupCount!==6||!info.market.includes('CAD/CNY')||!info.market.includes('CAD/USD')||info.market.includes('USD/CNY')||info.market.includes('USD/oz')||info.headlines!==info.stories||!info.links||info.summaryCount)throw Error(JSON.stringify(info));
   // Primary navigation is an exclusive view filter, not an anchor jump.
@@ -45,14 +46,15 @@ const path=require('path');
    await page.locator('#'+ret).selectOption({index:1});const r=await page.locator('#'+ret).inputValue();
    const rows=await page.locator('#'+root+' .offercard').evaluateAll(cards=>cards.map(c=>({ret:c.dataset.retailer,cat:c.dataset.category})));
    if(!rows.length||!rows.every(c=>c.ret===r))throw Error('Retailer filter mismatch');
-   await page.locator('#'+cat).selectOption(rows[0].cat);
+   if(root==='grocerynews')await page.locator('#groceryCategories button').filter({hasText:rows[0].cat+' · '}).click();
+   else await page.locator('#'+cat).selectOption(rows[0].cat);
    const joint=await page.locator('#'+root+' .offercard').evaluateAll((cards,x)=>cards.length>0&&cards.every(c=>c.dataset.category===x.cat&&c.dataset.retailer===x.ret),{cat:rows[0].cat,ret:r});
    if(!joint)throw Error('Combined filters mismatch');await page.locator('#'+reset).click();
   }
   if(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1))throw Error('Grouping controls overflow mobile viewport');
-  const images=await page.evaluate(async()=>{const imgs=[...document.querySelectorAll('.productimage')];const urls=[...new Set(imgs.map(i=>i.src))];const ok=await Promise.all(urls.map(url=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=url})));return {count:imgs.length,ok:ok.every(Boolean)&&imgs.every(i=>i.loading==='lazy'&&i.getAttribute('src').startsWith('assets/products/'))}});
+  const images=await page.evaluate(async()=>{const imgs=[...document.querySelectorAll('.productimage')].filter(i=>i.closest('.offercard')?.dataset.observationOnly!=='true');const urls=[...new Set(imgs.map(i=>i.src))];const ok=await Promise.all(urls.map(url=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=url})));return {count:imgs.length,ok:ok.every(Boolean)&&imgs.every(i=>i.loading==='lazy'&&i.getAttribute('src').startsWith('assets/products/'))}});
   if(!images.ok||images.count!==info.dealCount+info.deepCount)throw Error('Local images '+JSON.stringify(images));
-  for(const [root,cat,sort,deep,reset,count] of [['grocerynews','groceryCategory','grocerySort','groceryDeep','groceryReset',info.groceryCount],['dealnews','dealnav','dealSort','dealDeep','dealReset',info.otherCount]]){
+  for(const [root,cat,sort,deep,reset,count] of [['dealnews','dealnav','dealSort','dealDeep','dealReset',info.otherCount]]){
    if(!count)continue;
    await page.locator('#'+cat).selectOption({index:1});
    const val=await page.locator('#'+cat).inputValue();
@@ -68,6 +70,7 @@ const path=require('path');
   const eligibleCard=page.locator('#groceries-section .offercard[data-reference-only="false"], #deals-section .offercard[data-reference-only="false"]');
   if(await eligibleCard.count()){
    const card=eligibleCard.first();
+   await card.evaluate(node=>{const group=node.closest('.grocery-group');if(group)group.open=true});
    await card.locator('[data-action="watch"]').click();await card.locator('[data-action="basket"]').click();
    await page.locator('#myBriefToggle').click();
    if(!await page.locator('#briefContent .brief-entry').count())throw Error('Watchlist empty');
@@ -99,6 +102,41 @@ const path=require('path');
   if(await page.locator('#refreshBriefButton').isDisabled())throw Error('Refresh control stuck');
   if(!await page.locator('#groceries-section').isVisible())throw Error('Refresh failure changed active view');
   if(errors.length)throw Error(errors.join('\n'));
+  // Inject recorded prices independently of the live edition and its selection.
+  const groceriesPage=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  await groceriesPage.addInitScript(()=>{
+   const fetchPage=window.fetch;
+   window.fetch=(url,options)=>{
+    if(String(url)!=='price-index.json')return fetchPage(url,options);
+    const edition=JSON.parse(document.getElementById('payload').textContent);
+    const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(edition.updated_at));
+    const fixture={title:'Fresh bone-in chicken thighs',url:'https://www.farmboy.ca/weekly-flyer-specials/',source:'Farm Boy',retailer:'Farm Boy',source_type:'grocery_listing',price:4.99,price_unit:'lb',package_size:'Variable weight',location:'Toronto fixture',date,observed_at:edition.updated_at,points:[[date,4.99]]};
+    return Promise.resolve(new Response(JSON.stringify({updated_at:edition.updated_at,observation_date:date,comparable:{'fixture-gtin':['fixture','fixture2','fixture3']},items:{
+     fixture:{...fixture,gtin:'fixture-gtin',package_size:'454 g',price_unit:'pack'},
+     fixture2:{...fixture,retailer:'No Frills',source:'No Frills',price:9.99,price_unit:'kg',gtin:'fixture-gtin'},
+     fixture3:{...fixture,retailer:'Loblaws',source:'Loblaws',price:5.49,price_unit:'pack',package_size:'454 g',gtin:'fixture-gtin'},
+     stale:{...fixture,title:'Expired chicken thighs',expires_at:'2000-01-01T00:00:00Z'},
+    }})));
+   };
+  });
+  await groceriesPage.goto('file://'+path.resolve('site/index.html'));
+  await groceriesPage.locator('#jumpGroceries').click();
+  await groceriesPage.locator('#grocerySearch').fill('鸡大腿');
+  const ordinary=groceriesPage.locator('#grocerynews .offercard[data-observation-only="true"]');
+  await ordinary.first().waitFor({state:'visible'});
+  if(await ordinary.count()!==3||await groceriesPage.locator('#grocerynews .grocery-group').count()!==1)throw Error('Grocery bilingual search lost ordinary prices or split the food group');
+  const quotes=await ordinary.allTextContents();
+  if(!quotes.some(q=>q.includes('C$4.99 / pack')&&q.includes('Toronto fixture'))||!quotes.some(q=>q.includes('C$9.99/kg'))||quotes.some(q=>q.includes('% off')))throw Error('Recorded grocery quotes have inconsistent units or discount labels');
+  const comparisons=await groceriesPage.locator('#grocerynews .grocery-comparison').allTextContents();
+  if(comparisons.length!==1||!comparisons[0].includes('Farm Boy C$4.99')||!comparisons[0].includes('Loblaws C$5.49')||comparisons[0].includes('No Frills'))throw Error('Grocery comparison mixed incompatible units or excluded comparable quotes');
+  await groceriesPage.locator('#grocerySearch').fill('chicken thighs');
+  if(await ordinary.count()!==3)throw Error('English search did not find the same grocery prices');
+  await groceriesPage.locator('#groceryOnlyDeals').check();
+  if(await ordinary.count())throw Error('Deals only includes regular grocery prices');
+  await groceriesPage.locator('#groceryOnlyDeals').uncheck();
+  if(await ordinary.count()!==3)throw Error('Regular grocery prices did not return');
+  if(await groceriesPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Grocery group overflows mobile viewport');
+  await groceriesPage.close();
   console.log('Mobile title-only browser test passed:',JSON.stringify(info));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

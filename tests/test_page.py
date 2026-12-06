@@ -53,7 +53,7 @@ assert.equal(isOver50(offer(19.99,50)),true);
   s=u.TEMPLATE.read_text(encoding='utf-8')
   self.assertIn('id="dealGroup"',s)
   self.assertIn('id="dealRetailer"',s)
-  self.assertIn('id="groceryCategory"',s)
+  self.assertIn('id="groceryCategories"',s)
  def test_groceries_separate(self):
   s=u.TEMPLATE.read_text(encoding='utf-8')
   self.assertLess(s.index('id="groceries-section"'),s.index('id="deals-section"'))

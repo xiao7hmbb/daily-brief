@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 def verify(page_url):
     expected_files = {
         name: Path("site", name).read_bytes()
-        for name in ("index.html", "data.json")
+        for name in ("index.html", "data.json", "price-index.json")
     }
 
     for attempt in range(6):
@@ -32,7 +32,7 @@ def verify(page_url):
                 failures.append(f"{name}: {exc}")
 
         if not failures:
-            print("The live homepage and data.json match the deployed snapshot.")
+            print("The live homepage, data.json and price-index.json match the deployed snapshot.")
             return
 
         print(f"Check {attempt + 1}: {'; '.join(failures)}", flush=True)
