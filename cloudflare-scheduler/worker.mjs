@@ -41,9 +41,28 @@ export async function dispatchIfNeeded(env, now = new Date(), request = fetch) {
   // GitHub may return 204 or a run reference on newer API versions.
   return {status:'dispatch_accepted',http_status:response.status};
 }
+// One-off publication tests, keyed by the actual scheduled instant, not the yearless cron.
+export const TEST_CRON = '8,18,28,38,48,58 5-7 6 12 *';
+export const TEST_SLOTS = new Set(["2026-12-06T05:58:00.000Z","2026-12-06T06:08:00.000Z","2026-12-06T06:18:00.000Z","2026-12-06T06:28:00.000Z","2026-12-06T06:38:00.000Z","2026-12-06T07:48:00.000Z"]);
+export async function dispatchTest(controller, env, now = new Date(), request = fetch) {
+  const slot = new Date(controller.scheduledTime).toISOString();
+  if (controller.cron !== TEST_CRON || !TEST_SLOTS.has(slot)) return {status:'not_a_test_slot'};
+  if (now.getTime() < controller.scheduledTime || now.getTime() - controller.scheduledTime > 30 * 60000 || now.toISOString().slice(0,10) !== slot.slice(0,10)) return {status:'expired_test_slot'};
+  if (!env.GITHUB_ACTIONS_TOKEN) throw new Error('Missing GITHUB_ACTIONS_TOKEN secret');
+  const headers = {'Authorization':'Bearer '+env.GITHUB_ACTIONS_TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DailyBrief-Cloudflare-Scheduler'};
+  const query = new URLSearchParams({branch:'main',created:'>='+slot.slice(0,10)+'T00:00:00Z',per_page:'100'});
+  const listing = await request(BASE+WORKFLOW+'/runs?'+query,{headers});
+  if (!listing.ok) throw new Error('GitHub test listing HTTP '+listing.status);
+  const data = await listing.json();
+  if (!Array.isArray(data.workflow_runs) || data.total_count > 100) throw new Error('Incomplete test listing');
+  if (data.workflow_runs.some(r=>r.display_title==='Cloudflare test '+slot)) return {status:'test_already_dispatched',slot};
+  const response = await request(BASE+WORKFLOW+'/dispatches',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{external_scheduler:false,scheduler_test_slot:slot}})});
+  if (!response.ok) throw new Error('GitHub test dispatch HTTP '+response.status);
+  return {status:'test_dispatch_accepted',slot,http_status:response.status};
+}
 export default {
   async scheduled(controller,env,ctx) {
-    const result = await dispatchIfNeeded(env,new Date());
+    const result = controller.cron === TEST_CRON ? await dispatchTest(controller,env,new Date()) : await dispatchIfNeeded(env,new Date());
     console.log(JSON.stringify({cron:controller.cron,scheduled_at:new Date(controller.scheduledTime).toISOString(),...result}));
   }
 };

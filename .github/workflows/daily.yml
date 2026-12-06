@@ -1,4 +1,5 @@
 name: Daily news site
+run-name: ${{ inputs.scheduler_test_slot && format('Cloudflare test {0}', inputs.scheduler_test_slot) || github.event.head_commit.message || 'Daily news site' }}
 on:
   workflow_dispatch:
     inputs:
@@ -6,6 +7,10 @@ on:
         description: 'Apply daily deduplication to external scheduler requests'
         type: boolean
         default: false
+      scheduler_test_slot:
+        description: 'Scheduled UTC timestamp for a one-off Cloudflare publication test'
+        type: string
+        default: ''
   push:
     branches: [main]
     paths:

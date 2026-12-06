@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dispatchIfNeeded} from './worker.mjs';
+import {dispatchIfNeeded,dispatchTest,TEST_CRON,TEST_SLOTS} from './worker.mjs';
 const now=new Date('2026-12-06T00:35:00Z');
 const env={GITHUB_ACTIONS_TOKEN:'test-only'};
 const res=(data,status=200)=>new Response(status===204?null:JSON.stringify(data),{status});
@@ -22,3 +22,29 @@ test('gate-only success does not suppress dispatch',async()=>{const m=mock([succ
 test('missing run dispatches',async()=>{const m=mock([]);assert.equal((await dispatchIfNeeded(env,now,m.request)).status,'dispatch_accepted')});
 test('failed API request is not reported as successful',async()=>{const m=mock([],[],403);await assert.rejects(dispatchIfNeeded(env,now,m.request),/HTTP 403/)});
 test('missing secret fails closed',async()=>{await assert.rejects(dispatchIfNeeded({},now),/Missing/)});
+
+test('all six exact test slots force publication even on a published day',async()=>{
+ for(const slot of TEST_SLOTS){
+  const m=mock([success],[job('build'),job('deploy')]);
+  const controller={cron:TEST_CRON,scheduledTime:Date.parse(slot)};
+  assert.equal((await dispatchTest(controller,env,new Date(slot),m.request)).status,'test_dispatch_accepted');
+  assert.deepEqual(JSON.parse(m.calls.at(-1).body),{ref:'main',inputs:{external_scheduler:false,scheduler_test_slot:slot}});
+ }
+});
+test('unlisted or next-year slots never dispatch',async()=>{
+ const m=mock([]);
+ for(const slot of ['2026-12-06T05:08:00Z','2027-12-06T05:58:00Z']){
+  assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse(slot)},env,new Date(slot),m.request)).status,'not_a_test_slot');
+ }
+ assert.equal(m.calls.length,0);
+});
+test('late test delivery expires',async()=>{
+ const slot=[...TEST_SLOTS][0];const m=mock([]);
+ assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse(slot)},env,new Date(Date.parse(slot)+31*60000),m.request)).status,'expired_test_slot');
+ assert.equal(m.calls.length,0);
+});
+test('a recorded test run is not dispatched again',async()=>{
+ const slot=[...TEST_SLOTS][0];const m=mock([{display_title:'Cloudflare test '+slot}]);
+ assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse(slot)},env,new Date(slot),m.request)).status,'test_already_dispatched');
+ assert.equal(m.calls.length,1);
+});
