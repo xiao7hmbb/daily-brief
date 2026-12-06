@@ -72,7 +72,11 @@ const path=require('path');
    const card=eligibleCard.first();
    await card.evaluate(node=>{const group=node.closest('.grocery-group');if(group)group.open=true});
    await card.locator('[data-action="watch"]').click();await card.locator('[data-action="basket"]').click();
-   await page.locator('#myBriefToggle').click();
+   await page.locator('#jumpGroceries').click();
+   if(await page.locator('#groceryCartCount').textContent()!=='1')throw Error('Grocery cart did not track additions');
+   await page.locator('#groceryCart').click();
+   if(!await page.locator('#briefContent .basket-total').isVisible())throw Error('Grocery cart did not open the shopping list');
+   await page.locator('[data-brief="watch"]').click();
    if(!await page.locator('#briefContent .brief-entry').count())throw Error('Watchlist empty');
    await page.locator('[data-brief="basket"]').click();if(!await page.locator('#briefContent .brief-entry').count())throw Error('Shopping list empty');
    await page.locator('[data-brief="settings"]').click();await page.getByLabel('Compact mode (hide product illustrations)').check();
@@ -84,6 +88,8 @@ const path=require('path');
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Dark mode overflow');
   await page.locator('#theme').click();
   await page.locator('#archiveToggle').click();if(!await page.locator('#archivebar').isVisible())throw Error('Archive not visible');
+  const dates=await page.locator('#archiveDate option').allTextContents();
+  if(dates[0]!=='No archive'&&(!dates.every(v=>/^\d{4}-\d{2}-\d{2} · \d+ news stories$/.test(v))||new Set(dates.map(v=>v.slice(0,10))).size!==dates.length))throw Error('Archive date options should show one news count per date');
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('#scrollBottom').click();
   await page.waitForFunction(()=>Math.abs((document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight)-window.scrollY)<=2,{},{timeout:5000});
@@ -101,6 +107,28 @@ const path=require('path');
   await page.waitForFunction(()=>document.getElementById('refreshStatus').textContent.includes('Keeping this edition'));
   if(await page.locator('#refreshBriefButton').isDisabled())throw Error('Refresh control stuck');
   if(!await page.locator('#groceries-section').isVisible())throw Error('Refresh failure changed active view');
+  await page.evaluate(()=>{
+   const original=window.fetch;
+   window.fetch=(url,options)=>{
+    const link=String(url);
+    if(link.includes('openfuel.ca/api/v1/stations')){
+     const station=(name,price,lon)=>({name,latitude:43.66,longitude:lon,prices:{regular:price},observedAt:{regular:new Date().toISOString()}});
+     return Promise.resolve(new Response(JSON.stringify({is_demo:false,currency:'CAD',unit:'L',stations:[station('Far Station',1400,-79.2),station('Close Station',1500,-79.38)]})));
+    }
+    if(link.includes('routing.openstreetmap.de/'))return Promise.resolve(new Response(JSON.stringify({code:'Ok',distances:[[0,30000,1400],[30000,0,28000],[1600,28000,0]]})));
+    return original(url,options);
+   };
+  });
+  await page.locator('#fuelPlanner > summary').click();
+  await page.locator('#fuelStart').fill('43.65, -79.38');
+  await page.locator('#fuelSaveStart').click();
+  if(await page.evaluate(()=>localStorage.getItem('daily-brief-fuel-start'))!=='43.65, -79.38')throw Error('Default departure not saved');
+  await page.locator('#fuelSearch').click();
+  await page.locator('#fuelResults .fuel-summary').waitFor();
+  const fuel=await page.locator('#fuelResults').textContent();
+  if(!fuel.includes('Lowest pump price · Far Station')||!fuel.includes('Lowest estimated trip total · Close Station')||!fuel.includes('3.0 km'))throw Error('Gas rankings or directional round-trip distances incorrect');
+  await page.locator('#fuelClearStart').click();
+  if(await page.evaluate(()=>localStorage.getItem('daily-brief-fuel-start'))!==null)throw Error('Departure default was not cleared');
   if(errors.length)throw Error(errors.join('\n'));
   // Inject recorded prices independently of the live edition and its selection.
   const groceriesPage=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});

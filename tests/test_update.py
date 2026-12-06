@@ -54,6 +54,14 @@ class TestNews(unittest.TestCase):
     self.assertEqual(json.loads((Path(directory)/versions[1]['path']).read_text())['articles'][0]['title'],'First')
     self.assertEqual(json.loads((Path(directory)/'2026-12-05.json').read_text())['articles'][0]['title'],'Second')
     self.assertEqual(len(u.archive_index()[0]['versions']),2)
+    final=dict(second,articles=[{'title':'Second'},{'title':'A deal','category':'消费折扣'}])
+    u.archive_snapshot(final)
+    today=u.archive_index(keep_latest_for='2026-12-05')[0]
+    self.assertEqual(today['news_count'],1)
+    self.assertEqual(today['count'],2)
+    self.assertEqual(len(today['versions']),1)
+    self.assertEqual(len(list((Path(directory)/'versions/2026-12-05').glob('*.json'))),1)
+    self.assertEqual(json.loads((Path(directory)/today['versions'][0]['path']).read_text()),final)
  def test_cad_fx(self):
   from unittest.mock import patch
   today=dt.datetime.now(u.TZ).date().isoformat()

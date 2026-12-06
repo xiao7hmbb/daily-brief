@@ -70,9 +70,23 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
 .grocery-quotes{padding:0 10px 10px}
 .grocery-quotes .offercard{content-visibility:auto}
 .grocery-comparison{margin:0 0 8px;padding:8px;border-left:3px solid var(--accent);overflow-wrap:anywhere}
+#groceries-section>.sectionhead{position:sticky;top:0;z-index:3;background:var(--paper);padding-block:6px}
+.grocery-cart{display:flex;gap:8px;align-items:center;white-space:nowrap;min-height:44px}
+#groceryCartCount{background:var(--accent);color:var(--paper);border-radius:99px;padding:2px 8px}
+.basket-total{background:var(--soft);border-left:4px solid var(--accent);margin-bottom:12px}
+.basket-line,.basket-quote{border:1px solid var(--line);border-radius:9px;padding:10px;margin:6px 0}
+.basket-quote-row{display:flex;justify-content:space-between;gap:10px;padding-top:5px}
+.basket-quote-row:first-of-type{color:var(--accent)}
+.fuel-form{display:grid;gap:12px;margin-top:12px}
+.fuel-location,.fuel-options,.fuel-summary{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.fuel-location>strong{flex-basis:100%}
+.fuel-form label{display:grid;gap:4px;max-width:100%;font-size:13px}
+.fuel-form input,.fuel-form select{max-width:100%;min-height:42px;padding:5px 8px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
+.fuel-options input{width:100px}
+.fuel-summary{padding:10px;border-left:4px solid var(--accent);margin-bottom:8px;flex-direction:column;align-items:start}
 </style></head>
 <body><header class="mast"><div class="wrap mastrow"><div><h1 class="brand">Daily Brief <small>PERSONAL EDITION</small></h1><div id="date" class="sub"></div><div id="refreshStatus" class="refresh-status hidden" role="status" aria-live="polite"></div></div><div class="tools"><button class="control" id="refreshBriefButton" type="button" aria-label="Refresh latest published edition" title="Refresh latest edition">↻ Refresh</button><button class="control" id="latest">Latest</button><button class="control" id="archiveToggle" aria-expanded="false">Archive</button><button class="control" id="myBriefToggle" type="button" aria-expanded="false">My Brief</button><button class="control" id="theme" aria-label="Toggle theme">◐</button></div></div></header>
-<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date and time"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="brief-tools"><details id="torontoLife"><summary>Toronto Life · 多伦多生活 <span id="torontoCount" class="fine"></span></summary>
+<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Archive date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="brief-tools"><details id="torontoLife"><summary>Toronto Life · 多伦多生活 <span id="torontoCount" class="fine"></span></summary>
 <div class="toronto-body">
 <label for="torontoLine">TTC 线路</label>
 <select id="torontoLine" class="control"><option value="">全部线路</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option></select>
@@ -87,8 +101,36 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
 <div class="toronto-links"><a href="https://www.ttc.ca/service-advisories">TTC 公告</a><a href="https://www.toronto.ca/explore-enjoy/festivals-events/festivals-events-calendar/">市府活动日历</a><a href="https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/">市政文体课程</a></div>
 </div></details><details id="morningBrief"><summary>Morning Brief <span id="morningCount" class="fine"></span></summary><div id="morningBody"></div></details><details id="marketTools"><summary>Market history &amp; currency converter</summary><div class="brief-form"><label>Period<select id="marketPeriod"><option value="7">1W</option><option value="30">1M</option><option value="90">3M</option><option value="365" selected>1Y</option></select></label></div><div id="marketChart"></div><div class="brief-form"><label>Amount<input id="convertAmount" type="number" min="0" step="any" value="100"></label><label>From<select id="convertFrom"><option>CAD</option><option>CNY</option><option>USD</option></select></label><label>To<select id="convertTo"><option>CNY</option><option>USD</option><option>CAD</option></select></label></div><div id="convertResult" class="brief-total" aria-live="polite"></div></details></div>
 <div id="targetNotice" class="target-banner hidden" role="status"><span id="targetNoticeText"></span><button id="targetNoticeOpen" class="control" type="button">Watchlist</button></div><section id="myBrief" class="brief-panel hidden" aria-label="My Brief"><div class="brief-heading"><h2>My Brief</h2><button id="briefClose" class="control">Close</button></div><nav class="brief-tabs" aria-label="Personal tools"><button data-brief="watch" class="control">Watchlist</button><button data-brief="basket" class="control">Shopping list</button><button data-brief="saved" class="control">Saved news</button><button data-brief="search" class="control">Search</button><button data-brief="settings" class="control">Settings</button></nav><div id="briefStatus" class="fine" role="status"></div><div id="briefContent"></div></section>
+<details id="fuelPlanner" class="brief-panel">
+ <summary>Gas prices &amp; trip cost</summary>
+ <form id="fuelForm" class="fuel-form">
+  <div class="fuel-location"><strong>Search area</strong>
+   <label>Canadian city <input id="fuelCity" autocomplete="off" maxlength="80" placeholder="Toronto"></label>
+   <button class="control" id="fuelFindCity" type="button">Find city</button>
+   <select id="fuelCities" aria-label="Matching cities" hidden></select>
+   <label>Area coordinates <input id="fuelArea" required placeholder="43.6532, -79.3832"></label>
+   <button class="control" id="fuelSaveArea" type="button">Save default area</button>
+  </div>
+  <div class="fuel-location"><strong>Departure point</strong>
+   <label>Start coordinates <input id="fuelStart" placeholder="Use search area"></label>
+   <button class="control" id="fuelUsePosition" type="button">Use my location</button>
+   <button class="control" id="fuelSaveStart" type="button">Save default start</button>
+   <button class="control" id="fuelClearStart" type="button">Use search area as start</button>
+  </div>
+  <div class="fuel-options">
+   <label>Fuel<select id="fuelGrade"><option value="regular">Regular</option><option value="premium">Premium</option><option value="diesel">Diesel</option></select></label>
+   <label>Radius (km)<input id="fuelRadius" type="number" value="10" min="1" max="50" required></label>
+   <label>Fill (L)<input id="fuelLitres" type="number" value="40" min="1" max="250" required></label>
+   <label>Consumption (L/100 km)<input id="fuelEfficiency" type="number" value="8" min="1" max="100" step="0.1" required></label>
+  </div>
+  <button class="control" id="fuelSearch" type="submit">Compare stations</button>
+ </form>
+ <p id="fuelStatus" class="fine" role="status"></p>
+ <div id="fuelResults"></div>
+ <p class="fine">Station prices are community reports from <a href="https://openfuel.ca/">OpenFuel</a>. Routes use <a href="https://routing.openstreetmap.de/about.html">OSRM</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>. Coordinates are sent to these services when you compare.</p>
+</details>
 <div class="editionlinks" id="sectionFilters" role="group" aria-label="Show sections"><button type="button" id="showAll" aria-pressed="true">All</button><button type="button" id="jumpNews" aria-pressed="false">News</button><button type="button" id="jumpDeep" aria-pressed="false">Deep Deals</button><button type="button" id="jumpGroceries" aria-pressed="false">Groceries</button><button type="button" id="jumpDeals" aria-pressed="false">Other Deals</button></div><div id="notice" class="notice"></div><section id="deep-deals" class="deepdeals editionsection hidden" aria-labelledby="deepTitle"><div class="deephead"><div><h2 id="deepTitle">Deep Deals</h2><span id="deepCount" class="fine"></span></div><span class="deepthreshold">OVER 50% OFF · C$20+</span></div><div id="deepnews" class="news"></div><p class="deepnote">Highlights from Groceries and Other Deals · current listed price C$20+ · reference-price savings · verify price and stock.</p></section><section id="news-section" class="editionsection"><div class="filterbar newsfilter"><label>Topic<select id="groupnav" aria-label="News sections"></select></label><label>Category<select id="nav" aria-label="News categories"></select></label></div><section id="personal" class="personal"><div class="personalhead"><h2>For You</h2><span class="fine">Personal priorities</span></div><div id="personalnews" class="news"></div></section><section id="lead" class="globallead" aria-label="Top Story"></section><div class="sectionhead"><div><h2 id="sectionTitle">More news</h2><span id="count" class="fine"></span></div><div class="right"><input id="search" type="search" placeholder="Search news" aria-label="Search news"></div></div><section id="news" class="news" aria-live="polite"></section></section><section id="groceries-section" class="editionsection dealssection" aria-labelledby="groceryTitle">
-<div class="sectionhead"><div><h2 id="groceryTitle">Groceries</h2><span id="groceryCount" class="fine" aria-live="polite"></span></div></div>
+<div class="sectionhead"><div><h2 id="groceryTitle">Groceries</h2><span id="groceryCount" class="fine" aria-live="polite"></span></div><button type="button" id="groceryCart" class="control grocery-cart">🛒 Cart <span id="groceryCartCount">0</span></button></div>
 <input id="grocerySearch" type="search" placeholder="Search groceries · 鸡腿, apples, milk" aria-label="Search groceries">
 <div id="groceryCategories" class="groupnav" role="group" aria-label="Grocery food categories"></div>
 <div class="filterbar"><label>Retailer<select id="grocerynav" aria-label="Grocery retailers"></select></label>
@@ -480,7 +522,7 @@ function record(a){const d=a.deal||{};return {key:keyFor(a),title:a.title,url:a.
 function toggleItem(kind,a){const key=keyFor(a);if(personal[kind][key])delete personal[kind][key];else personal[kind][key]=record(a);savePersonal();syncButtons();checkTargets();if(!$('myBrief').classList.contains('hidden'))renderPersonal()}
 function toolButton(text,fn,cls='control'){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
 function cardAction(a,kind,txt,active){const n=toolButton(personal[kind][keyFor(a)]?active:txt,()=>toggleItem(kind,a),'card-action');n.dataset.action=kind;n.dataset.key=keyFor(a);n.dataset.off=txt;n.dataset.on=active;n.setAttribute('aria-pressed',String(!!personal[kind][keyFor(a)]));return n}
-function syncButtons(){for(const n of document.querySelectorAll('[data-action][data-key]')){const on=!!personal[n.dataset.action]?.[n.dataset.key];n.textContent=on?n.dataset.on:n.dataset.off;n.setAttribute('aria-pressed',String(on))}for(const n of document.querySelectorAll('[data-read-key]'))n.classList.toggle('read-news',!!personal.read[n.dataset.readKey]);$('myBriefToggle').textContent='My Brief'+(Object.keys(personal.watch).length+Object.keys(personal.saved).length?' · '+(Object.keys(personal.watch).length+Object.keys(personal.saved).length):'')}
+function syncButtons(){$('groceryCartCount').textContent=Object.keys(personal.basket).length;for(const n of document.querySelectorAll('[data-action][data-key]')){const on=!!personal[n.dataset.action]?.[n.dataset.key];n.textContent=on?n.dataset.on:n.dataset.off;n.setAttribute('aria-pressed',String(on))}for(const n of document.querySelectorAll('[data-read-key]'))n.classList.toggle('read-news',!!personal.read[n.dataset.readKey]);$('myBriefToggle').textContent='My Brief'+(Object.keys(personal.watch).length+Object.keys(personal.saved).length?' · '+(Object.keys(personal.watch).length+Object.keys(personal.saved).length):'')}
 function decorateNews(n,a,l){
  const key=keyFor(a);n.dataset.readKey=key;n.dataset.itemKey=key;n.classList.toggle('read-news',!!personal.read[key]);l.addEventListener('click',()=>{personal.read[key]=true;savePersonal();syncButtons()});
  const actions=el('div','card-actions');actions.append(cardAction(a,'saved','☆ Save','★ Saved'),toolButton(personal.read[key]?'Unread':'Mark read',()=>{personal.read[key]=!personal.read[key];savePersonal();syncButtons();renderNews()},'card-action'),toolButton('Related',()=>openSearch(a.title),'card-action'));n.append(actions);
@@ -687,16 +729,15 @@ function renderWatch(root){
  if(!priceIndex&&!pricePromise){getPriceIndex().then(v=>{if(briefTab==='watch'&&!$('myBrief').classList.contains('hidden')){if(v)renderPersonal();else $('briefStatus').textContent='Price index unavailable; showing last saved or edition quotes.'}})}
 }
 function renderBasket(root){
- root.append(el('p','fine','Estimated subtotal using saved offer snapshots. Excludes taxes, fees, deposits, delivery and membership. Weight-based listings require a quantity in the quoted weight unit; unavailable totals are not guessed.'));
  const rows=Object.values(personal.basket);let total=0,stores=new Map();
  if(!rows.length){root.append(el('p','empty','Use + List on a deal card to start.'));return}
- for(const row of rows){const n=el('div','brief-entry');n.append(entryHeader(row));const form=el('div','brief-form'),qty=el('label','','Quantity'+(['kg','lb'].includes(row.unit)?' ('+row.unit+')':'')),inp=el('input');inp.type='number';inp.min=['kg','lb'].includes(row.unit)?'0.01':'1';inp.max='999';inp.step=['kg','lb'].includes(row.unit)?'0.01':'1';inp.value=row.quantity;inp.onchange=()=>{const v=Number(inp.value);row.quantity=['kg','lb'].includes(row.unit)?Math.max(.01,Math.min(999,Math.round((v||1)*100)/100)):Math.max(1,Math.min(999,Math.floor(v||1)));savePersonal();renderPersonal()};qty.append(inp);
+ for(const row of rows){const n=el('div','brief-entry basket-line');n.append(entryHeader(row));const form=el('div','brief-form'),qty=el('label','','Quantity'+(['kg','lb'].includes(row.unit)?' ('+row.unit+')':'')),inp=el('input');inp.type='number';inp.min=['kg','lb'].includes(row.unit)?'0.01':'1';inp.max='999';inp.step=['kg','lb'].includes(row.unit)?'0.01':'1';inp.value=row.quantity;inp.onchange=()=>{const v=Number(inp.value);row.quantity=['kg','lb'].includes(row.unit)?Math.max(.01,Math.min(999,Math.round((v||1)*100)/100)):Math.max(1,Math.min(999,Math.floor(v||1)));savePersonal();renderPersonal()};qty.append(inp);
   const check=el('label','brief-check'),cb=el('input');cb.type='checkbox';cb.checked=row.checked;cb.onchange=()=>{row.checked=cb.checked;savePersonal();renderPersonal()};check.append(cb,document.createTextNode('Purchased'));
   form.append(qty,check,toolButton('Remove',()=>removeItem('basket',row.key)));n.append(form);
   const cost=row.price>0?row.quantity*row.price:null;const store=row.retailer||row.source||'Unknown retailer';if(cost!==null){total+=cost;stores.set(store,(stores.get(store)||0)+cost)}
   n.append(el('span','brief-total',cost===null?'Price unavailable':'C$'+num(cost)),el('span','fine','Saved quote · '+(row.date||'Unknown date')));root.append(n)
  }
- const sums=el('div','brief-entry');for(const [s,v] of [...stores].sort((a,b)=>a[0].localeCompare(b[0])))sums.append(el('div','brief-sum',s+' · C$'+num(v)));sums.append(el('strong','brief-total','Total quoted subtotal C$'+num(total)));root.append(sums);renderBasketComparison(root,rows);root.append(toolButton('Remove purchased items',()=>{for(const [k,v] of Object.entries(personal.basket))if(v.checked)delete personal.basket[k];savePersonal();syncButtons();renderPersonal()}))
+ const sums=el('div','brief-entry basket-total');for(const [s,v] of [...stores].sort((a,b)=>a[0].localeCompare(b[0])))sums.append(el('div','brief-sum',s+' · C$'+num(v)));sums.append(el('strong','brief-total','Cart subtotal C$'+num(total)));sums.append(el('span','fine','Saved prices before taxes, fees and travel.'));root.prepend(sums);renderBasketComparison(root,rows);root.append(toolButton('Remove purchased items',()=>{for(const [k,v] of Object.entries(personal.basket))if(v.checked)delete personal.basket[k];savePersonal();syncButtons();renderPersonal()}))
 }
 function renderBasketComparison(root,rows){
  const section=el('details','basket-comparison');section.append(el('summary','','Compare matching items across stores'));
@@ -710,9 +751,16 @@ function renderBasketComparison(root,rows){
    const best=new Map();for(const q of quotes)if(!best.has(q.retailer)||best.get(q.retailer).price>q.price)best.set(q.retailer,q);
    return {row,quotes:[...best.values()].sort((a,b)=>a.price-b.price)}
   });
-  const eligible=lines.filter(x=>x.quotes.length);body.append(el('p','fine',eligible.length+' / '+rows.length+' items have eligible exact-GTIN current quotes. No substitutions, estimates, or membership-only prices.'));
-  for(const x of eligible.filter(x=>x.quotes.length>1)){const cheapest=x.quotes[0];body.append(el('div','brief-sum',x.row.title+' · '+cheapest.retailer+' C$'+num(cheapest.price*x.row.quantity)))}
-  if(eligible.length!==rows.length){body.append(el('p','fine','Complete single-store vs multi-store comparison unavailable: not every item has a comparable quote.'));return}
+  const eligible=lines.filter(x=>x.quotes.length);body.append(el('p','fine',eligible.length+' / '+rows.length+' items matched by barcode and package'));
+  for(const x of eligible.filter(x=>x.quotes.length>1)){
+   const item=el('div','basket-quote');item.append(el('strong','',x.row.title));
+   for(const [i,q] of x.quotes.entries()){
+    const row=el('div','basket-quote-row');
+    row.append(el('span','',q.retailer+(i===0?' · Lowest':'')),el('strong','','C$'+num(q.price*x.row.quantity)));item.append(row);
+   }
+   body.append(item);
+  }
+  if(eligible.length!==rows.length){body.append(el('p','fine','A full cart comparison needs a current match for every item.'));return}
   const total=eligible.reduce((s,x)=>s+x.quotes[0].price*x.row.quantity,0);
   const stores=[...new Set(eligible.flatMap(x=>x.quotes.map(q=>q.retailer)))].filter(s=>eligible.every(x=>x.quotes.some(q=>q.retailer===s)));
   body.append(el('strong','brief-total','Lowest recorded multi-store subtotal C$'+num(total)));
@@ -818,6 +866,7 @@ function rememberOfferPosition(event){
  history.replaceState({...history.state,offerPosition:{key:card.dataset.itemKey,section,top:card.getBoundingClientRect().top}},'');
 }
 function initPersonal(){
+ $('groceryCart').onclick=()=>openBrief('basket');
  reportLoadedEdition();
  for(const id of ['groceries-section','deals-section'])$(id).addEventListener('click',rememberOfferPosition);
  window.addEventListener('pageshow',()=>requestAnimationFrame(restoreOfferPosition));
@@ -885,21 +934,17 @@ $('grocerySearch').oninput=e=>{groceryQuery=e.target.value.trim().toLowerCase();
 $('dealSearch').oninput=e=>{dealQuery=e.target.value.trim().toLowerCase();renderDeals()};
 $('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
 const archiveDays=Array.isArray(latest.archive)?latest.archive:[],sel=$('archiveDate');
-const editionTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const editions=[];
 for(const d of archiveDays){
- const versions=Array.isArray(d.versions)&&d.versions.length?d.versions:[{path:d.date+'.json',updated_at:d.updated_at,count:d.count,latest:true}];
- const group=el('optgroup');group.label=d.date;
- for(const v of versions){
-  if(!/^(?:\d{4}-\d{2}-\d{2}|versions\/\d{4}-\d{2}-\d{2}\/\d{6}-\d{6}-[a-f0-9]{16})\.json$/.test(v.path))continue;
-  const item={...v,date:d.date};editions.push(item);
-  const when=new Date(v.updated_at),time=isNaN(when)?d.date:editionTime.format(when);
-  const o=el('option','',time+' · '+v.count+' stories'+(v.latest?' · Latest of day':''));o.value=v.path;group.append(o);
- }
- if(group.children.length)sel.append(group);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date))continue;
+ const item={...d,path:d.date+'.json'};
+ editions.push(item);
+ const count=Number.isInteger(d.news_count)?d.news_count+' news stories':d.count+' entries';
+ const o=el('option','',d.date+' · '+count);
+ o.value=item.path;sel.append(o);
 }
 if(!editions.length){let o=el('option','','No archive');o.value='';sel.append(o);sel.disabled=true}
-const latestEdition=editions.find(x=>x.latest&&x.updated_at===latest.updated_at);
+const latestEdition=editions.find(x=>x.updated_at===latest.updated_at);
 let selectedEdition=latestEdition?.path||'';
 function archiveButtons(){let i=editions.findIndex(x=>x.path===sel.value);$('prev').disabled=i<0||i>=editions.length-1;$('next').disabled=i<=0}
 function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
@@ -913,7 +958,7 @@ async function loadDate(path){
    let res=await fetch('archive/'+path,{cache:'no-cache'});if(!res.ok)throw Error('load');
    result=await res.json();if(day(result.updated_at)!==edition.date||result.updated_at!==edition.updated_at||!Array.isArray(result.articles))throw Error('invalid');
   }
-  if(token!==requestId)return;selectedEdition=path;data=result;openGroceryGroups.clear();group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+edition.date+' '+editionTime.format(new Date(edition.updated_at))+' (UTC+8)';
+  if(token!==requestId)return;selectedEdition=path;data=result;openGroceryGroups.clear();group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+edition.date;
  }catch{if(token!==requestId)return;sel.value=selectedEdition;archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}
 }
 sel.onchange=()=>loadDate(sel.value);
@@ -960,4 +1005,118 @@ function scrollPage(end){
 }
 $('scrollTop').onclick=()=>scrollPage(false);
 $('scrollBottom').onclick=()=>scrollPage(true);
+const FUEL_API='https://openfuel.ca/api/v1/';
+const FUEL_ROUTER='https://routing.openstreetmap.de/routed-car/table/v1/driving/';
+function fuelCoordinates(value){
+ const parts=value.trim().split(',').map(s=>s.trim());
+ if(parts.length!==2||parts.some(s=>!s))return null;
+ const [lat,lon]=parts.map(Number);
+ return Number.isFinite(lat)&&Math.abs(lat)<=90&&Number.isFinite(lon)&&Math.abs(lon)<=180?[lat,lon]:null;
+}
+function fuelCost(price,litres,efficiency,outbound,returning){
+ if(!Number.isFinite(outbound)||!Number.isFinite(returning)||outbound<0||returning<0)return null;
+ const km=(outbound+returning)/1000, travel=km*efficiency/100*price;
+ return {km,travel,fill:price*litres,total:price*litres+travel};
+}
+async function fuelJSON(url){
+ const response=await fetch(url,{signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ return response.json();
+}
+function fuelPrefs(key,value){
+ const name='daily-brief-fuel-'+key;
+ try{
+  if(value===undefined)return localStorage.getItem(name)||'';
+  if(value)localStorage.setItem(name,value);else localStorage.removeItem(name);
+ }catch{}return '';
+}
+function setupFuel(){
+ const area=$('fuelArea'),origin=$('fuelStart'),status=$('fuelStatus'),results=$('fuelResults');
+ area.value=fuelPrefs('area')||'43.6532, -79.3832';
+ origin.value=fuelPrefs('start');
+ for(const [id,key,input] of [['fuelSaveArea','area',area],['fuelSaveStart','start',origin]]){
+  $(id).onclick=()=>{
+   if(!fuelCoordinates(input.value)){status.textContent='Enter latitude and longitude before saving.';return}
+   fuelPrefs(key,input.value);status.textContent='Default '+key+' saved in this browser.';
+  };
+ }
+ $('fuelClearStart').onclick=()=>{origin.value='';fuelPrefs('start','');status.textContent='Departure point follows the search area.'};
+ $('fuelUsePosition').onclick=()=>{
+  if(!navigator.geolocation){status.textContent='Location is unavailable. Enter coordinates instead.';return}
+  navigator.geolocation.getCurrentPosition(p=>{
+   origin.value=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);
+   status.textContent='Current location selected. Save it to reuse it.';
+  },()=>{status.textContent='Location unavailable. Enter coordinates instead.'},{timeout:8000});
+ };
+ $('fuelFindCity').onclick=async()=>{
+  const query=$('fuelCity').value.trim(),select=$('fuelCities'),button=$('fuelFindCity');
+  if(query.length<2){status.textContent='Enter a Canadian city name.';return}
+  button.disabled=true;select.hidden=true;
+  try{
+   const payload=await fuelJSON(FUEL_API+'geocode?'+new URLSearchParams({q:query}));
+   const candidates=Array.isArray(payload.results)?payload.results:[];
+   select.replaceChildren();
+   for(const city of candidates){
+    const value=city.latitude+', '+city.longitude;
+    if(!fuelCoordinates(value))continue;
+    const option=el('option','',[city.name,city.region||city.province].filter(Boolean).join(', '));
+    option.value=value;select.append(option);
+   }
+   if(!select.options.length){status.textContent='No matching city. Try coordinates.';return}
+   area.value=select.value;select.hidden=false;status.textContent='City selected. Adjust the area or save it as your default.';
+  }catch{status.textContent='City lookup is unavailable. Enter area coordinates instead.'}
+  finally{button.disabled=false}
+ };
+ $('fuelCities').onchange=e=>{area.value=e.target.value};
+ $('fuelForm').onsubmit=async e=>{
+  e.preventDefault();
+  const center=fuelCoordinates(area.value),start=origin.value.trim()?fuelCoordinates(origin.value):center;
+  if(!center||!start){status.textContent='Enter valid latitude, longitude for the area and start.';return}
+  const grade=$('fuelGrade').value,litres=Number($('fuelLitres').value),efficiency=Number($('fuelEfficiency').value),button=$('fuelSearch');
+  button.disabled=true;results.replaceChildren();status.textContent='Checking station prices…';
+  try{
+   const payload=await fuelJSON(FUEL_API+'stations?'+new URLSearchParams({lat:center[0],lon:center[1],radius:Number($('fuelRadius').value)*1000,fuel:grade}));
+   if(payload.is_demo!==false||payload.currency!=='CAD'||payload.unit!=='L'||!Array.isArray(payload.stations))throw Error('Unexpected station feed');
+   const prices=[];
+   for(const station of payload.stations){
+    const milli=station.prices?.[grade],observed=Date.parse(station.observedAt?.[grade]||'');
+    if(station.synthetic||!Number.isInteger(milli)||milli<=0||!Number.isFinite(observed)||observed>Date.now()+300000||Date.now()-observed>86400000||station.stale?.[grade])continue;
+    if(!fuelCoordinates(station.latitude+', '+station.longitude))continue;
+    prices.push({station,price:milli/1000,observed});
+   }
+   prices.sort((a,b)=>a.price-b.price||(a.station.distanceMetres||0)-(b.station.distanceMetres||0));
+   if(!prices.length){status.textContent='No station in this area has a reported '+grade+' price from the past 24 hours.';return}
+   const shortlist=prices.slice(0,24),points=[start,...shortlist.map(x=>[x.station.latitude,x.station.longitude])];
+   let distances=null;
+   status.textContent='Calculating outbound and return road distances…';
+   try{
+    const locations=points.map(([lat,lon])=>lon+','+lat).join(';');
+    const route=await fuelJSON(FUEL_ROUTER+locations+'?annotations=distance');
+    if(route.code==='Ok')distances=route.distances;
+   }catch{}
+   for(const [i,row] of shortlist.entries())row.cost=fuelCost(row.price,litres,efficiency,distances?.[0]?.[i+1],distances?.[i+1]?.[0]);
+   const ranked=shortlist.filter(r=>r.cost).sort((a,b)=>a.cost.total-b.cost.total||a.cost.km-b.cost.km);
+   const cheapest=prices[0],best=ranked[0],currency=n=>'C$'+num(n);
+   const stationName=r=>r.station.name||r.station.brand||'Gas station';
+   const summary=el('div','fuel-summary');
+   summary.append(el('strong','','Lowest pump price · '+stationName(cheapest)+' · '+num(cheapest.price*100,1)+'¢/L'));
+   if(best)summary.append(el('strong','','Lowest estimated trip total · '+stationName(best)+' · '+currency(best.cost.total)));
+   results.append(summary);
+   const sorted=[...ranked,...shortlist.filter(r=>!r.cost)];
+   for(const row of sorted){
+    const card=el('div','brief-entry basket-line'),station=row.station;
+    const map=new URL('https://www.openstreetmap.org/');
+    map.searchParams.set('mlat',station.latitude);map.searchParams.set('mlon',station.longitude);
+    card.append(link(map.href,stationName(row)),el('strong','',' '+num(row.price*100,1)+'¢/L'));
+    const address=typeof station.address==='string'?station.address:'';
+    card.append(el('div','fine',[address,'Reported '+new Intl.DateTimeFormat('en-CA',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Toronto'}).format(row.observed)].filter(Boolean).join(' · ')));
+    if(row.cost)card.append(el('div','','↔ '+num(row.cost.km,1)+' km · Fuel '+currency(row.cost.fill)+' + driving '+currency(row.cost.travel)+' = '+currency(row.cost.total)));
+    results.append(card);
+   }
+   status.textContent=best?'Compared '+ranked.length+' of '+prices.length+' priced stations. Trip estimate includes driving fuel at the station’s price.':'Road distances unavailable. Stations are listed by reported pump price.';
+  }catch{status.textContent='Station prices are temporarily unavailable. Try again later.'}
+  finally{button.disabled=false}
+ };
+}
+setupFuel();
 </script></body></html>

@@ -90,7 +90,7 @@ def archive_snapshot(data):
  archive_version(data)
  day=edition_day(data)
  (ARCHIVE/(day+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
-def archive_index():
+def archive_index(keep_latest_for=None):
  ARCHIVE.mkdir(parents=True,exist_ok=True)
  entries=[]
  for p in sorted(ARCHIVE.glob('????-??-??.json'),reverse=True):
@@ -102,6 +102,9 @@ def archive_index():
    versions=[]
    if current:
     for v in current.parent.glob('*.json'):
+     if p.stem==keep_latest_for and v!=current and re.fullmatch(r'\d{6}-\d{6}-[a-f0-9]{16}\.json',v.name):
+      v.unlink()
+      continue
      try:
       row=json.loads(v.read_text(encoding='utf-8'))
       if row.get('mode')!='live' or edition_day(row)!=p.stem:continue
@@ -109,7 +112,7 @@ def archive_index():
      except (OSError,ValueError,KeyError):continue
     versions.sort(key=lambda x:(timestamp(x['updated_at']),x['latest'],x['path']),reverse=True)
    g=d.get('gold') or {};fx=d.get('fx') or {}
-   entries.append({'date':p.stem,'count':len(d.get('articles',[])),'gold':g.get('cny_g'),'cad_cny':fx.get('cad_cny'),'updated_at':d.get('updated_at'),'versions':versions})
+   entries.append({'date':p.stem,'count':len(d.get('articles',[])),'news_count':sum(a.get('category')!='消费折扣' for a in d.get('articles',[])),'gold':g.get('cny_g'),'cad_cny':fx.get('cad_cny'),'updated_at':d.get('updated_at'),'versions':versions})
   except (OSError,ValueError):continue
  (ARCHIVE/'index.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding='utf-8')
  return entries
@@ -211,7 +214,9 @@ def build(data):
  data.setdefault('groups',policy.GROUPS)
  data.setdefault('deal_categories',list(DEAL_CATEGORIES))
  data.setdefault('featured',policy.featured(data['articles']))
- payload=json.dumps(dict(data,archive=archive_index()),ensure_ascii=False,separators=(',',':'))
+ today=dt.datetime.now(TZ).date().isoformat()
+ keep_latest=today if data.get('mode')=='live' and edition_day(data)==today else None
+ payload=json.dumps(dict(data,archive=archive_index(keep_latest)),ensure_ascii=False,separators=(',',':'))
  # Explicit escaping for embedded JSON.
  payload=payload.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
  OUTPUT.write_text(TEMPLATE.read_text(encoding='utf-8').replace('__DATA__',payload),encoding='utf-8')
