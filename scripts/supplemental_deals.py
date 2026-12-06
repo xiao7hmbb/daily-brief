@@ -20,8 +20,8 @@ DOMAINS={
  'Giant Tiger':['gianttiger.com'],'The Brick':['thebrick.com'],
  'Loblaws':['loblaws.ca'],'Food Basics':['foodbasics.ca'],'Metro':['metro.ca'],
  'FreshCo':['freshco.com'],'Sobeys':['sobeys.com'],'Fortinos':['fortinos.ca'],
- 'Foodland':['foodland.ca'],'T&T Supermarket':['tntsupermarket.com'],'Longo’s':['longos.com']}
-GROCERS={'No Frills','Loblaws','Real Canadian Superstore','Food Basics','Metro','FreshCo','Sobeys','Fortinos','Foodland','T&T Supermarket','Longo’s','Walmart Canada','Costco Canada'}
+ 'Foodland':['foodland.ca'],'Farm Boy':['farmboy.ca'],'T&T Supermarket':['tntsupermarket.com'],'Longo’s':['longos.com']}
+GROCERS={'No Frills','Loblaws','Real Canadian Superstore','Food Basics','Metro','FreshCo','Sobeys','Fortinos','Foodland','Farm Boy','T&T Supermarket','Longo’s','Walmart Canada','Costco Canada'}
 def number(v):
  if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<=0:return None
  return round(v,2)
@@ -56,7 +56,12 @@ def normalize(row,now,score,reason=None,observation_only=False):
  if source_type not in ('product_page','official_promotion','grocery_listing'):return fail('unsupported source type')
  if source_type=='grocery_listing':
   if retailer not in GROCERS or not isinstance(row.get('price_unit'),str) or row['price_unit'] not in ('pack','each','kg','lb') or not row.get('location') or not row.get('offer_terms'):return fail('missing grocery unit or terms')
-  if not isinstance(row.get('package_size'),str) or not 1<=len(row['package_size'])<=80:return fail('missing grocery package')
+  size=row.get('package_size','')
+  if observation_only and row['price_unit'] in ('kg','lb') and size in (None,''):
+   size='Variable weight'
+  if not isinstance(size,str) or not 1<=len(size.strip())<=80:return fail('missing grocery package')
+  if observation_only and row['price_unit'] in ('pack','each') and re.search(r'\d\s*(?:[-–—]|to|or)\s*\d',size,re.I):
+   return fail('ambiguous grocery package')
   # Only current official indexed listings with exact package/unit and
   # matching prices. No inferred SKU or expiry.
   if not row.get('evidence'):return fail('missing evidence')
@@ -80,18 +85,22 @@ def normalize(row,now,score,reason=None,observation_only=False):
  if not c or (observation_only and c!='Groceries'):return fail('unsupported product category')
  if re.search(r'\b(sold out|expired|out of stock|gift card resale)\b',title,re.I):return fail('expired or unavailable title')
  stock='Source reports in stock' if row['availability']=='in_stock' else 'Stock unverified'
+ price_basis='Public retailer page; ChatGPT search; source-reported reference price'
+ if source_type=='official_promotion':price_basis='Official indexed promotion; source-reported reference price'
+ if source_type=='grocery_listing':
+  price_basis='Official grocery listing; observed price only' if observation_only else 'Official grocery listing; source-reported reference price'
  d=dict(price=price,regular_price=regular,saving_cad=round(regular-price,2) if regular else None,
         merchant_discount_pct=round((regular-price)/regular*100,2) if regular else None,
         currency='CAD',product_category=c,retailer=retailer,stock=stock,
         condition=condition,verified=False,kind='ChatGPT search',observed_at=observed.isoformat(),
-        price_basis='Official grocery listing; source-reported reference price' if source_type=='grocery_listing' else 'Official indexed promotion; source-reported reference price' if source_type=='official_promotion' else 'Public retailer page; ChatGPT search; source-reported reference price',
+        price_basis=price_basis,
         evidence=evidence,location=str(row.get('location') or '')[:120],
         sku=str(row.get('sku') or '')[:80] or None,gtin=valid_gtin(row.get('gtin')),
         source_type=source_type,offer_terms=str(row.get('offer_terms') or '')[:180],verification='Indexed official promotion; check current price' if source_type=='official_promotion' else 'Source-reported retailer price',
         seller=retailer if row.get('seller')==retailer else 'unknown',price_scope='unconditional' if row.get('unconditional') is True and not row.get('location') else 'unknown',
         relevance=95,value_score=min(95,45+(regular-price)/regular*100) if regular else 45)
  if source_type=='grocery_listing':
-  d.update(price_unit=row['price_unit'],package_size=row['package_size'],price_scope='unknown',verification='Indexed grocery price; local price and stock unverified')
+  d.update(price_unit=row['price_unit'],package_size=size.strip(),price_scope='unknown',verification='Indexed grocery price; local price and stock unverified')
  if row.get('expires_at'):d['expires_at']=row['expires_at']
  lead=row.get('discovery_url');platform=row.get('discovery_platform')
  if isinstance(lead,str):

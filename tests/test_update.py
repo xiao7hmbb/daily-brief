@@ -420,15 +420,39 @@ class TestNews(unittest.TestCase):
   self.assertNotEqual(listing_key(out['offers'][0]),listing_key(out['offers'][1]))
  def test_price_only_supplement(self):
   import tempfile
+  from unittest.mock import patch
+  import personal_index
+  import price_history
   from supplemental_deals import load
   from policy import score
   now=dt.datetime(2026,12,3,12,tzinfo=dt.timezone.utc)
-  row=dict(title='Chicken nuggets 700 g',retailer='No Frills',url='https://www.nofrills.ca/en/fixture',currency='CAD',price=5.99,availability='unknown',condition='new',observed_at=now.isoformat(),evidence='Synthetic fixture only; not a real price.',source_type='grocery_listing',package_size='700 g',price_unit='pack',location='Toronto fixture',offer_terms='Test terms')
+  row=dict(title='Ground Chicken',retailer='Farm Boy',url='https://www.farmboy.ca/weekly-flyer-specials/',currency='CAD',price=5.99,availability='unknown',condition='new',observed_at=now.isoformat(),evidence='Synthetic fixture only; not a real price.',source_type='grocery_listing',package_size='454 g',price_unit='pack',location='Toronto fixture',offer_terms='Test terms')
   with tempfile.TemporaryDirectory() as tmp:
-   path=Path(tmp)/'supplement.json';path.write_text(json.dumps(dict(version=1,generated_at=now.isoformat(),offers=[],price_observations=[row])))
+   root=Path(tmp);(root/'site').mkdir()
+   path=root/'supplement.json'
+   observations=[
+    row,
+    dict(row,price=6.49,price_unit='lb',package_size=None),
+    dict(row,title='Anjou pears',price=4.49,price_unit='kg',package_size=None),
+    dict(row,title='Anjou pears',price=3.49,price_unit='pack',package_size=None),
+    dict(row,title='Anjou pears',price=3.49,price_unit='each',package_size='3–6 fruit'),
+   ]
+   path.write_text(json.dumps(dict(version=1,generated_at=now.isoformat(),offers=[],price_observations=observations)))
    obs=[];offers,status=load(now,score,path=path,price_only=obs)
-   self.assertEqual(len(offers),0)
-   self.assertEqual(len(obs),1)
-   self.assertIsNone(obs[0]['deal']['regular_price'])
-   self.assertEqual(status['price_observations']['accepted'],1)
+   self.assertEqual(offers,[])
+   self.assertEqual(len(obs),3)
+   self.assertEqual(status['price_observations']['rejected'],{'missing grocery package':1,'ambiguous grocery package':1})
+   self.assertTrue(all(a['deal']['regular_price'] is None for a in obs))
+   self.assertEqual(obs[1]['deal']['package_size'],'Variable weight')
+   history={};meta=root/'data/deal_price_meta.json';daily=root/'data/price_observations'
+   with patch.object(price_history,'META',meta),patch.object(price_history,'DAILY',daily):
+    ledger_status=price_history.collect(history,obs,now)
+   self.assertEqual(ledger_status['observed_listings'],3)
+   self.assertEqual(len(json.loads((daily/'2026-12-03.json').read_text())),3)
+   price_history.write(root/'data/deal_prices.json',history)
+   personal_index.build(dict(updated_at=now.isoformat(),deal_status={'price_database':ledger_status}),root=root)
+   items=json.loads((root/'site/price-index.json').read_text())['items']
+   self.assertEqual({(x['title'],x['price_unit'],x['price']) for x in items.values()},{
+    ('Ground Chicken','pack',5.99),('Ground Chicken','lb',6.49),('Anjou pears','kg',4.49),
+   })
 if __name__=='__main__':unittest.main()
