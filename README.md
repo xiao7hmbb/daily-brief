@@ -13,6 +13,6 @@
 
 ## 每日发布与日志
 
-Codex Cloud 每天台北时间 08:00 开始收集加拿大折扣，提交并回读核对后立即派发 `main` 上的 `daily.yml`，传入 `external_scheduler=true`。当日已有覆盖最新折扣补充的合格发布时，工作流会跳过重复构建和部署。部署后工作流会从公开网站读取首页和数据文件，并与本次构建快照逐字节比对。
+Codex Cloud 每天台北时间 08:00 开始收集加拿大折扣，提交并回读核对后立即派发 `main` 上的 `daily.yml`，传入 `external_scheduler=true`。每次派发都会构建并部署当期内容。部署后工作流会从公开网站读取首页和数据文件，并与本次构建快照逐字节比对。
 
 Codex Cloud 将每日运行结果写入 `logs/runs/YYYY-MM-DD.md`。出现异常时，在 `logs/maintenance/YYYY-MM-DD.md` 记录故障、处理和复核结果。日志文件日期使用台北时间。
