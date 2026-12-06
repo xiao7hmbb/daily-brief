@@ -69,9 +69,22 @@ def excerpt(text,limit=150):
 def edition_day(data):
  t=timestamp(data.get('updated_at') or '')
  return t.astimezone(TZ).date().isoformat() if t else None
+def archive_version(data):
+ if data.get('mode')!='live' or not edition_day(data):return
+ import hashlib
+ stamp=timestamp(data['updated_at']).astimezone(TZ)
+ body=json.dumps(data,ensure_ascii=False,indent=2)
+ digest=hashlib.sha256(body.encode('utf-8')).hexdigest()[:16]
+ folder=ARCHIVE/'versions'/stamp.date().isoformat()
+ folder.mkdir(parents=True,exist_ok=True)
+ name=stamp.strftime('%H%M%S-%f')+'-'+digest+'.json'
+ path=folder/name
+ # Re-saving an identical edition is idempotent; never replace a version.
+ if not path.exists():path.write_text(body,encoding='utf-8')
+ return path
 def archive_snapshot(data):
  if data.get('mode')!='live' or not edition_day(data):return
- ARCHIVE.mkdir(parents=True,exist_ok=True)
+ archive_version(data)
  day=edition_day(data)
  (ARCHIVE/(day+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 def archive_index():
@@ -81,8 +94,19 @@ def archive_index():
   try:
    d=json.loads(p.read_text(encoding='utf-8'))
    if edition_day(d)!=p.stem:continue
+   # Migrate the last retained edition of every legacy date.
+   current=archive_version(d)
+   versions=[]
+   if current:
+    for v in current.parent.glob('*.json'):
+     try:
+      row=json.loads(v.read_text(encoding='utf-8'))
+      if row.get('mode')!='live' or edition_day(row)!=p.stem:continue
+      versions.append({'path':v.relative_to(ARCHIVE).as_posix(),'updated_at':row['updated_at'],'count':len(row.get('articles',[])),'latest':v==current})
+     except (OSError,ValueError,KeyError):continue
+    versions.sort(key=lambda x:(timestamp(x['updated_at']),x['latest'],x['path']),reverse=True)
    g=d.get('gold') or {};fx=d.get('fx') or {}
-   entries.append({'date':p.stem,'count':len(d.get('articles',[])),'gold':g.get('cny_g'),'cad_cny':fx.get('cad_cny'),'updated_at':d.get('updated_at')})
+   entries.append({'date':p.stem,'count':len(d.get('articles',[])),'gold':g.get('cny_g'),'cad_cny':fx.get('cad_cny'),'updated_at':d.get('updated_at'),'versions':versions})
   except (OSError,ValueError):continue
  (ARCHIVE/'index.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding='utf-8')
  return entries
@@ -193,7 +217,7 @@ def main():
  if args.build_only:
   for a in old['articles']:a.pop('title_zh',None)
   DATA.write_text(json.dumps(old,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(old);build(old);return
- # Preserve the previous edition before overwriting; one file per UTC+8 calendar date.
+ # Preserve the previous edition before overwriting; keep immutable versions plus a latest-per-day alias.
  archive_snapshot(old)
  now=dt.datetime.now(UTC);tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
  warnings=[];items=[];failed=0;ok=0

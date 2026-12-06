@@ -37,6 +37,23 @@ class TestNews(unittest.TestCase):
     self.assertEqual([x['date'] for x in idx],['2026-12-04','2026-12-03'])
     self.assertEqual(idx[0]['gold'],789.0)
     self.assertEqual(idx[0]['count'],1)
+ def test_archive_multiple_versions_same_day(self):
+  import tempfile
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as directory:
+   with patch.object(u,'ARCHIVE',Path(directory)):
+    first={'mode':'live','updated_at':'2026-12-05T00:15:00.123456Z','articles':[{'title':'First'}]}
+    second=dict(first,updated_at='2026-12-05T01:15:00.654321Z',articles=[{'title':'Second'}])
+    u.archive_snapshot(first);u.archive_snapshot(second);u.archive_snapshot(second)
+    idx=u.archive_index()
+    self.assertEqual(len(idx),1)
+    versions=idx[0]['versions']
+    self.assertEqual(len(versions),2)
+    self.assertEqual([v['updated_at'] for v in versions],[second['updated_at'],first['updated_at']])
+    self.assertEqual([v['latest'] for v in versions],[True,False])
+    self.assertEqual(json.loads((Path(directory)/versions[1]['path']).read_text())['articles'][0]['title'],'First')
+    self.assertEqual(json.loads((Path(directory)/'2026-12-05.json').read_text())['articles'][0]['title'],'Second')
+    self.assertEqual(len(u.archive_index()[0]['versions']),2)
  def test_cad_fx(self):
   from unittest.mock import patch
   today=dt.datetime.now(u.TZ).date().isoformat()

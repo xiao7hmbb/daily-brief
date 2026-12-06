@@ -62,7 +62,7 @@ dialog{width:min(700px,calc(100vw - 26px));max-height:90vh;padding:0;border:1px 
 .market .changegrid .history-comparison{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-between;gap:4px;white-space:nowrap}
 </style></head>
 <body><header class="mast"><div class="wrap mastrow"><div><h1 class="brand">Daily Brief <small>PERSONAL EDITION</small></h1><div id="date" class="sub"></div><div id="refreshStatus" class="refresh-status hidden" role="status" aria-live="polite"></div></div><div class="tools"><button class="control" id="refreshBriefButton" type="button" aria-label="Refresh latest published edition" title="Refresh latest edition">↻ Refresh</button><button class="control" id="latest">Latest</button><button class="control" id="archiveToggle" aria-expanded="false">Archive</button><button class="control" id="myBriefToggle" type="button" aria-expanded="false">My Brief</button><button class="control" id="theme" aria-label="Toggle theme">◐</button></div></div></header>
-<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="brief-tools"><details id="torontoLife"><summary>Toronto Life · 多伦多生活 <span id="torontoCount" class="fine"></span></summary>
+<main class="wrap"><section id="archivebar" class="archivebar hidden"><strong>Archive</strong><select id="archiveDate" class="control" aria-label="Edition date and time"></select><button class="control" id="prev">Older</button><button class="control" id="next">Newer</button><span id="archiveStatus" role="status" class="fine"></span></section><section id="market" class="market" aria-label="Markets"></section><div class="brief-tools"><details id="torontoLife"><summary>Toronto Life · 多伦多生活 <span id="torontoCount" class="fine"></span></summary>
 <div class="toronto-body">
 <label for="torontoLine">TTC 线路</label>
 <select id="torontoLine" class="control"><option value="">全部线路</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option></select>
@@ -689,16 +689,43 @@ $('dealnav').onchange=e=>{dealCat=e.target.value;renderDeals()};
 $('grocerySearch').oninput=e=>{groceryQuery=e.target.value.trim().toLowerCase();renderGroceries()};
 $('dealSearch').oninput=e=>{dealQuery=e.target.value.trim().toLowerCase();renderDeals()};
 $('search').oninput=e=>{query=e.target.value.trim().toLowerCase();renderNews()};
-let dates=Array.isArray(latest.archive)?latest.archive:[];const sel=$('archiveDate');dates.forEach(x=>{let o=el('option','',x.date+' · '+x.count+' stories');o.value=x.date;sel.append(o)});if(!dates.length){let o=el('option','','No archive');o.value='';sel.append(o);sel.disabled=true}
-function archiveButtons(){let i=dates.findIndex(x=>x.date===sel.value);$('prev').disabled=i<0||i>=dates.length-1;$('next').disabled=i<=0}
+const archiveDays=Array.isArray(latest.archive)?latest.archive:[],sel=$('archiveDate');
+const editionTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const editions=[];
+for(const d of archiveDays){
+ const versions=Array.isArray(d.versions)&&d.versions.length?d.versions:[{path:d.date+'.json',updated_at:d.updated_at,count:d.count,latest:true}];
+ const group=el('optgroup');group.label=d.date;
+ for(const v of versions){
+  if(!/^(?:\d{4}-\d{2}-\d{2}|versions\/\d{4}-\d{2}-\d{2}\/\d{6}-\d{6}-[a-f0-9]{16})\.json$/.test(v.path))continue;
+  const item={...v,date:d.date};editions.push(item);
+  const when=new Date(v.updated_at),time=isNaN(when)?d.date:editionTime.format(when);
+  const o=el('option','',time+' · '+v.count+' stories'+(v.latest?' · Latest of day':''));o.value=v.path;group.append(o);
+ }
+ if(group.children.length)sel.append(group);
+}
+if(!editions.length){let o=el('option','','No archive');o.value='';sel.append(o);sel.disabled=true}
+const latestEdition=editions.find(x=>x.latest&&x.updated_at===latest.updated_at);
+let selectedEdition=latestEdition?.path||'';
+function archiveButtons(){let i=editions.findIndex(x=>x.path===sel.value);$('prev').disabled=i<0||i>=editions.length-1;$('next').disabled=i<=0}
 function showArchive(show){$('archivebar').classList.toggle('hidden',!show);$('archiveToggle').setAttribute('aria-expanded',String(show));archiveButtons()}
 $('archiveToggle').onclick=()=>showArchive($('archivebar').classList.contains('hidden'));
-async function loadDate(date){if(!dates.some(x=>x.date===date)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let token=++requestId;sel.value=date;archiveButtons();$('archiveStatus').textContent='Loading…';try{let result;if(date===day(latest.updated_at)){result=latest}else{let res=await fetch('archive/'+date+'.json',{cache:'no-cache'});if(!res.ok)throw Error('load');result=await res.json();if(day(result.updated_at)!==date||!Array.isArray(result.articles))throw Error('invalid')}if(token!==requestId)return;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+date}catch{if(token!==requestId)return;sel.value=day(data.updated_at);archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}}
+async function loadDate(path){
+ const edition=editions.find(x=>x.path===path);if(!edition)return;
+ let token=++requestId;sel.value=path;archiveButtons();$('archiveStatus').textContent='Loading…';
+ try{
+  let result;
+  if(path===latestEdition?.path){result=latest}else{
+   let res=await fetch('archive/'+path,{cache:'no-cache'});if(!res.ok)throw Error('load');
+   result=await res.json();if(day(result.updated_at)!==edition.date||result.updated_at!==edition.updated_at||!Array.isArray(result.articles))throw Error('invalid');
+  }
+  if(token!==requestId)return;selectedEdition=path;data=result;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();renderEdition();$('archiveStatus').textContent='Reading '+edition.date+' '+editionTime.format(new Date(edition.updated_at))+' (UTC+8)';
+ }catch{if(token!==requestId)return;sel.value=selectedEdition;archiveButtons();$('archiveStatus').textContent='Unable to load; try again'}
+}
 sel.onchange=()=>loadDate(sel.value);
-$('prev').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i+1<dates.length)loadDate(dates[i+1].date)};
-$('next').onclick=()=>{let i=dates.findIndex(x=>x.date===sel.value);if(i>0)loadDate(dates[i-1].date)};
-$('latest').onclick=()=>{++requestId;data=latest;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();sel.value=day(latest.updated_at);$('archiveStatus').textContent='';showArchive(false);renderEdition()};
-sel.value=day(latest.updated_at);
+$('prev').onclick=()=>{let i=editions.findIndex(x=>x.path===sel.value);if(i>=0&&i+1<editions.length)loadDate(editions[i+1].path)};
+$('next').onclick=()=>{let i=editions.findIndex(x=>x.path===sel.value);if(i>0)loadDate(editions[i-1].path)};
+$('latest').onclick=()=>{++requestId;data=latest;group='全部';cat='全部';query='';dealCat='All';dealQuery='';$('search').value='';$('dealSearch').value='';grocerySource='All';groceryQuery='';$('grocerySearch').value='';sectionView='all';resetExtraFilters();selectedEdition=latestEdition?.path||'';sel.value=selectedEdition;$('archiveStatus').textContent='';showArchive(false);renderEdition()};
+sel.value=selectedEdition;
 let dark=false;try{dark=localStorage.getItem('daily-brief-theme')==='dark'||(!localStorage.getItem('daily-brief-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)}catch{}
 function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀ Light':'◐ Dark';try{localStorage.setItem('daily-brief-theme',dark?'dark':'light')}catch{}}$('theme').onclick=()=>{dark=!dark;theme()};theme();restoreFilters();renderEdition();archiveButtons();initPersonal();
 function initTorontoLife(){
