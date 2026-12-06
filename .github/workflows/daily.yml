@@ -1,5 +1,4 @@
 name: Daily news site
-run-name: ${{ inputs.scheduler_test_slot && format('Cloudflare test {0}', inputs.scheduler_test_slot) || github.event.head_commit.message || 'Daily news site' }}
 on:
   workflow_dispatch:
     inputs:
@@ -7,10 +6,6 @@ on:
         description: 'Apply daily deduplication to external scheduler requests'
         type: boolean
         default: false
-      scheduler_test_slot:
-        description: 'Scheduled UTC timestamp for a one-off Cloudflare publication test'
-        type: string
-        default: ''
   push:
     branches: [main]
     paths:
@@ -41,7 +36,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          EVENT_NAME: ${{ github.event_name }}
           EXTERNAL_SCHEDULER: ${{ inputs.external_scheduler }}
           RUN_ID: ${{ github.run_id }}
         run: |
@@ -58,7 +52,7 @@ jobs:
               with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                   out.write(f"publish={'true' if publish else 'false'}\n")
 
-          if os.environ["EVENT_NAME"] != "schedule" and os.environ.get("EXTERNAL_SCHEDULER", "").lower() != "true":
+          if os.environ.get("EXTERNAL_SCHEDULER", "").lower() != "true":
               decision(True, "Explicit push or manual update.")
               raise SystemExit(0)
 
@@ -66,7 +60,7 @@ jobs:
           now = dt.datetime.now(tz)
           cutoff = now.replace(hour=8, minute=15, second=0, microsecond=0)
           if now < cutoff:
-              decision(False, "Before the daily supplement cutoff; skip delayed schedule.")
+              decision(False, "Before the daily supplement cutoff; skip scheduled publication.")
               raise SystemExit(0)
 
           def api(path, params):
@@ -160,3 +154,11 @@ jobs:
       - name: Publish title-only news site
         id: deployment
         uses: actions/deploy-pages@v4
+    # Read back the exact edition uploaded by this run.
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ needs.build.outputs.edition_sha }}
+    - name: Verify live GitHub Pages edition
+      env:
+        PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+      run: python3 scripts/verify_publication.py
