@@ -41,9 +41,11 @@ export async function dispatchIfNeeded(env, now = new Date(), request = fetch) {
   // GitHub may return 204 or a run reference on newer API versions.
   return {status:'dispatch_accepted',http_status:response.status};
 }
-// One-off publication tests, keyed by the actual scheduled instant, not the yearless cron.
-export const TEST_CRON = '8,18,28,38,48,58 5-7 6 12 *';
-export const TEST_SLOTS = new Set(["2026-12-06T05:58:00.000Z","2026-12-06T06:08:00.000Z","2026-12-06T06:18:00.000Z","2026-12-06T06:28:00.000Z","2026-12-06T06:38:00.000Z","2026-12-06T07:48:00.000Z"]);
+// Temporary publication tests every ten minutes, only on Dec 6 Taipei time.
+export const DAILY_CRON = '15 0 * * *';
+export const TEST_CRON = '*/10 7-15 6 12 *';
+export const TEST_START = Date.parse('2026-12-06T07:00:00Z');
+export const TEST_END = Date.parse('2026-12-06T16:00:00Z');
 // Runtime timestamps can include seconds of scheduler delivery delay.
 // The observability event uses Unix seconds; the JS controller normally uses milliseconds.
 export function scheduledMillis(value) {
@@ -53,10 +55,10 @@ export function scheduledMillis(value) {
 }
 export async function dispatchTest(controller, env, now = new Date(), request = fetch) {
   const eventMillis = scheduledMillis(controller.scheduledTime);
-  const slotMillis = Math.floor(eventMillis / 60000) * 60000;
+  const slotMillis = Math.floor(eventMillis / 600000) * 600000;
   const slot = new Date(slotMillis).toISOString();
-  if (controller.cron !== TEST_CRON || !TEST_SLOTS.has(slot)) return {status:'not_a_test_slot',slot,event_time:new Date(eventMillis).toISOString()};
-  if (now.getTime() < slotMillis || now.getTime() - slotMillis > 30 * 60000 || now.toISOString().slice(0,10) !== slot.slice(0,10)) return {status:'expired_test_slot',slot};
+  if (controller.cron !== TEST_CRON || eventMillis < TEST_START || eventMillis >= TEST_END) return {status:'not_a_test_slot',slot,event_time:new Date(eventMillis).toISOString()};
+  if (now.getTime() < slotMillis || now.getTime() - slotMillis > 30 * 60000 || now.getTime() >= TEST_END) return {status:'expired_test_slot',slot};
   if (!env.GITHUB_ACTIONS_TOKEN) throw new Error('Missing GITHUB_ACTIONS_TOKEN secret');
   const headers = {'Authorization':'Bearer '+env.GITHUB_ACTIONS_TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DailyBrief-Cloudflare-Scheduler'};
   const query = new URLSearchParams({branch:'main',created:'>='+slot.slice(0,10)+'T00:00:00Z',per_page:'100'});
@@ -71,7 +73,17 @@ export async function dispatchTest(controller, env, now = new Date(), request = 
 }
 export default {
   async scheduled(controller,env,ctx) {
-    const result = controller.cron === TEST_CRON ? await dispatchTest(controller,env,new Date()) : await dispatchIfNeeded(env,new Date());
-    console.log(JSON.stringify({cron:controller.cron,scheduled_at:new Date(scheduledMillis(controller.scheduledTime)).toISOString(),...result}));
+    const context = {cron:controller.cron,scheduled_at:new Date(scheduledMillis(controller.scheduledTime)).toISOString()};
+    try {
+      const result = controller.cron === TEST_CRON
+        ? await dispatchTest(controller,env,new Date())
+        : controller.cron === DAILY_CRON
+          ? await dispatchIfNeeded(env,new Date())
+          : {status:'unknown_cron_ignored'};
+      console.log(JSON.stringify({...context,...result}));
+    } catch (error) {
+      console.error(JSON.stringify({...context,status:'error',error:String(error.message || error)}));
+      throw error;
+    }
   }
 };

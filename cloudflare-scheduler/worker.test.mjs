@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dispatchIfNeeded,dispatchTest,TEST_CRON,TEST_SLOTS} from './worker.mjs';
+import {dispatchIfNeeded,dispatchTest,TEST_CRON,TEST_START,TEST_END} from './worker.mjs';
 const now=new Date('2026-12-06T00:35:00Z');
 const env={GITHUB_ACTIONS_TOKEN:'test-only'};
 const res=(data,status=200)=>new Response(status===204?null:JSON.stringify(data),{status});
@@ -23,44 +23,37 @@ test('missing run dispatches',async()=>{const m=mock([]);assert.equal((await dis
 test('failed API request is not reported as successful',async()=>{const m=mock([],[],403);await assert.rejects(dispatchIfNeeded(env,now,m.request),/HTTP 403/)});
 test('missing secret fails closed',async()=>{await assert.rejects(dispatchIfNeeded({},now),/Missing/)});
 
-test('all six exact test slots force publication even on a published day',async()=>{
- for(const slot of TEST_SLOTS){
+
+test('each ten-minute slot forces publication even on a published day',async()=>{
+ for(let time=TEST_START;time<TEST_END;time+=600000){
   const m=mock([success],[job('build'),job('deploy')]);
-  const controller={cron:TEST_CRON,scheduledTime:Date.parse(slot)};
-  assert.equal((await dispatchTest(controller,env,new Date(slot),m.request)).status,'test_dispatch_accepted');
+  const slot=new Date(time).toISOString();
+  assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:time},env,new Date(time+42000),m.request)).status,'test_dispatch_accepted');
   assert.deepEqual(JSON.parse(m.calls.at(-1).body),{ref:'main',inputs:{external_scheduler:false,scheduler_test_slot:slot}});
  }
 });
-test('unlisted or next-year slots never dispatch',async()=>{
+test('seconds and milliseconds normalize to the same slot',async()=>{
+ for(const time of [1796540442,1796540442000]){
+  const m=mock([]);
+  const result=await dispatchTest({cron:TEST_CRON,scheduledTime:time},env,new Date(time<1e12?time*1000+1000:time+1000),m.request);
+  assert.equal(result.status,'test_dispatch_accepted');
+  assert.equal(result.slot,'2026-12-06T07:00:00.000Z');
+ }
+});
+test('outside window and next year do not dispatch',async()=>{
  const m=mock([]);
- for(const slot of ['2026-12-06T05:08:00Z','2027-12-06T05:58:00Z']){
-  assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse(slot)},env,new Date(slot),m.request)).status,'not_a_test_slot');
+ for(const time of [TEST_START-60000,TEST_END,Date.parse('2027-12-06T07:00:00Z')]){
+  assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:time},env,new Date(time),m.request)).status,'not_a_test_slot');
  }
  assert.equal(m.calls.length,0);
 });
 test('late test delivery expires',async()=>{
- const slot=[...TEST_SLOTS][0];const m=mock([]);
- assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse(slot)},env,new Date(Date.parse(slot)+31*60000),m.request)).status,'expired_test_slot');
+ const m=mock([]);
+ assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:TEST_START},env,new Date(TEST_START+31*60000),m.request)).status,'expired_test_slot');
  assert.equal(m.calls.length,0);
 });
 test('a recorded test run is not dispatched again',async()=>{
- const slot=[...TEST_SLOTS][0];const m=mock([{display_title:'Cloudflare test '+slot}]);
- assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse(slot)},env,new Date(slot),m.request)).status,'test_already_dispatched');
+ const slot=new Date(TEST_START).toISOString();const m=mock([{display_title:'Cloudflare test '+slot}]);
+ assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:TEST_START},env,new Date(TEST_START),m.request)).status,'test_already_dispatched');
  assert.equal(m.calls.length,1);
-});
-
-test('real Cloudflare event 14:18:42 matches 14:18 test slot in seconds and milliseconds',async()=>{
- for(const scheduledTime of [1796537922,1796537922000]){
-  const m=mock([]);
-  const result=await dispatchTest({cron:TEST_CRON,scheduledTime},env,new Date('2026-12-06T06:18:43.101Z'),m.request);
-  assert.equal(result.status,'test_dispatch_accepted');
-  assert.equal(result.slot,'2026-12-06T06:18:00.000Z');
-  assert.equal(JSON.parse(m.calls.at(-1).body).inputs.scheduler_test_slot,result.slot);
- }
-});
-test('non-test minute remains rejected even with seconds',async()=>{
- const m=mock([]);
- const result=await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse('2026-12-06T05:08:42Z')},env,new Date('2026-12-06T05:08:43Z'),m.request);
- assert.equal(result.status,'not_a_test_slot');
- assert.equal(m.calls.length,0);
 });
