@@ -1,0 +1,18 @@
+{
+  "name": "daily-brief-scheduler",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": {
+    "crons": [
+      "15 0 * * *",
+      "35 0 * * *",
+      "5 1 * * *",
+      "35 2 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
