@@ -4,13 +4,19 @@
     "count": 50,
     "gold": 815.8,
     "cad_cny": 4.6926,
-    "updated_at": "2026-12-06T09:14:44.467868+00:00",
+    "updated_at": "2026-12-06T09:18:51.741523+00:00",
     "versions": [
+      {
+        "path": "versions/2026-12-06/171851-741523-c307fc53ddd87060.json",
+        "updated_at": "2026-12-06T09:18:51.741523+00:00",
+        "count": 50,
+        "latest": true
+      },
       {
         "path": "versions/2026-12-06/171444-467868-7e39e35d7bddd711.json",
         "updated_at": "2026-12-06T09:14:44.467868+00:00",
         "count": 50,
-        "latest": true
+        "latest": false
       },
       {
         "path": "versions/2026-12-06/165844-725144-45fd1ca0bd3a51c9.json",
