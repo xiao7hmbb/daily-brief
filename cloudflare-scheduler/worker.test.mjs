@@ -48,3 +48,19 @@ test('a recorded test run is not dispatched again',async()=>{
  assert.equal((await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse(slot)},env,new Date(slot),m.request)).status,'test_already_dispatched');
  assert.equal(m.calls.length,1);
 });
+
+test('real Cloudflare event 14:18:42 matches 14:18 test slot in seconds and milliseconds',async()=>{
+ for(const scheduledTime of [1796537922,1796537922000]){
+  const m=mock([]);
+  const result=await dispatchTest({cron:TEST_CRON,scheduledTime},env,new Date('2026-12-06T06:18:43.101Z'),m.request);
+  assert.equal(result.status,'test_dispatch_accepted');
+  assert.equal(result.slot,'2026-12-06T06:18:00.000Z');
+  assert.equal(JSON.parse(m.calls.at(-1).body).inputs.scheduler_test_slot,result.slot);
+ }
+});
+test('non-test minute remains rejected even with seconds',async()=>{
+ const m=mock([]);
+ const result=await dispatchTest({cron:TEST_CRON,scheduledTime:Date.parse('2026-12-06T05:08:42Z')},env,new Date('2026-12-06T05:08:43Z'),m.request);
+ assert.equal(result.status,'not_a_test_slot');
+ assert.equal(m.calls.length,0);
+});

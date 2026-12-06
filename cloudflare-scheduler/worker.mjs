@@ -44,10 +44,19 @@ export async function dispatchIfNeeded(env, now = new Date(), request = fetch) {
 // One-off publication tests, keyed by the actual scheduled instant, not the yearless cron.
 export const TEST_CRON = '8,18,28,38,48,58 5-7 6 12 *';
 export const TEST_SLOTS = new Set(["2026-12-06T05:58:00.000Z","2026-12-06T06:08:00.000Z","2026-12-06T06:18:00.000Z","2026-12-06T06:28:00.000Z","2026-12-06T06:38:00.000Z","2026-12-06T07:48:00.000Z"]);
+// Runtime timestamps can include seconds of scheduler delivery delay.
+// The observability event uses Unix seconds; the JS controller normally uses milliseconds.
+export function scheduledMillis(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) throw new Error('Invalid scheduledTime');
+  return n < 1e12 ? n * 1000 : n;
+}
 export async function dispatchTest(controller, env, now = new Date(), request = fetch) {
-  const slot = new Date(controller.scheduledTime).toISOString();
-  if (controller.cron !== TEST_CRON || !TEST_SLOTS.has(slot)) return {status:'not_a_test_slot'};
-  if (now.getTime() < controller.scheduledTime || now.getTime() - controller.scheduledTime > 30 * 60000 || now.toISOString().slice(0,10) !== slot.slice(0,10)) return {status:'expired_test_slot'};
+  const eventMillis = scheduledMillis(controller.scheduledTime);
+  const slotMillis = Math.floor(eventMillis / 60000) * 60000;
+  const slot = new Date(slotMillis).toISOString();
+  if (controller.cron !== TEST_CRON || !TEST_SLOTS.has(slot)) return {status:'not_a_test_slot',slot,event_time:new Date(eventMillis).toISOString()};
+  if (now.getTime() < slotMillis || now.getTime() - slotMillis > 30 * 60000 || now.toISOString().slice(0,10) !== slot.slice(0,10)) return {status:'expired_test_slot',slot};
   if (!env.GITHUB_ACTIONS_TOKEN) throw new Error('Missing GITHUB_ACTIONS_TOKEN secret');
   const headers = {'Authorization':'Bearer '+env.GITHUB_ACTIONS_TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DailyBrief-Cloudflare-Scheduler'};
   const query = new URLSearchParams({branch:'main',created:'>='+slot.slice(0,10)+'T00:00:00Z',per_page:'100'});
@@ -63,6 +72,6 @@ export async function dispatchTest(controller, env, now = new Date(), request = 
 export default {
   async scheduled(controller,env,ctx) {
     const result = controller.cron === TEST_CRON ? await dispatchTest(controller,env,new Date()) : await dispatchIfNeeded(env,new Date());
-    console.log(JSON.stringify({cron:controller.cron,scheduled_at:new Date(controller.scheduledTime).toISOString(),...result}));
+    console.log(JSON.stringify({cron:controller.cron,scheduled_at:new Date(scheduledMillis(controller.scheduledTime)).toISOString(),...result}));
   }
 };
