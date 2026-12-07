@@ -210,7 +210,7 @@ class TestNews(unittest.TestCase):
    rows.append({'category':'消费折扣','title':f'Laptop model {n}','source':name,'published':'2026-12-03','url':f'https://example.com/{n}','score':99-n,'deal':{'price':500,'regular_price':600,'saving_cad':100}})
   out=policy.select(rows,lambda a,b:a==b)
   self.assertTrue(any(a['source']=='Costco Canada' for a in out))
-  self.assertEqual(len(out),1)
+  self.assertEqual(len(out),10)
  def test_all_source_history(self):
   import tempfile
   from unittest.mock import patch
@@ -304,19 +304,27 @@ class TestNews(unittest.TestCase):
   a=dict(source='DealCanuck',title='Example Air Fryer',url='https://dealcanuck.ca/deals/123',deal=dict(condition='unknown'))
   identity=['DealCanuck',canonical(a['url']),normalize_title(a['title']),'unknown','unknown','','unknown']
   self.assertEqual(listing_key(a),'listing:'+hashlib.sha256(json.dumps(identity,ensure_ascii=False).encode()).hexdigest()[:32])
- def test_strict_discount_and_actual_share(self):
+ def test_strict_discount_before_bestbuy_capacity_cap(self):
   import policy
+  categories=['Laptops','PC Components','Phones & Tablets','Monitors & Accessories']
   rows=[]
-  for n in range(18):
-   name='Best Buy Canada' if n<10 else 'Costco Canada'
-   price=80 if n!=17 else 85
-   rows.append({'category':'消费折扣','title':f'Laptop distinct model {n}','source':name,'published':'2026-12-03','url':f'https://example.com/strict/{n}','score':99-n,'deal':{'price':price,'regular_price':100,'saving_cad':100-price}})
-  out=policy.select(rows,lambda a,b:a==b)
-  self.assertEqual(len(out),8)
-  self.assertEqual(sum(policy.bestbuy_offer(a) for a in out),1)
-  self.assertTrue(all(a['deal']['merchant_discount_pct']>15 for a in out))
-  self.assertFalse(policy.select(rows[:10],lambda a,b:a==b))
-  self.assertTrue(policy.bestbuy_offer(dict(source='RedFlagDeals',title='[Best Buy] iPad offer',deal={})))
+  for n in range(40):
+   # Give 15%-off rows the highest scores. They must consume no quota.
+   price=85 if n<12 else 80
+   source='RedFlagDeals' if n==12 else 'Best Buy Canada'
+   title=f'Fixture product {n}'
+   if n==12:title='[Best Buy] '+title
+   rows.append({'category':'消费折扣','title':title,'source':source,'published':'2026-12-03','url':f'https://example.com/strict/{n}','score':99-n,'deal':{'price':price,'regular_price':100,'saving_cad':100-price,'product_category':categories[n%len(categories)]}})
+  same=lambda a,b:a==b
+  for other in ([],[dict(rows[-1],source='Costco Canada',title='Independent retailer listing',url='https://example.com/other')]):
+   with self.subTest(other_count=len(other)):
+    out=policy.select(rows+other,same)
+    self.assertEqual(len(out),20+len(other))
+    self.assertEqual(sum(policy.bestbuy_offer(a) for a in out),20)
+    self.assertTrue(all(a['deal']['merchant_discount_pct']>15 for a in out))
+    self.assertIn(rows[12],out)
+    self.assertTrue(all(a['_selection_reason']=='discount <=15%' for a in rows[:12]))
+    self.assertTrue(any(a.get('_selection_reason')=='Best Buy section capacity cap (20%)' for a in rows))
  def test_reddit_discovery_not_rss(self):
   from deals import FEEDS,SEARCHES
   self.assertFalse(any('reddit.com' in url for name,url in FEEDS))
@@ -386,7 +394,7 @@ class TestNews(unittest.TestCase):
   self.assertEqual(counts(policy.select(groceries+other[:3],same)),(200,3,0))
   self.assertEqual(counts(policy.select(groceries[:3]+other,same)),(3,100,0))
   bb=[offer('Laptops',n,'Best Buy Canada') for n in range(10)]
-  self.assertEqual(counts(policy.select(groceries+bb,same)),(200,0,0))
+  self.assertEqual(counts(policy.select(groceries+bb,same)),(200,10,0))
  def test_supplement_more_than_200_rows(self):
   import tempfile
   from supplemental_deals import load

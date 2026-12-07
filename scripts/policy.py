@@ -146,6 +146,7 @@ def select(items,similar,max_news=35):
 def select_deals(buckets,limits,total,similar):
  """One independent budget, with source balance and a section-local Best Buy cap."""
  offers=[];used={c:0 for c in limits};retailers={}
+ bestbuy_limit=total//5
  # Compute identity and merchant once; incrementally block duplicates only
  # against selected offers. Preserve the previous greedy selection order,
  # section caps, non-transitive title comparison and exclusion priorities.
@@ -183,8 +184,7 @@ def select_deals(buckets,limits,total,similar):
      name=merchant(a)
      if is_bb[id(a)]!=want_bb:continue
      if want_bb:
-      # 1 Best Buy per 4 other offers within this independent section.
-      if count_bb()+1>(len(offers)-count_bb())//4:continue
+      if count_bb()>=bestbuy_limit:continue
      elif not relax and retailers.get(name,0)>=cap(name):continue
      if id(a) in blocked:continue
      key=(bool(a['deal'].get('reference_only')),retailers.get(name,0),-a['score'])
@@ -195,20 +195,18 @@ def select_deals(buckets,limits,total,similar):
     block_duplicates(a)
    if not changed:break
  # Prefer independent merchants; reserve space for up to 20% Best Buy.
- nonbb_target=total-total//5
+ nonbb_target=total-bestbuy_limit
  add_until(nonbb_target)
  add_until(nonbb_target,relax=True)
  add_until(total,want_bb=True)
- # Only non-Best-Buy can fill any remaining gaps, then allow Best Buy
- # if the increased non-Best-Buy count supports another slot.
+ # Let other merchants use slots Best Buy could not fill.
  add_until(total,relax=True)
- add_until(total,want_bb=True)
- assert count_bb()*5<=len(offers)
+ assert count_bb()<=bestbuy_limit
  for c,remaining in buckets.items():
   for a in remaining:
    if id(a) in blocked:reason='duplicate or similar listing at same retailer'
    elif used[c]>=limits[c]:reason='product category cap'
-   elif is_bb[id(a)] and (count_bb()+1)>(len(offers)-count_bb())//4:reason='Best Buy 20% cap'
+   elif is_bb[id(a)] and count_bb()>=bestbuy_limit:reason='Best Buy section capacity cap (20%)'
    elif len(offers)>=total:reason='section capacity'
    else:reason='not selected after balancing'
    a['_selection_reason']=reason
