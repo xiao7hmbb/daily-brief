@@ -1,4 +1,4 @@
-const CACHE='daily-brief-personal-v4';const ROOT=new URL('./',self.location.href);
+const CACHE='daily-brief-personal-v5';const ROOT=new URL('./',self.location.href);
 const core=['./','./index.html','./manifest.webmanifest','./assets/app-icon.svg','./data.json','./price-index.json','./search-index.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.all(core.map(async url=>{try{const r=await fetch(new URL(url,ROOT),{cache:'reload'});if(r.ok)await c.put(new URL(url,ROOT),r)}catch{}}));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('daily-brief-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));

@@ -18,6 +18,9 @@ from urllib.robotparser import RobotFileParser
 from supplemental_deals import DOMAINS, normalize
 from price_history import canonical, valid_gtin
 from deal_categories import classify
+from edition_features import is_grocery
+import edition_features
+from supplemental_deals import GROCERS
 
 MCP = 'https://api.lowvyn.com/mcp'
 SUBREDDITS = ('bapcsalescanada', 'ShopCanada')
@@ -55,6 +58,14 @@ def merchant(url):
     except (ValueError, AttributeError):
         pass
     return None
+
+def grocery_link(url):
+    grocery_only = GROCERS - {'Walmart Canada', 'Costco Canada'}
+    try:
+        return merchant(url) in grocery_only or bool(re.search(r'/(?:grocery|groceries|food|produce)(?:[-/]|$)', urlsplit(url).path, re.I))
+    except (ValueError, TypeError):
+        return False
+
 
 def strings(obj):
     if isinstance(obj, str):
@@ -310,6 +321,7 @@ def collect(now, score, public_leads=None):
         for url,origin in leads_by_source.get(name,[]):
             retailer=merchant(url)
             if not retailer:reject(name,'unsupported direct merchant link');continue
+            if not edition_features.GROCERIES_ENABLED and grocery_link(url):continue
             key=canonical(url)
             if key in seen_urls or retailer in seen_retailers:
                 reject(name,'duplicate or per-retailer request budget');continue
@@ -322,6 +334,8 @@ def collect(now, score, public_leads=None):
         reasons=[]
         a=normalize(quote,dt.datetime.now(dt.timezone.utc),score,reasons)
         if not a:raise ValueError('import validation: '+','.join(reasons))
+        if not edition_features.GROCERIES_ENABLED and is_grocery(a['deal']):
+            raise ValueError('grocery collection disabled')
         a['_deal_channel']=name+' discovery / retailer verification'
         a['deal'].update(discovery_source=name,kind='Retailer product page',verified=True,
                          verification='Independent merchant structured price; check checkout',

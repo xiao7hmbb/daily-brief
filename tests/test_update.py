@@ -460,7 +460,13 @@ class TestNews(unittest.TestCase):
    self.assertEqual(ledger_status['observed_listings'],3)
    self.assertEqual(len(json.loads((daily/'2026-12-03.json').read_text())),3)
    price_history.write(root/'data/deal_prices.json',history)
-   personal_index.build(dict(updated_at=now.isoformat(),deal_status={'price_database':ledger_status}),root=root)
+   edition=dict(updated_at=now.isoformat(),deal_status={'price_database':ledger_status})
+   with patch.object(personal_index.edition_features,'GROCERIES_ENABLED',False):
+    hidden=personal_index.build(edition,root=root)
+    self.assertEqual(set(hidden),set(history))
+    self.assertEqual(json.loads((root/'site/price-index.json').read_text())['items'],{})
+   with patch.object(personal_index.edition_features,'GROCERIES_ENABLED',True):
+    personal_index.build(edition,root=root)
    items=json.loads((root/'site/price-index.json').read_text())['items']
    self.assertEqual({(x['title'],x['price_unit'],x['price']) for x in items.values()},{
     ('Ground Chicken','pack',5.99),('Ground Chicken','lb',6.49),('Anjou pears','kg',4.49),

@@ -8,6 +8,7 @@ import policy
 import deals
 import deal_diagnostics
 from deal_categories import CATEGORIES as DEAL_CATEGORIES
+import edition_features
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'site/data.json'; TEMPLATE=ROOT/'site/template.html'; OUTPUT=ROOT/'site/index.html'
 UTC=dt.timezone.utc
 NEWS_WORKERS=12
@@ -210,18 +211,19 @@ def base_reader_fields(articles,old_articles):
  return articles
 def build(data):
  import personal_index
- personal_index.build(data)
+ data=edition_features.public_edition(data)
+ hidden_grocery_keys=personal_index.build(data)
  data.setdefault('groups',policy.GROUPS)
- data.setdefault('deal_categories',list(DEAL_CATEGORIES))
+ data.setdefault('deal_categories',[c for c in DEAL_CATEGORIES if edition_features.GROCERIES_ENABLED or c!='Groceries'])
  data.setdefault('featured',policy.featured(data['articles']))
  today=dt.datetime.now(TZ).date().isoformat()
  keep_latest=today if data.get('mode')=='live' and edition_day(data)==today else None
- payload=json.dumps(dict(data,archive=archive_index(keep_latest)),ensure_ascii=False,separators=(',',':'))
+ payload=json.dumps(dict(data,archive=archive_index(keep_latest),features={'groceries':edition_features.GROCERIES_ENABLED,'fuel':edition_features.FUEL_ENABLED},hidden_grocery_keys=hidden_grocery_keys),ensure_ascii=False,separators=(',',':'))
  # Explicit escaping for embedded JSON.
  payload=payload.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
  OUTPUT.write_text(TEMPLATE.read_text(encoding='utf-8').replace('__DATA__',payload),encoding='utf-8')
 def collect_news(old,now):
- tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
+ tasks=[(c,s,u,False) for c,s,u in DIRECT]+[(c,'Google News',rss_url(q if edition_features.GROCERIES_ENABLED else q.replace('grocery prices OR ','')),True) for c,qs in CATEGORIES.items() for q in qs if not re.search(r'[\u3400-\u9fff]',q)]
  warnings=[];items=[];failed=0;ok=0
  def run(task):
   c,s,u,a=task;return parse_feed(get(u),c,s,a,now)
@@ -289,7 +291,7 @@ def main():
  except Exception as ex:
   deal_status={'observed_skus':0,'history_skus':0,'sources_ok':0,'sources_total':0,'errors':[type(ex).__name__]}
   from supplemental_deals import load
-  price_only=[];extra,external_status=load(now,policy.score,price_only=price_only)
+  price_only=[];extra,external_status=load(now,policy.score,price_only=price_only,include_groceries=edition_features.GROCERIES_ENABLED)
   deal_status['chatgpt']=external_status
   try:
    h=deals.load_history();deal_status['price_database']=deals.price_history.collect(h,extra+price_only,now);deals.save_history(h)
@@ -299,9 +301,13 @@ def main():
   warnings.append('Direct deal collection failed; only fresh supplemental offers may be shown.')
  # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
+ if not edition_features.GROCERIES_ENABLED:
+  articles=edition_features.public_edition({'articles':articles})['articles']
  for article in articles:
   for key in ('summary','reader_kind','reader_text','reader_note','_feed_text','title_zh','_deal_description','_selection_reason','_deal_channel'):article.pop(key,None)
  data=dict(mode=mode,updated_at=now.isoformat(),gold=g,fx=fx,articles=articles,warnings=warnings,groups=policy.GROUPS,featured=policy.featured(articles),deal_status=deal_status,deal_categories=list(DEAL_CATEGORIES))
+ data=edition_features.public_edition(data)
+ data['features']={'groceries':edition_features.GROCERIES_ENABLED,'fuel':edition_features.FUEL_ENABLED}
  DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');archive_snapshot(data);build(data)
  print(f'{len(articles)} articles, {ok}/{feed_count} feeds fetched')
 if __name__=='__main__':main()

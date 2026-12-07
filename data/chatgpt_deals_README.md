@@ -1,4 +1,7 @@
 # ChatGPT supplement
+
+Groceries and the fuel planner are currently paused through `scripts/edition_features.py`. Collect and submit non-grocery offers only while paused. The older grocery schema below remains available if the feature is enabled again.
+
 Write only `data/chatgpt_deals.json` on main before the daily build. This input does not trigger deployment. Version 1 fields: generated_at (offset-aware ISO timestamp), offers array; each offer has title, retailer (exact supported name in scripts/supplemental_deals.py), url (official Canadian retailer product page), currency CAD, price, regular_price, saving_cad, observed_at, availability (in_stock or unknown), condition (new/refurbished/open_box/clearance/unknown), evidence (brief product-specific source price evidence), optional expires_at and location. Reject stale, unsupported and ambiguous entries. Do not write other files or change schedules. The website publishes once daily through existing GitHub Actions.
 Optional fields: exact retailer SKU (sku), GTIN/UPC/EAN as a digit string (gtin; only if explicitly printed by the source), seller (exact retailer name only if merchant is the seller), unconditional (true only if the quoted price has no membership, coupon, location, bundle, or similar restriction). Never infer identifiers. These enable conservative history and same-item comparisons.
 

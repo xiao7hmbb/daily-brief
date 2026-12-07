@@ -61,6 +61,15 @@ class PipelineTests(unittest.TestCase):
             self.assertIn(query,deals.SEARCHES)
             self.assertIn('site:'+supplemental_deals.DOMAINS[merchant][0],deals.SEARCHES[query])
         self.assertFalse(any('reddit.com' in url for _,url in deals.FEEDS))
+    def test_grocery_queries_are_paused_without_removing_definitions(self):
+        with patch.object(deals.edition_features,'GROCERIES_ENABLED',False):
+            searches=deals.deal_searches()
+            self.assertNotIn('No Frills grocery deals',searches)
+            self.assertNotIn(deals.MERCHANT_QUERIES['Loblaws'],searches)
+            self.assertIn(deals.MERCHANT_QUERIES['Costco Canada'],searches)
+        with patch.object(deals.edition_features,'GROCERIES_ENABLED',True):
+            self.assertIn('No Frills grocery deals',deals.deal_searches())
+
     def test_quarantine_bad_batch(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/'input.json';p.write_text(json.dumps({'version':1,'generated_at':'2026-12-04T01:04:15.577Z','offers':[{}]*36}))

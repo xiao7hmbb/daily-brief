@@ -8,13 +8,14 @@ from tempfile import NamedTemporaryFile
 from zoneinfo import ZoneInfo
 
 import policy
+import edition_features
 import supplemental_deals as importer
 
 TAIPEI = ZoneInfo('Asia/Taipei')
 CHANNELS = ('offers', 'price_observations')
 
 
-def prepare(current, candidates, now):
+def prepare(current, candidates, now, *, include_groceries=True):
     existing_stamp = importer.stamp(current.get('generated_at'))
     same_day = (
         existing_stamp is not None
@@ -49,6 +50,9 @@ def prepare(current, candidates, now):
             article = importer.normalize(row, now, policy.score, reason, observation_only=channel=='price_observations')
             if article is None:
                 rejected[reason[0]] += 1
+                continue
+            if not include_groceries and edition_features.is_grocery(article['deal']):
+                rejected['grocery collection disabled'] += 1
                 continue
             key = importer.listing_identity(article)
             if key in selected:
@@ -86,7 +90,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path, help='Validated merged JSON')
     args = parser.parse_args()
     now = datetime.now(TAIPEI)
-    batch, summary = prepare(read_batch(args.current), read_batch(args.candidates), now)
+    batch, summary = prepare(read_batch(args.current), read_batch(args.candidates), now, include_groceries=edition_features.GROCERIES_ENABLED)
     with NamedTemporaryFile(mode='w', encoding='utf-8', dir=args.output.parent, delete=False) as out:
         output = Path(out.name)
         json.dump(batch, out, ensure_ascii=False, indent=2)

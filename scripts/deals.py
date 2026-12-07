@@ -17,6 +17,7 @@ import deal_discovery
 import collection_runtime
 import grocery_feeds
 import price_history
+import edition_features
 ROOT=Path(__file__).resolve().parents[1]
 HISTORY=ROOT/'data/deal_prices.json'
 FEEDS=[('RedFlagDeals','https://forums.redflagdeals.com/feed/forum/9'),('MobileSyrup','https://mobilesyrup.com/feed/'),('iPhone in Canada','https://www.iphoneincanada.ca/feed/')]
@@ -257,6 +258,14 @@ def dealcanuck_page_prices(get,candidates):
  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
   return dict(pool.map(fetch,candidates[:50]))
 
+def deal_searches():
+ if edition_features.GROCERIES_ENABLED:
+  return SEARCHES
+ grocery_only=supplemental_deals.GROCERS-{'Walmart Canada','Costco Canada'}
+ excluded={MERCHANT_QUERIES[name] for name in grocery_only}
+ return {name:query for name,query in SEARCHES.items() if name not in excluded and 'grocery deals' not in name}
+
+
 def collect(get,now,parse_feed,score):
  history=load_history();query_audit={};day=now.astimezone(price_history.TZ).date().isoformat();articles=[];observations=[];warnings=[];results={}
  def job(task):
@@ -275,7 +284,7 @@ def collect(get,now,parse_feed,score):
    return parse_feed(raw,'消费折扣','Google News',True,now)
   if kind in ('feed','discover'):return parse_feed(get(url),'消费折扣',name,False,now)
   return products(get,name)
- tasks=[('grocery_rss','Bidou Ontario RSS',grocery_feeds.URL)]+[('feed',name,url) for name,url in FEEDS]+[('discover',name,url) for name,url in DISCOVERY]+[('search',name,search_url(q)) for name,q in SEARCHES.items()]+[('product',q,'') for q in WATCH]
+ tasks=([('grocery_rss','Bidou Ontario RSS',grocery_feeds.URL)] if edition_features.GROCERIES_ENABLED else [])+[('feed',name,url) for name,url in FEEDS]+[('discover',name,url) for name,url in DISCOVERY]+[('search',name,search_url(q)) for name,q in deal_searches().items()]+[('product',q,'') for q in WATCH]
  results,task_status=collection_runtime.collect_tasks(tasks,job)
  for (kind,name),row in task_status.items():
   if row['status']=='failed':warnings.append(name+': '+row['error'])
@@ -289,6 +298,7 @@ def collect(get,now,parse_feed,score):
   if kind=='product':continue
   audit=query_audit.setdefault(name,{'price_candidates':0,'rejected':{},'direct_links':0})
   for a in entries:
+   if not edition_features.GROCERIES_ENABLED and (deal_classify(a['title'])=='Groceries' or deal_discovery.grocery_link(a['url'])):continue
    if not lead_eligible(a['title'],a['source']):deal_diagnostics.reject(audit,'ineligible title or category');continue
    if deal_discovery.merchant(a['url']):
     public_leads.append((a['url'],None));audit['direct_links']+=1
@@ -324,11 +334,14 @@ def collect(get,now,parse_feed,score):
  articles.extend(discovered)
  for name,row in discovery_status.items():
   if row['status']=='failed':warnings.append(name+' discovery: '+row.get('error','unknown error'))
- extra,external_status=supplemental_deals.load(now,score,price_only=observations)
+ extra,external_status=supplemental_deals.load(now,score,price_only=observations,include_groceries=edition_features.GROCERIES_ENABLED)
  for a in extra:a['_deal_channel']='ChatGPT Search'
  articles.extend(extra)
+ if not edition_features.GROCERIES_ENABLED:
+  articles=[a for a in articles if not edition_features.is_grocery(a['deal'])]
+  observations=[a for a in observations if not edition_features.is_grocery(a['deal'])]
  # Explicitly exclude reference cards before the independent ledger guard.
  ledger_status=price_history.collect(history,observations+[a for a in articles if not a.get('deal',{}).get('reference_only')],now)
  save_history(history)
  print(f'Deals with price and savings: {len(articles)} candidates; {observed} distinct retailer SKUs recorded; {len(warnings)} source errors',flush=True)
- return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,**task_status[(kind,name)],'items':results.get((kind,name),{}).get('items',0) if kind=='grocery_rss' else len(results.get((kind,name),[])),**query_audit.get(name,{'price_candidates':0,'rejected':{}})} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'discovery':discovery_status,'merchant_queries':MERCHANT_QUERIES,'price_database':ledger_status}
+ return articles,{'observed_skus':observed,'history_skus':len(history),'sources_ok':len(results),'sources_total':len(tasks),'errors':warnings,'source_results':[{'name':name,'kind':kind,'ok':(kind,name) in results,**task_status[(kind,name)],'items':results.get((kind,name),{}).get('items',0) if kind=='grocery_rss' else len(results.get((kind,name),[])),**query_audit.get(name,{'price_candidates':0,'rejected':{}})} for kind,name,_ in tasks],'candidate_sources':sorted(set(a['source'] for a in articles)),'chatgpt':external_status,'discovery':discovery_status,'merchant_queries':{name:query for name,query in MERCHANT_QUERIES.items() if query in deal_searches()},'price_database':ledger_status}

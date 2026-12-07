@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 from deal_categories import classify, CATEGORIES
 from price_history import valid_gtin
+from edition_features import is_grocery
 ROOT=Path(__file__).resolve().parents[1]
 INBOX=ROOT/'data/chatgpt_deals.json'
 DOMAINS={
@@ -121,7 +122,7 @@ def listing_identity(article):
   return (article['source'],article['title'].casefold(),d['package_size'],d['price_unit'],d['location'],d['offer_terms'])
  return (article['url'],)
 
-def load(now,score,path=INBOX,price_only=None):
+def load(now,score,path=INBOX,price_only=None,*,include_groceries=True):
  try:raw=json.loads(path.read_text(encoding='utf-8'))
  except (OSError,ValueError):return [],{'status':'unavailable','accepted':0,'rejected':0}
  if not isinstance(raw,dict) or raw.get('version')!=1 or not isinstance(raw.get('offers'),list):return [],{'status':'invalid','accepted':0,'rejected':0}
@@ -137,12 +138,13 @@ def load(now,score,path=INBOX,price_only=None):
   why=[];a=normalize(row,now,score,why)
   if not a:
    key=why[0] if why else 'invalid row';r['rejected'][key]=r['rejected'].get(key,0)+1;continue
+  if not include_groceries and is_grocery(a['deal']):continue
   key=listing_identity(a)
   if key in seen:r['rejected']['duplicate listing']=r['rejected'].get('duplicate listing',0)+1;continue
   seen.add(key);offers.append(a);r['accepted']+=1
  observation_status={'submitted':0,'accepted':0,'rejected':{}}
  raw_observations=raw.get('price_observations',[])
- if isinstance(raw_observations,list):
+ if include_groceries and isinstance(raw_observations,list):
   observation_status['submitted']=len(raw_observations)
   for row in raw_observations[:1000]:
    why=[];a=normalize(row,now,score,why,observation_only=True)
