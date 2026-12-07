@@ -152,7 +152,7 @@ def reference_offer(a,now,score):
  d=dict(amounts,kind='Deal lead',reference_only=True,verified=False,stock='Price and stock unverified',
         observed_at=published.isoformat(),product_category=category,relevance=90,
         value_score=min(65,35+amounts['merchant_discount_pct']/2),
-        verification='Unverified · Reference only; not included in price history or price alerts',
+        verification='Unverified · Reference only; excluded from merchant comparisons and alerts',
         price_basis='Source-reported price and reference price; not independently verified')
  merchant=deal_diagnostics.merchant(a)
  if merchant!='Unknown retailer':d['retailer']=merchant

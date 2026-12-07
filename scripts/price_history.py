@@ -162,3 +162,66 @@ def collect(history,observations,now):
  counts={}
  for row in today.values():counts[row['source']]=counts.get(row['source'],0)+1
  return {'observed_listings':len(today),'tracked_listings':len(history),'price_points':sum(len(v) for v in history.values()),'days':len({d for v in history.values() for d in v}),'by_source':counts,'ledger_date':day,'skipped_observations':skipped,'retained_higher_priority':retained,'same_item_comparisons':sum(bool(a.get('deal',{}).get('same_item_comparison')) for a in observations)}
+
+
+def record_published_deals(history, articles, now):
+    """Keep selected deals in the ledger, with community quotes isolated."""
+    meta = read(META, {})
+    ledgers = {}
+    references = recorded = skipped = 0
+    for article in articles:
+        if article.get('category') != '消费折扣':
+            continue
+        deal = article['deal']
+        reference = bool(deal.get('reference_only') or deal.get('kind') == 'Deal lead')
+        price = deal.get('price')
+        observed = observation_time(deal.get('observed_at') or article.get('published'))
+        if (isinstance(price, bool) or not isinstance(price, (int, float)) or not math.isfinite(price)
+                or price <= 0 or deal.get('currency') != 'CAD' or not observed
+                or observed > now + dt.timedelta(hours=2)):
+            skipped += 1
+            continue
+        if reference:
+            try:
+                url = urlsplit(article['url'])
+                valid = url.scheme in ('http', 'https') and url.hostname and not (url.username or url.password)
+            except ValueError:
+                valid = False
+        else:
+            valid = eligible_observation(article)
+        if not valid:
+            skipped += 1
+            continue
+
+        day = observed.astimezone(TZ).date().isoformat()
+        key = listing_key(article)
+        if reference:
+            key = 'reference:' + key
+        if day not in ledgers:
+            ledgers[day] = read(DAILY / (day + '.json'), {})
+        ledger = ledgers[day]
+        row = snapshot(article, key, day)
+        if reference:
+            row.update(reference_only=True, verified=False, kind='Deal lead',
+                       retailer=deal.get('retailer') or 'Unknown retailer',
+                       verification='Source-reported quote; unverified')
+        previous = ledger.get(key)
+        if previous and quote_priority(previous) >= quote_priority(row):
+            row = previous
+        else:
+            ledger[key] = row
+        history.setdefault(key, {})[day] = row['price']
+        if key not in meta or quote_priority(row) >= quote_priority(meta[key]):
+            meta[key] = {k: v for k, v in row.items() if k not in ('price', 'regular_price', 'saving_cad', 'evidence')}
+        recorded += 1
+        references += reference
+
+    if recorded:
+        write(META, meta)
+        for day, ledger in ledgers.items():
+            write(DAILY / (day + '.json'), ledger)
+    return {
+        'published_deals_recorded': recorded,
+        'published_reference_quotes': references,
+        'published_deals_skipped': skipped,
+    }

@@ -109,6 +109,37 @@ class PipelineTests(unittest.TestCase):
             h={};result=price_history.collect(h,[a],NOW)
             self.assertEqual(h,{})
             self.assertEqual(result['skipped_observations']['not a fresh local-day observation'],1)
+    def test_published_deals_log_community_quotes_separately_and_keep_real_dates(self):
+        import personal_index
+        observed = NOW-dt.timedelta(days=1)
+        lead = {'category':'消费折扣','source':'RedFlagDeals','title':'Example laptop',
+                'url':'https://forums.redflagdeals.com/viewtopic.php?t=123',
+                'published':observed.isoformat(),
+                'deal':{'price':75,'currency':'CAD','kind':'Deal lead','reference_only':True}}
+        merchant = dict(lead, source='Newegg Canada', url=URL, published=NOW.isoformat(),
+                        deal={'price':80,'currency':'CAD','verified':True})
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            meta = root/'data/deal_price_meta.json'
+            daily = root/'data/price_observations'
+            with patch.object(price_history,'META',meta), patch.object(price_history,'DAILY',daily):
+                history = {}
+                report = price_history.record_published_deals(history,[merchant,lead],NOW)
+                price_history.record_published_deals(history,[lead],NOW+dt.timedelta(days=1))
+            reference_key = 'reference:'+price_history.listing_key(lead)
+            merchant_key = price_history.listing_key(merchant)
+            self.assertEqual(report,{'published_deals_recorded':2,'published_reference_quotes':1,'published_deals_skipped':0})
+            self.assertEqual(history[reference_key],{'2026-12-03':75})
+            self.assertEqual(history[merchant_key],{'2026-12-04':80})
+            reference = json.loads((daily/'2026-12-03.json').read_text())[reference_key]
+            self.assertTrue(reference['reference_only'])
+            self.assertFalse(reference['verified'])
+            self.assertEqual(reference['observed_at'],observed.isoformat())
+            price_history.write(root/'data/deal_prices.json',history)
+            (root/'site').mkdir()
+            personal_index.build({'updated_at':NOW.isoformat()},root=root)
+            self.assertEqual(list(json.loads((root/'site/price-index.json').read_text())['items']),[merchant_key])
+
     def test_prior_verified_price_preserved_on_rerun(self):
         def row(p,verified,time):
             return {'source':'Newegg Canada','title':'Example laptop','url':URL,'published':time,

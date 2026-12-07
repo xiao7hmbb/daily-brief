@@ -299,6 +299,15 @@ def main():
   articles=rank([a for a in articles if a['category']!='消费折扣']+extra)
   deal_status['diagnostics']=deal_diagnostics.audit(extra,articles,deal_status)
   warnings.append('Direct deal collection failed; only fresh supplemental offers may be shown.')
+ # Ensure the selected offers, including source-reported references, have ledger rows.
+ try:
+  history=deals.load_history()
+  published_prices=deals.price_history.record_published_deals(history,articles,now)
+  deals.save_history(history)
+  database=deal_status.setdefault('price_database',{})
+  database.update(published_prices,tracked_listings=len(history),price_points=sum(len(v) for v in history.values()),days=len({day for points in history.values() for day in points}))
+ except Exception as db_error:
+  warnings.append('Published deal ledger update failed: '+type(db_error).__name__)
  # Keep the original headline and direct link; no news bodies or reader text.
  articles=base_reader_fields(articles,old.get('articles',[]))
  if not edition_features.GROCERIES_ENABLED:

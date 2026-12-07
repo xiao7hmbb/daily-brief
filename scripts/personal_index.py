@@ -23,7 +23,7 @@ def build(data,root=ROOT):
   if not valid:continue
   row=meta.get(k,{})
   if not isinstance(row,dict):row={}
-  if row.get('reference_only') or row.get('kind')=='Deal lead':continue
+  if k.startswith('reference:') or row.get('reference_only') or row.get('kind')=='Deal lead':continue
   if not edition_features.GROCERIES_ENABLED and edition_features.is_grocery(row):
    hidden_grocery_keys.append(k)
    continue
