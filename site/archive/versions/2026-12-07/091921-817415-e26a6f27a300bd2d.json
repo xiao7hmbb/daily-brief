@@ -1,11 +1,11 @@
 {
   "mode": "live",
-  "updated_at": "2026-12-07T00:50:23.629378+00:00",
+  "updated_at": "2026-12-07T01:19:21.817415+00:00",
   "gold": {
-    "cny_g": 817.63,
-    "usd_oz": 3810.469971,
-    "fx": 6.674023,
-    "as_of": "2026-12-07T00:49:14.204Z",
+    "cny_g": 809.92,
+    "usd_oz": 3767.820068,
+    "fx": 6.685924,
+    "as_of": "2026-12-07T01:18:47.088Z",
     "stale": false,
     "history_points": [
       [
@@ -1023,15 +1023,15 @@
     ],
     "changes": {
       "1d": {
-        "pct": 0.54,
+        "pct": -0.408,
         "date": "2026-12-04"
       },
       "1m": {
-        "pct": -6.517,
+        "pct": -7.398,
         "date": "2026-11-06"
       },
       "1y": {
-        "pct": -15.241,
+        "pct": -16.04,
         "date": "2025-12-05"
       }
     },
@@ -3148,7 +3148,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
       "published": "2026-12-05T18:51:03+00:00",
-      "score": 72.35,
+      "score": 72.29,
       "aggregated": false
     },
     {
@@ -3157,7 +3157,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOS15YU96TEpmRmg3UjE3blVsZ3UzcjlOdGNKQVFENE82LU04Tk9JeGJqRlVmSURFTkxkWkxwamc1NXhac0o2NUZockdDcHNSMTNrQjN3TE5tNG9RZ3Y2ZjJhcWh4bmdmNzJiYjRSakNZWVdhWmRsZERrb28tVWdZaEV4SWg2cVZ2MkNKWkVJc1I4bVVSUnozRGNHSkZQOGhjb2hYaUcwVjdwMGxfUW44ODhWUDl0MmdEWEw4dk1wemVlXzd2OGZDVGFTb2lfcS1aV3NMMkE4Zw?oc=5",
       "published": "2026-12-05T01:22:00+00:00",
-      "score": 71.07,
+      "score": 71.01,
       "aggregated": true
     },
     {
@@ -3166,7 +3166,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1KOGRLb2puSzRIUGFINVI2UFpJVWpIRUN2OUtmblB6Q3NJQUZkWThyZ0RRUGY3RkN3ZUl1ZkR6WlhuVEZJcGFsdzNLdEd2OTlsa2M0ODNTejFudw?oc=5",
       "published": "2026-12-06T22:41:56+00:00",
-      "score": 69.68,
+      "score": 69.62,
       "aggregated": true
     },
     {
@@ -3175,7 +3175,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
       "published": "2026-12-06T21:42:49+00:00",
-      "score": 69.46,
+      "score": 69.4,
       "aggregated": false
     },
     {
@@ -3184,7 +3184,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80V2ZsSlRwMFQyaThYcGE5T196UmUybjRoU3J0UHpaM2dFQXV6cWZCVjVOMFBOZG83R3BjdlNIQ3hiMG5XYUF4eTdOZTB3aGJmNmhHVWlKX09jQQ?oc=5",
       "published": "2026-12-05T23:49:27+00:00",
-      "score": 69.22,
+      "score": 69.16,
       "aggregated": true
     },
     {
@@ -3193,7 +3193,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZk50UVlkMmtXZTNDRG00Q1ZDbXIySVlVa25xS0pibldsZEVXaFV5bnFnOEMxMEY2MC1qcWRtWElrZVdPZUdsVW0tc09GM1RiT0o3dGwwdGlzZ05jV2s4SlREbXVkZC1QM21jczZVNW1oQ0JEbzc2OWhrSURqRS1ZbFNQdnVuSDZxNVZBejJ3aF9IMlp6cVRVVGZaZmdzdzdmR1NDZW1yTERVODRUUGFiZV90QQ?oc=5",
       "published": "2026-12-06T22:50:59+00:00",
-      "score": 68.9,
+      "score": 68.84,
       "aggregated": true
     },
     {
@@ -3202,7 +3202,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
       "published": "2026-12-06T16:32:36+00:00",
-      "score": 68.81,
+      "score": 68.75,
       "aggregated": false
     },
     {
@@ -3211,7 +3211,7 @@
       "source": "CIC News",
       "url": "https://www.cicnews.com/2026/12/requesting-urgent-processing-for-your-canadian-citizenship-by-descent-application-five-things-to-know-1283208.html",
       "published": "2026-12-05T11:00:14+00:00",
-      "score": 68.32,
+      "score": 68.26,
       "aggregated": false
     },
     {
@@ -3220,7 +3220,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1IanFaY3VFX0ZfMUxkWVUzQzZDd0I1WFFLWFdNT1NEa1F3VWs3dUstVFh1YktVcmFhMWFVbl9ENjk4a19HWDZ3TjRGcVJvUlRj?oc=5",
       "published": "2026-12-06T05:48:45+00:00",
-      "score": 67.57,
+      "score": 67.51,
       "aggregated": true
     },
     {
@@ -3229,7 +3229,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAybk8zSTJPa3BfSW0tN2FNTVBfRlE3R1ZUVUUzNkVyd2JEVnBlS1hGb0l4RXh0MmU3ZkhMamVNZ3l4aW5XWThvOHJ6ckFueUJUU2xTd21KZktCZw?oc=5",
       "published": "2026-12-06T02:05:12+00:00",
-      "score": 67.11,
+      "score": 67.05,
       "aggregated": true
     },
     {
@@ -3238,7 +3238,7 @@
       "source": "Nature",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBfbkdfeVBPSVljZEhkd2YxbUxvTTRRcjIwMnNzemxvbloxOEhROUgxWTNrbVp5SkFRMUtyNi1sdk5hcmlrQ3JBaXFPajkzVGtBRWxXY0g2VWZvUGlvQTZr?oc=5",
       "published": "2026-12-05T18:14:42+00:00",
-      "score": 65.18,
+      "score": 65.12,
       "aggregated": true
     },
     {
@@ -3247,7 +3247,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSjNrUmhFM3BNZmhxLU51THZNZl9DckdMbzB0YUF0QlN6N0F2WklrRU56Y2I4RUc5cFhRRzNMQlVaQU1lZmczNDd1UEk2LXUwS0ZQeVdJZFNHeFZhNzBXTEo0OHQ0b2x2SkxncGJBNDQybTg4UUZyTS1Ta3NIWEFPZDB0RGk5SmlNMTBncQ?oc=5",
       "published": "2026-12-06T23:48:17+00:00",
-      "score": 65.02,
+      "score": 64.96,
       "aggregated": true
     },
     {
@@ -3256,7 +3256,7 @@
       "source": "BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yZHBoUUF2Qlpzd2lBT0lKQXdzbW90UlBJTzlQclBDbUwwNVNFb2pGZk5MYWg0UWQ4TEV4bHZ4aWYxNEhqeG5RWmN3cXRpVUhTWklWRVlTVEZ3VWs?oc=5",
       "published": "2026-12-05T03:57:42+00:00",
-      "score": 64.99,
+      "score": 64.93,
       "aggregated": true
     },
     {
@@ -3292,7 +3292,7 @@
       "source": "CBC",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HdWl4amZlY1gtWjZRemFkeElnczlWLTdTTEhVUWRmRHdZMFcwb2wyZk9QUE5Nb2hpeUY1NGpSUTBJcU11cWVXNHlPb1FQSUtKalpQdENxaF9sdw?oc=5",
       "published": "2026-12-05T03:20:13+00:00",
-      "score": 64.11,
+      "score": 64.05,
       "aggregated": true
     },
     {
@@ -3301,7 +3301,7 @@
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/06/techcrunch-mobility-motional-ceo-on-zoox-ai-and-hyundais-role-in-scaling-robotaxis/",
       "published": "2026-12-06T17:05:00+00:00",
-      "score": 64.08,
+      "score": 64.02,
       "aggregated": false
     },
     {
@@ -3310,8 +3310,17 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-05T02:34:15+00:00",
-      "score": 64.07,
+      "score": 64.01,
       "aggregated": false
+    },
+    {
+      "category": "宏观金融",
+      "title": "Dollar stands tall as traders turn to the Fed",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUkpndG1uZERWa0Z2RGFEV2c4WGdEQzZXY0dMclppbm54dlJxZ0JmM0FTelgtQmN5OWlEVXViVkpIQVo1c1NVcjdkOTNqUmVOcC1ROUQzaEJ3a3V0Mk9XcU81TFlSQTFtcUhULXdqeTQ1aDVLcWpac0kySEE3S2lVQW1CaWNKWDdDZTNvVg?oc=5",
+      "published": "2026-12-07T01:06:28+00:00",
+      "score": 63.52,
+      "aggregated": true
     },
     {
       "category": "加拿大政策",
@@ -3319,7 +3328,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPY3Z4VlByMkJZbDBIQzBDNURoZW9fY1lxRlJ2QWl1N2dfempmSVQtWFVpbUpGNzlNeW1Lekdwd1dHTDU2eWZwWFZjX051b3haOUpTYm9WdUpBT0thRFJ6SC1LemdubVdUT3k3Qm5iY09HOURQb0FwY3EtWEF0SFlidGVTM01NUGNHZkc2SXJXMEczaTdaa3FMWU1fUndnRXM?oc=5",
       "published": "2026-12-06T21:07:43+00:00",
-      "score": 63.09,
+      "score": 63.03,
       "aggregated": true
     },
     {
@@ -3328,7 +3337,7 @@
       "source": "BMJ Open",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE90QUxKVjk4cjE0ZDRqejVhZ053ZklwQTVRQmx6QkxqZUZuNUxUOXd1ZW5raC1iNmtqNC1weWswMnNqVGRHVkE0Zmt2YWhWNmZqREpoX0puRlhCRXktSVY2RHhMTVdwX09jMlQyS1g3Zw?oc=5",
       "published": "2026-12-05T19:17:41+00:00",
-      "score": 62.91,
+      "score": 62.85,
       "aggregated": true
     },
     {
@@ -3337,7 +3346,7 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Jek5ydmlEWW80alNxSTcyZElkSlg2WFB5QWt0VXpyZk5HUGpqdjhPaG1VZWJkM2c1VWRjc0lSMjMtMWJpeUptLWtTR0VTSFJCMGU4eGFoc084TjUybW1CUEpWV1A1ZUZzcTYwYkJHd2c?oc=5",
       "published": "2026-12-06T06:45:17+00:00",
-      "score": 62.89,
+      "score": 62.83,
       "aggregated": true
     },
     {
@@ -3346,16 +3355,16 @@
       "source": "Canada.ca",
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQREhlajVyZDFMQ2t6eHNIUFlvRkhkOW1NZHV4QzM3dW9wMTRMLVdHR1FWQ3RNM253TGVJeEdYMUItbzRxWjhaYmV4TE1EMUFuaG84TDVvcTFfRndLdjZIdmF2Zy1GcnBqNnVSdlVXTTJzT2FMbmFJWWlkQ0J4YXIzZEF5TFRZU25GNDUzMFVEUGM4SWdGT09pNmdfUFhVYlR1WkljdkJyV3dUdGhYbE9rdVRXMldLeTRJdkhRWXFKdGlxUW1kZ1hLMk9pbEJsZGRJcTBMODNaeU9obnd2ZFNNdURGem9LWkY1OG1QRUNrdnY1eGNiSFRsSWxR?oc=5",
       "published": "2026-12-06T15:32:06+00:00",
-      "score": 62.39,
+      "score": 62.33,
       "aggregated": true
     },
     {
       "category": "美股",
-      "title": "Paramount Gold Nevada Corp (P9G.D) | Stock Price & Latest News",
+      "title": "Guskin Gold Corp (GKIN.PK) | Stock Price & Latest News",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCa3UzQXpsa0lOU2NiR29tMGJDZkVSakxzOUZrTm91d0dtQzQ0WTJ2UmlxeUF6Y1lPbGN3OHdKWmVrSUZEcmh5Vk15ZEJwcUlQTC1IbUExY3NPajk4ZWhfTnFlMmpRcm55QmUzcg?oc=5",
-      "published": "2026-12-05T20:50:11+00:00",
-      "score": 61.65,
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1QX0hwNnl5Y0dpd1VkZnVXanQ1RDRQVW8wXy1wbGZmOTBCc20xdHh2alRpUlh0Tkt5dTFSYldTTzlpZzZPY3FKRm1kNVN2UXlFU1I4RUd2RzNyUm9pVnZ0dkIzVFZTN3B3YVdFTnIwdw?oc=5",
+      "published": "2026-12-06T01:47:47+00:00",
+      "score": 62.21,
       "aggregated": true
     },
     {
@@ -3364,7 +3373,7 @@
       "source": "CTV News",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPd0E4U3FubXRWZkp4Z21mc05heXpsZTBwTnpmZXJuNzM1cWFHcWFrei1EeVprUWtBWEVfdnZIc1RkUXVNd2hodjd5c1VPOFRwbGJaZjZDdXdwYTJSZFBsWkViZ1l0QmE5VV9rR0IxWlMzblVmSmIzcTZoNVUwSEFEaklDZUVqRHRPZ21PZHpSaExhMHdEZG9ieGxkOG1wcGlrZ2hqNDdxbmpjeWJnQkE?oc=5",
       "published": "2026-12-06T12:12:38+00:00",
-      "score": 61.17,
+      "score": 61.11,
       "aggregated": true
     },
     {
@@ -3373,7 +3382,7 @@
       "source": "BBC Business",
       "url": "https://www.bbc.co.uk/news/articles/c64gnre0rjrjo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-06T00:04:01+00:00",
-      "score": 61.15,
+      "score": 61.09,
       "aggregated": false
     },
     {
@@ -3382,26 +3391,17 @@
       "source": "AP News",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWUR6bFl1NmNZNFU2bVh2enQ0ZVFFYnh6SnluOTZ6enVDM3ZTNUtvZEJHQmt5akpVXzJwQktCanhJTldST1NGNmxGRU5QNUFJRlFYRU5leFRLeDI5VU5wODB3cFcwZzFuWWc3cVZjZlNyQ2habUVKSEJjbG9BLWlmeVNWM2xXX0c3TVVsYkhKQ1RkQzZFQ1pHZ0FB?oc=5",
       "published": "2026-12-05T17:39:15+00:00",
-      "score": 61.1,
+      "score": 61.04,
       "aggregated": true
     },
     {
       "category": "多伦多房地产",
       "title": "TRREB: Consumer Confidence Remains Key Factor in November GTA Real Estate Market",
-      "source": "Toronto Regional Real Estate Board (TRREB)",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVU9xazdDblI0YTZ2TGNuVG1hU2tuZFE0cGFKOVdCSDFsSVFXcUZHNWdnYkF4aWpQR2YxYnlnWWtFY2xfQ2tKNVR1OGEwNXJScUU1QktwczJIcXhUdDFqSEdHalUxakR4Ry1aUWlNVC1ESUVvX3E2QzVFT0xtRUdSR0NKOEZVZkM0TzZQSUNPd25jV19ndWMycmJPTkhfQQ?oc=5",
+      "source": "TRREB",
+      "url": "https://trreb.ca/trreb-consumer-confidence-remains-key-factor-in-november-gta-real-estate-market/",
       "published": "2026-12-03T10:00:00+00:00",
       "score": 60.45,
-      "aggregated": true
-    },
-    {
-      "category": "欧洲新闻",
-      "title": "EU foreign policy chief says Trump's envoy Kushner 'takes in' Russia's narratives",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYlVKeTZIdmFXWHhVTGIyMW40T2xiOUwwWFBMZG9sSUNrMnROWUNlQWRGdk9uSnJ5Vm1ZMTNhNy1Ua1lNM0J5eXRxVXJscUlWNWI2czZMeU10Mmc0ZEstSVhoQnBlTEtpb3VGVGVvZHpxZ2gzLTJPYTdmcWVHTEdySVFXanhYUXI0NThvbTZuVGQ1RVgzcFdaZVNuVEc4U0FzYkVubG81MU5mbEhIMFVYTThmVHVmVkZEdHdV?oc=5",
-      "published": "2026-12-06T19:12:09+00:00",
-      "score": 59.9,
-      "aggregated": true
+      "aggregated": false
     },
     {
       "category": "医学与健康",
@@ -3409,7 +3409,7 @@
       "source": "BMJ Open",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE94UGl6d0xMcnNRTEg0THR1eHJmR2N6a1hXMWxxS1F5a1B6ZnhpNGc2cnQwRzlxSGZjTmQ1U001Y2dObEJBeXloTnNGSzdnZjZFbHdzTUNCUkc?oc=5",
       "published": "2026-12-06T19:52:54+00:00",
-      "score": 59.73,
+      "score": 59.67,
       "aggregated": true
     },
     {
@@ -3418,16 +3418,7 @@
       "source": "The BMJ",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUUpucEh6cjR4OEhVUzdEa3c3V0Ftc1RUa2o1aXlWZ2pTVUhqWVVBX0ZUaEIwdmVfQjNkRjU5bVNkcXl6bWdqSE1XQmRHRVYzdVl2MmdmUEVudFlKRGJnZk50NDJxektqMXlfcFhnWmZFQXZkWHdlemN0bFU0b19SNWJJZ2N2TFVXOUJnTWJRTG16QmM1cWZHMnZZNndGSmtwSFA4QXZRcUVJbTJfRFJRNmM5U25yeG5Rb3VLSVM2YW9JUnAtYkJLZjJnVlQ?oc=5",
       "published": "2026-12-06T19:33:53+00:00",
-      "score": 59.69,
-      "aggregated": true
-    },
-    {
-      "category": "宏观金融",
-      "title": "The Week in Breakingviews: Meddling with markets",
-      "source": "Breakingviews",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTGt5dV93Y0VwdWJZSDktUHBvRDdic1ZLcFM4QmU4akJnMUZfR0JCdW5aQUZSU3duUks3U2FubU0xdWVoWmVVU3ZXX01HSV9oNVFDcWJ2VHVuSmZlM0tTbFBtWVpXUWk4T01acEd4SWpGR3dYU1Y5cnU2cms1MGxUbHZreTY0NWVVVDBQZWdjajR4Zm8?oc=5",
-      "published": "2026-12-05T12:25:20+00:00",
-      "score": 59.0,
+      "score": 59.63,
       "aggregated": true
     },
     {
@@ -3436,7 +3427,16 @@
       "source": "BBC US & Canada",
       "url": "https://www.bbc.co.uk/news/articles/cmlywz07290po?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-06T01:04:36+00:00",
-      "score": 56.48,
+      "score": 56.42,
+      "aggregated": false
+    },
+    {
+      "category": "美国新闻",
+      "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+      "source": "BBC US & Canada",
+      "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-05T19:04:15+00:00",
+      "score": 55.67,
       "aggregated": false
     },
     {
@@ -3445,7 +3445,7 @@
       "source": "RedFlagDeals",
       "url": "https://forums.redflagdeals.com/viewtopic.php?t=2835695&p=41419182#p41419182",
       "published": "2026-12-06T18:16:37+00:00",
-      "score": 69.25,
+      "score": 69.19,
       "aggregated": false,
       "deal": {
         "price": 99.97,
@@ -3462,7 +3462,7 @@
         "product_category": "Kitchen & Appliances",
         "relevance": 90,
         "value_score": 51.675,
-        "verification": "Unverified · Reference only; not included in price history or price alerts"
+        "verification": "Unverified · Reference only; excluded from merchant comparisons and alerts"
       }
     },
     {
@@ -3470,7 +3470,7 @@
       "title": "Lenovo LOQ Essential 15.3\" Gaming Laptop - Intel Core 5 205H - 8GB DDR5 RAM - 512GB SSD - NVIDIA GeForce RTX 3050 - Windows 11 Home - Luna Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/lenovo-loq-essential-15-3-gaming-laptop-intel-core-5-205h-8gb-ddr5-ram-512gb-ssd-nvidia-geforce-rtx-3050-windows-11-home-luna-grey/20001669",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3493,7 +3493,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:20001669:as listed",
@@ -3530,7 +3530,7 @@
       "title": "iBUYPOWER Element Pulse X Gaming PC - RTX 5060, AMD Ryzen 7 8700F, 16GB Memory, 1TB SSD, Win 11, White",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/ibuypower-element-pulse-x-gaming-pc-rtx-5060-amd-ryzen-7-8700f-16gb-memory-1tb-ssd-win-11-white/19831814",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3553,7 +3553,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19831814:as listed",
@@ -3590,7 +3590,7 @@
       "title": "Samsung Galaxy Tab A11+ (Plus) 11-inch 128GB, Wi-Fi, 6GB RAM, MediaTek MT8775 - Grey",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-galaxy-tab-a11-plus-11-inch-128gb-wi-fi-6gb-ram-mediatek-mt8775-grey/19489188",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3613,7 +3613,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19489188:as listed",
@@ -3650,7 +3650,7 @@
       "title": "AMD Ryzen 7 9700X 8-Core 5.5GHz AM5 Processor",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/amd-ryzen-7-9700x-8-core-5-5ghz-am5-processor/18166461",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3673,7 +3673,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:18166461:as listed",
@@ -3710,7 +3710,7 @@
       "title": "Acer Nitro 27\" FHD 240Hz 0.5ms GTG IPS LED FreeSync Gaming Monitor (XV270 W3BIIPR) - Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/acer-nitro-27-fhd-240hz-0-5ms-gtg-ips-led-freesync-gaming-monitor-xv270-w3biipr-black/19761115",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3733,7 +3733,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19761115:as listed",
@@ -3762,7 +3762,7 @@
       "title": "Beats By Dr. Dre Solo 4 On-Ear Sound Isolating Bluetooth Headphones - Matte Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-solo-4-on-ear-sound-isolating-bluetooth-headphones-matte-black/17902797",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3785,7 +3785,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:17902797:as listed",
@@ -3822,7 +3822,7 @@
       "title": "Roku 32\" R2 Select Series 720p HD Dolby Atmos LED Roku OS Smart TV (32R2E5CA) - 2026 - Great for Streaming",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/roku-32-r2-select-series-720p-hd-dolby-atmos-led-roku-os-smart-tv-32r2e5ca-2026-great-for-streaming/19948702",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3845,7 +3845,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19948702:as listed",
@@ -3882,7 +3882,7 @@
       "title": "Turtle Beach Rematch Advanced Wired Gaming Controller for XBOX Series X|S/XBOX One/PC",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/turtle-beach-rematch-advanced-wired-gaming-controller-for-xbox-series-xs-xbox-one-pc/19451480",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 84.3,
       "aggregated": false,
       "deal": {
@@ -3905,7 +3905,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 60.0,
         "history_key": "bestbuy-ca:19451480:as listed",
@@ -3942,7 +3942,7 @@
       "title": "Nextbase 222 Full HD 1080p Dash Cam with 2.5\" LED HD IPS Screen",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/nextbase-222-full-hd-1080p-dash-cam-with-2-5-led-hd-ips-screen/13617026",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -3965,7 +3965,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:13617026:as listed",
@@ -4002,7 +4002,7 @@
       "title": "NETGEAR Orbi Whole Home Mesh Wi-Fi 7 System (RBE872-100CNS) - 2 Pack",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/netgear-orbi-whole-home-mesh-wi-fi-7-system-rbe872-100cns-2-pack/19207218",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4025,7 +4025,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19207218:as listed",
@@ -4062,7 +4062,7 @@
       "title": "Heritage Infrared Steam Air Fryer - 4.3L/4.5Qt - Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/heritage-infrared-steam-air-fryer-4-3l-4-5qt-black/19411395",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4085,7 +4085,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19411395:as listed",
@@ -4118,7 +4118,7 @@
       "title": "Naz Quest Full-Back Mesh Office Chair - Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/naz-quest-full-back-mesh-office-chair-black/20149960",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4141,7 +4141,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:20149960:as listed",
@@ -4178,7 +4178,7 @@
       "title": "Garmin Mini 3 1080p HD Dash Cam with Wi-Fi",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/garmin-mini-3-1080p-hd-dash-cam-with-wi-fi/18394663",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4201,7 +4201,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:18394663:as listed",
@@ -4238,7 +4238,7 @@
       "title": "Alienware 15.3\" Gaming Laptop - Black (AMD Ryzen 5 220/16GB RAM/512GB SSD/GeForce RTX 4050/Windows 11 Home)",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/alienware-15-3-gaming-laptop-black-amd-ryzen-5-220-16gb-ram-512gb-ssd-geforce-rtx-4050-windows-11-home/19958259",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4261,7 +4261,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19958259:as listed",
@@ -4298,7 +4298,7 @@
       "title": "ASUS GM700 Gaming PC - RTX 5080, AMD Ryzen 9 9950X3D, 64GB Memory, 2TB SSD, Win 11",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/asus-gm700-gaming-pc-rtx-5080-amd-ryzen-9-9950x3d-64gb-memory-2tb-ssd-win-11/19901747",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4321,7 +4321,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19901747:as listed",
@@ -4358,7 +4358,7 @@
       "title": "Samsung Galaxy Tab A11+ (Plus) 11-inch 128GB, Wi-Fi, 6GB RAM, MediaTek MT8775 - Silver",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-galaxy-tab-a11-plus-11-inch-128gb-wi-fi-6gb-ram-mediatek-mt8775-silver/19489190",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4381,7 +4381,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19489190:as listed",
@@ -4418,7 +4418,7 @@
       "title": "AMD Ryzen 5 7600X 6-Core 4.7GHz AM5 Processor",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/amd-ryzen-5-7600x-6-core-4-7ghz-am5-processor/16489534",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4441,7 +4441,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:16489534:as listed",
@@ -4478,7 +4478,7 @@
       "title": "Samsung Odyssey G5 34\" WQHD 180Hz 1ms GTG Curved LED FreeSync Gaming Monitor (LS34HG550ENXZA) - Black",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/samsung-odyssey-g5-34-wqhd-180hz-1ms-gtg-curved-led-freesync-gaming-monitor-ls34hg550enxza-black/20113151",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4501,7 +4501,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:20113151:as listed",
@@ -4538,7 +4538,7 @@
       "title": "Bose QuietComfort Over-Ear Noise Cancelling Bluetooth Headphones - Sandstone",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/bose-quietcomfort-over-ear-noise-cancelling-bluetooth-headphones-sandstone/18189363",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4561,7 +4561,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:18189363:as listed",
@@ -4598,7 +4598,7 @@
       "title": "Roku 55\" Select Series 4K UHD HDR10 QLED Roku TV Smart TV (55R5D5CA) - 2026 - Only at Best Buy",
       "source": "Best Buy Canada",
       "url": "https://www.bestbuy.ca/en-ca/product/roku-55-select-series-4k-uhd-hdr10-qled-roku-tv-smart-tv-55r5d5ca-2026-only-at-best-buy/19832885",
-      "published": "2026-12-07T00:50:23.629378+00:00",
+      "published": "2026-12-07T01:19:21.817415+00:00",
       "score": 85.3,
       "aggregated": false,
       "deal": {
@@ -4621,7 +4621,7 @@
         "price_scope": "unknown",
         "currency": "CAD",
         "kind": "商家报价",
-        "observed_at": "2026-12-07T00:50:23.629378+00:00",
+        "observed_at": "2026-12-07T01:19:21.817415+00:00",
         "relevance": 100,
         "value_score": 64,
         "history_key": "bestbuy-ca:19832885:as listed",
@@ -4655,7 +4655,7 @@
     }
   ],
   "warnings": [
-    "2 of 48 news feeds unavailable; coverage may be incomplete."
+    "3 of 48 news feeds unavailable; coverage may be incomplete."
   ],
   "groups": {
     "个人生活": [
@@ -4706,8 +4706,8 @@
     "global": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYXgxTFRjbU9YRlVFek1NWS1nbjZlVTNScmhETEJZWnE3Y2dlYnFLaHpoYk1FWUpWVnplLU9uMUJQVWhvYjJ2aGxnWlpGTUh3RWp3QW5UaDVOZ3o0UGVWb1R5WEpoS3hEVFF4V0txekNadEp1dGlDMm5ib2NmaDF1czRBbUs2QlZfY0VkQWJLdTRBWlM1RUpSTXdJOFJuaGxncmQxRlVIV2plTE94MG5CZnMxYnFqTTIyaXowN3ZCM1NXSGtwTnlWTkhaaw?oc=5"
   },
   "deal_status": {
-    "observed_skus": 541,
-    "history_skus": 1209,
+    "observed_skus": 542,
+    "history_skus": 1210,
     "sources_ok": 82,
     "sources_total": 82,
     "errors": [],
@@ -4717,7 +4717,7 @@
         "kind": "feed",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 266,
+        "elapsed_ms": 256,
         "items": 15,
         "price_candidates": 1,
         "rejected": {
@@ -4732,7 +4732,7 @@
         "kind": "feed",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 267,
+        "elapsed_ms": 109,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4743,7 +4743,7 @@
         "kind": "feed",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 378,
+        "elapsed_ms": 81,
         "items": 7,
         "price_candidates": 0,
         "rejected": {
@@ -4756,12 +4756,12 @@
         "kind": "discover",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 1712,
+        "elapsed_ms": 687,
         "items": 50,
         "price_candidates": 0,
         "rejected": {
-          "no eligible recent source-reported CAD price pair": 31,
-          "ineligible title or category": 18
+          "no eligible recent source-reported CAD price pair": 32,
+          "ineligible title or category": 17
         },
         "direct_links": 0
       },
@@ -4770,7 +4770,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 246,
+        "elapsed_ms": 287,
         "items": 2,
         "price_candidates": 0,
         "rejected": {
@@ -4783,7 +4783,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 236,
+        "elapsed_ms": 283,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4794,11 +4794,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 460,
-        "items": 1,
+        "elapsed_ms": 492,
+        "items": 2,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 1
+          "ineligible title or category": 2
         },
         "direct_links": 0
       },
@@ -4807,11 +4807,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 432,
-        "items": 13,
+        "elapsed_ms": 449,
+        "items": 14,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 13
+          "ineligible title or category": 14
         },
         "direct_links": 0
       },
@@ -4820,7 +4820,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 354,
+        "elapsed_ms": 417,
         "items": 2,
         "price_candidates": 0,
         "rejected": {
@@ -4833,7 +4833,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 204,
+        "elapsed_ms": 252,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4844,11 +4844,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 251,
-        "items": 15,
+        "elapsed_ms": 276,
+        "items": 14,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 15
+          "ineligible title or category": 14
         },
         "direct_links": 0
       },
@@ -4857,7 +4857,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 415,
+        "elapsed_ms": 380,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4868,11 +4868,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 318,
-        "items": 88,
+        "elapsed_ms": 361,
+        "items": 89,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 87
+          "ineligible title or category": 87,
+          "no eligible recent source-reported CAD price pair": 1
         },
         "direct_links": 0
       },
@@ -4881,11 +4882,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 414,
-        "items": 5,
+        "elapsed_ms": 474,
+        "items": 6,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 5
+          "ineligible title or category": 6
         },
         "direct_links": 0
       },
@@ -4894,7 +4895,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 185,
+        "elapsed_ms": 189,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4905,7 +4906,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 167,
+        "elapsed_ms": 189,
         "items": 0,
         "price_candidates": 0,
         "rejected": {},
@@ -4916,7 +4917,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 251,
+        "elapsed_ms": 266,
         "items": 1,
         "price_candidates": 0,
         "rejected": {
@@ -4929,11 +4930,12 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 465,
+        "elapsed_ms": 495,
         "items": 85,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 85
+          "ineligible title or category": 84,
+          "no eligible recent source-reported CAD price pair": 1
         },
         "direct_links": 0
       },
@@ -4942,11 +4944,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 409,
-        "items": 74,
+        "elapsed_ms": 364,
+        "items": 76,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 72,
+          "ineligible title or category": 74,
           "no eligible recent source-reported CAD price pair": 1
         },
         "direct_links": 0
@@ -4956,7 +4958,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 361,
+        "elapsed_ms": 359,
         "items": 100,
         "price_candidates": 0,
         "rejected": {
@@ -4969,7 +4971,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 203,
+        "elapsed_ms": 220,
         "items": 1,
         "price_candidates": 0,
         "rejected": {
@@ -4982,11 +4984,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 231,
-        "items": 14,
+        "elapsed_ms": 219,
+        "items": 13,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 14
+          "ineligible title or category": 13
         },
         "direct_links": 0
       },
@@ -4995,7 +4997,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 452,
+        "elapsed_ms": 408,
         "items": 4,
         "price_candidates": 0,
         "rejected": {
@@ -5008,11 +5010,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 228,
-        "items": 23,
+        "elapsed_ms": 294,
+        "items": 24,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 23
+          "ineligible title or category": 24
         },
         "direct_links": 0
       },
@@ -5021,11 +5023,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 189,
-        "items": 16,
+        "elapsed_ms": 319,
+        "items": 15,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 15
+          "ineligible title or category": 14
         },
         "direct_links": 0
       },
@@ -5034,11 +5036,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 184,
-        "items": 3,
+        "elapsed_ms": 241,
+        "items": 2,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 3
+          "ineligible title or category": 2
         },
         "direct_links": 0
       },
@@ -5047,11 +5049,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 189,
-        "items": 9,
+        "elapsed_ms": 294,
+        "items": 10,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 9
+          "ineligible title or category": 10
         },
         "direct_links": 0
       },
@@ -5060,11 +5062,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 231,
-        "items": 14,
+        "elapsed_ms": 238,
+        "items": 15,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 14
+          "ineligible title or category": 15
         },
         "direct_links": 0
       },
@@ -5073,11 +5075,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 282,
-        "items": 22,
+        "elapsed_ms": 255,
+        "items": 23,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 21
+          "ineligible title or category": 22
         },
         "direct_links": 0
       },
@@ -5086,11 +5088,11 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 232,
-        "items": 3,
+        "elapsed_ms": 324,
+        "items": 5,
         "price_candidates": 0,
         "rejected": {
-          "ineligible title or category": 3
+          "ineligible title or category": 5
         },
         "direct_links": 0
       },
@@ -5099,7 +5101,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 212,
+        "elapsed_ms": 219,
         "items": 3,
         "price_candidates": 0,
         "rejected": {
@@ -5113,7 +5115,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 160,
+        "elapsed_ms": 207,
         "items": 1,
         "price_candidates": 0,
         "rejected": {
@@ -5126,7 +5128,7 @@
         "kind": "search",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 262,
+        "elapsed_ms": 296,
         "items": 8,
         "price_candidates": 0,
         "rejected": {
@@ -5139,7 +5141,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 363,
+        "elapsed_ms": 910,
         "items": 24,
         "price_candidates": 8,
         "rejected": {
@@ -5152,7 +5154,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 538,
+        "elapsed_ms": 500,
         "items": 24,
         "price_candidates": 8,
         "rejected": {
@@ -5165,7 +5167,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 256,
+        "elapsed_ms": 429,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5179,7 +5181,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 420,
+        "elapsed_ms": 513,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5192,7 +5194,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 468,
+        "elapsed_ms": 504,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5205,7 +5207,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 414,
+        "elapsed_ms": 340,
         "items": 24,
         "price_candidates": 5,
         "rejected": {
@@ -5218,7 +5220,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 418,
+        "elapsed_ms": 505,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5230,7 +5232,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 464,
+        "elapsed_ms": 690,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5243,7 +5245,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 377,
+        "elapsed_ms": 318,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5256,7 +5258,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 379,
+        "elapsed_ms": 409,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5269,7 +5271,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 327,
+        "elapsed_ms": 504,
         "items": 24,
         "price_candidates": 2,
         "rejected": {
@@ -5282,7 +5284,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 454,
+        "elapsed_ms": 602,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -5295,7 +5297,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 271,
+        "elapsed_ms": 544,
         "items": 24,
         "price_candidates": 5,
         "rejected": {
@@ -5308,7 +5310,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 532,
+        "elapsed_ms": 362,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -5321,7 +5323,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 517,
+        "elapsed_ms": 551,
         "items": 24,
         "price_candidates": 8,
         "rejected": {
@@ -5334,7 +5336,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 360,
+        "elapsed_ms": 381,
         "items": 24,
         "price_candidates": 7,
         "rejected": {
@@ -5347,7 +5349,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 412,
+        "elapsed_ms": 360,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5360,7 +5362,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 361,
+        "elapsed_ms": 381,
         "items": 24,
         "price_candidates": 11,
         "rejected": {
@@ -5373,7 +5375,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 401,
+        "elapsed_ms": 511,
         "items": 24,
         "price_candidates": 5,
         "rejected": {
@@ -5387,7 +5389,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 330,
+        "elapsed_ms": 483,
         "items": 24,
         "price_candidates": 8,
         "rejected": {
@@ -5400,7 +5402,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 501,
+        "elapsed_ms": 406,
         "items": 24,
         "price_candidates": 2,
         "rejected": {
@@ -5413,7 +5415,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 513,
+        "elapsed_ms": 486,
         "items": 24,
         "price_candidates": 8,
         "rejected": {
@@ -5426,7 +5428,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 512,
+        "elapsed_ms": 379,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -5439,7 +5441,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 330,
+        "elapsed_ms": 334,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5452,7 +5454,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 344,
+        "elapsed_ms": 451,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5464,7 +5466,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 414,
+        "elapsed_ms": 372,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5477,7 +5479,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 311,
+        "elapsed_ms": 491,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5490,7 +5492,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 324,
+        "elapsed_ms": 315,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5503,7 +5505,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 644,
+        "elapsed_ms": 431,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5516,7 +5518,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 456,
+        "elapsed_ms": 369,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -5529,12 +5531,12 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 423,
+        "elapsed_ms": 327,
         "items": 24,
-        "price_candidates": 1,
+        "price_candidates": 2,
         "rejected": {
           "no qualifying reference price or below preliminary threshold": 7,
-          "invalid product data": 16
+          "invalid product data": 15
         }
       },
       {
@@ -5542,7 +5544,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 498,
+        "elapsed_ms": 401,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5555,7 +5557,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 390,
+        "elapsed_ms": 309,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5568,7 +5570,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 537,
+        "elapsed_ms": 368,
         "items": 24,
         "price_candidates": 7,
         "rejected": {
@@ -5581,7 +5583,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 362,
+        "elapsed_ms": 319,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -5594,7 +5596,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 363,
+        "elapsed_ms": 424,
         "items": 24,
         "price_candidates": 4,
         "rejected": {
@@ -5607,7 +5609,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 314,
+        "elapsed_ms": 296,
         "items": 24,
         "price_candidates": 5,
         "rejected": {
@@ -5620,7 +5622,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 526,
+        "elapsed_ms": 331,
         "items": 24,
         "price_candidates": 3,
         "rejected": {
@@ -5633,7 +5635,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 378,
+        "elapsed_ms": 404,
         "items": 24,
         "price_candidates": 7,
         "rejected": {
@@ -5646,7 +5648,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 354,
+        "elapsed_ms": 286,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5659,7 +5661,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 339,
+        "elapsed_ms": 405,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5672,7 +5674,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 387,
+        "elapsed_ms": 535,
         "items": 24,
         "price_candidates": 6,
         "rejected": {
@@ -5685,7 +5687,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 457,
+        "elapsed_ms": 579,
         "items": 24,
         "price_candidates": 1,
         "rejected": {
@@ -5698,7 +5700,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 370,
+        "elapsed_ms": 544,
         "items": 24,
         "price_candidates": 2,
         "rejected": {
@@ -5711,7 +5713,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 444,
+        "elapsed_ms": 390,
         "items": 24,
         "price_candidates": 6,
         "rejected": {
@@ -5724,7 +5726,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 258,
+        "elapsed_ms": 421,
         "items": 24,
         "price_candidates": 2,
         "rejected": {
@@ -5736,7 +5738,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 315,
+        "elapsed_ms": 365,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5749,7 +5751,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 344,
+        "elapsed_ms": 372,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5761,7 +5763,7 @@
         "kind": "product",
         "ok": true,
         "status": "completed",
-        "elapsed_ms": 430,
+        "elapsed_ms": 352,
         "items": 24,
         "price_candidates": 0,
         "rejected": {
@@ -5823,12 +5825,12 @@
       "The Brick": "The Brick official index"
     },
     "price_database": {
-      "observed_listings": 541,
-      "tracked_listings": 1209,
-      "price_points": 3408,
+      "observed_listings": 542,
+      "tracked_listings": 1210,
+      "price_points": 3410,
       "days": 5,
       "by_source": {
-        "Best Buy Canada": 541
+        "Best Buy Canada": 542
       },
       "ledger_date": "2026-12-07",
       "skipped_observations": {
@@ -5836,21 +5838,24 @@
         "not a fresh local-day observation": 0
       },
       "retained_higher_priority": 0,
-      "same_item_comparisons": 0
+      "same_item_comparisons": 0,
+      "published_deals_recorded": 21,
+      "published_reference_quotes": 1,
+      "published_deals_skipped": 0
     },
     "diagnostics": {
       "version": 1,
       "coverage": {
         "Amazon Canada": {
           "index_status": "completed",
-          "index_items": 88,
+          "index_items": 89,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Costco Canada": {
           "index_status": "completed",
-          "index_items": 5,
+          "index_items": 6,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5885,7 +5890,7 @@
         },
         "Walmart Canada": {
           "index_status": "completed",
-          "index_items": 74,
+          "index_items": 76,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5906,7 +5911,7 @@
         },
         "IKEA Canada": {
           "index_status": "completed",
-          "index_items": 14,
+          "index_items": 13,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5920,49 +5925,49 @@
         },
         "RONA": {
           "index_status": "completed",
-          "index_items": 23,
+          "index_items": 24,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "London Drugs": {
           "index_status": "completed",
-          "index_items": 16,
+          "index_items": 15,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Visions Electronics": {
           "index_status": "completed",
-          "index_items": 3,
+          "index_items": 2,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Sport Chek": {
           "index_status": "completed",
-          "index_items": 9,
+          "index_items": 10,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Shoppers Drug Mart": {
           "index_status": "completed",
-          "index_items": 14,
+          "index_items": 15,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "Giant Tiger": {
           "index_status": "completed",
-          "index_items": 22,
+          "index_items": 23,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
         },
         "The Brick": {
           "index_status": "completed",
-          "index_items": 3,
+          "index_items": 5,
           "chatgpt_reported": false,
           "chatgpt_examined": null,
           "merchant_price_candidates": 0
@@ -5977,21 +5982,21 @@
           "reference_selected": 1
         },
         "Best Buy Canada": {
-          "candidates": 145,
+          "candidates": 146,
           "selected": 20,
           "rejected": {
-            "Best Buy section capacity cap (20%)": 105,
+            "Best Buy section capacity cap (20%)": 106,
             "discount <=15%": 20
           },
-          "price_records": 541
+          "price_records": 542
         }
       },
       "retailers": {
         "Best Buy Canada": {
-          "candidates": 145,
+          "candidates": 146,
           "selected": 20,
           "rejected": {
-            "Best Buy section capacity cap (20%)": 105,
+            "Best Buy section capacity cap (20%)": 106,
             "discount <=15%": 20
           }
         },
@@ -6174,7 +6179,7 @@
           "kind": "feed",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 266,
+          "elapsed_ms": 256,
           "items": 15,
           "price_candidates": 1,
           "rejected": {
@@ -6191,7 +6196,7 @@
           "kind": "feed",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 267,
+          "elapsed_ms": 109,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6204,7 +6209,7 @@
           "kind": "feed",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 378,
+          "elapsed_ms": 81,
           "items": 7,
           "price_candidates": 0,
           "rejected": {
@@ -6219,12 +6224,12 @@
           "kind": "discover",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 1712,
+          "elapsed_ms": 687,
           "items": 50,
           "price_candidates": 0,
           "rejected": {
-            "no eligible recent source-reported CAD price pair": 31,
-            "ineligible title or category": 18
+            "no eligible recent source-reported CAD price pair": 32,
+            "ineligible title or category": 17
           },
           "direct_links": 0,
           "selected": 0,
@@ -6235,7 +6240,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 246,
+          "elapsed_ms": 287,
           "items": 2,
           "price_candidates": 0,
           "rejected": {
@@ -6250,7 +6255,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 236,
+          "elapsed_ms": 283,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6263,11 +6268,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 460,
-          "items": 1,
+          "elapsed_ms": 492,
+          "items": 2,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 1
+            "ineligible title or category": 2
           },
           "direct_links": 0,
           "selected": 0,
@@ -6278,11 +6283,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 432,
-          "items": 13,
+          "elapsed_ms": 449,
+          "items": 14,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 13
+            "ineligible title or category": 14
           },
           "direct_links": 0,
           "selected": 0,
@@ -6293,7 +6298,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 354,
+          "elapsed_ms": 417,
           "items": 2,
           "price_candidates": 0,
           "rejected": {
@@ -6308,7 +6313,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 204,
+          "elapsed_ms": 252,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6321,11 +6326,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 251,
-          "items": 15,
+          "elapsed_ms": 276,
+          "items": 14,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 15
+            "ineligible title or category": 14
           },
           "direct_links": 0,
           "selected": 0,
@@ -6336,7 +6341,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 415,
+          "elapsed_ms": 380,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6349,11 +6354,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 318,
-          "items": 88,
+          "elapsed_ms": 361,
+          "items": 89,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 87
+            "ineligible title or category": 87,
+            "no eligible recent source-reported CAD price pair": 1
           },
           "direct_links": 0,
           "selected": 0,
@@ -6364,11 +6370,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 414,
-          "items": 5,
+          "elapsed_ms": 474,
+          "items": 6,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 5
+            "ineligible title or category": 6
           },
           "direct_links": 0,
           "selected": 0,
@@ -6379,7 +6385,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 185,
+          "elapsed_ms": 189,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6392,7 +6398,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 167,
+          "elapsed_ms": 189,
           "items": 0,
           "price_candidates": 0,
           "rejected": {},
@@ -6405,7 +6411,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 251,
+          "elapsed_ms": 266,
           "items": 1,
           "price_candidates": 0,
           "rejected": {
@@ -6420,11 +6426,12 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 465,
+          "elapsed_ms": 495,
           "items": 85,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 85
+            "ineligible title or category": 84,
+            "no eligible recent source-reported CAD price pair": 1
           },
           "direct_links": 0,
           "selected": 0,
@@ -6435,11 +6442,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 409,
-          "items": 74,
+          "elapsed_ms": 364,
+          "items": 76,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 72,
+            "ineligible title or category": 74,
             "no eligible recent source-reported CAD price pair": 1
           },
           "direct_links": 0,
@@ -6451,7 +6458,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 361,
+          "elapsed_ms": 359,
           "items": 100,
           "price_candidates": 0,
           "rejected": {
@@ -6466,7 +6473,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 203,
+          "elapsed_ms": 220,
           "items": 1,
           "price_candidates": 0,
           "rejected": {
@@ -6481,11 +6488,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 231,
-          "items": 14,
+          "elapsed_ms": 219,
+          "items": 13,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 14
+            "ineligible title or category": 13
           },
           "direct_links": 0,
           "selected": 0,
@@ -6496,7 +6503,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 452,
+          "elapsed_ms": 408,
           "items": 4,
           "price_candidates": 0,
           "rejected": {
@@ -6511,11 +6518,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 228,
-          "items": 23,
+          "elapsed_ms": 294,
+          "items": 24,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 23
+            "ineligible title or category": 24
           },
           "direct_links": 0,
           "selected": 0,
@@ -6526,11 +6533,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 189,
-          "items": 16,
+          "elapsed_ms": 319,
+          "items": 15,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 15
+            "ineligible title or category": 14
           },
           "direct_links": 0,
           "selected": 0,
@@ -6541,11 +6548,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 184,
-          "items": 3,
+          "elapsed_ms": 241,
+          "items": 2,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 3
+            "ineligible title or category": 2
           },
           "direct_links": 0,
           "selected": 0,
@@ -6556,11 +6563,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 189,
-          "items": 9,
+          "elapsed_ms": 294,
+          "items": 10,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 9
+            "ineligible title or category": 10
           },
           "direct_links": 0,
           "selected": 0,
@@ -6571,11 +6578,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 231,
-          "items": 14,
+          "elapsed_ms": 238,
+          "items": 15,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 14
+            "ineligible title or category": 15
           },
           "direct_links": 0,
           "selected": 0,
@@ -6586,11 +6593,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 282,
-          "items": 22,
+          "elapsed_ms": 255,
+          "items": 23,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 21
+            "ineligible title or category": 22
           },
           "direct_links": 0,
           "selected": 0,
@@ -6601,11 +6608,11 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 232,
-          "items": 3,
+          "elapsed_ms": 324,
+          "items": 5,
           "price_candidates": 0,
           "rejected": {
-            "ineligible title or category": 3
+            "ineligible title or category": 5
           },
           "direct_links": 0,
           "selected": 0,
@@ -6616,7 +6623,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 212,
+          "elapsed_ms": 219,
           "items": 3,
           "price_candidates": 0,
           "rejected": {
@@ -6632,7 +6639,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 160,
+          "elapsed_ms": 207,
           "items": 1,
           "price_candidates": 0,
           "rejected": {
@@ -6647,7 +6654,7 @@
           "kind": "search",
           "ok": true,
           "status": "completed",
-          "elapsed_ms": 262,
+          "elapsed_ms": 296,
           "items": 8,
           "price_candidates": 0,
           "rejected": {
