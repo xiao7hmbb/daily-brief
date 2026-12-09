@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-09",
+    "count": 55,
+    "news_count": 35,
+    "gold": 805.8,
+    "cad_cny": 4.6816,
+    "updated_at": "2026-12-09T00:02:16.503095+00:00",
+    "versions": [
+      {
+        "path": "versions/2026-12-09/080216-503095-205bff4bfccb9470.json",
+        "updated_at": "2026-12-09T00:02:16.503095+00:00",
+        "count": 55,
+        "latest": true
+      }
+    ]
+  },
+  {
     "date": "2026-12-08",
     "count": 55,
     "news_count": 35,
